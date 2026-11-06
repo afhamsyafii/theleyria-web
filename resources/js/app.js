@@ -1,6 +1,10 @@
 import './bootstrap';
 
 import Alpine from 'alpinejs';
+import { registerFaqSearch } from './faq-search';
+registerFaqSearch(Alpine);
+import { registerCommunityContent } from './community-content';
+registerCommunityContent(Alpine);
 import { registerOfferingEditor } from './offering-editor';
 registerOfferingEditor(Alpine);
 import { registerStoryEditor } from './story-editor';

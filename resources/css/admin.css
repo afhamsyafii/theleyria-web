@@ -103,3 +103,6 @@
 .studio-admin .offering-list-editor { min-width:0; padding-block:1.5rem; border-top:1px solid var(--beige); }
 .studio-admin .offering-list-editor input { width:100%; }
 .studio-admin select[multiple] { min-height:8rem; }
+
+.studio-admin .content-status { border:1px solid var(--beige); padding:.25rem .5rem; font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; }
+.studio-admin code { overflow-wrap:anywhere; }
