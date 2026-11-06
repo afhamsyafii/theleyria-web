@@ -73,3 +73,7 @@ Role-protected `/admin` now includes enquiries, internal notes, CSV export, avai
 ## Phase 3B.1 private media library
 
 The admin Media library now supports private photo uploads, WebP previews, metadata editing, reusable selection and reference-protected deletion. Provision PHP GD with WebP and EXIF support and configure private storage/upload limits as described in [deployment notes](docs/DEPLOYMENT.md). Portfolio/story publishing is the next milestone; public galleries have not been changed.
+
+## Phase 3B.2 portfolio management
+
+The admin Portfolio module now manages categories, drafts, approved media galleries, ordering and publication. Editors prepare drafts; Admin/Super Admin approve publication. The public Portfolio page lists only eligible published collections; originals remain private. See the [admin guide](docs/ADMIN_GUIDE.md), [publication/cache deployment rules](docs/DEPLOYMENT.md), and [validation report](docs/VALIDATION.md). Wedding Stories CMS is the next milestone.
