@@ -1,9 +1,23 @@
 <?php
 
+use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {return view('frontend.home');});
+Route::get('/', function () {
+    return view('frontend.home');
+});
+
+foreach (['about', 'portfolio', 'stories', 'services', 'packages', 'experience', 'faq', 'contact'] as $page) {
+    Route::view('/'.$page, 'frontend.pages.'.$page)->name($page);
+}
+Route::get('/services/{service}', function (string $service) {
+    abort_unless(array_key_exists($service, config('public-site.services')), 404);
+
+    return view('frontend.pages.service', ['service' => config('public-site.services')[$service]]);
+})->name('services.show');
+Route::post('/contact', [EnquiryController::class, 'store'])
+    ->middleware('throttle:5,1')->name('contact.store');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
