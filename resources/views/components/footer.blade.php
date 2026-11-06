@@ -27,12 +27,12 @@
             <div class="Footer navigation">
                 <p class="eyebrow text-ivory-45">Explore</p>
                 <ul class="mt-6 space-y-3">
-                    <li><a href="#" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">Portfolio</a></li>
-                    <li><a href="#" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">Services</a></li>
-                    <li><a href="#" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">About</a></li>
-                    <li><a href="#" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">Stories</a></li>
-                    <li><a href="#" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">FAQ</a></li>
-                    <li><a href="#" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">Contact</a></li>
+                    <li><a href="/portfolio" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">Portfolio</a></li>
+                    <li><a href="/services" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">Services</a></li>
+                    <li><a href="/about" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">About</a></li>
+                    <li><a href="/stories" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">Stories</a></li>
+                    <li><a href="/faq" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">FAQ</a></li>
+                    <li><a href="/contact" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">Contact</a></li>
                 </ul>
             </div>
 

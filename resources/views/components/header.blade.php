@@ -6,8 +6,8 @@
   <nav aria-label="Global" class="mx-auto flex max-w-7xl items-center justify-between p-4 lg:px-8 gap-x-64">
     <div class="hidden lg:flex lg:flex-1 justify-between">
       <a href="/" class="header-nav-link relative text-[0.68rem] uppercase tracking-[0.22em] text-white/75 transition-colors duration-500 hover:text-white">Homepage</a>
-      <a href="#" class="header-nav-link relative text-[0.68rem] uppercase tracking-[0.22em] text-white/75 transition-colors duration-500 hover:text-white">About</a>
-      <a href="#" class="header-nav-link relative text-[0.68rem] uppercase tracking-[0.22em] text-white/75 transition-colors duration-500 hover:text-white">Services</a>
+      <a href="/about" class="header-nav-link relative text-[0.68rem] uppercase tracking-[0.22em] text-white/75 transition-colors duration-500 hover:text-white">About</a>
+      <a href="/services" class="header-nav-link relative text-[0.68rem] uppercase tracking-[0.22em] text-white/75 transition-colors duration-500 hover:text-white">Services</a>
 
     </div>
     
@@ -31,9 +31,9 @@
       </button>
     </div>
     <div class="hidden lg:flex lg:flex-1 justify-between">
-      <a href="#" class="header-nav-link relative text-[0.68rem] uppercase tracking-[0.22em] text-white/75 transition-colors duration-500 hover:text-white">Story</a>
-      <a href="#" class="header-nav-link relative text-[0.68rem] uppercase tracking-[0.22em] text-white/75 transition-colors duration-500 hover:text-white">Portfolio</a>
-      <a href="#" class="header-nav-link relative text-[0.68rem] uppercase tracking-[0.22em] text-white/75 transition-colors duration-500 hover:text-white">Contact</a>
+      <a href="/stories" class="header-nav-link relative text-[0.68rem] uppercase tracking-[0.22em] text-white/75 transition-colors duration-500 hover:text-white">Story</a>
+      <a href="/portfolio" class="header-nav-link relative text-[0.68rem] uppercase tracking-[0.22em] text-white/75 transition-colors duration-500 hover:text-white">Portfolio</a>
+      <a href="/contact" class="header-nav-link relative text-[0.68rem] uppercase tracking-[0.22em] text-white/75 transition-colors duration-500 hover:text-white">Contact</a>
     </div>
   </nav>
   <el-dialog>
@@ -41,7 +41,7 @@
       <div tabindex="0" class="fixed inset-0 focus:outline-none">
         <el-dialog-panel class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
           <div class="flex items-center justify-between">
-            <a href="#" class="-m-1.5 p-1.5">
+            <a href="/" class="-m-1.5 p-1.5">
               <span class="sr-only">Theleyria</span>
               <img src="{{ asset('img/logo png hitam-01.png') }}" alt="" class="h-8 w-auto" />
             </a>
@@ -55,15 +55,16 @@
           <div class="mt-6 flow-root">
             <div class="-my-6 divide-y divide-white/10">
               <div class="space-y-2 py-6">
-                <a href="/" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ivory uppercase hover:bg-white/5">Homepage</a>
-                <a href="/about" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ivory uppercase hover:bg-white/5">About</a>
-                <a href="/services" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ivory uppercase hover:bg-white/5">Services</a>
-                <a href="/stories" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ivory uppercase hover:bg-white/5">Stories</a>
-                <a href="/portfolio" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ivory uppercase hover:bg-white/5">Portfolio</a>
-                <a href="/contact" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ivory uppercase hover:bg-white/5">Contact</a>
+@foreach(["packages" => "Packages", "experience" => "Experience", "faq" => "FAQ"] as $route => $label)<a href="{{ route($route) }}" class="-mx-3 block px-3 py-2 text-xs uppercase text-ink">{{ $label }}</a>@endforeach
+                <a href="/" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ink uppercase hover:bg-white/5">Homepage</a>
+                <a href="/about" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ink uppercase hover:bg-white/5">About</a>
+                <a href="/services" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ink uppercase hover:bg-white/5">Services</a>
+                <a href="/stories" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ink uppercase hover:bg-white/5">Stories</a>
+                <a href="/portfolio" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ink uppercase hover:bg-white/5">Portfolio</a>
+                <a href="/contact" class="-mx-3 block rounded-lg px-3 py-2 text-xs/6 font-semixsld text-ink uppercase hover:bg-white/5">Contact</a>
               </div>
               <div class="py-12">
-                <a href="/login" class="-mx-3 block rounded-lg px-3 py-2.5 text-xs/6 font-semixsld text-ivory uppercase hover:bg-white/5">Log in</a>
+                <a href="/login" class="-mx-3 block rounded-lg px-3 py-2.5 text-xs/6 font-semixsld text-ink uppercase hover:bg-white/5">Log in</a>
               </div>
             </div>
           </div>
