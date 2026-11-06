@@ -82,3 +82,8 @@ The admin Portfolio module now manages categories, drafts, approved media galler
 ## Phase 3B.3 Wedding Stories
 
 Wedding Stories now has staff CRUD, categories, a nine-block editorial editor, saved private previews and Admin-approved publication/scheduling. Approved private-library photographs can be shared with portfolio collections; public access follows each owner's visibility and real references. The public listing, story detail, reciprocal portfolio links, SEO and sitemap use CMS records with explicit privacy choices. No sample clients are seeded. See the [story workflow](docs/ADMIN_GUIDE.md#phase-3b3-wedding-stories), [schema](docs/DATABASE_SCHEMA.md#phase-3b3-wedding-story-schema), [validation and changed files](docs/VALIDATION.md#phase-3b3-validation--6-november-2026-myt) and [release requirements](docs/DEPLOYMENT.md#phase-3b3-wedding-story-release).
+
+
+## Phase 3C.1 services and wedding packages
+
+Services, packages and reusable add-ons now use the existing staff CMS, approval, media and preview workflows. Public Services/Packages pages and details read approved current content with editorial galleries, comparisons, optional MYR/SGD pricing, related work and enquiry CTAs. Selected offerings are validated again on enquiry submission; their names and displayed package prices are preserved in private historical snapshots. Existing enquiry fields and booking rules remain intact. No offerings, prices or inclusions are seeded. See the [creation/pricing workflow](docs/ADMIN_GUIDE.md#phase-3c1-services-packages-and-add-ons), [schema](docs/DATABASE_SCHEMA.md#phase-3c1-services-packages-and-enquiry-selections), [release notes](docs/DEPLOYMENT.md#phase-3c1-services-and-packages-release) and [validation report](docs/VALIDATION.md).

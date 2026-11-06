@@ -54,3 +54,14 @@ Complete: additive story/category/block/attachment/slug tables; optimistic editi
 Public `/stories` and `/stories/{slug}` now render approved CMS content, featured cards, active category filters, pagination, editorial compositions, consent-loaded films, existing lightbox, related/adjacent stories, reciprocal portfolio links, canonical/social/BlogPosting metadata and sitemap entries. Real story attachments and owner foreign keys extend PublicMediaAccess without exposing masters or making image approval sufficient for publication. Portfolio and story withdrawal are independent, including shared photographs. Homepage source, photography and booking/enquiry rules are preserved.
 
 Next: Phase 3C services/packages/testimonials/FAQ/blog management, followed by Phase 3D settings, notifications, broader SEO and final administration QA. Owner-provided approved content/legal copy and production infrastructure checks are still required. This branch is for review; no merge or deployment is included.
+
+
+## Phase 3C.1 — Services and Wedding Packages CMS
+
+Based on updated main b2796d0 after merged PR #5; implemented on `feature/admin-phase-3c1-services-packages`. Backend CRUD/publication/reference/price rules and two independent-process edit races were validated before admin/public integration.
+
+Complete: shared typed offering schema, type-scoped categories and reserved slugs; ordered features/inclusions/deliverables/exclusions; approved cover/supporting photography; Editor drafts, saved private previews and Admin-approved MYT scheduling/publication; decimal MYR/SGD pricing with exact/starting/quotation/hidden modes; reusable Admin-managed add-ons; related services, portfolios and stories; search/filter/pagination, picker, image ordering, validation and unsaved guards. Public listings/details keep the existing heroes, typography, palette and editorial components. Packages have a responsive two/three-item comparison and quotation CTAs; only configured published content is shown.
+
+Contact retains existing required fields, consent, honeypot and throttling. Optional typed service/package selections are preselected from CTAs, revalidated when submitted and stored with server-built historical names/displayed prices. Deletion nulls the optional relationship without changing the snapshot or existing customer fields. No quotation calculation, currency conversion, booking/date confirmation, payment or customer communication is introduced. Media masters, independent portfolio/story publication, homepage/assets and calendar/capacity logic are preserved.
+
+Next: Phase 3C.2 / 3C.3 per the approved roadmap; they are not started here. Broader content/settings/notifications and deployment review remain later work. Owner-approved real offerings, prices, inclusion wording and imagery permissions are still required; this branch is for draft PR review only.

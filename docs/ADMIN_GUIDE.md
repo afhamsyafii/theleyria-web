@@ -112,3 +112,41 @@ Choose Draft to withdraw or Archived to retain privately. Existing revoked image
 Stories and portfolios publish independently. Withdrawing a story leaves its associated portfolio intact; a shared image remains public if any other legitimate visible owner still uses it. Revoke media approval to withdraw an image globally. Shared published/scheduled media metadata changes require Admin permission. Public details include related and previous/next stories, related portfolio, SEO/social metadata and sitemap entries only while visible. Former slugs redirect temporarily only while their current owner is visible.
 
 Films load only after the visitor chooses **Load film**. URLs must use the allowlisted HTTPS YouTube/youtu.be/youtube-nocookie or Vimeo/player hosts and valid identifiers; arbitrary HTML is rejected. This consent prevents initial player contact, but loading the film contacts that provider. See DEPLOYMENT.md for cache/revocation, external-provider and production verification limits.
+
+
+## Phase 3C.1 services, packages and add-ons
+
+Use **Services**, **Packages** and **Add-ons** in the Studio navigation. Editors can prepare service/package drafts and saved private previews; Admin/Super Admin approve, publish, schedule, archive, delete and manage categories/add-ons. Editors cannot change published/scheduled content or private enquiries/bookings. Their draft saves reset content approval. Shared imagery attached to any published/scheduled offering also requires Admin permission for metadata changes.
+
+### Create and publish
+
+1. An Admin creates an active service or package category. Categories are separate for each kind; no sample offerings or prices are seeded.
+2. Add a draft with name/slug, short/full description, optional public notes and SEO. Select an approved cover and optional supporting photographs with the existing picker. Drag gallery handles or use Image up/down; captions and original proportions are retained. Features, inclusions, deliverables and exclusions have Add/Up/Down/Remove controls; only approved business wording belongs here.
+3. For a package, enter optional duration and team counts, choose its pricing mode/currency, select related published services and active add-ons, and optionally link approved portfolio/story examples. Multi-select controls support Ctrl/Command or Shift/arrow keys. Existing withdrawn associations can be retained; their public links stay hidden.
+4. Save, then use **Preview privately** to inspect the saved version. Staff login is required; previews are noindex/no-store and cannot publish or enquire about the draft. The editor warns before leaving unsaved changes. Version conflicts require reload/reapplication instead of silently overwriting another editor.
+5. An Admin reviews the business offering, all copy/prices/inclusions and client imagery permissions, checks approval and chooses Published or Scheduled with a timestamp. Publish-at input/display uses MYT, stored UTC. Blank Published means now; due Scheduled (and future-dated Published) content becomes visible at query time without a queue/cron.
+
+Draft/Archived withdraw on the next request. An inactive category, revoked/missing alt text on any attached image, missing cover or content approval also hides the offering. Existing revoked imagery can remain during private withdrawal/repair but cannot be newly selected or republished. Deletion retains photographs and historical enquiry snapshots while reserving slugs. Former URLs redirect directly and temporarily only while the current offering is visible.
+
+The editor supports 100 supporting photographs and 40 items in each of four content groups. Public lists paginate by nine, prioritize Featured then display order/ID, and offer active nonempty category filters. Service details link up to six related published packages; selected portfolio/story recommendations are capped at three each. Photographs use private-storage WebP derivatives and the established lightbox. Scheduling/publication of portfolio, story, service and package owners is independent; shared photographs stay public through any legitimate visible owner. Revoke image approval for global withdrawal.
+
+### Prices and add-ons
+
+| Pricing mode | Public presentation | Configured amount / currency in snapshot |
+| --- | --- | --- |
+| Exact | Explicit MYR or SGD amount | Captured as decimal text with displayed label |
+| Starting | “Starting from” and explicit currency/amount | Captured as decimal text with displayed label |
+| Request quotation | Quotation wording only | Hidden stored amount/currency omitted |
+| Hide price | No price line | Hidden stored amount/currency omitted |
+
+Exact/starting modes require an amount. Prices allow up to eight whole digits and two decimal places; signs, exponent notation, extra precision and floating-point API values are rejected. Decimal storage and string formatting avoid arithmetic rounding. Currency selection does not convert the number: enter a separately approved MYR or SGD amount. Public schema includes an Offer only for an exact configured package price, with no invented availability/reviews; starting prices are not represented as fixed offers.
+
+Admins create reusable add-ons, optional prices/currency, display order and active status under Add-ons. Active approval is off initially. Select applicable add-ons in each package editor; an assigned add-on cannot be deleted until detached. Deactivate to hide it without losing assignments. Add-on prices retain their own currency, even when different from the package, and are quoted separately. No package total, exchange calculation or final quote is generated.
+
+Visitors can compare two or three published packages selected on the current listing page; the result stacks comfortably on mobile and shows only configured public details. They can request a quotation from listing/detail cards. No prices or package promises are invented when the CMS is empty.
+
+### Enquiry selection and history
+
+Service/package CTAs open Contact with the selected published offering identified. The existing Interested service, preferred collection free text, customer details, consent, honeypot, validation and throttling remain. New **Selected service** / **Selected package** fields are optional and show only currently visible offerings. If both are chosen, the service must belong to that package. A withdrawn/invalid direct link is unavailable; if an offering is withdrawn while the visitor completes the form, validation preserves their other details and asks them to change the selection.
+
+The server rechecks visibility/approval and creates the snapshot at submission; posted price/snapshot fields cannot override it. Admin enquiry details show the name and displayed price at submission. Later renaming, price changes, withdrawal or deletion never rewrite this history; deletion only nulls the optional FK. Legacy records remain unchanged without invented snapshots. Use the established assignment/follow-up/note workflow. Submission still creates a New enquiry only: no booking/date reservation, quote, payment or customer email is created.
