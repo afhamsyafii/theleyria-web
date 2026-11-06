@@ -1,0 +1,673 @@
+<x-front-layout>
+    <x-header />
+    <main>
+        
+        <section class="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink">
+            <div class="absolute inset-0 -z-20">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552" alt="" class="h-full w-full object-cover object-center" />
+            </div>
+            <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
+            <div class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-black/40 to-transparent" ></div>
+
+            <div class="relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
+                <div class="max-w-3xl">
+                    <p class="fade-up text-[10px] font-[300] uppercase tracking-[0.3em] text-ivory-70 sm:tracking-[0.34em]">
+                        Wedding Photography · Kluang, Johor & Beyond
+                    </p>
+                    <h1 
+                    class="fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]">
+                        The moments between <br> <span class="italic">the moments</span> you planned.
+                    </h1>
+                    <p class="fade-up fade-up-2 mt-7 max-w-xl text-sm font-[300] leading-7 text-ivory-70 sm:mt-8 sm:text-[0.975rem]">
+                        Candid, emotional wedding photography for couples in Kluang, Johor and
+                        across Malaysia. We watch more than we direct — and the gallery shows it.
+                    </p>
+                    <div class="fade-up fade-up-3 mt-11 flex flex-col gap-3 sm:flex-row">
+                        <a href="/contact" class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
+                            Book a Session
+                        </a>
+                        <a href="/portfolio" class="inline-flex h-12 items-center justify-center border border-ivory-50 bg-ivory-10 px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-500 ease-out hover:border-white hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
+                            View Portfolio
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-14 hidden items-end justify-between border-t border-white/15 pt-6 lg:flex">
+                    <p class="max-w-xs text-[10px] font-normal uppercase leading-relaxed tracking-[0.16em] text-ivory-50">
+                        Documentary · Editorial · Cinematic
+                    </p>
+                    <a href="" target="_blank" rel="noopener noreferrer" class="link-underline text-[10px] tracking-[0.2em] uppercase text-ivory-70 hover:text-ivory transition-colors">
+                        Enquire on Whatsapp
+                    </a>
+                </div>
+            </div>
+
+            <span
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-6 left-1/2 hidden h-14 w-px -translate-x-1/2 bg-gradient-to-b from-white/0 via-white/40 to-white/0 lg:block"
+            ></span>
+        </section>
+
+        <section class="border-b border-gray-200 bg-ivory">
+            <div class="mx-auto grid max-w-[1500px] gap-8 px-5 py-14 sm:grid-cols-3 sm:px-8 lg:px-12">
+                <div class="text-center sm:text-left">
+                    <p class="text-[0.6875rem] font-[400] uppercase tracking-[0.2em] text-gray-500">
+                        Based in
+                    </p>
+                    <p class="mt-3 font-display text-xl text-ink">
+                        Kluang, Johor
+                    </p>
+                </div>
+
+                <div class="text-center sm:text-left">
+                    <p class="text-[0.6875rem] font-[400] uppercase tracking-[0.2em] text-gray-500">
+                        Available
+                    </p>
+                    <p class="mt-3 font-display text-xl text-ink">
+                        Malaysia &amp; Singapore
+                    </p>
+                </div>
+
+                <div class="text-center sm:text-left">
+                    <p class="text-[0.6875rem] font-[400] uppercase tracking-[0.2em] text-gray-500">
+                        Weddings a Year
+                    </p>
+                    <p class="mt-3 font-display text-xl text-ink">
+                        Commemorate to Memories
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-sand">
+            <div class="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+                <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+                    <div class="relative ">
+                        <div class="group relative aspect-[4/5] overflow-hidden bg-gray-200">
+                            <img
+                                src="https://images.unsplash.com/photo-1519741497674-611481863552"
+                                alt="Wedding photography by TheLeyria"
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+                            />
+                        </div>
+                        <div class="group absolute -bottom-10 -right-4 hidden aspect-square w-44 overflow-hidden border-8 border-[#e9e1d5] bg-gray-200 lg:block xl:w-56">
+                            <img
+                                src="https://images.unsplash.com/photo-1519741497674-611481863552"
+                                alt=""
+                                loading="lazy"
+                                class="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]"
+                            />
+                        </div>
+                    </div>
+                    <div>
+                        <div class="" data-aos="fade-up" data-aos-duration="1000">
+                            <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-[#4d3e27] sm:text-[11px]">
+                                Our philosophy
+                            </p>
+                            <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">
+                                The moments between<br>are the<span class="italic">whole story</span>.
+                            </h2>
+                            <p class="mt-6 max-w-xl text-sm leading-7 text-gray-600 sm:mt-7 sm:text-[0.975rem]">
+                                A wedding is remembered in fragments — the glance across
+                                the dewan, the grandmother straightening a veil, the five
+                                quiet minutes before six hundred guests arrive. TheLeyria
+                                exists to hold on to those. We photograph the celebration
+                                you planned, and everything that happened around it.
+                            </p>
+                        </div>
+                        <dl class="mt-10 space-y-7 border-t border-[#cfc5b7] pt-8 sm:mt-12 sm:space-y-8 sm:pt-10">
+                            <div data-aos="fade-up" data-aos-duration="1000" class=" grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                                <dt class="text-[10px] font-normal uppercase tracking-[0.24em] text-[#1f1f1f] sm:text-[0.68rem]">
+                                    Candid
+                                </dt>
+                                <dd class="text-sm leading-7 text-gray-600">
+                                    No shot lists performed for the camera. We stay at
+                                    the edge of the room and photograph what actually
+                                    happens.
+                                </dd>
+                            </div>
+                            <div data-aos="fade-up" data-aos-duration="1000" class=" grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                                <dt class="text-[10px] font-normal uppercase tracking-[0.24em] text-[#1f1f1f] sm:text-[0.68rem]">
+                                    Emotional
+                                </dt>
+                                <dd class="text-sm leading-7 text-gray-600">
+                                    A mother's hand, a brother's laugh, the pause before
+                                    the akad. These are the frames couples return to
+                                    years later.
+                                </dd>
+                            </div>
+                            <div data-aos="fade-up" data-aos-duration="1000" class=" grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                                <dt class="text-[10px] font-normal uppercase tracking-[0.24em] text-[#1f1f1f] sm:text-[0.68rem]">
+                                    Intimate
+                                </dt>
+                                <dd class="text-sm leading-7 text-gray-600">
+                                    Small rooms, natural light, one lens. We work quietly
+                                    enough that you forget we're there.
+                                </dd>
+                            </div>
+                        </dl>
+                        <div data-aos="fade-up" data-aos-duration="1000" class=" mt-10 sm:mt-12">
+                            <a href="{{ url('/about') }}" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
+                                More About the Studio
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="relative overflow-hidden bg-[#1f1f1f] text-white">
+            <div class="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+                <div
+                    data-aos="fade-up"
+                    data-aos-duration="900"
+                    data-aos-once="true"
+                    class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.32em] text-white/50 sm:text-[0.65rem]">
+                            Featured wedding story
+                        </p>
+                        <p class="mt-4 font-display text-xl italic text-white/70 sm:mt-5">
+                            Aisha & Rayyan
+                        </p>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.24em] text-white/45 sm:text-[0.65rem]">
+                        Kluang, Johor
+                        ·
+                        14 March 2026
+                    </p>
+                </div>
+
+                <div class="mt-10 grid items-end gap-8 sm:mt-12 lg:mt-16 lg:grid-cols-12 lg:gap-0">            
+                    <div
+                        data-aos="fade-up"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                        class="lg:col-span-8">
+                        <div class="group relative aspect-[4/5] overflow-hidden bg-[#292929] sm:aspect-[16/10]">
+                            <img
+                                src="{{ asset($story['cover'] ?? 'https://images.unsplash.com/photo-1519741497674-611481863552') }}"
+                                alt="{{ $story['title'] ?? 'Featured wedding story' }}"
+                                loading="lazy"
+                                class="h-full w-full scale-[1.06] object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.09]"/>
+                        </div>
+                    </div>
+                    <div
+                        data-aos="fade-up"
+                        data-aos-delay="120"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                        class="relative z-10 lg:col-span-4 lg:-ml-24 lg:pb-14 xl:-ml-32">
+                        <div class="bg-[#1f1f1f] px-0 lg:px-10 lg:py-10">
+                            <h2 class="font-display text-[2.2rem] font-normal leading-[1.08] text-white sm:text-[2.9rem] lg:text-[3rem]">
+                                A garden akad in Kluang
+                            </h2>
+                            <p class="mt-6 max-w-md text-sm leading-[1.9] text-white/70 sm:mt-7 sm:text-[0.975rem]">
+                                A quiet morning ceremony under rain trees, followed by an evening reception lit almost entirely by candlelight.
+                            </p>
+
+                            <!-- @if (!empty($story['services']))
+                                <p class="mt-7 text-[9px] uppercase tracking-[0.24em] text-white/45 sm:mt-8 sm:text-[0.62rem]">
+                                    {{ implode(' · ', $story['services']) }}
+                                </p>
+                            @endif -->
+
+                                <p class="mt-7 text-[9px] uppercase tracking-[0.24em] text-white/45 sm:mt-8 sm:text-[0.62rem]">
+                                    Full-day photography · Highlight film
+                                </p>
+
+                            <!-- @if (!empty($story['slug']))
+                                <a href="{{ url('/stories/' . $story['slug']) }}" class="group relative mt-8 inline-block text-[10px] uppercase tracking-[0.26em] text-white sm:mt-9 sm:text-[0.68rem]">
+                                    Read the full story
+                                    <span class="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-100 bg-white transition-transform duration-500 group-hover:scale-x-0"></span>
+                                </a>
+                            @endif -->
+
+                                <a href="" class="group relative mt-8 inline-block text-[10px] uppercase tracking-[0.26em] text-white sm:mt-9 sm:text-[0.68rem]">
+                                    Read the full story
+                                    <span class="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-100 bg-white transition-transform duration-500 group-hover:scale-x-0"></span>
+                                </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- @if (!empty($secondary))
+                    <div
+                        data-aos="fade-up"
+                        data-aos-delay="80"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                        class="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+                        <div class="lg:col-span-5 lg:col-start-2">
+                            <div class="group relative aspect-[3/2] overflow-hidden bg-[#292929]">
+                                <img
+                                    src="{{ asset($secondary) }}"
+                                    alt=""
+                                    loading="lazy"
+                                    class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"/>
+                            </div>
+                        </div>
+                        <p class="font-display text-xl italic leading-[1.6] text-white/60 lg:col-span-4">
+                            “We watch more than we direct.”
+                        </p>
+                    </div>
+                @endif -->
+
+                    <div
+                        data-aos="fade-up"
+                        data-aos-delay="80"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                        class="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+                        <div class="lg:col-span-5 lg:col-start-2">
+                            <div class="group relative aspect-[3/2] overflow-hidden bg-[#292929]">
+                                <img
+                                    src="{{ asset($story['cover'] ?? 'https://images.unsplash.com/photo-1519741497674-611481863552') }}"
+                                    alt=""
+                                    loading="lazy"
+                                    class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"/>
+                            </div>
+                        </div>
+                        <p class="font-display text-xl italic leading-[1.6] text-white/60 lg:col-span-4">
+                            “We watch more than we direct.”
+                        </p>
+                    </div>
+            </div>
+        </section>
+
+
+        <section class="bg-ivory">
+            <div class="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+                <div
+                    data-aos="fade-up"
+                    data-aos-duration="900"
+                    data-aos-once="true"
+                    class="max-w-2xl">
+                    <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]">
+                        Selected work
+                    </p>
+                    <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] tracking-[-0.01em] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">
+                        Frames from recent
+                        <span class="italic">seasons</span>
+                    </h2>
+                    <p class="mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]">
+                        A short edit from weddings, pre-weddings and engagements
+                        across Johor and beyond.
+                    </p>
+                </div>
+               
+                <div
+                    data-aos="fade-up"
+                    data-aos-duration="900"
+                    data-aos-delay="150"
+                    data-aos-once="true"
+                    class="mt-12 text-center sm:mt-16">
+                    <a href="{{ url('/portfolio') }}"
+                    class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
+                        Explore the Full Portfolio
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-ivory">
+            <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+                <div class="flex flex-col items-start gap-8 border-y border-border py-14 md:flex-row md:items-center md:justify-between md:gap-16">
+                    <div class="max-w-xl">
+                        <p class="eyebrow">Dates go quickly</p>
+                        <h2 class="mt-4 font-display text-[1.7rem] leading-[1.2] text-ink sm:text-[2.1rem]">Tell us your wedding date — we'll confirm in a day.</h2>
+                        <p class="mt-4 text-[0.925rem] leading-relaxed text-muted-foreground">Grab your preferred date, and we'll get back to you within 24 hours.</p>
+                    </div>
+                    <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:shrink-0">
+                        <a href="" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
+                            Whatsapp Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-sand">
+            <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+                <div class="max-w-full justify-content content-center justify-items-center" data-aos="fade-up" data-aos-duration="900" data-aos-delay="150" data-aos-once="true">
+                    <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]">Wedding Stories</p>
+                    <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] tracking-[-0.01em] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">Whole days, told <span class="italic">properly</span></h2>
+                    <p class="mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]">Longer edits with the context that single images can't carry.</p>
+                </div>
+
+                <div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+                    <a href="" class="group block" aria-label="View story" >
+                        <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
+                            <img
+                                src="https://images.unsplash.com/photo-1519741497674-611481863552"
+                                alt=""
+                                class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" 
+                                />
+                            <div class="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/15" ></div>
+                            <span class="absolute left-5 top-5 text-[0.62rem] tracking-[0.24em] uppercase text-ivory-80" > 01 </span>
+                        </div>
+                        <div class="pt-7">
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
+                                Mersing, Johor · 2 February 2026
+                            </p>
+                            <h3 class="mt-4 font-display text-[1.65rem] leading-snug text-ink">Pre-wedding by the Mersing coast</h3>
+                            <p class="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+                                Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking.
+                            </p>
+                            <span class="link-underline mt-6 inline-block text-[0.66rem] tracking-[0.24em] uppercase text-ink/75">
+                                Read the story
+                            </span>
+                        </div>
+                    </a>
+                    <a href="" class="group block" aria-label="View story" >
+                        <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
+                            <img
+                                src="https://images.unsplash.com/photo-1591604466107-ec97de577aff"
+                                alt=""
+                                class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" 
+                                />
+                            <div class="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/15" ></div>
+                            <span class="absolute left-5 top-5 text-[0.62rem] tracking-[0.24em] uppercase text-ivory-80" > 02 </span>
+                        </div>
+                        <div class="pt-7">
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
+                                Mersing, Johor · 2 February 2026
+                            </p>
+                            <h3 class="mt-4 font-display text-[1.65rem] leading-snug text-ink">Pre-wedding by the Mersing coast</h3>
+                            <p class="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+                                Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking.
+                            </p>
+                            <span class="link-underline mt-6 inline-block text-[0.66rem] tracking-[0.24em] uppercase text-ink/75">
+                                Read the story
+                            </span>
+                        </div>
+                    </a>
+                    <a href="" class="group block" aria-label="View story" >
+                        <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
+                            <img
+                                src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8"
+                                alt=""
+                                class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" 
+                                />
+                            <div class="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/15" ></div>
+                            <span class="absolute left-5 top-5 text-[0.62rem] tracking-[0.24em] uppercase text-ivory-80" > 03 </span>
+                        </div>
+                        <div class="pt-7">
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
+                                Mersing, Johor · 2 February 2026
+                            </p>
+                            <h3 class="mt-4 font-display text-[1.65rem] leading-snug text-ink">Pre-wedding by the Mersing coast</h3>
+                            <p class="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+                                Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking.
+                            </p>
+                            <span class="link-underline mt-6 inline-block text-[0.66rem] tracking-[0.24em] uppercase text-ink/75">
+                                Read the story
+                            </span>
+                        </div>
+                    </a>
+
+                </div>
+                <div class="mt-16 text-center">
+                    <a href="/stories" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
+                        Read all stories
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-background">
+            <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+                <div class="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+                    <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                        <p class="eyebrow">Investment</p>
+                        <h2 class="mt-6 text-[2.1rem] leading-[1.12] sm:text-4xl lg:text-[3rem]">
+                            Three ways to be
+                            <br />
+                            <span class="italic">photographed</span>.
+                        </h2>
+                        <p class="mt-7 max-w-md text-[0.975rem] leading-relaxed text-muted-foreground">
+                            From an intimate akad nikah to multi-day celebrations with film coverage. Every
+                            package includes a private online gallery and edits done in-house.
+                        </p>
+                        <div class="mt-10">
+                            <a href="/packages" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-ink px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-ivory transition-all duration-500 hover:border-[#4d3e27] hover:bg-charcoal hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
+                                See Packages & Pricing
+                            </a>
+                        </div>
+                        <div class="media-zoom photo-skeleton mt-14 hidden aspect-[3/2] bg-muted lg:block">
+                            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" alt="" class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" />
+                        </div>
+                    </div>
+
+                    <div class="space-y-px border-t border-border">
+                        <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                            <a href="" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
+                                <div>
+                                    <p class="font-display text-2xl text-ink">Essential</p>
+                                    <p class="mt-2 text-sm text-muted-foreground">Basic coverage for your special day</p>
+                                    <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                                        Perfect for couples who want to capture their love story with a simple yet elegant approach.
+                                    </p>
+                                </div>
+                                <p class="shrink-0 text-[0.7rem] tracking-[0.2em] uppercase text-ink">
+                                RM 1,880
+                                </p>
+                            </a>
+
+                            <a href="" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
+                                <div>
+                                    <p class="font-display text-2xl text-ink">Essential</p>
+                                    <p class="mt-2 text-sm text-muted-foreground">Basic coverage for your special day</p>
+                                    <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                                        Perfect for couples who want to capture their love story with a simple yet elegant approach.
+                                    </p>
+                                </div>
+                                <p class="shrink-0 text-[0.7rem] tracking-[0.2em] uppercase text-ink">
+                                RM 1,880
+                                </p>
+                            </a>
+
+                            <a href="" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
+                                <div>
+                                    <p class="font-display text-2xl text-ink">Essential</p>
+                                    <p class="mt-2 text-sm text-muted-foreground">Basic coverage for your special day</p>
+                                    <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                                        Perfect for couples who want to capture their love story with a simple yet elegant approach.
+                                    </p>
+                                </div>
+                                <p class="shrink-0 text-[0.7rem] tracking-[0.2em] uppercase text-ink">
+                                RM 1,880
+                                </p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-background" aria-labelledby="local-heading">
+            <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+                <div class="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+                    <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                        <p class="eyebrow">Where we shoot</p>
+                        <h2 class="mt-6 text-[2.1rem] leading-[1.9] sm:text-4xl lg:text-[3rem] " >
+                            Wedding photography in<br/>
+                            <span class="italic">Kluang, Johor</span> — and beyond.
+                        </h2>
+                        <p class="mt-7 max-w-md text-[0.975rem] leading-[1.9] text-muted-foreground">
+                            TheLeyria is a Kluang-based wedding photography studio covering Malay,
+                            Chinese and mixed-culture weddings across Johor. Because we live here, we
+                            plan around the weather, the traffic and the way afternoon light falls in the
+                            venues you're considering — not a generic timeline.
+                        </p>
+                        <p class="mt-5 max-w-md text-[0.975rem] leading-[1.9] text-muted-foreground">
+                            Travel within Johor is included in every package. Melaka, Kuala Lumpur and
+                            Singapore are quoted on request.
+                        </p>
+                        <a href="/contact" class="link-underline mt-9 inline-block text-[0.68rem] tracking-[0.26em] uppercase text-ink">
+                            Check your date
+                        </a>
+                    </div>
+
+                    <div class="grid gap-px sm:grid-cols-2">
+                        <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">01</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">Kluang</h3>
+                            <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                                Home base. Garden akad nikah, family homes along Jalan Mersing and the rain-tree light we know hour by hour.
+                            </p>
+                        </div>
+                        <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">02</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">Johor Bahru & Iskandar</h3>
+                            <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                                Hotel ballrooms, waterfront receptions and same-day city portraits — under an hour and a half from the studio.
+                            </p>
+                        </div>
+                        <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">03</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">Batu Pahat & Muar</h3>
+                            <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                                Dewan receptions with hundreds of guests, photographed with two shooters so nothing is missed.
+                            </p>
+                        </div>
+                        <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">04</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">Segamat & Mersing</h3>
+                            <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                                Hometown kenduri and east-coast beach pre-weddings at Air Papan, timed to the last twenty minutes of light.
+                            </p>
+                        </div>
+                        <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">05</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">Melaka</h3>
+                            <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                                Heritage shophouses, riverside portraits and evening receptions — a favourite escape just over the state line.
+                            </p>
+                        </div>
+                        <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">06</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">Kuala Lumpur & Singapore</h3>
+                            <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                                Quoted on request. We travel light, arrive early, and bring the same unhurried approach wherever the wedding is.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-sand">
+            <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+                <div class="max-w-full justify-content content-center justify-items-center" data-aos="fade-up" data-aos-duration="900" data-aos-delay="150" data-aos-once="true">
+                    <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]">Kind words</p>
+                    <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] tracking-[-0.01em] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">What couples <span class="italic">say</span></h2>
+                    <p class="mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]">Illustrative demo testimonials, shown while real client words are collected.</p>
+                </div>
+                <div class="mt-20">
+                    <div class="space-y-24 sm:space-y-28">
+                        <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                            <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+                                <div class="media-zoom photo-skeleton ">
+                                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" sizes="(max-width: 1024px) 100vw, 40vw" alt="" />
+                                </div>
+                                <div>
+                                    <span aria-hidden class="block font-display text-6xl leading-none text-beige" >
+                                        “
+                                    </span>
+                                    <blockquote class="-mt-4 font-display text-[1.6rem] leading-[1.38] text-ink italic sm:text-[2rem]">
+                                        We forgot they were there. That's the highest compliment we can give — and then the gallery arrived and we cried through all four hundred photographs.
+                                    </blockquote>
+                                    <figcaption class="mt-9 border-t border-border pt-6">
+                                        <p class="text-[0.68rem] tracking-[0.24em] uppercase text-ink">Demo couple — A & R</p>
+                                        <p class="mt-2 text-sm text-muted-foreground">Garden akad · Kluang, Johor</p>
+                                    </figcaption>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                            <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 ">
+                                <div class=" md:order-2 sm:order-2 lg:order-1">
+                                    <span aria-hidden class="block font-display text-6xl leading-none text-beige">
+                                        “
+                                    </span>
+                                    <blockquote class="-mt-4 font-display text-[1.6rem] leading-[1.38] text-ink italic sm:text-[2rem]">
+                                        Every frame looks like it belongs in a magazine, but it still feels like our family. Nothing staged, nothing stiff.
+                                    </blockquote>
+                                    <figcaption class="mt-9 border-t border-border pt-6">
+                                        <p class="text-[0.68rem] tracking-[0.24em] uppercase text-ink">Demo couple — N & F</p>
+                                        <p class="mt-2 text-sm text-muted-foreground">Pre-wedding · Mersing, Johor</p>
+                                    </figcaption>
+                                </div>
+                                <div class="media-zoom photo-skeleton lg:order-2 md:order-1 sm:order-1">
+                                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" sizes="(max-width: 1024px) 100vw, 40vw" alt="" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                            <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+                                <div class="media-zoom photo-skeleton ">
+                                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" sizes="(max-width: 1024px) 100vw, 40vw" alt="" />
+                                </div>
+                                <div>
+                                    <span aria-hidden class="block font-display text-6xl leading-none text-beige" >
+                                        “
+                                    </span>
+                                    <blockquote class="-mt-4 font-display text-[1.6rem] leading-[1.38] text-ink italic sm:text-[2rem]">
+                                        Calm, kind and completely unflustered when our schedule fell apart. Worth every ringgit and then some.
+                                    </blockquote>
+                                    <figcaption class="mt-9 border-t border-border pt-6">
+                                        <p class="text-[0.68rem] tracking-[0.24em] uppercase text-ink">Demo couple — H & I</p>
+                                        <p class="mt-2 text-sm text-muted-foreground">Engagement · Johor Bahru, Johor</p>
+                                    </figcaption>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @php 
+
+            $whatsappNumber = '601160734852'; 
+            $whatsappMessage = urlencode( "Hi TheLeyria, I'd like to check availability for my wedding date." ); 
+            $whatsappUrl = "https://wa.me/{$whatsappNumber}?text={$whatsappMessage}"; 
+        @endphp
+      
+        <section class="relative isolate overflow-hidden bg-ink">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486" alt="" aria-hidden="true" class="h-full w-full object-cover opacity-30" />
+                <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/55 to-ink/80"></div>
+            </div>
+            <div class="relative mx-auto max-w-3xl px-5 py-28 text-center sm:px-8 sm:py-36">
+                <Reveal>
+                <p class="text-[0.65rem] tracking-[0.32em] uppercase text-ivory-50">Check availability</p>
+                <h2 class="mt-7 font-display text-[2rem] leading-[1.12] text-ivory sm:text-4xl md:text-[3.1rem]">
+                    Your date is only one detail. <br />
+                    <span class="italic">Your memories are forever.</span>
+                </h2>
+                <p class="mx-auto mt-8 max-w-xl text-[0.95rem] leading-relaxed text-ivory-70">
+                    Tell us when and where you're getting married. We'll reply within one working day with availability and a full package guide.
+                </p>
+                <div class="mt-11 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                    <a href="/contact" class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
+                        Check Availability
+                    </a>
+                    <a href="{{ $whatsappUrl }}" class="inline-flex h-12 items-center justify-center border border-ivory-50 bg-ivory-10 px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-500 ease-out hover:border-white hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
+                        WhatsApp Us
+                    </a>
+                </div>
+                <p class="mt-10 text-[0.65rem] tracking-[0.22em] uppercase text-ivory-45">
+                    Wedding Photography · Kluang, Johor & Beyond
+                </p>
+                </Reveal>
+            </div>
+        </section>
+
+    </main>
+    <x-footer />
+</x-front-layout>
