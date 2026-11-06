@@ -19,7 +19,7 @@ class StoryBlockSchema
             $type = $block['type'];
             $rules = [];
             if (in_array($type, ['text', 'image_text'], true)) {
-                $rules = ['heading' => 'nullable|string|max:255', 'subheading' => 'nullable|string|max:500', 'text' => 'required_without:heading|nullable|string|max:12000', 'quote' => 'nullable|string|max:2000', 'alignment' => ['required', Rule::in(['left', 'center'])]];
+                $rules = ['heading' => 'nullable|string|max:255', 'subheading' => 'nullable|string|max:500', 'text' => 'required_without:data.heading|nullable|string|max:12000', 'quote' => 'nullable|string|max:2000', 'alignment' => ['required', Rule::in(['left', 'center'])]];
             }
             if (in_array($type, ['image', 'pair', 'triple', 'image_text', 'gallery'], true)) {
                 $min = match ($type) {
