@@ -2,15 +2,20 @@
 
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicPortfolioController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('frontend.home');
 });
 
-foreach (['about', 'portfolio', 'stories', 'services', 'packages', 'experience', 'faq', 'contact'] as $page) {
+foreach (['about', 'stories', 'services', 'packages', 'experience', 'faq', 'contact'] as $page) {
     Route::view('/'.$page, 'frontend.pages.'.$page)->name($page);
 }
+Route::get('/portfolio', [PublicPortfolioController::class, 'index'])->name('portfolio');
+Route::get('/portfolio/{slug}', [PublicPortfolioController::class, 'show'])->name('portfolio.show');
+Route::get('/photographs/{media}/{variant}', [PublicPortfolioController::class, 'image'])->name('portfolio.image');
+Route::get('/sitemap.xml', [PublicPortfolioController::class, 'sitemap'])->name('sitemap');
 Route::get('/services/{service}', function (string $service) {
     abort_unless(array_key_exists($service, config('public-site.services')), 404);
 

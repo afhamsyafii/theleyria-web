@@ -1,6 +1,8 @@
 import './bootstrap';
 
 import Alpine from 'alpinejs';
+import { registerPortfolioEditor } from './portfolio-editor';
+registerPortfolioEditor(Alpine);
 import { registerMediaLibrary } from './media-library';
 registerMediaLibrary(Alpine);
 import collapse from '@alpinejs/collapse'
@@ -10,9 +12,9 @@ Alpine.plugin(collapse)
 window.Alpine = Alpine;
 
 Alpine.data('portfolioGallery', () => ({
-    categories: ['All', 'Weddings', 'Portraits'], category: 'All', images: [], index: 0,
+    images: [], index: 0,
     zoom: false, touchX: 0, trigger: null,
-    init() { this.images = Array.from(this.$el.querySelectorAll('.gallery-photo')).map(img => ({src: img.src, alt: img.alt})); },
+    init() { this.images = Array.from(this.$el.querySelectorAll('.gallery-photo')).map(img => ({src: img.dataset.full || img.currentSrc || img.src, alt: img.alt})); },
     open(index, trigger) { this.index = index; this.zoom = false; this.trigger = trigger; this.$refs.lightbox.showModal(); document.body.style.overflow = 'hidden'; },
     next(direction) { this.index = (this.index + direction + this.images.length) % this.images.length; this.zoom = false; },
     close() { document.body.style.overflow = ''; this.trigger?.focus(); },

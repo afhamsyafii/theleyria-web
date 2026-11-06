@@ -310,3 +310,13 @@ blockquote {
 @media(prefers-reduced-motion:reduce) { .public-page *, .public-page *::before, .public-page *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } html:has(.public-page) { scroll-behavior:auto; } }
 .public-page .page-hero h1 { color:var(--ivory); }
 .public-page #header [commandfor="mobile-menu"] { color:var(--ink); }
+/* Portfolio publishing extends the existing editorial gallery without cropping. */
+.public-page .collection-card .gallery-photo { aspect-ratio:auto; height:auto; object-fit:contain; }
+.public-page .gallery-filter[aria-current=page] { background:var(--ink); color:var(--ivory); }
+.public-page .collection-cover img { width:100%; max-height:85svh; object-fit:contain; }
+.public-page .collection-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4rem 2rem; align-items:start; }
+.public-page .collection-gallery .gallery-photo { width:100%; height:auto; object-fit:contain; }
+.public-page .collection-gallery .emphasis-wide { grid-column:1/-1; }
+.public-page .collection-gallery .emphasis-pair:nth-child(even) { padding-top:4rem; }
+.public-page .collection-preview { margin-top:80px; padding:1rem 2rem; background:var(--sand); color:var(--ink); }
+@media(max-width:767px){.public-page .collection-gallery {grid-template-columns:1fr;} .public-page .collection-gallery .emphasis-pair:nth-child(even) {padding-top:0;}}

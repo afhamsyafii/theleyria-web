@@ -39,6 +39,16 @@ class MediaAsset extends Model
             ->map(fn ($info, $variant) => $this->variantUrl($variant).' '.$info['width'].'w')->implode(', ');
     }
 
+    public function portfolioUrl(string $variant = 'large', bool $preview = false): string
+    {
+        return $preview ? $this->variantUrl($variant) : route('portfolio.image', [$this, $variant]);
+    }
+
+    public function portfolioSrcset(bool $preview = false): string
+    {
+        return collect($this->variants)->unique('width')->map(fn ($info, $variant) => $this->portfolioUrl($variant, $preview).' '.$info['width'].'w')->implode(', ');
+    }
+
     public function pickerData(): array
     {
         return ['id' => $this->id, 'title' => $this->title, 'alt_text' => $this->alt_text, 'client_approved' => $this->client_approved,
