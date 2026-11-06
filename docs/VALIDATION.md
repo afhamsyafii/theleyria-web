@@ -38,8 +38,11 @@ Limits/unresolved scope: GD/WebP output is implemented; AVIF output, RAW/HEIC/GI
 
 Next recommended implementation: Phase 3B.2 Portfolio CMS using the validated media picker/reference service. Add collection/category and ordered-gallery schema, audited content CRUD, approved/published derivative access, individual collection routes and existing-design integration. Only then proceed to Phase 3B.3 structured wedding stories.
 
+CI now provisions GD/EXIF and Node 24 and builds assets before the PHP matrix tests. These workflow prerequisites were reviewed and their commands executed locally; GitHub-hosted matrix results are not claimed here.
+
 ## Phase 3B.1 changed-file manifest
 
+- `.github/workflows/tests.yml`
 - `AGENTS.md`
 - `README.md`
 - `app/Console/Commands/PurgeMedia.php`
