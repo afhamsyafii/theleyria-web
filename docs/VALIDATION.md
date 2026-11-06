@@ -71,3 +71,74 @@ CI now provisions GD/EXIF and Node 24 and builds assets before the PHP matrix te
 - `tests/Browser/media-foundation.cjs`
 - `tests/Browser/public-pages.cjs`
 - `tests/Feature/MediaLibraryTest.php`
+
+# Phase 3B.2 validation — 6 November 2026 (MYT)
+
+Starting point verified: main 0f72e12 contains merged PR #3. Work is on feature/admin-phase-3b2-portfolio. The initial backend increment passed six tests/49 assertions before gallery UI/public integration; subsequent permission, concurrency and public checks expanded that coverage.
+
+- Final `composer test`: **96 tests passed, 560 assertions**. Includes all prior auth, enquiries, booking-concurrency and media tests, plus portfolio/category CRUD, generated/reserved unique slugs, draft/publication/Editor permissions, approved media and mandatory publication fields, ordered captions/gallery persistence, atomic reference protection/release, stale versions, category active/usage controls, private preview/noindex, scheduled visibility, privacy opt-ins and MYT→UTC conversion, related/adjacent links, featured ordering/pagination, sitemap/SEO, escaped editorial content, malformed inputs and revocation. Existing unapproved attachments may be retained during unpublish/archive/draft repair so withdrawal never requires re-approving an image; republication remains blocked.
+- A separate two-process SQLite test races two edits/publication attempts with the same version: exactly one saves and one is rejected as stale. It also rolls back the portfolio migration in its temporary database and verifies prior media records remain while portfolio references/tables are removed. MySQL/PostgreSQL engine concurrency was not run here.
+- `npm run build`, Blade view compilation, Pint on changed PHP and `git diff --check`: passed. The latest source/build keeps the established fonts/palette/styles and extends scoped portfolio/admin rules.
+- Chromium portfolio workflow: **30 page/viewport combinations** across 320, 375, 768, 1024, 1440 and 1920px, covering admin list/editor/categories and public listing/detail. No horizontal overflow or page JavaScript exceptions. Editor creates a draft using the existing approved-media picker; drag reorder, Up/Down controls and caption persistence, private preview, Admin category creation/deletion, SEO/publication, category filter, hidden location, lightbox arrows/zoom/Escape/synthetic swipe and unpublish/re-publish revocation all passed. Screenshot review used synthetic photographs; hero reveal was allowed to finish before capture.
+- Public regression: **48 page/viewport combinations** and navigation/FAQ/real collection lightbox passed. The browser runner now uses CMS collections or checks the honest empty state instead of expecting the removed sample gallery.
+- Phase 3A regression: **25 page/viewport combinations** and sign-in/enquiry note/follow-up/status/calendar confirmation/duplicate rejection/CSV passed.
+- Media foundation regression: **15 page/viewport combinations**, chooser/drop upload, metadata, picker, unsaved guard and deletion passed with existing portfolio references present. The runner preserves its starting library count rather than expecting an empty library after deleting its own new fixture.
+
+All browser mutation checks used an isolated database/private volume and synthetic Editor/Admin/customer/photo fixtures, not application/client data. No live email, payment, merge or deployment occurred. The homepage template, existing public image assets, enquiry controller and booking rules are unchanged relative to main. BusinessController changes only add portfolio dashboard counts.
+
+Issues found and corrected: streamed Symfony image responses need HeaderBag setters for no-store headers; malformed title/category arrays must be validated before slug generation; stale image approval must not prevent a safe unpublish; shared published-media metadata requires Admin permission; validation failures rehydrate gallery previews from trusted media IDs; native touch emulation needed a valid synthetic event in the browser runner. Full checks above passed after the relevant corrections.
+
+Remaining limits: live client content/permission records, production proxy/CDN honouring no-store, crawlers/social previews and production database engine behaviour require deployment-specific verification. Public images are intentionally uncached and already downloaded copies cannot be recalled. Old slug redirects are temporary/no-store to preserve withdrawal checks. There is no public master endpoint. No physical mobile-device or full WCAG/Core Web Vitals audit was performed. Wedding Stories CMS and general settings/notifications remain later milestones; no Phase 3B.3 publishing module was started. Full gallery editing is limited to 200 images per collection and current media ingestion limits remain unchanged.
+
+## Phase 3B.2 changed-file manifest
+
+- `AGENTS.md`
+- `README.md`
+- `app/Http/Controllers/Admin/BusinessController.php`
+- `app/Http/Controllers/Admin/MediaController.php`
+- `app/Http/Controllers/Admin/PortfolioCategoryController.php`
+- `app/Http/Controllers/Admin/PortfolioController.php`
+- `app/Http/Controllers/PublicPortfolioController.php`
+- `app/Http/Requests/PortfolioRequest.php`
+- `app/Models/MediaAsset.php`
+- `app/Models/PortfolioCategory.php`
+- `app/Models/PortfolioCollection.php`
+- `app/Models/PortfolioImage.php`
+- `app/Models/PortfolioSlug.php`
+- `app/Providers/AppServiceProvider.php`
+- `app/Services/PortfolioManager.php`
+- `app/Services/PublicMediaAccess.php`
+- `database/migrations/2026_11_06_300000_create_portfolio_cms.php`
+- `docs/ADMIN_GUIDE.md`
+- `docs/DATABASE_SCHEMA.md`
+- `docs/DEPLOYMENT.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/VALIDATION.md`
+- `resources/css/admin.css`
+- `resources/css/app.css`
+- `resources/js/app.js`
+- `resources/js/media-library.js`
+- `resources/js/portfolio-editor.js`
+- `resources/views/admin/dashboard.blade.php`
+- `resources/views/admin/media/show.blade.php`
+- `resources/views/admin/portfolio/categories.blade.php`
+- `resources/views/admin/portfolio/form.blade.php`
+- `resources/views/admin/portfolio/index.blade.php`
+- `resources/views/components/admin/layout.blade.php`
+- `resources/views/components/admin/media-picker.blade.php`
+- `resources/views/components/admin/portfolio-category-form.blade.php`
+- `resources/views/components/site/layout.blade.php`
+- `resources/views/components/site/portfolio-card.blade.php`
+- `resources/views/components/site/portfolio-lightbox.blade.php`
+- `resources/views/frontend/pages/portfolio.blade.php`
+- `resources/views/frontend/portfolio/show.blade.php`
+- `resources/views/frontend/portfolio/sitemap.blade.php`
+- `routes/admin.php`
+- `routes/web.php`
+- `tests/Browser/media-foundation.cjs`
+- `tests/Browser/portfolio-cms.cjs`
+- `tests/Browser/public-pages.cjs`
+- `tests/Feature/PortfolioBackendTest.php`
+- `tests/Feature/PortfolioConcurrencyTest.php`
+- `tests/Feature/PortfolioPublicTest.php`
+- `tests/Support/portfolio-worker.php`

@@ -25,3 +25,15 @@ Migration `2026_11_06_100000_add_admin_business_management` is additive. Rolling
 `MediaLibrary::reference()` / `unreference()` acquire the same media-row lock used for deletion; SQLite acquires a writer lock first. These methods must be used by later CMS modules rather than writing reference rows directly. A live or draft reference prevents deletion. Soft-deleted assets cannot be selected, previewed, or newly referenced through the service. Tombstones remain for audit/retry and retain limited metadata; apply a documented metadata-retention policy before production.
 
 Migration `2026_11_06_200000_create_media_library` adds only these tables, leaving all prior records/tables intact. Rolling it back removes media metadata/reference history but does not erase files. Back up database and media storage together before rollback or release.
+
+## Phase 3B.2 portfolio schema
+
+- `portfolio_categories`: name, unique slug, description, display order, active flag, optimistic version and timestamps. No business categories are seeded.
+- `portfolio_collections`: title/unique current slug, nullable category/cover/social-media foreign keys, description/introduction, private location/venue/date and explicit privacy flags (default false), feature/order/status/publish timestamp, SEO fields, creator/updater foreign keys, optimistic version and timestamps. Category/media deletion is restricted; removing a user nulls attribution.
+- `portfolio_images`: collection (cascade on collection deletion), media (restricted deletion), unique media and position per collection, caption and emphasis. Entire sequences are replaced inside the collection transaction so order and references cannot partially update.
+- `portfolio_slugs`: globally unique current/former slug registry, nullable collection FK (null on collection deletion). Deleted slugs remain reserved. Active former slugs resolve directly to the current visible collection; no redirect chains are created.
+- `media_references.portfolio_collection_id`: nullable real collection FK (restricted deletion) in addition to the reusable type/id/slot registry. PortfolioManager uses MediaLibrary reference/unreference, fills the owner FK, and clears references before deleting a collection. Draft and archived references also protect media from deletion.
+
+Collection mutations lock the collection and involved old/new media in deterministic order and compare the submitted version before writing. SQLite takes a writer lock first. New slug uniqueness is backed by database constraints and reservation checks. Category mutations use their own version check/row lock. Existing enquiry/booking/media records are not rewritten.
+
+Migration 2026_11_06_300000_create_portfolio_cms is additive. Its rollback clears only portfolio references carrying the new real owner FK, drops the new FK and new portfolio tables, and preserves media assets/files and all prior business tables. Back up first: rollback removes portfolio content/redirect metadata. An isolated test validates preserved media and removed portfolio references after rollback.

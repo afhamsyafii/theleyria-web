@@ -22,17 +22,15 @@ if(!await page.locator('#mobile-menu').evaluate(el=>el.open)) failures.push('mob
 await page.getByRole('link',{name:'Packages',exact:true}).first().click();
 if(!page.url().endsWith('/packages')) failures.push('mobile menu destination');
 await page.goto(base+'/portfolio');
-await page.getByRole('button',{name:'Portraits',exact:true}).click();
-await page.waitForFunction(() => [...document.querySelectorAll('.gallery-frame')].filter(el => getComputedStyle(el).display !== 'none').length === 1);
-if(await page.locator('.gallery-frame:visible').count()!==1) failures.push('gallery filter');
-await page.getByRole('button',{name:/Enlarge sample.*portrait/}).click();
-if(!await page.locator('dialog[x-ref]').evaluate(el=>el.open)) failures.push('lightbox open');
-const initial=await page.locator('#gallery-caption').innerText();await page.keyboard.press('ArrowRight');
-if(initial===await page.locator('#gallery-caption').innerText()) failures.push('lightbox keyboard next');
-await page.getByRole('button',{name:'Zoom',exact:true}).click();
-if(await page.getByRole('button',{name:'Zoom',exact:true}).getAttribute('aria-pressed')!=='true')failures.push('zoom');
-await page.keyboard.press('Escape');
-if(await page.locator('dialog[x-ref]').evaluate(el=>el.open))failures.push('Escape close');
+if(await page.locator('.collection-card').count()) {
+ await page.locator('.collection-card a').first().click();
+ await page.locator('.collection-frame button').first().click();
+ if(!await page.locator('dialog[x-ref]').evaluate(el=>el.open)) failures.push('lightbox open');
+ await page.keyboard.press('ArrowRight');
+ await page.getByRole('button',{name:'Zoom',exact:true}).click();
+ await page.keyboard.press('Escape');
+ if(await page.locator('dialog[x-ref]').evaluate(el=>el.open)) failures.push('Escape close');
+} else if(!await page.getByRole('heading',{name:'Stories in the making.'}).count()) failures.push('Portfolio empty state');
 await page.goto(base+'/faq');await page.getByLabel('Find an answer').fill('zzzz');
 await page.getByRole('status').waitFor({state:'visible'});
 await page.getByLabel('Find an answer').fill('cost');

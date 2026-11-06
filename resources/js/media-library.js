@@ -36,13 +36,15 @@ export function registerMediaLibrary(Alpine) {
         init() { this.guard = event => { if (this.dirty) { event.preventDefault(); event.returnValue = ''; } }; window.addEventListener('beforeunload', this.guard); },
         destroy() { window.removeEventListener('beforeunload', this.guard); },
     }));
-    Alpine.data('mediaPicker', () => ({
+    Alpine.data('mediaPicker', (options = {}) => ({
+        approvedOnly: options.approvedOnly || false,
         items: [], selected: [], search: '', page: 1, lastPage: 1, busy: false, message: '',
         init() { this.load(1); },
         async load(page) {
             this.busy = true; this.message = 'Loading images…';
             try {
                 const url = new URL('/admin/media', window.location.origin);
+                if (this.approvedOnly) url.searchParams.set('filter', 'approved');
                 url.searchParams.set('search', this.search); url.searchParams.set('page', page);
                 const response = await fetch(url, {headers: {Accept:'application/json'}, credentials:'same-origin'});
                 if (!response.ok) throw Error();

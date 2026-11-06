@@ -9,6 +9,7 @@ use App\Services\MediaLibrary;
 use App\Services\MediaProcessor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -75,6 +76,7 @@ class MediaController extends Controller
         $data = $request->validate(['title' => ['required', 'string', 'max:255'], 'alt_text' => ['required', 'string', 'max:500'], 'caption' => ['nullable', 'string', 'max:2000'], 'client_approved' => ['required', 'boolean']]);
         DB::transaction(function () use ($media, $data, $library) {
             $media = $library->lock($media->id);
+            Gate::authorize('edit-media-metadata', $media);
             $media->update($data);
             AuditEvent::record('media.metadata_updated', $media, ['fields' => array_keys($data)]);
         });

@@ -2,10 +2,27 @@
 
 use App\Http\Controllers\Admin\BusinessController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\PortfolioCategoryController;
+use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Middleware\PrivateAdminResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->middleware([PrivateAdminResponse::class, 'auth', 'can:access-admin'])->group(function () {
+    Route::middleware('can:manage-portfolio')->group(function () {
+        Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
+        Route::get('/portfolio/create', [PortfolioController::class, 'create'])->name('portfolio.create');
+        Route::post('/portfolio', [PortfolioController::class, 'store'])->name('portfolio.store');
+        Route::get('/portfolio/{collection}/edit', [PortfolioController::class, 'edit'])->name('portfolio.edit');
+        Route::put('/portfolio/{collection}', [PortfolioController::class, 'update'])->name('portfolio.update');
+        Route::delete('/portfolio/{collection}', [PortfolioController::class, 'destroy'])->name('portfolio.destroy');
+        Route::get('/portfolio/{collection}/preview', [PortfolioController::class, 'preview'])->name('portfolio.preview');
+        Route::middleware('can:publish-portfolio')->group(function () {
+            Route::get('/portfolio-categories', [PortfolioCategoryController::class, 'index'])->name('portfolio.categories');
+            Route::post('/portfolio-categories', [PortfolioCategoryController::class, 'store'])->name('portfolio.categories.store');
+            Route::put('/portfolio-categories/{category}', [PortfolioCategoryController::class, 'update'])->name('portfolio.categories.update');
+            Route::delete('/portfolio-categories/{category}', [PortfolioCategoryController::class, 'destroy'])->name('portfolio.categories.destroy');
+        });
+    });
     Route::middleware('can:manage-media')->prefix('media')->name('media.')->group(function () {
         Route::get('/', [MediaController::class, 'index'])->name('index');
         Route::post('/', [MediaController::class, 'upload'])->middleware('throttle:20,1')->name('upload');

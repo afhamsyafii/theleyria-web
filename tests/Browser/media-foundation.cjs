@@ -13,6 +13,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
             await page.getByRole('button',{name:'Log in'}).click(); await page.getByRole('heading',{name:'Studio overview'}).waitFor();
         }
         await login(process.env.MEDIA_TEST_EDITOR || 'editor@example.test');
+        const baseline = (await (await page.request.get(base+'/admin/media', {headers:{Accept:'application/json'}})).json()).pagination.total;
         await page.getByRole('link',{name:'Media library',exact:true}).click();
         await page.getByLabel('Drop photographs here or choose files').setInputFiles(process.env.MEDIA_TEST_IMAGE);
         const transfer = await page.evaluateHandle(() => {
@@ -72,7 +73,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         page.once('dialog',dialog=>dialog.accept());
         await page.getByRole('button',{name:'Delete selected images'}).click();
         await page.locator('.admin-notice').filter({hasText:'Selected images deleted'}).waitFor();
-        if(await page.locator('.media-card').count()) failures.push('Deleted image remains in grid');
+        if((await (await page.request.get(base+'/admin/media', {headers:{Accept:'application/json'}})).json()).pagination.total !== baseline) failures.push('Deleted image remains in library');
         if((await page.request.get(mediaLink+'/image/thumb')).status()!==404)failures.push('Deleted preview remains accessible');
         console.log(JSON.stringify({viewportChecks:checks,failures,jsErrors:errors},null,2));
         if(failures.length||errors.length)process.exitCode=1;

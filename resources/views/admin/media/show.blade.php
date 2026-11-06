@@ -21,7 +21,9 @@
 <h2 class="mt-8">Content references</h2>@forelse($media->references as $reference)<p>{{ ucfirst($reference->owner_type) }} #{{ $reference->owner_id }} · {{ $reference->slot }}</p>@empty<p>No content references. Future CMS modules will register references here.</p>@endforelse</section>
 <section class="admin-card">
 <h2>Image metadata</h2>
-<form method="post" action="{{ route('admin.media.update', $media) }}" class="admin-form" x-data="unsavedMediaForm" @input="dirty = true" @submit="dirty = false">@csrf @method('patch')<label for="title">Image title</label>
+@cannot('edit-media-metadata',$media)<p class="admin-notice">This image is attached to an Admin-approved published or scheduled collection. Ask an Admin to change its metadata or unpublish the collection first.</p>@endcannot
+<form method="post" action="{{ route('admin.media.update', $media) }}" class="admin-form" x-data="unsavedMediaForm" @input="dirty = true" @submit="dirty = false">@csrf @method('patch')<fieldset class="admin-form" @disabled(!Gate::allows('edit-media-metadata',$media))>
+<label for="title">Image title</label>
 <input id="title" name="title" value="{{ old('title', $media->title) }}" maxlength="255" required>
 <label for="alt_text">Alternative text</label>
 <textarea id="alt_text" name="alt_text" maxlength="500" rows="3" required aria-describedby="alt-help">{{ old('alt_text', $media->alt_text) }}</textarea>
@@ -35,6 +37,7 @@
 </select>
 <p>Only record approval after verifying client permission. This does not publish the photograph.</p>
 <button class="admin-button">Save image metadata</button>
+</fieldset>
 </form>@can('delete-media')<form class="mt-8" method="post" action="{{ route('admin.media.destroy') }}" onsubmit="return confirm('Permanently erase this master and all derivatives? Referenced media cannot be deleted.')">@csrf @method('delete')<input type="hidden" name="ids[]" value="{{ $media->id }}">
 <button class="admin-button secondary">Delete this image</button>
 </form>@endcan</section>
