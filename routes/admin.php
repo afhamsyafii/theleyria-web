@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Admin\BusinessController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\OfferingCategoryController;
+use App\Http\Controllers\Admin\OfferingController;
+use App\Http\Controllers\Admin\PackageAddonController;
 use App\Http\Controllers\Admin\PortfolioCategoryController;
 use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\WeddingStoryCategoryController;
@@ -10,6 +13,27 @@ use App\Http\Middleware\PrivateAdminResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->middleware([PrivateAdminResponse::class, 'auth', 'can:access-admin'])->group(function () {
+    Route::prefix('catalog/{kind}')->where(['kind' => 'service|package'])->middleware('can:manage-offerings')->group(function () {
+        Route::get('/', [OfferingController::class, 'index'])->name('offerings.index');
+        Route::get('/create', [OfferingController::class, 'create'])->name('offerings.create');
+        Route::post('/', [OfferingController::class, 'store'])->name('offerings.store');
+        Route::get('/{offering}/edit', [OfferingController::class, 'edit'])->whereNumber('offering')->name('offerings.edit');
+        Route::put('/{offering}', [OfferingController::class, 'update'])->whereNumber('offering')->name('offerings.update');
+        Route::delete('/{offering}', [OfferingController::class, 'destroy'])->whereNumber('offering')->name('offerings.destroy');
+        Route::get('/{offering}/preview', [OfferingController::class, 'preview'])->whereNumber('offering')->name('offerings.preview');
+        Route::middleware('can:publish-offerings')->group(function () {
+            Route::get('/categories', [OfferingCategoryController::class, 'index'])->name('offering-categories.index');
+            Route::post('/categories', [OfferingCategoryController::class, 'store'])->name('offering-categories.store');
+            Route::put('/categories/{category}', [OfferingCategoryController::class, 'update'])->name('offering-categories.update');
+            Route::delete('/categories/{category}', [OfferingCategoryController::class, 'destroy'])->name('offering-categories.destroy');
+        });
+    });
+    Route::middleware('can:publish-offerings')->group(function () {
+        Route::get('/add-ons', [PackageAddonController::class, 'index'])->name('addons.index');
+        Route::post('/add-ons', [PackageAddonController::class, 'store'])->name('addons.store');
+        Route::put('/add-ons/{addon}', [PackageAddonController::class, 'update'])->name('addons.update');
+        Route::delete('/add-ons/{addon}', [PackageAddonController::class, 'destroy'])->name('addons.destroy');
+    });
     Route::middleware('can:manage-stories')->group(function () {
         Route::get('/stories', [WeddingStoryController::class, 'index'])->name('stories.index');
         Route::get('/stories/create', [WeddingStoryController::class, 'create'])->name('stories.create');

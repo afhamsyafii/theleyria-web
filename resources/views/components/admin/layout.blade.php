@@ -23,6 +23,8 @@
 <nav aria-label="Studio navigation" class="admin-nav">
 <a href="{{ route('admin.dashboard') }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>Overview</a>@can('manage-business')<a href="{{ route('admin.enquiries') }}" @if(request()->routeIs('admin.enquiries*')) aria-current="page" @endif>Wedding enquiries</a>
 <a href="{{ route('admin.calendar') }}" @if(request()->routeIs('admin.calendar*')) aria-current="page" @endif>Availability calendar</a>@endcan
+@can('manage-offerings')<a href="{{ route('admin.offerings.index','service') }}" @if(request()->is('admin/catalog/service*')) aria-current="page" @endif>Services</a><a href="{{ route('admin.offerings.index','package') }}" @if(request()->is('admin/catalog/package*')) aria-current="page" @endif>Packages</a>@endcan
+@can('publish-offerings')<a href="{{ route('admin.addons.index') }}" @if(request()->routeIs('admin.addons.*')) aria-current="page" @endif>Add-ons</a>@endcan
 @can('manage-stories')<a href="{{ route('admin.stories.index') }}" @if(request()->routeIs('admin.stories*')) aria-current="page" @endif>Wedding Stories</a>@endcan
 @can('manage-portfolio')<a href="{{ route('admin.portfolio.index') }}" @if(request()->routeIs('admin.portfolio*')) aria-current="page" @endif>Portfolio</a>@endcan
 @can('manage-media')<a href="{{ route('admin.media.index') }}" @if(request()->routeIs('admin.media.*')) aria-current="page" @endif>Media library</a>@endcan<a href="/">View public website</a>
