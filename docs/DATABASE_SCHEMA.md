@@ -4,7 +4,7 @@ Existing users/password reset/session, cache and jobs tables are retained.
 
 The additive `enquiries` migration stores name, email, phone, optional partner, event date/type, venue, interested service, optional collection/budget/referral, message, consent timestamp, status and timestamps. Status defaults to `new` and is indexed. No public read endpoint exists. No user relationship is required for a guest enquiry. Rollback drops this new table and loses its enquiries; do not roll back production without a data preservation plan.
 
-No collection, story, CMS or availability tables exist yet. Protect database backups and configure retention/access rules before accepting real customer data.
+Later increments below add availability, media, portfolio and story tables. Protect database backups and configure retention/access rules before accepting real customer data.
 
 ## Phase 3A additions
 
@@ -37,3 +37,17 @@ Migration `2026_11_06_200000_create_media_library` adds only these tables, leavi
 Collection mutations lock the collection and involved old/new media in deterministic order and compare the submitted version before writing. SQLite takes a writer lock first. New slug uniqueness is backed by database constraints and reservation checks. Category mutations use their own version check/row lock. Existing enquiry/booking/media records are not rewritten.
 
 Migration 2026_11_06_300000_create_portfolio_cms is additive. Its rollback clears only portfolio references carrying the new real owner FK, drops the new FK and new portfolio tables, and preserves media assets/files and all prior business tables. Back up first: rollback removes portfolio content/redirect metadata. An isolated test validates preserved media and removed portfolio references after rollback.
+
+
+## Phase 3B.3 wedding story schema
+
+- `wedding_story_categories`: name, globally unique slug, description, display order, active status, optimistic version and timestamps. Only Admin/Super Admin manage them; deactivation preserves stories but withdraws them publicly.
+- `wedding_stories`: title/unique current slug, subtitle/excerpt/introduction, optional couple names/venue/location/date with four false-by-default public flags, explicit false-by-default Admin content approval, category/cover/social-image foreign keys (restricted deletion), optional portfolio foreign key (null on portfolio deletion), optional validated film URL, featured/order/status/publish timestamp, SEO fields, optional separate public author name, private creator/updater user FKs (null on user deletion), optimistic version and timestamps. Author and public author are deliberately separate; no business-record FK or import exists.
+- `wedding_story_blocks`: cascading story FK, unique position per story, type, integer `schema_version`, structured JSON data. Version 1 allows nine types and at most 50 blocks / 200 editorial image placements; each gallery permits 50 images. Data keys, field lengths, image counts, safe internal CTA paths and provider video identifiers are server-validated. Plain text is escaped on rendering. Unknown types/versions remain stored and cannot be rewritten by this editor; those stories are hidden publicly until the application supports them.
+- `wedding_story_media`: unique story/media pair, cascading story FK and restricted media FK. It contains the deduplicated cover/social/editorial/film-poster attachment set; images are not copied or moved between stories/collections.
+- `wedding_story_slugs`: unique current/former slug and nullable story FK (null on story deletion), preserving former/deleted reservations. Old slugs redirect directly to the current visible story, without redirect chains; hidden/deleted stories return 404.
+- `media_references.wedding_story_id`: real nullable story FK with restricted deletion, supplementing the existing owner/type/slot registry. StoryManager calls MediaLibrary to lock/reference/unreference assets and fills this FK inside the same transaction as the actual attachments/blocks/story. Both attachment and matching real owner reference are required for public derivative access. Drafts and archives continue protecting media from deletion.
+
+Story save/delete locks the story and old/new assets in deterministic order, compares the submitted version and atomically synchronizes blocks/attachments/references/slugs/audits. SQLite takes a writer lock before reads; independent-process tests verify competing edits. Story/category state, active category, content approval, timestamp, supported schema and current image approvals are checked at query time. Scheduling does not require a job.
+
+Migration `2026_11_06_400000_create_wedding_stories` is additive and does not rewrite earlier records. Its rollback removes only references with the new real story FK, that FK and the new story tables; media assets/files, portfolio and business tables remain. Story content and historical slugs are lost on rollback: back up the database and private volume together first. A dedicated isolated rollback test verifies media preservation and reference cleanup. Older migration rollbacks must run dependent later migrations first.

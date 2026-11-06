@@ -68,7 +68,7 @@ The enquiry form saves submissions without sending email or reserving dates. Do 
 
 ## Phase 3A studio administration
 
-Role-protected `/admin` now includes enquiries, internal notes, CSV export, availability and manual booking confirmations. Provision the owner using the trusted `staff:grant` console command; no default admin is seeded. See [admin guide](docs/ADMIN_GUIDE.md) for permissions, provisioning, calendar rules and limitations. The annual booking capacity begins at 24. Content CMS and notifications remain Phase 3B–D work.
+Role-protected `/admin` now includes enquiries, internal notes, CSV export, availability and manual booking confirmations. Provision the owner using the trusted `staff:grant` console command; no default admin is seeded. See [admin guide](docs/ADMIN_GUIDE.md) for permissions, provisioning, calendar rules and limitations. The annual booking capacity begins at 24. Additional content CMS and notifications remain Phase 3C–D work.
 
 ## Phase 3B.1 private media library
 
@@ -76,4 +76,9 @@ The admin Media library now supports private photo uploads, WebP previews, metad
 
 ## Phase 3B.2 portfolio management
 
-The admin Portfolio module now manages categories, drafts, approved media galleries, ordering and publication. Editors prepare drafts; Admin/Super Admin approve publication. The public Portfolio page lists only eligible published collections; originals remain private. See the [admin guide](docs/ADMIN_GUIDE.md), [publication/cache deployment rules](docs/DEPLOYMENT.md), and [validation report](docs/VALIDATION.md). Wedding Stories CMS is the next milestone.
+The admin Portfolio module now manages categories, drafts, approved media galleries, ordering and publication. Editors prepare drafts; Admin/Super Admin approve publication. The public Portfolio page lists only eligible published collections; originals remain private. See the [admin guide](docs/ADMIN_GUIDE.md), [publication/cache deployment rules](docs/DEPLOYMENT.md), and [validation report](docs/VALIDATION.md). Wedding Stories CMS is implemented in Phase 3B.3 below.
+
+
+## Phase 3B.3 Wedding Stories
+
+Wedding Stories now has staff CRUD, categories, a nine-block editorial editor, saved private previews and Admin-approved publication/scheduling. Approved private-library photographs can be shared with portfolio collections; public access follows each owner's visibility and real references. The public listing, story detail, reciprocal portfolio links, SEO and sitemap use CMS records with explicit privacy choices. No sample clients are seeded. See the [story workflow](docs/ADMIN_GUIDE.md#phase-3b3-wedding-stories), [schema](docs/DATABASE_SCHEMA.md#phase-3b3-wedding-story-schema), [validation and changed files](docs/VALIDATION.md#phase-3b3-validation--6-november-2026-myt) and [release requirements](docs/DEPLOYMENT.md#phase-3b3-wedding-story-release).
