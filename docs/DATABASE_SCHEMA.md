@@ -16,3 +16,12 @@ No collection, story, CMS or availability tables exist yet. Protect database bac
 - `audit_events`: nullable actor, action, subject type/id, bounded change metadata, created_at. User deletion nulls actor links; no secrets or message bodies are copied into change metadata.
 
 Migration `2026_11_06_100000_add_admin_business_management` is additive. Rolling it back removes administration history/calendar data; preserve data before any production rollback. Tests and browser QA use separate databases and synthetic fixtures.
+
+## Phase 3B.1 additions
+
+- `media_assets`: generated unique UUID storage key (not exposed through JSON), original filename, editable title/alt/caption, source MIME, source byte size, orientation-corrected dimensions, SHA-256 master checksum, JSON derivative manifest, client-approval flag (false by default), nullable uploader foreign key, timestamps and soft-delete tombstone. Master/manifest paths and checksum are hidden from model serialization. No original image bytes are stored in the database.
+- `media_references`: media foreign key with restricted deletion, owner type/id, slot and timestamps; unique media/type/owner/slot tuple and indexed owner lookup. Types are restricted by the internal service to portfolio/story/page. This is a reference registry for the upcoming modules, not a duplicate portfolio/story table. Owner tables do not exist yet: future modules must validate real owners and register/unregister references in their content transactions. There is no public or client-supplied reference-creation endpoint.
+
+`MediaLibrary::reference()` / `unreference()` acquire the same media-row lock used for deletion; SQLite acquires a writer lock first. These methods must be used by later CMS modules rather than writing reference rows directly. A live or draft reference prevents deletion. Soft-deleted assets cannot be selected, previewed, or newly referenced through the service. Tombstones remain for audit/retry and retain limited metadata; apply a documented metadata-retention policy before production.
+
+Migration `2026_11_06_200000_create_media_library` adds only these tables, leaving all prior records/tables intact. Rolling it back removes media metadata/reference history but does not erase files. Back up database and media storage together before rollback or release.

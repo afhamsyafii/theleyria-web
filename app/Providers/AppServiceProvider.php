@@ -32,6 +32,8 @@ class AppServiceProvider extends ServiceProvider
                 }
             });
         }
+        Gate::define('manage-media', fn (User $user) => $user->isStaff());
+        Gate::define('delete-media', fn (User $user) => $user->managesBusiness());
         Gate::define('access-admin', fn (User $user) => $user->isStaff());
         Gate::define('manage-business', fn (User $user) => $user->managesBusiness());
         Gate::define('manage-capacity', fn (User $user) => $user->admin_role === 'super-admin');
