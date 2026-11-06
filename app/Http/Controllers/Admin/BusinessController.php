@@ -7,6 +7,7 @@ use App\Models\AuditEvent;
 use App\Models\BookingSetting;
 use App\Models\CalendarEntry;
 use App\Models\Enquiry;
+use App\Models\PortfolioCollection;
 use App\Models\User;
 use App\Services\BookingManager;
 use Carbon\CarbonImmutable;
@@ -22,7 +23,9 @@ class BusinessController extends Controller
     {
         $counts = ['Total enquiries' => Enquiry::count(), 'New enquiries' => Enquiry::where('status', 'new')->count(),
             'Pending enquiries' => Enquiry::whereIn('status', ['contacted', 'in_discussion', 'quotation_sent'])->count(),
-            'Confirmed bookings' => CalendarEntry::where('status', 'confirmed')->count()];
+            'Confirmed bookings' => CalendarEntry::where('status', 'confirmed')->count(),
+            'Portfolio collections' => PortfolioCollection::count(),
+            'Published portfolio collections' => PortfolioCollection::visible()->count()];
 
         return view('admin.dashboard', ['counts' => $counts,
             'upcoming' => CalendarEntry::with('enquiry')->where('status', 'confirmed')->whereDate('date', '>=', today('Asia/Kuala_Lumpur'))->orderBy('date')->limit(8)->get(),

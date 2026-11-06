@@ -83,3 +83,11 @@
 .studio-admin button:disabled { opacity:.5; cursor:not-allowed; }
 @media(max-width:1100px) { .studio-admin .media-library { grid-template-columns:repeat(2,minmax(0,1fr)); } .studio-admin .media-list { grid-template-columns:1fr; } }
 @media(max-width:767px) { .studio-admin .media-library { grid-template-columns:1fr; } .studio-admin .media-list .media-card { display:block; } .studio-admin .picker-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.studio-admin .portfolio-check { display:flex; gap:.5rem; align-items:center; }
+.studio-admin .portfolio-check input { width:1rem; height:1rem; padding:0; }
+.studio-admin .portfolio-selected { width:180px; height:140px; object-fit:contain; margin-block:1rem; }
+.studio-admin .portfolio-builder { display:grid; gap:1rem; }
+.studio-admin .portfolio-builder li { display:grid; grid-template-columns:150px minmax(0,1fr); gap:1rem; border:1px solid var(--beige); padding:1rem; background:var(--sand); cursor:grab; }
+.studio-admin .portfolio-builder img { width:150px; max-height:200px; object-fit:contain; }
+.studio-admin fieldset:disabled { opacity:.65; }
+@media(max-width:600px){.studio-admin .portfolio-builder li{grid-template-columns:1fr;}}

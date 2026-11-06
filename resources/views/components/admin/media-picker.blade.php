@@ -1,5 +1,5 @@
-@props(['id' => 'media-picker'])
-<dialog id="{{ $id }}" class="media-picker" aria-labelledby="{{ $id }}-title" x-data="mediaPicker" @close="selected = []">
+@props(['id' => 'media-picker', 'approvedOnly' => false])
+<dialog id="{{ $id }}" class="media-picker" aria-labelledby="{{ $id }}-title" x-data="mediaPicker({ approvedOnly: {{ $approvedOnly ? 'true' : 'false' }} })" @close="selected = []">
 <div class="picker-toolbar">
 <h2 id="{{ $id }}-title">Choose existing photographs</h2>
 <button type="button" @click="$el.closest('dialog').close()">Close picker</button>
