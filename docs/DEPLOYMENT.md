@@ -19,3 +19,31 @@ Keep session cookies secure over HTTPS and configure the mail transport for pass
 Concurrency tests execute independent PHP processes against temporary SQLite files. For MySQL/PostgreSQL production, run equivalent concurrency acceptance checks against the selected engine before deployment; this environment validates SQLite only.
 
 Optional admin browser regression: use a freshly migrated **isolated** QA database, synthetic Super Admin and enquiry reference #1 dated 2027-06-12. Start a separate server on port 8001, set `ADMIN_TEST_EMAIL`, `ADMIN_TEST_PASSWORD` and optionally `ADMIN_TEST_URL`, `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH`, then run `node tests/Browser/admin-phase3a.cjs`. It mutates synthetic notes/statuses/bookings and downloads CSV. Never point it at real customer records. Credentials stay in the local process environment; scripts do not print them.
+
+## Phase 3B.1 media storage and processing
+
+Required for uploads/tests: PHP GD with JPEG, PNG and WebP decoding/encoding, plus EXIF support. No application image-processing package was added. The managed instance was prepared with the matching verified Debian `php8.4-gd` package; another server must provision its corresponding PHP extension and restart PHP/FPM. Verify using `php --ri gd` and `php -r 'echo function_exists("exif_read_data") ? "EXIF ready" : "EXIF missing";'`. WebP is the delivery format; AVIF generation is not implemented.
+
+Recommended PHP configuration for the advertised batch limit:
+
+```ini
+upload_max_filesize=20M
+post_max_size=170M
+max_file_uploads=20
+memory_limit=512M
+max_execution_time=180
+```
+
+Keep `max_file_uploads` above the application's eight-file limit so an excessive batch is rejected rather than silently truncated by PHP. Align reverse-proxy/FPM request limits and timeouts with the PHP limits. Processing is synchronous and bounded to 24MP; a production queue/isolated processing pool may be appropriate for large photography ingestion. A memory preflight rejects images that exceed the current process budget. The local runtime's upload/post/memory limits were adjusted outside the repository for validation; CLI config alone does not configure production FPM.
+
+Default media root: `storage/app/media`, on the dedicated private `media` disk (`serve=false`, private visibility). Optional `MEDIA_STORAGE_ROOT` selects a different private local volume. Keep it outside every web-accessible directory and do not symlink it into `public/` or `storage/app/public`. `storage:link` must never expose this volume. Originals use generated directories and a non-user-selected `master` filename; derivative paths are generated server-side. The application has no master download route. Admin preview routes whitelist variants, enforce role gates, send nosniff/no-store headers and never return filesystem paths.
+
+Back up the private media volume and database consistently, with restricted access, encryption and retention policies suitable for client photographs. Include masters, derivatives and manifests, test restores to private storage and verify master SHA-256 checksums. Upload-directory cleanup failures are logged by generated key; after storage failures, reconcile those keys against database records before any manual cleanup. Never bulk-delete an unknown directory or existing homepage assets.
+
+Deletion commits a tombstone first so previews/selection become unavailable, then erases private files. Run `php artisan media:purge` to retry erasure after fixing storage permissions/capacity. Tombstones/audit history remain. Monitor storage space and failed cleanup logs. A process crash between file writes and metadata commit can leave private orphaned files requiring operator reconciliation; distributed/queued ingestion and automatic orphan reconciliation are not part of this milestone.
+
+Future public delivery must be a separate policy-gated derivative endpoint tied to approved, published content references. Do not reuse the admin URLs or expose the private directory as a shortcut. Client approval alone is not publication.
+
+Browser media QA: start a separate server on port 8002 with an isolated database and `MEDIA_STORAGE_ROOT`. Create synthetic Editor/Admin accounts, set `MEDIA_TEST_PASSWORD`, `MEDIA_TEST_IMAGE`, and optionally `MEDIA_TEST_URL`, `MEDIA_TEST_EDITOR`, `MEDIA_TEST_ADMIN`, `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH` and `MEDIA_SCREENSHOT_DIR`; run `node tests/Browser/media-foundation.cjs`. It uploads, edits/selects/deletes synthetic photographs and must never target real records. Configure valid runtime upload limits first.
+
+The public browser runner accepts `PUBLIC_TEST_URL` to point at an isolated active server (default remains port 8000). No application URL or deployment configuration is changed by that test option.

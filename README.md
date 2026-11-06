@@ -69,3 +69,7 @@ The enquiry form saves submissions without sending email or reserving dates. Do 
 ## Phase 3A studio administration
 
 Role-protected `/admin` now includes enquiries, internal notes, CSV export, availability and manual booking confirmations. Provision the owner using the trusted `staff:grant` console command; no default admin is seeded. See [admin guide](docs/ADMIN_GUIDE.md) for permissions, provisioning, calendar rules and limitations. The annual booking capacity begins at 24. Content CMS and notifications remain Phase 3B–D work.
+
+## Phase 3B.1 private media library
+
+The admin Media library now supports private photo uploads, WebP previews, metadata editing, reusable selection and reference-protected deletion. Provision PHP GD with WebP and EXIF support and configure private storage/upload limits as described in [deployment notes](docs/DEPLOYMENT.md). Portfolio/story publishing is the next milestone; public galleries have not been changed.
