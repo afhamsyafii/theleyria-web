@@ -107,6 +107,6 @@ class JournalController extends Controller
     {
         $article->load(['category', 'cover', 'socialImage', 'blocks', 'attachments.media', 'contentRelations' => fn ($q) => $q->withVisibleTargets()]);
 
-        return response()->view('frontend.journal.show', compact('article') + ['preview' => true, 'related' => collect(), 'previous' => null, 'next' => null])->header('Cache-Control','no-store, private')->header('X-Robots-Tag','noindex, nofollow');
+        return response()->view('frontend.journal.show', compact('article') + ['preview' => true, 'related' => collect(), 'previous' => null, 'next' => null])->header('Cache-Control', 'no-store, private')->header('X-Robots-Tag', 'noindex, nofollow');
     }
 }

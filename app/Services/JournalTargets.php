@@ -21,7 +21,7 @@ class JournalTargets
             $q->where('kind', $kind);
         }
 
-return $q;
+        return $q;
     }
 
     public function column(string $kind): string

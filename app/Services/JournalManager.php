@@ -134,7 +134,7 @@ class JournalManager
             DB::table('journal_articles')->where('id', $id)->update(['version' => DB::raw('version')]);
         }
 
-return JournalArticle::lockForUpdate()->findOrFail($id);
+        return JournalArticle::lockForUpdate()->findOrFail($id);
     }
 
     public function delete(int $id, int $version): void
@@ -144,8 +144,8 @@ return JournalArticle::lockForUpdate()->findOrFail($id);
             $item = $this->lock($id);
             CommunityPublishing::checkVersion($item, $version);
             foreach ($item->mediaReferences()->orderBy('media_asset_id')->get() as $ref) {
-                app(MediaLibrary::class)->unreference($ref->media_asset_id,'journal',$id,$ref->slot);
-            }AuditEvent::record('journal.deleted',$item);
+                app(MediaLibrary::class)->unreference($ref->media_asset_id, 'journal', $id, $ref->slot);
+            }AuditEvent::record('journal.deleted', $item);
             $item->delete();
         }, 3);
     }
