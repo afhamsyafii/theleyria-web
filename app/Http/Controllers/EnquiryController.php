@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Enquiry;
+use App\Services\OfferingEnquiries;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -20,6 +20,8 @@ class EnquiryController extends Controller
             'event_type' => ['required', Rule::in(['Wedding', 'Solemnisation / Nikah', 'Reception', 'Other'])],
             'venue' => ['required', 'string', 'max:255'],
             'service' => ['required', Rule::in(['Wedding Photography', 'Wedding Films', 'Photography & Film', 'Please advise'])],
+            'service_id' => ['nullable', 'integer'],
+            'package_id' => ['nullable', 'integer'],
             'preferred_package' => ['nullable', 'string', 'max:255'],
             'budget' => ['nullable', 'string', 'max:255'],
             'referral' => ['nullable', 'string', 'max:255'],
@@ -28,7 +30,7 @@ class EnquiryController extends Controller
             'website' => ['prohibited'],
         ]);
         unset($data['privacy_consent'], $data['website']);
-        Enquiry::create([...$data, 'consented_at' => now(), 'status' => 'new']);
+        app(OfferingEnquiries::class)->create($data);
 
         return to_route('contact')->with('enquiry_received', true);
     }

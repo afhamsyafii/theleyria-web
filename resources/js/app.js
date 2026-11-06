@@ -1,6 +1,8 @@
 import './bootstrap';
 
 import Alpine from 'alpinejs';
+import { registerOfferingEditor } from './offering-editor';
+registerOfferingEditor(Alpine);
 import { registerStoryEditor } from './story-editor';
 registerStoryEditor(Alpine);
 import { registerPortfolioEditor } from './portfolio-editor';

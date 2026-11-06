@@ -21,7 +21,7 @@
 <h2 class="mt-8">Content references</h2>@forelse($media->references as $reference)<p>{{ ucfirst($reference->owner_type) }} #{{ $reference->owner_id }} · {{ $reference->slot }}</p>@empty<p>No content references. Future CMS modules will register references here.</p>@endforelse</section>
 <section class="admin-card">
 <h2>Image metadata</h2>
-@cannot('edit-media-metadata',$media)<p class="admin-notice">This image is attached to an Admin-approved published or scheduled collection or story. Ask an Admin to change its metadata or withdraw its published owners first.</p>@endcannot
+@cannot('edit-media-metadata',$media)<p class="admin-notice">This image is attached to an Admin-approved published or scheduled collection, story, service or package. Ask an Admin to change its metadata or withdraw its published owners first.</p>@endcannot
 <form method="post" action="{{ route('admin.media.update', $media) }}" class="admin-form" x-data="unsavedMediaForm" @input="dirty = true" @submit="dirty = false">@csrf @method('patch')<fieldset class="admin-form" @disabled(!Gate::allows('edit-media-metadata',$media))>
 <label for="title">Image title</label>
 <input id="title" name="title" value="{{ old('title', $media->title) }}" maxlength="255" required>

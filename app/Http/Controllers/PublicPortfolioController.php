@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\MediaAsset;
+use App\Models\Offering;
 use App\Models\PortfolioCategory;
 use App\Models\PortfolioCollection;
 use App\Models\PortfolioSlug;
@@ -53,8 +54,9 @@ class PublicPortfolioController extends Controller
         $collections = PortfolioCollection::visible()->select(['id', 'slug', 'updated_at'])->get();
 
         $stories = WeddingStory::visible()->get(['id', 'slug', 'updated_at']);
+        $offerings = Offering::visible()->get(['id', 'kind', 'slug', 'updated_at']);
 
-        return $this->noStore(response()->view('frontend.portfolio.sitemap', compact('collections', 'stories'))->header('Content-Type', 'application/xml; charset=UTF-8'));
+        return $this->noStore(response()->view('frontend.portfolio.sitemap', compact('collections', 'stories', 'offerings'))->header('Content-Type', 'application/xml; charset=UTF-8'));
     }
 
     private function noStore($response)

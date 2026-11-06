@@ -23,10 +23,20 @@ class Enquiry extends Model
         return $this->hasOne(CalendarEntry::class);
     }
 
+    public function selectedService()
+    {
+        return $this->belongsTo(Offering::class, 'service_id');
+    }
+
+    public function selectedPackage()
+    {
+        return $this->belongsTo(Offering::class, 'package_id');
+    }
+
     protected $guarded = ['id'];
 
     protected function casts(): array
     {
-        return ['event_date' => 'date', 'consented_at' => 'datetime', 'follow_up_date' => 'date'];
+        return ['offering_snapshot' => 'array', 'event_date' => 'date', 'consented_at' => 'datetime', 'follow_up_date' => 'date'];
     }
 }

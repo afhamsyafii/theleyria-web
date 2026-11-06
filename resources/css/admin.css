@@ -99,3 +99,7 @@
 .studio-admin .story-image-editor img { width:100%; height:150px; object-fit:contain; }
 @media(max-width:700px){.studio-admin .story-image-editor{grid-template-columns:1fr;}}
 .studio-admin .story-drag-handle { cursor:grab; border:1px dashed var(--charcoal); background:var(--ivory); padding:.5rem .8rem; }
+
+.studio-admin .offering-list-editor { min-width:0; padding-block:1.5rem; border-top:1px solid var(--beige); }
+.studio-admin .offering-list-editor input { width:100%; }
+.studio-admin select[multiple] { min-height:8rem; }

@@ -9,6 +9,20 @@
 <dt>Consent recorded</dt>
 <dd>{{ $enquiry->consented_at->timezone('Asia/Kuala_Lumpur')->format('d M Y H:i') }} MYT</dd>
 </dl>
+@if($enquiry->offering_snapshot)
+<h3>Selected offerings at enquiry</h3>
+<dl class="admin-details">
+@foreach(['service','package'] as $kind)
+@if(isset($enquiry->offering_snapshot[$kind]))
+<dt>{{ ucfirst($kind) }} snapshot</dt>
+<dd>{{ $enquiry->offering_snapshot[$kind]['name'] }}
+@if($kind==='package')<br>{{ $enquiry->offering_snapshot[$kind]['displayed_price'] ?? 'Price not displayed' }}@endif
+</dd>
+@endif
+@endforeach
+</dl>
+<p>The names and displayed price above were captured at submission. Later edits do not rewrite this history.</p>
+@endif
 <h3>Customer’s message</h3>
 <p class="admin-message">{{ $enquiry->message }}</p>
 <a class="admin-button secondary" href="{{ $enquiry->booking ? route('admin.calendar.edit', $enquiry->booking) : route('admin.calendar.create', ['date' => $enquiry->event_date->format('Y-m-d'), 'enquiry_id' => $enquiry->id]) }}">{{ $enquiry->booking ? 'Review calendar entry' : 'Plan this date' }}</a>

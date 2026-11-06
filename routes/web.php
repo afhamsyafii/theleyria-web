@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicOfferingController;
 use App\Http\Controllers\PublicPortfolioController;
 use App\Http\Controllers\PublicWeddingStoryController;
 use Illuminate\Support\Facades\Route;
@@ -10,7 +12,7 @@ Route::get('/', function () {
     return view('frontend.home');
 });
 
-foreach (['about', 'services', 'packages', 'experience', 'faq', 'contact'] as $page) {
+foreach (['about', 'experience', 'faq'] as $page) {
     Route::view('/'.$page, 'frontend.pages.'.$page)->name($page);
 }
 Route::get('/stories', [PublicWeddingStoryController::class, 'index'])->name('stories');
@@ -19,11 +21,11 @@ Route::get('/portfolio', [PublicPortfolioController::class, 'index'])->name('por
 Route::get('/portfolio/{slug}', [PublicPortfolioController::class, 'show'])->name('portfolio.show');
 Route::get('/photographs/{media}/{variant}', [PublicPortfolioController::class, 'image'])->name('portfolio.image');
 Route::get('/sitemap.xml', [PublicPortfolioController::class, 'sitemap'])->name('sitemap');
-Route::get('/services/{service}', function (string $service) {
-    abort_unless(array_key_exists($service, config('public-site.services')), 404);
-
-    return view('frontend.pages.service', ['service' => config('public-site.services')[$service]]);
-})->name('services.show');
+Route::get('/services', [PublicOfferingController::class, 'services'])->name('services');
+Route::get('/services/{slug}', [PublicOfferingController::class, 'service'])->name('services.show');
+Route::get('/packages', [PublicOfferingController::class, 'packages'])->name('packages');
+Route::get('/packages/{slug}', [PublicOfferingController::class, 'package'])->name('packages.show');
+Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [EnquiryController::class, 'store'])
     ->middleware('throttle:5,1')->name('contact.store');
 

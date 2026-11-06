@@ -339,3 +339,16 @@ blockquote {
 .public-page .film-consent { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; padding:1.5rem; text-align:center; background:rgb(0 0 0 / .55); }
 .public-page .film-consent button { border-color:var(--ivory); }
 @media(max-width:767px){.public-page .story-composition{grid-template-columns:1fr;}.public-page .composition-asymmetric figure:nth-child(2){padding-top:0;}.public-page .image-right>div:first-child{order:0;}.public-page .film-consent{font-size:.8rem;}}
+
+/* Services and collections reuse the established editorial grid and tokens. */
+.public-page .offering-card { border-top:1px solid var(--beige); padding-top:1.5rem; min-width:0; }
+.public-page .offering-card-photo { width:100%; height:auto; object-fit:contain; transition:opacity .5s ease; }
+.public-page .offering-card a:hover .offering-card-photo { opacity:.88; }
+.public-page .offering-price { font-family:Jost,sans-serif; font-size:1.1rem; letter-spacing:.06em; }
+.public-page .offering-details { display:grid; gap:.6rem 1rem; grid-template-columns:1fr 1fr; }
+.public-page .offering-details dt { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; }
+.public-page .offering-details dd { text-align:right; overflow-wrap:anywhere; }
+.public-page .offering-comparison { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:3rem; }
+.public-page .offering-addons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
+@media(max-width:767px){.public-page .offering-comparison,.public-page .offering-addons{grid-template-columns:1fr;}}
+@media(prefers-reduced-motion:reduce){.public-page .offering-card-photo{transition:none;}}

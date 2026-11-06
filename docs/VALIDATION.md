@@ -217,3 +217,82 @@ Operations/schema/deployment documentation and AGENTS/README/roadmap are updated
 - `tests/Feature/WeddingStoryConcurrencyTest.php`
 - `tests/Feature/WeddingStoryPublicTest.php`
 - `tests/Support/story-worker.php`
+
+
+# Phase 3C.1 validation — 6 November 2026 (MYT)
+
+Prerequisite: PR #5 is merged into main b2796d0. This phase is isolated on `feature/admin-phase-3c1-services-packages`, created from freshly fetched main with no unrelated changes. Backend/category/publication/pricing/reference tests and both new process races passed before the admin/public interface was integrated (initial milestone: 11 tests / 137 assertions).
+
+- Final `composer test`: **149 passed / 1,058 assertions**, including all 120 previous tests. New checks cover service/package CRUD, typed categories, ordered features/gallery/reference protection, Editor/ordinary/guest permissions, Admin approval, drafts/private preview, scheduled MYT/UTC visibility, active categories, price format/precision/currency and visibility, add-ons/assignment/deactivation/version protection, associations, current/former/reserved slugs, canonical/Service/exact-price schema and sitemap, public filtering/pagination, malicious input/escaping, approved-image delivery/revocation and independent shared owners.
+- Enquiry tests cover CTA preselection, correctly typed currently visible selections, package/service membership, rechecking image approval, client snapshot/price tampering, historical names/displayed price through edits/deletion, hidden/quotation amounts omitted, legacy records/fields, and recovery when an offering is withdrawn while a form is being completed. Submission remains New with no booking or mail. A dedicated validation-round-trip regression checks raw MYT publication input is preserved and converted to UTC only on saving.
+- Six independent-process SQLite races pass: the two existing booking races, portfolio and story edits, plus competing service and package edits. Each offering race has one save and one stale conflict. Offering rollback checks retain original media, existing enquiry data, capacity and previous CMS tables while removing the new tables/references. Existing portfolio/story rollback tests already calculate dependent later steps and need no weakening/change.
+- Production Vite build, Blade cache/compiled-PHP lint, Pint on changed PHP and `git diff --check` pass. No Composer/npm dependency was added. Homepage template, original `public/img` assets and BookingManager/PortfolioManager/StoryManager have no diff against main. Existing enquiry rules/fields remain; its controller adds optional selection validation and delegates atomic snapshot persistence.
+- New Chromium workflow: **78 route/viewport combinations** across 320, 375, 768, 1024, 1440 and 1920px, covering service/package admin lists/editors/categories, add-ons, public listings/details/comparison and preselected Contact. Editor draft creation, approved picker, native gallery drag and keyboard order, ordered inclusion/features, private preview, unsaved warning, Admin category create/delete and add-on creation/assignment, approval/publication, exact/starting/quotation/hidden pricing, explicit independent MYR/SGD amounts, responsive comparisons, lightbox arrows/zoom/Escape, master denial, real CSRF enquiry submission and its historical price after editing, invalid-price feedback/rehydration, withdrawal and re-publication pass. Shared image access remains until every legitimate offering owner is withdrawn; published portfolio/story owners remain intact.
+- Prior Chromium regressions pass unchanged: Wedding Stories **36**, public navigation/pages/gallery/FAQ **48**, Phase 3A enquiries/calendar/CSV **25**, Portfolio CMS **30**, Media Library **15** combinations. Together with the new workflow: **232 route/viewport combinations**, zero reported page JavaScript exceptions and zero horizontal overflow. Desktop service/comparison and mobile package-editor screenshots were reviewed with synthetic imagery. Browser runners used isolated SQLite/private storage and synthetic accounts, photographs and enquiries; QA data was not seeded in the application database. The isolated server and fixture files are removed after validation.
+
+The application SQLite database was backed up privately and migrated additively, with no seed/content reset. No production release, merge, customer communication, quotation, payment, date confirmation or booking was performed. The feature branch is intended for a draft PR.
+
+Findings corrected: malformed selection validation now returns a usable Contact form instead of casting an array to text; explicit add-on currency labels and form-specific validation rehydration; adjacent Blade directive compilation; a validation error's original MYT timestamp was initially interpreted as UTC in the offering form, shifting the saved publication time by eight hours. The corrected form and a real-browser retry preserve the entered time and leave re-published content visible. Browser selector fixes reflect existing required-field labels; portfolio withdrawal uses exclusive synthetic media so shared-owner access is not misclassified as a failure.
+
+Operational limits: production MySQL/PostgreSQL decimal/locking behaviour, cache/proxy enforcement, live canonical/social crawler results, approved real business wording/prices/inclusions/image permissions, physical devices, full WCAG 2.2 AA and Core Web Vitals remain deployment-specific checks. Prices are advertised values captured at submission, not a final quotation or currency conversion; optional additions are never totalled automatically. Existing downloaded/third-party cached images cannot be recalled. Static config service definitions no longer implicitly publish offerings: publish approved CMS records using the intended slugs; empty states remain honest. Package comparisons select two/three visible entries from the current listing page; service recommendations show up to six packages. Current content limits: 100 supporting photographs and 40 items per feature group. Broader Phase 3C.2/3C.3 and Phase 3D work has not started.
+
+README, AGENTS, roadmap, schema, admin workflow, deployment and this report are updated. Historic sections above describe earlier milestones; the following manifest covers only this phase relative to its main base.
+
+## Phase 3C.1 changed-file manifest
+
+- `AGENTS.md`
+- `README.md`
+- `app/Http/Controllers/Admin/OfferingCategoryController.php`
+- `app/Http/Controllers/Admin/OfferingController.php`
+- `app/Http/Controllers/Admin/PackageAddonController.php`
+- `app/Http/Controllers/ContactController.php`
+- `app/Http/Controllers/EnquiryController.php`
+- `app/Http/Controllers/PublicOfferingController.php`
+- `app/Http/Controllers/PublicPortfolioController.php`
+- `app/Http/Requests/OfferingRequest.php`
+- `app/Models/Enquiry.php`
+- `app/Models/Offering.php`
+- `app/Models/OfferingCategory.php`
+- `app/Models/OfferingFeature.php`
+- `app/Models/OfferingImage.php`
+- `app/Models/OfferingSlug.php`
+- `app/Models/PackageAddon.php`
+- `app/Providers/AppServiceProvider.php`
+- `app/Services/MediaLibrary.php`
+- `app/Services/OfferingEnquiries.php`
+- `app/Services/OfferingManager.php`
+- `app/Services/OfferingPrice.php`
+- `app/Services/PublicMediaAccess.php`
+- `database/migrations/2026_11_06_500000_create_services_packages_cms.php`
+- `docs/ADMIN_GUIDE.md`
+- `docs/DATABASE_SCHEMA.md`
+- `docs/DEPLOYMENT.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/VALIDATION.md`
+- `resources/css/admin.css`
+- `resources/css/app.css`
+- `resources/js/app.js`
+- `resources/js/offering-editor.js`
+- `resources/views/admin/enquiry.blade.php`
+- `resources/views/admin/media/show.blade.php`
+- `resources/views/admin/offerings/addons.blade.php`
+- `resources/views/admin/offerings/categories.blade.php`
+- `resources/views/admin/offerings/form.blade.php`
+- `resources/views/admin/offerings/index.blade.php`
+- `resources/views/components/admin/addon-form.blade.php`
+- `resources/views/components/admin/layout.blade.php`
+- `resources/views/components/admin/portfolio-category-form.blade.php`
+- `resources/views/components/site/offering-card.blade.php`
+- `resources/views/frontend/offerings/index.blade.php`
+- `resources/views/frontend/offerings/show.blade.php`
+- `resources/views/frontend/pages/contact.blade.php`
+- `resources/views/frontend/portfolio/sitemap.blade.php`
+- `routes/admin.php`
+- `routes/web.php`
+- `tests/Browser/services-packages.cjs`
+- `tests/Feature/OfferingBackendTest.php`
+- `tests/Feature/OfferingConcurrencyTest.php`
+- `tests/Feature/OfferingEnquiryTest.php`
+- `tests/Feature/OfferingPublicTest.php`
+- `tests/Feature/PublicWebsiteTest.php`
+- `tests/Support/offering-worker.php`

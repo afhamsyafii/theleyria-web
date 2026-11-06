@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\MediaAsset;
+use App\Models\Offering;
 use App\Models\PortfolioCollection;
 use App\Models\WeddingStory;
 
@@ -19,6 +20,13 @@ class PublicMediaAccess
         $portfolio = PortfolioCollection::visible()->where(fn ($q) => $q->where('cover_id', $media->id)->orWhere('social_image_id', $media->id)->orWhereHas('images', fn ($q) => $q->where('media_asset_id', $media->id)))
             ->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id)->whereColumn('portfolio_collection_id', 'portfolio_collections.id'))->exists();
 
-        return $portfolio || WeddingStory::visible()->whereHas('attachments', fn ($q) => $q->where('media_asset_id', $media->id))->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id)->whereColumn('wedding_story_id', 'wedding_stories.id'))->exists();
+        if ($portfolio) {
+            return true;
+        }
+
+        $story = WeddingStory::visible()->whereHas('attachments', fn ($q) => $q->where('media_asset_id', $media->id))->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id)->whereColumn('wedding_story_id', 'wedding_stories.id'))->exists();
+
+        return $story || Offering::visible()->where(fn ($q) => $q->where('cover_id', $media->id)->orWhereHas('images', fn ($q) => $q->where('media_asset_id', $media->id)))
+            ->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id)->whereColumn('owner_type', 'offerings.kind')->whereColumn('owner_id', 'offerings.id'))->exists();
     }
 }
