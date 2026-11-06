@@ -1,0 +1,36 @@
+@props(['title'])
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{ $title }} · TheLeyria Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">@vite(['resources/css/app.css', 'resources/js/app.js'])</head>
+<body class="studio-admin">
+<a class="admin-skip" href="#admin-main">Skip to content</a>
+<header class="admin-top">
+<a href="{{ route('admin.dashboard') }}" class="admin-brand">TheLeyria <span>Studio</span>
+</a>
+<div class="admin-account">
+<span>{{ auth()->user()->name }} · {{ auth()->user()->admin_role }}</span>
+<a href="{{ route('profile.edit') }}">Your profile</a>
+<form method="post" action="{{ route('logout') }}">@csrf<button>Sign out</button>
+</form>
+</div>
+</header>
+<div class="admin-shell">
+<nav aria-label="Studio navigation" class="admin-nav">
+<a href="{{ route('admin.dashboard') }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>Overview</a>@can('manage-business')<a href="{{ route('admin.enquiries') }}" @if(request()->routeIs('admin.enquiries*')) aria-current="page" @endif>Wedding enquiries</a>
+<a href="{{ route('admin.calendar') }}" @if(request()->routeIs('admin.calendar*')) aria-current="page" @endif>Availability calendar</a>@endcan<a href="/">View public website</a>
+<p>Photography &amp; cinematic films<br>Kluang, Johor</p>
+</nav>
+<main id="admin-main" tabindex="-1">
+<p class="eyebrow">TheLeyria administration</p>
+<h1>{{ $title }}</h1>@if(session('status'))<p role="status" class="admin-notice">{{ session('status') }}</p>@endif @if($errors->any())<div role="alert" class="admin-errors" id="form-errors" tabindex="-1">
+<h2>Please check the following</h2>
+<ul>@foreach($errors->all() as $message)<li>{{ $message }}</li>@endforeach</ul>
+</div>@endif {{ $slot }}</main>
+</div>
+</body>
+</html>

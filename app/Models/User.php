@@ -18,6 +18,29 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    protected static function booted(): void
+    {
+        static::updated(function (User $user) {
+            $fields = array_values(array_intersect(array_keys($user->getChanges()), ['name', 'email', 'password']));
+            if ($user->isStaff() && $fields) {
+                AuditEvent::record('staff.profile_updated', $user, ['fields' => $fields]);
+            }
+        });
+    }
+
+    public const ADMIN_ROLES = ['super-admin', 'admin', 'editor'];
+
+    public function isStaff(): bool
+    {
+        return in_array($this->admin_role, self::ADMIN_ROLES, true);
+    }
+
+    public function managesBusiness(): bool
+    {
+        return in_array($this->admin_role, ['super-admin', 'admin'], true);
+    }
+
+    // Deliberately exclude admin_role from public registration/profile mass assignment.
     protected $fillable = [
         'name',
         'email',

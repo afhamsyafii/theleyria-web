@@ -20,6 +20,10 @@ Route::post('/contact', [EnquiryController::class, 'store'])
     ->middleware('throttle:5,1')->name('contact.store');
 
 Route::get('/dashboard', function () {
+    if (auth()->user()->isStaff()) {
+        return to_route('admin.dashboard');
+    }
+
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -30,3 +34,5 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+require __DIR__.'/admin.php';
