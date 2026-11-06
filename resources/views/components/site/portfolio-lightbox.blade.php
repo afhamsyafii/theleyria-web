@@ -8,6 +8,6 @@
 <div class="gallery-stage" :class="{'is-zoomed':zoom}">
 <img :src="images[index]?.src" :alt="images[index]?.alt" :class="{'is-zoomed':zoom}">
 </div>
-<p id="gallery-caption" class="p-5 text-center" aria-live="polite" x-text="images[index]?.alt">
+<p id="gallery-caption" class="p-5 text-center" aria-live="polite" x-text="images.length ? (index + 1) + ' / ' + images.length + ' · ' + images[index]?.alt : ''">
 </p>
 </dialog>

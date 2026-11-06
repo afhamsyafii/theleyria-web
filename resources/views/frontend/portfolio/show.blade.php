@@ -30,5 +30,6 @@ $image=$collection->socialImage ?: $collection->cover;
 @if(!$preview)<nav class="editorial-wrap pb-16 flex flex-wrap gap-8 justify-between" aria-label="Adjacent collections">@if($previous)<a class="link-underline" href="{{ route('portfolio.show',$previous->slug) }}">← {{ $previous->title }}</a>@endif @if($next)<a class="link-underline" href="{{ route('portfolio.show',$next->slug) }}">{{ $next->title }} →</a>@endif</nav>@if($related->isNotEmpty())<section class="editorial-wrap section-space">
 <p class="eyebrow mb-10">More stories to explore</p>
 <div class="gallery-grid">@foreach($related as $relatedCollection)<x-site.portfolio-card :collection="$relatedCollection" />@endforeach</div>
-</section>@endif @endif<x-site.cta />
+</section>@endif @endif
+@if(isset($relatedStories)&&$relatedStories->isNotEmpty())<section class="editorial-wrap section-space"><p class="eyebrow mb-10">The story behind the collection</p><div class="gallery-grid">@foreach($relatedStories as $relatedStory)<x-site.story-card :story="$relatedStory" />@endforeach</div></section>@endif<x-site.cta />
 </x-site.layout>

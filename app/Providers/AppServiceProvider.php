@@ -6,6 +6,7 @@ use App\Models\AuditEvent;
 use App\Models\MediaAsset;
 use App\Models\PortfolioCollection;
 use App\Models\User;
+use App\Models\WeddingStory;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Event;
@@ -34,7 +35,9 @@ class AppServiceProvider extends ServiceProvider
                 }
             });
         }
-        Gate::define('edit-media-metadata', fn (User $user, MediaAsset $media) => $user->isStaff() && ($user->managesBusiness() || ! PortfolioCollection::where('status', 'published')->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists()));
+        Gate::define('edit-media-metadata', fn (User $user, MediaAsset $media) => $user->isStaff() && ($user->managesBusiness() || (! PortfolioCollection::where('status', 'published')->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! WeddingStory::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists())));
+        Gate::define('manage-stories', fn (User $user) => $user->isStaff());
+        Gate::define('publish-stories', fn (User $user) => $user->managesBusiness());
         Gate::define('manage-portfolio', fn (User $user) => $user->isStaff());
         Gate::define('publish-portfolio', fn (User $user) => $user->managesBusiness());
         Gate::define('manage-media', fn (User $user) => $user->isStaff());

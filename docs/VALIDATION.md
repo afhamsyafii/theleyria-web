@@ -142,3 +142,78 @@ Remaining limits: live client content/permission records, production proxy/CDN h
 - `tests/Feature/PortfolioConcurrencyTest.php`
 - `tests/Feature/PortfolioPublicTest.php`
 - `tests/Support/portfolio-worker.php`
+
+
+# Phase 3B.3 validation — 6 November 2026 (MYT)
+
+PR #4 was confirmed merged; reviewed main 854ca46 is the base of `feature/admin-phase-3b3-stories`. Backend schema/CRUD/reference rules were tested before the builder and public integration. No unrelated user edits were present at branch creation.
+
+- Final `composer test`: **120 passed / 708 assertions**, including all 96 prior tests. New coverage checks story/category CRUD, all nine structured blocks, block deletion/reorder/duplication, bounded schema and field validation, Editor restrictions/reset approval, Admin publication approval, empty drafts, scheduled visibility, MYT/UTC conversion, stale versions, references and deletion protection, reserved/current/former slugs, privacy/metadata, strict video hosts/identifiers and rejected HTML/CTA payloads, saved private preview, approved derivatives/revocation, shared portfolio media and independent publication, reciprocal links, related stories, pagination/filtering and sitemap/SEO. Arbitrary text is escaped rather than executed as HTML.
+- Four independent-process SQLite concurrency tests pass: both existing booking races, portfolio edits and story edits. Competing story edits with the same version produce one saved result and one stale conflict. Its isolated rollback retains media and removes story tables/references. The older portfolio rollback regression now rolls back dependent later migrations first; its preservation assertions remain intact.
+- Production Vite build, Blade compilation, Pint on changed PHP and `git diff --check` pass. No Composer/npm dependency was added. The approved homepage template, existing public image assets, enquiry controller and booking service have no diff against the base. Dashboard changes add real story counts.
+- Wedding Stories Chromium workflow: **36 route/viewport combinations** across 320, 375, 768, 1024, 1440 and 1920px: admin list/editor/categories, public listing/detail and linked portfolio. All nine blocks are created using the existing approved-media picker. Native block/gallery-image drag, keyboard ordering, duplicate/remove, captions, save/private preview, Admin category create/delete, approval/publication, category filter, privacy choices, reciprocal portfolio link, lightbox arrows/zoom/Escape/synthetic swipe, master denial, withdrawal and re-publication pass. The final runner additionally verifies each editorial photograph's rendered aspect ratio. Films have no active iframe before consent; the post-consent allowed player request is mocked, with no real third-party playback.
+- Prior Chromium regressions pass: public **48**, Phase 3A **25**, media **15**, portfolio **30** route/viewport combinations, for **154 total** including stories. Existing navigation/FAQ/gallery, enquiries/notes/follow-up/calendar/duplicate-date/CSV, upload/drop/metadata/picker/unsaved guard/delete and portfolio authoring/publication flows remain functional. No page JavaScript exception or horizontal overflow was reported. Viewport screenshots of the public story and mobile editor were reviewed using synthetic images, not client photographs.
+
+Browser mutations used an isolated SQLite database and private media volume with synthetic accounts/customer records/images. No QA content was seeded into the application's customer/media database. No email, payment, merge or deployment occurred. No live client photos were used or published.
+
+Issues corrected during validation: adjacent Blade directives; supported-schema integer casting; optional attachment defaults; Editor approval reset; native drag handles/payload and stepped pointer testing; distinct sequential lightbox captions for reused images; strict list-shaped block/image arrays; and inherited 4:5 photograph frames overriding natural story image ratios (the corrected frames also reserve the real aspect ratio before lazy loading). Subtitle column length now matches the 500-character validator. A portfolio regression initially used photos also published by a story: continued access was correct shared-owner behaviour. Rerunning with exclusive synthetic photos verified 404 after portfolio withdrawal without weakening policy or assertions.
+
+Limits: production MySQL/PostgreSQL locking, proxy/CDN compliance, real client permission/copy review, canonical/social crawler checks, actual YouTube/Vimeo playback and provider privacy behaviour still need deployment-specific validation. The suite uses Chromium and synthetic touch events, not physical mobile hardware; a full WCAG 2.2 AA audit and Core Web Vitals measurement were not performed. No-store prevents application caching but cannot recall existing third-party/downloaded copies. Hidden structured fields are excluded and their literal values redacted in SEO/JSON-LD; privacy switches cannot recognize personal details typed into free copy, captions, slugs, alt text or images, so Admin publication requires explicit copy/privacy approval. Unsupported future block schemas remain preserved/read-only and hidden publicly until supported. Current editor limits are 50 blocks, 200 photograph placements and 50 images per gallery; existing upload limits remain unchanged. Phase 3C/D content/settings/notifications remain unfinished. No production release is implied.
+
+Operations/schema/deployment documentation and AGENTS/README/roadmap are updated. The changed-file manifest below lists this milestone relative to main; historic validation sections above describe earlier milestones only.
+
+## Phase 3B.3 changed-file manifest
+
+- `AGENTS.md`
+- `README.md`
+- `app/Http/Controllers/Admin/BusinessController.php`
+- `app/Http/Controllers/Admin/WeddingStoryCategoryController.php`
+- `app/Http/Controllers/Admin/WeddingStoryController.php`
+- `app/Http/Controllers/PublicPortfolioController.php`
+- `app/Http/Controllers/PublicWeddingStoryController.php`
+- `app/Http/Requests/WeddingStoryRequest.php`
+- `app/Models/MediaAsset.php`
+- `app/Models/WeddingStory.php`
+- `app/Models/WeddingStoryBlock.php`
+- `app/Models/WeddingStoryCategory.php`
+- `app/Models/WeddingStoryMedia.php`
+- `app/Models/WeddingStorySlug.php`
+- `app/Providers/AppServiceProvider.php`
+- `app/Services/PublicMediaAccess.php`
+- `app/Services/StoryBlockSchema.php`
+- `app/Services/StoryManager.php`
+- `app/Services/StoryVideo.php`
+- `database/migrations/2026_11_06_400000_create_wedding_stories.php`
+- `docs/ADMIN_GUIDE.md`
+- `docs/DATABASE_SCHEMA.md`
+- `docs/DEPLOYMENT.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/VALIDATION.md`
+- `resources/css/admin.css`
+- `resources/css/app.css`
+- `resources/js/app.js`
+- `resources/js/story-editor.js`
+- `resources/views/admin/dashboard.blade.php`
+- `resources/views/admin/media/show.blade.php`
+- `resources/views/admin/stories/categories.blade.php`
+- `resources/views/admin/stories/form.blade.php`
+- `resources/views/admin/stories/index.blade.php`
+- `resources/views/components/admin/layout.blade.php`
+- `resources/views/components/admin/portfolio-category-form.blade.php`
+- `resources/views/components/site/portfolio-lightbox.blade.php`
+- `resources/views/components/site/story-block.blade.php`
+- `resources/views/components/site/story-card.blade.php`
+- `resources/views/components/site/story-film.blade.php`
+- `resources/views/components/site/story-image.blade.php`
+- `resources/views/frontend/pages/stories.blade.php`
+- `resources/views/frontend/portfolio/show.blade.php`
+- `resources/views/frontend/portfolio/sitemap.blade.php`
+- `resources/views/frontend/stories/show.blade.php`
+- `routes/admin.php`
+- `routes/web.php`
+- `tests/Browser/wedding-stories.cjs`
+- `tests/Feature/PortfolioConcurrencyTest.php`
+- `tests/Feature/WeddingStoryBackendTest.php`
+- `tests/Feature/WeddingStoryConcurrencyTest.php`
+- `tests/Feature/WeddingStoryPublicTest.php`
+- `tests/Support/story-worker.php`

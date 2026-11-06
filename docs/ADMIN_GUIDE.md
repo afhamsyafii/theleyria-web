@@ -75,3 +75,40 @@ To publish, an Admin selects Published and saves. An active category, approved c
 Choose Draft to unpublish; Archived also removes public visibility while retaining content and media references. Deleting removes collection/gallery metadata and its references, while leaving photographs in the Media library. Previous slugs remain reserved as tombstones: old URLs redirect temporarily to the current slug only while the collection is visible. Deleted, draft, archived, future or otherwise ineligible slugs return 404. Slug reuse is deliberately blocked to avoid old client links pointing to unrelated collections.
 
 Public access requires current publication, active category and approval/alt text on all attached images. Revoking any attached image's approval withdraws the whole collection. Unpublishing one collection does not withdraw a photograph still approved and referenced by another visible collection; revoke that image's approval to withdraw it globally. See DEPLOYMENT.md for no-store/edge-cache requirements and the limits of revoking already downloaded copies. Masters remain private without a download endpoint.
+
+
+## Phase 3B.3 Wedding Stories
+
+Open **Wedding Stories** in the existing admin navigation. Editors and Admins can search/filter stories, add a draft and open a saved private preview. Admin/Super Admin additionally manage categories, approve, schedule, publish, archive and delete. Editors cannot edit a story that is not Draft; any Editor draft save clears its content approval. Their access to enquiries/bookings remains restricted.
+
+Create an active story category first (no pretend client content/categories are seeded). Add title/slug, subtitle, excerpt, introduction and optional SEO copy. Choose the approved cover, optional social image, and photographs from the existing Media picker. New selections require client approval and alt text. The related portfolio selector offers currently visible collections; a retained association to a withdrawn collection is allowed but its public link is hidden. A public author name is optional and defaults to TheLeyria; the internal creator is recorded privately and is never automatically published.
+
+Couple names, venue, location and wedding date are private by default. Enable each structured detail only with permission. The switches control those fields; they cannot detect names embedded in titles, paragraphs, captions, alt text, video titles, photographs or the slug. Review every public surface before checking the explicit client-permission/content/privacy approval. SEO/JSON-LD additionally redact literal hidden structured values, but this is no substitute for reviewing free copy and URL choices. Never copy internal enquiry or booking information into stories without approval.
+
+### Editorial blocks
+
+| Block | Editable content |
+| --- | --- |
+| Editorial text | Heading, subheading, paragraphs, optional quote, left/centre alignment |
+| Full-width photograph | One approved image and caption |
+| Two-image composition | Two images, captions, balanced/asymmetric arrangement and order |
+| Three-image composition | Three images, captions and order; mobile stacking |
+| Image + text | One image, text fields, left/right position and optional approved internal CTA |
+| Cinematic film | HTTPS YouTube/Vimeo URL, optional approved poster and caption |
+| Story highlight | Serif quote and optional attribution |
+| Image gallery | Up to 50 images, captions, order and fullscreen lightbox |
+| Section divider | Compact, normal or generous spacing from existing design tokens |
+
+Use **Add block**, **Duplicate block**, **Remove block**, the explicit drag handles or Up/Down buttons. Photograph ordering also has drag handles and Image up/down buttons. The server accepts at most 50 blocks and 200 editorial image placements. Repeated use across blocks is allowed; a single block cannot repeat an image. No HTML authoring, arbitrary embed code or unrestricted CTA URL is accepted. Future unsupported block types/versions remain preserved read-only, are explained in private preview and withdraw the story from public visibility until the application can support them.
+
+Save before previewing: **Preview story privately** renders the saved version, requires staff login and sends noindex/no-store. Public derivative URLs are not used for draft previews. The unsaved warning protects navigation away from edits. A version conflict requires reload and reapplication; it never silently overwrites another staff member's changes.
+
+### Approval and publication
+
+Only an Admin can check content/privacy approval and publish. Publication requires an active category, valid cover, valid nonempty blocks and approval/alt text for every cover, social, editorial and poster image. Choose **Published** for now (blank Publish at), or **Scheduled** with a timestamp. Input/display are MYT; storage is UTC. Due Scheduled stories become visible on the next request without a scheduler. A future Published timestamp also stays private until due.
+
+Choose Draft to withdraw or Archived to retain privately. Existing revoked images may remain while withdrawing/repairing a private draft, but cannot be newly selected or republished without approval. Deletion removes story content/references, keeps photographs and reserves old slugs. Deactivating the category or revoking any attached photograph's approval withdraws the entire story. Featured stories appear first, then display order/ID; public lists paginate by nine and show only active nonempty category filters.
+
+Stories and portfolios publish independently. Withdrawing a story leaves its associated portfolio intact; a shared image remains public if any other legitimate visible owner still uses it. Revoke media approval to withdraw an image globally. Shared published/scheduled media metadata changes require Admin permission. Public details include related and previous/next stories, related portfolio, SEO/social metadata and sitemap entries only while visible. Former slugs redirect temporarily only while their current owner is visible.
+
+Films load only after the visitor chooses **Load film**. URLs must use the allowlisted HTTPS YouTube/youtu.be/youtube-nocookie or Vimeo/player hosts and valid identifiers; arbitrary HTML is rejected. This consent prevents initial player contact, but loading the film contacts that provider. See DEPLOYMENT.md for cache/revocation, external-provider and production verification limits.

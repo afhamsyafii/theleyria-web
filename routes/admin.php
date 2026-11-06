@@ -4,10 +4,27 @@ use App\Http\Controllers\Admin\BusinessController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PortfolioCategoryController;
 use App\Http\Controllers\Admin\PortfolioController;
+use App\Http\Controllers\Admin\WeddingStoryCategoryController;
+use App\Http\Controllers\Admin\WeddingStoryController;
 use App\Http\Middleware\PrivateAdminResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->middleware([PrivateAdminResponse::class, 'auth', 'can:access-admin'])->group(function () {
+    Route::middleware('can:manage-stories')->group(function () {
+        Route::get('/stories', [WeddingStoryController::class, 'index'])->name('stories.index');
+        Route::get('/stories/create', [WeddingStoryController::class, 'create'])->name('stories.create');
+        Route::post('/stories', [WeddingStoryController::class, 'store'])->name('stories.store');
+        Route::get('/stories/{story}/edit', [WeddingStoryController::class, 'edit'])->name('stories.edit');
+        Route::put('/stories/{story}', [WeddingStoryController::class, 'update'])->name('stories.update');
+        Route::delete('/stories/{story}', [WeddingStoryController::class, 'destroy'])->name('stories.destroy');
+        Route::get('/stories/{story}/preview', [WeddingStoryController::class, 'preview'])->name('stories.preview');
+        Route::middleware('can:publish-stories')->group(function () {
+            Route::get('/story-categories', [WeddingStoryCategoryController::class, 'index'])->name('stories.categories');
+            Route::post('/story-categories', [WeddingStoryCategoryController::class, 'store'])->name('stories.categories.store');
+            Route::put('/story-categories/{category}', [WeddingStoryCategoryController::class, 'update'])->name('stories.categories.update');
+            Route::delete('/story-categories/{category}', [WeddingStoryCategoryController::class, 'destroy'])->name('stories.categories.destroy');
+        });
+    });
     Route::middleware('can:manage-portfolio')->group(function () {
         Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
         Route::get('/portfolio/create', [PortfolioController::class, 'create'])->name('portfolio.create');

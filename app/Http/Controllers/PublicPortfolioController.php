@@ -6,6 +6,7 @@ use App\Models\MediaAsset;
 use App\Models\PortfolioCategory;
 use App\Models\PortfolioCollection;
 use App\Models\PortfolioSlug;
+use App\Models\WeddingStory;
 use App\Services\MediaProcessor;
 use App\Services\PublicMediaAccess;
 use Illuminate\Http\Request;
@@ -33,7 +34,9 @@ class PublicPortfolioController extends Controller
         $previous = PortfolioCollection::visible()->where('id', '<', $collection->id)->orderByDesc('id')->first();
         $next = PortfolioCollection::visible()->where('id', '>', $collection->id)->orderBy('id')->first();
 
-        return $this->noStore(response()->view('frontend.portfolio.show', ['collection' => $collection, 'preview' => false, 'related' => $related, 'previous' => $previous, 'next' => $next]));
+        $relatedStories = WeddingStory::visible()->with(['category', 'cover'])->where('portfolio_collection_id', $collection->id)->editorialOrder()->limit(3)->get();
+
+        return $this->noStore(response()->view('frontend.portfolio.show', ['collection' => $collection, 'preview' => false, 'relatedStories' => $relatedStories, 'related' => $related, 'previous' => $previous, 'next' => $next]));
     }
 
     public function image(MediaAsset $media, string $variant, PublicMediaAccess $policy)
@@ -49,7 +52,9 @@ class PublicPortfolioController extends Controller
     {
         $collections = PortfolioCollection::visible()->select(['id', 'slug', 'updated_at'])->get();
 
-        return $this->noStore(response()->view('frontend.portfolio.sitemap', compact('collections'))->header('Content-Type', 'application/xml; charset=UTF-8'));
+        $stories = WeddingStory::visible()->get(['id', 'slug', 'updated_at']);
+
+        return $this->noStore(response()->view('frontend.portfolio.sitemap', compact('collections', 'stories'))->header('Content-Type', 'application/xml; charset=UTF-8'));
     }
 
     private function noStore($response)

@@ -33,8 +33,9 @@ it('rejects one of two simultaneous edits publishing the same portfolio version'
         expect($outcomes)->toBe(['saved', 'stale']);
         $pdo = new PDO('sqlite:'.$db);
         expect((int) $pdo->query('SELECT version FROM portfolio_collections WHERE id=1')->fetchColumn())->toBe(2);
+        $steps = (int) $pdo->query("SELECT count(*) FROM migrations WHERE migration >= '2026_11_06_300000_create_portfolio_cms'")->fetchColumn();
         $pdo = null;
-        (new Process([PHP_BINARY, 'artisan', 'migrate:rollback', '--step=1', '--force', '--no-interaction'], base_path(), ['DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => $db, 'APP_ENV' => 'testing']))->mustRun();
+        (new Process([PHP_BINARY, 'artisan', 'migrate:rollback', '--step='.$steps, '--force', '--no-interaction'], base_path(), ['DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => $db, 'APP_ENV' => 'testing']))->mustRun();
         $pdo = new PDO('sqlite:'.$db);
         expect((int) $pdo->query('SELECT count(*) FROM media_assets')->fetchColumn())->toBe(1);
         expect((int) $pdo->query('SELECT count(*) FROM media_references')->fetchColumn())->toBe(0);
