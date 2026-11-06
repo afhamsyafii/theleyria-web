@@ -156,6 +156,6 @@ it('renders new administration forms and preserves validation safely without pub
     $this->withSession(['_old_input' => ['client_name' => ['bad'], 'client_photo_id' => ['bad']]])->get('/admin/testimonials/create')->assertOk();
     $this->withSession(['_old_input' => ['answer' => ['bad'], 'offering_ids' => 'bad']])->get('/admin/faqs/create')->assertOk();
     $faq->update(['answer_version' => 2]);
-    $this->getJson('/faq')->assertJsonPath('total',0);
+    $this->getJson('/faq')->assertJsonPath('total', 0);
     $this->get('/admin/faqs/'.$faq->id.'/preview')->assertOk()->assertSee('newer format');
 });

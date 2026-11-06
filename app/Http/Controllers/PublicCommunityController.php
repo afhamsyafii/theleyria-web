@@ -37,7 +37,7 @@ class PublicCommunityController extends Controller
     {
         $response->headers->set('Cache-Control', 'no-store, max-age=0');
         $response->headers->set('Surrogate-Control', 'no-store');
-        $response->headers->set('Pragma','no-cache');
+        $response->headers->set('Pragma', 'no-cache');
 
         return $response;
     }

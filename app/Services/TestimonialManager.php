@@ -118,7 +118,7 @@ class TestimonialManager
             foreach ($item->mediaReferences()->orderBy('media_asset_id')->get() as $ref) {
                 app(MediaLibrary::class)->unreference($ref->media_asset_id, 'testimonial', $id, $ref->slot);
             }
-            AuditEvent::record('testimonial.deleted',$item);
+            AuditEvent::record('testimonial.deleted', $item);
             $item->delete();
         }, 3);
     }

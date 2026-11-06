@@ -49,6 +49,6 @@ class FaqController extends CommunityContentController
 
     public function preview(int $item)
     {
-        return response()->view('admin.community.preview', ['kind' => 'faqs', 'item' => Faq::with('category')->findOrFail($item)])->header('Cache-Control', 'no-store, private')->header('X-Robots-Tag','noindex, nofollow');
+        return response()->view('admin.community.preview', ['kind' => 'faqs', 'item' => Faq::with('category')->findOrFail($item)])->header('Cache-Control', 'no-store, private')->header('X-Robots-Tag', 'noindex, nofollow');
     }
 }

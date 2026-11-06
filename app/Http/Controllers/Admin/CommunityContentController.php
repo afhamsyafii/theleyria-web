@@ -63,6 +63,6 @@ abstract class CommunityContentController extends Controller
         $data = $request->validate(['records' => 'required|array|list|min:1|max:20', 'records.*' => 'array:id,version', 'records.*.id' => 'required|integer|distinct|min:1', 'records.*.version' => 'required|integer|min:1', 'start' => 'required|integer|min:0|max:99980']);
         $ordering->save($this->kind, $data['records'], (int) $data['start']);
 
-        return back()->with('status','Display order saved.');
+        return back()->with('status', 'Display order saved.');
     }
 }

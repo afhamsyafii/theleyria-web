@@ -57,6 +57,6 @@ class TestimonialController extends CommunityContentController
     {
         $item = Testimonial::withPublicRelations()->findOrFail($item);
 
-        return response()->view('admin.community.preview', ['kind' => 'testimonials', 'item' => $item])->header('Cache-Control','no-store, private')->header('X-Robots-Tag','noindex, nofollow');
+        return response()->view('admin.community.preview', ['kind' => 'testimonials', 'item' => $item])->header('Cache-Control', 'no-store, private')->header('X-Robots-Tag', 'noindex, nofollow');
     }
 }

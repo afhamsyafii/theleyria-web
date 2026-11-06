@@ -86,7 +86,7 @@ class FaqManager
         DB::transaction(function () use ($id, $version) {
             $faq = CommunityPublishing::lock(Faq::class, $id);
             CommunityPublishing::checkVersion($faq, $version);
-            AuditEvent::record('faq.deleted',$faq);
+            AuditEvent::record('faq.deleted', $faq);
             $faq->delete();
         }, 3);
     }
