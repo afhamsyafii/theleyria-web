@@ -2,6 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\AuditEvent;
+use App\Models\User;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Logout;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +25,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        foreach ([Login::class => 'staff.login', Logout::class => 'staff.logout'] as $event => $action) {
+            Event::listen($event, function ($event) use ($action) {
+                if ($event->user?->isStaff()) {
+                    AuditEvent::record($action, $event->user);
+                }
+            });
+        }
+        Gate::define('access-admin', fn (User $user) => $user->isStaff());
+        Gate::define('manage-business', fn (User $user) => $user->managesBusiness());
+        Gate::define('manage-capacity', fn (User $user) => $user->admin_role === 'super-admin');
     }
 }
