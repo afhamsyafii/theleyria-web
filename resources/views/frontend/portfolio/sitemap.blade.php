@@ -4,4 +4,5 @@
 </url>@endforeach @foreach($collections as $collection)<url>
 <loc>{{ route('portfolio.show',$collection->slug) }}</loc>
 <lastmod>{{ $collection->updated_at->toAtomString() }}</lastmod>
-</url>@endforeach</urlset>
+</url>@endforeach
+@foreach($stories as $story)<url><loc>{{ route('stories.show',$story->slug) }}</loc><lastmod>{{ $story->updated_at->toAtomString() }}</lastmod></url>@endforeach</urlset>

@@ -3,15 +3,18 @@
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicPortfolioController;
+use App\Http\Controllers\PublicWeddingStoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('frontend.home');
 });
 
-foreach (['about', 'stories', 'services', 'packages', 'experience', 'faq', 'contact'] as $page) {
+foreach (['about', 'services', 'packages', 'experience', 'faq', 'contact'] as $page) {
     Route::view('/'.$page, 'frontend.pages.'.$page)->name($page);
 }
+Route::get('/stories', [PublicWeddingStoryController::class, 'index'])->name('stories');
+Route::get('/stories/{slug}', [PublicWeddingStoryController::class, 'show'])->name('stories.show');
 Route::get('/portfolio', [PublicPortfolioController::class, 'index'])->name('portfolio');
 Route::get('/portfolio/{slug}', [PublicPortfolioController::class, 'show'])->name('portfolio.show');
 Route::get('/photographs/{media}/{variant}', [PublicPortfolioController::class, 'image'])->name('portfolio.image');

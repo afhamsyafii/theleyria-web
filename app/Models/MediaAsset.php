@@ -39,6 +39,16 @@ class MediaAsset extends Model
             ->map(fn ($info, $variant) => $this->variantUrl($variant).' '.$info['width'].'w')->implode(', ');
     }
 
+    public function editorialUrl(string $variant = 'large', bool $preview = false): string
+    {
+        return $this->portfolioUrl($variant, $preview);
+    }
+
+    public function editorialSrcset(bool $preview = false): string
+    {
+        return $this->portfolioSrcset($preview);
+    }
+
     public function portfolioUrl(string $variant = 'large', bool $preview = false): string
     {
         return $preview ? $this->variantUrl($variant) : route('portfolio.image', [$this, $variant]);
