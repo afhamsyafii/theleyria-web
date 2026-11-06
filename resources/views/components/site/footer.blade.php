@@ -7,7 +7,7 @@
 <p class="mt-5 max-w-sm text-ivory-70">Wedding photography & cinematic films.<br>Kluang, Johor · Malaysia & Singapore</p>
 </div>
     <nav aria-label="Footer" class="grid grid-cols-2 gap-4">
-    @foreach (['about' => 'About', 'portfolio' => 'Portfolio', 'stories' => 'Wedding Stories', 'services' => 'Services', 'packages' => 'Packages', 'experience' => 'Experience', 'faq' => 'FAQ', 'contact' => 'Contact'] as $route => $label)
+    @foreach (['about' => 'About', 'portfolio' => 'Portfolio', 'stories' => 'Wedding Stories', 'services' => 'Services', 'packages' => 'Packages', 'experience' => 'Experience', 'journal' => 'Journal', 'faq' => 'FAQ', 'contact' => 'Contact'] as $route => $label)
         <a class="link-underline w-fit" href="{{ route($route) }}">{{ $label }}</a>
     @endforeach
     </nav>

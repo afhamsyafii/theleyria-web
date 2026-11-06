@@ -364,3 +364,15 @@ blockquote {
 .public-page .faq-answer li+li { margin-top:.5rem; }.public-page .faq-answer a { text-decoration:underline; text-underline-offset:4px; }
 .public-page .faq-item { scroll-margin-top:7rem; }
 @media(max-width:767px){.public-page .testimonial-grid{grid-template-columns:1fr;}}
+
+/* Journal uses the existing interior editorial system. */
+.public-page .journal-card-photo {width:100%;height:auto;display:block;}
+.public-page .journal-search input,.public-page .journal-search select {background:transparent;border:1px solid var(--border);padding:.8rem 1rem;max-width:100%;min-width:0;}
+.public-page .journal-search input {flex:1 1 16rem;}
+.public-page .journal-rich p {margin-bottom:1.5rem;}
+.public-page .journal-rich ul,.public-page .journal-rich ol {padding-left:1.5rem;margin:1.5rem 0;}
+.public-page .journal-rich ul {list-style:disc;}
+.public-page .journal-rich ol {list-style:decimal;}
+.public-page .journal-rich li {margin:.5rem 0;}
+.public-page .journal-rich a {text-decoration:underline;text-underline-offset:.2em;}
+@media(min-width:768px){.public-page .journal-featured {display:grid;grid-template-columns:3fr 2fr;gap:3rem;align-items:center;}}

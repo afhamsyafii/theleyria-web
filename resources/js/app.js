@@ -1,4 +1,5 @@
 import './bootstrap';
+import { registerJournalEditor } from './journal-editor';
 
 import Alpine from 'alpinejs';
 import { registerFaqSearch } from './faq-search';
@@ -9,6 +10,7 @@ import { registerOfferingEditor } from './offering-editor';
 registerOfferingEditor(Alpine);
 import { registerStoryEditor } from './story-editor';
 registerStoryEditor(Alpine);
+registerJournalEditor(Alpine);
 import { registerPortfolioEditor } from './portfolio-editor';
 registerPortfolioEditor(Alpine);
 import { registerMediaLibrary } from './media-library';

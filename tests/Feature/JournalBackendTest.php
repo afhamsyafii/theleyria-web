@@ -122,5 +122,17 @@ it('prevents destructive and stale Journal category changes', function () {
     $this->put('/admin/journal-categories/'.$d['category_id'], $c)->assertSessionHasNoErrors();
     $this->put('/admin/journal-categories/'.$d['category_id'], $c)->assertSessionHasErrors('version');
     $this->post('/admin/journal-categories', [...$c, 'name' => 'Unused', 'slug' => 'unused', 'version' => 0])->assertSessionHasNoErrors();
-    $this->delete('/admin/journal-categories/2',['version' => 1])->assertSessionHasNoErrors();
+    $this->delete('/admin/journal-categories/2', ['version' => 1])->assertSessionHasNoErrors();
+});
+it('bounds Journal text and block counts while allowing incomplete private drafts', function () {
+    $this->actingAs(businessStaff('editor'));
+    $d = journalFixture();
+    $this->post('/admin/journal', [...$d, 'blocks' => [], 'cover_id' => null, 'category_id' => null])->assertSessionHasNoErrors();
+    $a = JournalArticle::sole();
+    expect($a->blocks()->count())->toBe(0)->and($a->mediaReferences()->count())->toBe(0);
+    $large = ['type' => 'text', 'schema_version' => 1, 'data' => ['text' => str_repeat('word ', 2400), 'alignment' => 'left']];
+    $this->put('/admin/journal/'.$a->id, [...$d, 'version' => 1, 'blocks' => array_fill(0, 9, $large)])->assertSessionHasErrors();
+    $this->put('/admin/journal/'.$a->id, [...$d, 'version' => 1, 'blocks' => array_fill(0, 51, $d['blocks'][0])])->assertSessionHasErrors('blocks');
+    expect($a->fresh()->version)->toBe(1);
+    expect(app(JournalBlockSchema::class)->readingMinutes(str_repeat('word ', 401)))->toBe(3);
 });
