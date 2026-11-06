@@ -386,3 +386,84 @@ README, AGENTS, roadmap, schema, admin/deployment guides and this report are upd
 - `tests/Feature/CommunityConcurrencyTest.php`
 - `tests/Feature/CommunityPublicTest.php`
 - `tests/Support/community-worker.php`
+
+# Phase 3C.3 validation — 7 November 2026 (MYT)
+
+PR #7 was confirmed merged, and main was fetched at f87ae72 before creating `feature/admin-phase-3c3-journal`. The schema/route/reuse plan was recorded in JOURNAL_ARCHITECTURE.md before implementation. Backend validation passed first (17 tests / 91 assertions), followed by shared-editor/admin and public integration. Work is divided into backend, editor/public, regression fix and documentation commits. No merge or deployment is included.
+
+- Final `composer test`: **209 passed / 1,609 assertions**, including all 180 earlier tests. Journal coverage includes CRUD, categories/in-use deletion, media owner registration/deletion protection, Editor/Admin/guest/ordinary-user boundaries, approval resets, separate author approval, draft/archived/due-schedule visibility, MYT/UTC conversion and validation recovery, invalid/unsafe/malformed blocks/URLs/Markdown, future-schema preservation, heading-only shared text, content limits/reading estimates, stale edits, slugs/tombstones/redirects, public-field search/filter/pagination, related article/service/package visibility and wrong-kind/self references, author/private-note/search privacy, canonical/Open Graph/BlogPosting/sitemap, private previews, real attachment/owner/FK requirements, independent shared media and next-request revocation/private masters.
+- **Nine independent-process SQLite race cases** pass: existing two bookings, portfolio, story, service, package, testimonial, FAQ and new Journal edits. The Journal race yields one save and one stale conflict. Its migration rollback preserves earlier media/files, CMS tables, FAQ/testimonial rows, offering, enquiry/historical snapshot and annual capacity while removing Journal tables/references.
+- Journal Chromium mutation suite: **48 route/viewport combinations** at 320, 375, 768, 1024, 1440 and 1920px across article list/create/edit/categories, public listing/detail/search/category. It exercises all twelve block controls, real mouse block drag, keyboard block/image ordering, duplicate/remove, independent rich-text defaults, approved media picker, saved draft preview, unsaved navigation warning, author privacy/approval, content approval, publication/withdrawal, typed related selections, related-service withdrawal, safe formatting/lists, search/empty results, category filtering, schedules/MYT roundtrip, renamed-slug redirects/sitemap, lightbox arrows/zoom/Escape, consent-loaded film request and sole/shared image revocation. Supplementary Chromium checks verify Journal mobile menus and photograph proportions against original width/height attributes.
+- All earlier Chromium suites pass: Wedding Stories **36**, Services/Packages **78**, Testimonials/FAQs **78**, public website/navigation **48**, enquiries/calendar/CSV **25**, Portfolio **30**, Media Library **15**. Combined with Journal: **358 route/viewport combinations**, with no reported JavaScript errors or horizontal overflow. No baseline assertions were weakened.
+- `npm run build` passes (Vite 7.3.6 / Node 24). `php artisan view:cache` succeeds; all **159 compiled Blade PHP files** also pass `php -l`. Repository-wide `vendor/bin/pint --test` and `git diff --check` pass. A first formatting pass exposed three additional Journal spacing fixes; the final full-repository pass is clean.
+
+Shared architecture: the original nine Stories layouts retain their block schema/rendering and editor DOM/control names. The JavaScript object factory and Blade controls are extracted into reusable editorial components; Journal adds rich text, lists and typed links. FAQ retains its original allowed paths/syntax through the extracted SafeEditorialText service. The shared text validator had a qualified-sibling bug that rejected heading-only sections; `required_without:data.heading` corrects it with a regression covering both editors. Journal uses existing private media storage, responsive derivatives, lightbox and film allowlist, with no dependency additions.
+
+Browser regression uncovered an existing upload-feedback issue once the synthetic library grew: authenticated thumbnail/picker GETs could consume the JSON upload's session flash before the HTML reload. PrivateAdminResponse now preserves pending feedback for successful non-HTML GET/HEAD responses. A regression verifies upload → thumbnail → picker → HTML shows the message once, then consumes it. Upload/storage, permissions and booking rules are unchanged; the Media runner passes after the fix. Journal test waits were corrected to await the film request/search navigation. An environment restart interrupted one browser run; the isolated server was resumed and the Journal run completed successfully.
+
+All mutation tests used a separate SQLite database/private media volume under `/workspace/tooling/journal-qa` and synthetic staff/geometry-labelled images. Initial categories: QA Weddings, QA Stories, QA Services, QA Packages, QA Central Questions, QA Timeline Questions and QA Journal, plus QA Linked Collection and QA Couple enquiry #1. Run Stories → Services/Packages → Testimonials/FAQs → Journal with two fresh exclusive approved photos before each new module, then separate exclusive photos before Portfolio; Media creates/deletes its own upload. This isolates sole-owner withdrawal from intentionally shared image delivery. Browser runners accept their documented TEST_URL/PASSWORD/module/executable variables; never point them at real customers. Local artifacts/logs and paired backup remain outside Git; isolated accounts/content/photos/database are removed after validation.
+
+The local application SQLite database was backed up privately before its additive Journal migration. Earlier row counts remain unchanged; Journal article/category tables remain empty. No articles, authors, prices, clients, reviews or photography were seeded into the application. Desktop Journal/mobile article/editor screenshots were reviewed. Homepage template, primary header, original `public/img` assets, enquiries/snapshot/pricing and booking/capacity implementations have no changes from the base.
+
+Operational limits: owner review must establish authentic copy, authorship, image/client permissions and free-copy/alt-text privacy. Approval flags cannot semantically scrub information manually placed in public prose. Journal Markdown supports safe index links; detail links use typed related blocks. Search is database LIKE over current public title/excerpt/body/category, excluding author/private aids/link labels; pagination is nine articles. At most 50 blocks, 200 image placements, 100,000 derived text characters and 20 related selections; rich text uses 3,000-node/depth-10 limits. Reading estimates use 200 Unicode words/minute. Inactive/deleted related targets disappear independently; existing unavailable references may be retained or removed. Unsupported future formats require an editor upgrade. No newsletter or Phase 3D functionality is included.
+
+SQLite/Chromium validation does not establish production MySQL/PostgreSQL lock/deadlock behavior, proxy/CDN cache compliance, HTTPS crawler/social results, physical touch devices, full WCAG 2.2 AA or Core Web Vitals. Film tests intercept the allowed player request; real playback remains a production check. External cached/downloaded copies cannot be recalled. Production deployment and live content approval remain owner-controlled work.
+
+## Phase 3C.3 changed-file manifest
+
+- `AGENTS.md`
+- `README.md`
+- `app/Http/Controllers/Admin/JournalCategoryController.php`
+- `app/Http/Controllers/Admin/JournalController.php`
+- `app/Http/Controllers/PublicJournalController.php`
+- `app/Http/Controllers/PublicPortfolioController.php`
+- `app/Http/Middleware/PrivateAdminResponse.php`
+- `app/Http/Requests/JournalRequest.php`
+- `app/Models/JournalArticle.php`
+- `app/Models/JournalBlock.php`
+- `app/Models/JournalCategory.php`
+- `app/Models/JournalMedia.php`
+- `app/Models/JournalRelation.php`
+- `app/Models/JournalSlug.php`
+- `app/Providers/AppServiceProvider.php`
+- `app/Services/FaqAnswer.php`
+- `app/Services/JournalBlockSchema.php`
+- `app/Services/JournalManager.php`
+- `app/Services/JournalTargets.php`
+- `app/Services/MediaLibrary.php`
+- `app/Services/PublicMediaAccess.php`
+- `app/Services/SafeEditorialText.php`
+- `app/Services/StoryBlockSchema.php`
+- `database/migrations/2026_11_07_700000_create_journal_cms.php`
+- `docs/ADMIN_GUIDE.md`
+- `docs/DATABASE_SCHEMA.md`
+- `docs/DEPLOYMENT.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/JOURNAL_ARCHITECTURE.md`
+- `docs/VALIDATION.md`
+- `resources/css/app.css`
+- `resources/js/app.js`
+- `resources/js/editorial-editor.js`
+- `resources/js/journal-editor.js`
+- `resources/js/story-editor.js`
+- `resources/views/admin/journal/categories.blade.php`
+- `resources/views/admin/journal/form.blade.php`
+- `resources/views/admin/journal/index.blade.php`
+- `resources/views/admin/stories/form.blade.php`
+- `resources/views/components/admin/editorial-blocks.blade.php`
+- `resources/views/components/admin/layout.blade.php`
+- `resources/views/components/site/footer.blade.php`
+- `resources/views/components/site/journal-block.blade.php`
+- `resources/views/components/site/journal-card.blade.php`
+- `resources/views/components/site/layout.blade.php`
+- `resources/views/frontend/journal/index.blade.php`
+- `resources/views/frontend/journal/show.blade.php`
+- `resources/views/frontend/portfolio/sitemap.blade.php`
+- `routes/admin.php`
+- `routes/web.php`
+- `tests/Browser/journal-cms.cjs`
+- `tests/Feature/JournalBackendTest.php`
+- `tests/Feature/JournalConcurrencyTest.php`
+- `tests/Feature/JournalPublicTest.php`
+- `tests/Feature/MediaLibraryTest.php`
+- `tests/Support/journal-worker.php`

@@ -90,3 +90,25 @@ FAQs additionally require active FAQ/category, supported answer format and every
 Saves, deletes and Admin batch ordering are transactional, compare versions and audit bounded metadata without review/answer bodies, private notes or consent references. SQLite takes a writer lock before reads; independent-process tests race both modules. MYT date inputs are converted once to UTC storage and raw MYT values survive validation recovery. Ordering locks IDs deterministically, updates at most 20 submitted records and rolls back the entire batch on a stale record.
 
 Migration `2026_11_06_600000_create_testimonials_faqs_cms` is additive and seeds nothing. Its rollback removes only the new real testimonial references/FK and the five new tables, retaining original media/files, offerings, earlier CMS, enquiries/snapshots and booking data. This milestone's review/consent/FAQ history is lost on rollback: back up and restore the database and private volume together if it must be retained. Independent rollback checks verify preservation of prior records/capacity and media.
+
+## Phase 3C.3 Journal
+
+Additive migration `2026_11_07_700000_create_journal_cms` seeds nothing. See JOURNAL_ARCHITECTURE.md for the recorded design.
+
+| Entity | Stored data and constraints |
+| --- | --- |
+| journal_categories | Name, unique slug, description, active/order/version/timestamps. Restricted article FK prevents in-use deletion. |
+| journal_articles | Title/unique current slug/subtitle/excerpt; nullable restricted category/cover/social-image FKs; public author/bio with false-by-default author approval; content approval/review status; featured/order/status/UTC publication time; SEO title/description; derived search text/reading minutes; private target reader/editorial summary/suggested links; nullable staff creator/updater FKs/version/timestamps. Publication index on status/time. |
+| journal_blocks | Cascading article FK, unique article/position, type/schema version and validated JSON data. |
+| journal_media | Actual deduplicated article/media attachments, cascading article FK, restricted media FK, unique article/media. |
+| journal_slugs | Unique current/former slug, nullable article FK on deletion: tombstones retain reservations. |
+| journal_relations | Cascading source article FK, unique source/slot; typed kind/original target ID; real nullable offering/portfolio/story/article FKs with null-on-delete. Slots generated internally for related selections and inline link blocks. Original IDs allow harmless retained unavailable selections, not content snapshots. |
+| media_references.journal_article_id | Real nullable restricted article FK; manager uses MediaLibrary and synchronizes owner type journal, owner ID, slot and actual attachments atomically. |
+
+JournalManager checks versions inside a transaction, locks media IDs deterministically and atomically replaces blocks/attachments/relations, reserves slugs, calculates text/reading time and records audit events without body/private guidance. SQLite obtains a writer lock before reads; independent processes test competing edits. Admin input is MYT, storage UTC. Editors can edit drafts only and reset content/author approval and review status. Publication needs approved review/content, active category, cover, supported nonempty blocks and approval/alt text on every attached image. A future timestamp remains private at query time, with no scheduler job.
+
+Nine original block kinds delegate to StoryBlockSchema. Version-1 additions: rich_text (heading, controlled Markdown, alignment), list (heading, bullet/numbered style, 1–40 items of up to 500 characters), link (label and typed target ID resolved through JournalRelation). Max 50 blocks, 200 photograph placements and 100,000 derived editorial characters; each text/Markdown block max 12,000 source characters. Markdown uses existing CommonMark with max 3,000 nodes/depth 10, safe paragraphs/lists/emphasis/internal index links; HTML/images/code/arbitrary URLs are rejected. Reading time is Unicode word count / 200, rounded up, minimum one minute.
+
+Search uses bound database LIKE predicates over currently visible title/excerpt/derived body/category name, with category filter and nine-per-page pagination. Derived body omits contextual link labels, author fields and private editorial guidance. Related targets are eagerly resolved using their own visibility/kind; withdrawn/deleted targets omit links/cards/labels without hiding the source. Staff identity never supplies public attribution. Canonical URL derives from current slug.
+
+Rollback removes only Journal references/FK and six new tables, preserving earlier media/files, CMS rows, enquiries/snapshots and business settings. It loses Journal editorial history: take paired database/private-media backups before migration or rollback. Roll later dependencies back first.
