@@ -68,6 +68,11 @@ class Offering extends Model
         return $this->belongsToMany(WeddingStory::class, 'offering_stories', 'offering_id', 'story_id');
     }
 
+    public function faqs()
+    {
+        return $this->belongsToMany(Faq::class, 'faq_placements');
+    }
+
     public function scopeVisible($query)
     {
         $approved = fn ($q) => $q->where('client_approved', true)->where('alt_text', '!=', '');

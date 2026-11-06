@@ -31,5 +31,9 @@ $image=$collection->socialImage ?: $collection->cover;
 <p class="eyebrow mb-10">More stories to explore</p>
 <div class="gallery-grid">@foreach($related as $relatedCollection)<x-site.portfolio-card :collection="$relatedCollection" />@endforeach</div>
 </section>@endif @endif
-@if(isset($relatedStories)&&$relatedStories->isNotEmpty())<section class="editorial-wrap section-space"><p class="eyebrow mb-10">The story behind the collection</p><div class="gallery-grid">@foreach($relatedStories as $relatedStory)<x-site.story-card :story="$relatedStory" />@endforeach</div></section>@endif<x-site.cta />
+@if(isset($relatedStories)&&$relatedStories->isNotEmpty())<section class="editorial-wrap section-space"><p class="eyebrow mb-10">The story behind the collection</p><div class="gallery-grid">@foreach($relatedStories as $relatedStory)<x-site.story-card :story="$relatedStory" />@endforeach</div></section>@endif
+@if(!$preview)
+<x-site.testimonials :items="$testimonials??collect()" />
+@endif
+<x-site.cta />
 </x-site.layout>

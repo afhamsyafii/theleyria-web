@@ -1,16 +1,23 @@
-<x-site.layout title="Frequently Asked Questions" description="Planning, collections and booking questions for TheLeyria.">
+<x-site.layout title="Frequently Asked Questions" description="Planning, collections and booking questions for TheLeyria." :canonical="route('faq')">
 <x-site.hero eyebrow="A few things to know" title="Before we begin." intro="Thoughtful answers to the questions you may be holding." />
-<section class="editorial-wrap section-space" x-data="{ search: '' }">
+<section class="editorial-wrap section-space" x-data="faqSearch({ search: {{ Illuminate\Support\Js::from($search) }}, category: {{ Illuminate\Support\Js::from($category) }}, total: {{ $faqs->total() }}, url: {{ Illuminate\Support\Js::from(route('faq')) }} })">
+<form method="get" action="{{ route('faq') }}" @submit.prevent="load()">
 <label for="faq-search" class="eyebrow">Find an answer</label>
-<input id="faq-search" class="editorial-input mt-4 mb-10" type="search" placeholder="Search questions or categories" x-model="search">
-<div id="faq-list">@foreach(config('public-site.faqs') as $faq)<details class="faq-item border-t border-border py-6" x-show="{{ Illuminate\Support\Js::from(strtolower(implode(' ', $faq))) }}.includes(search.toLowerCase())">
-<summary class="cursor-pointer">
-<span class="eyebrow block mb-3">{{ $faq['category'] }}</span>
-<span class="font-display text-2xl">{{ $faq['question'] }}</span>
-</summary>
-<p class="editorial-copy mt-6">{{ $faq['answer'] }}</p>
-</details>@endforeach</div>
-<p class="mt-8" x-cloak x-show="search && !{{ Illuminate\Support\Js::from(array_map(fn ($item) => strtolower(implode(' ', $item)), config('public-site.faqs'))) }}.some(item => item.includes(search.toLowerCase()))" role="status">No matching questions. Try another phrase or <a class="underline" href="{{ route('contact') }}">ask us directly</a>.</p>
+<input id="faq-search" name="q" class="editorial-input mt-4 mb-6" type="search" placeholder="Search questions, answers or categories" maxlength="200" x-model="search" @input.debounce.250ms="load()" value="{{ $search }}" aria-controls="faq-results">
+<input name="category" type="hidden" value="{{ $category }}" :value="category"><button class="editorial-button mb-10" type="submit">Search questions</button>
+</form>
+<nav class="flex flex-wrap gap-3 mb-10" aria-label="FAQ categories">
+<a class="gallery-filter" href="{{ route('faq',['q'=>$search]) }}" @click.prevent="category='';load()" :aria-current="category===''?'page':null">All questions</a>
+@foreach($categories as $group)
+<a class="gallery-filter" href="{{ route('faq',['category'=>$group->slug,'q'=>$search]) }}" @click.prevent="category={{ Illuminate\Support\Js::from($group->slug) }};load()" :aria-current="category==={{ Illuminate\Support\Js::from($group->slug) }}?'page':null">{{ $group->name }}</a>
+@endforeach
+</nav>
+<p x-cloak x-show="loading" role="status" class="editorial-copy mb-6">Loading answers…</p>
+<p x-cloak x-show="failed" role="alert" class="editorial-copy mb-6">Answers could not be refreshed. <a class="underline" :href="'{{ route('faq') }}?'+new URLSearchParams({q:search,category}).toString()">Open the search results</a> to try again.</p>
+<div id="faq-results" x-ref="results" @click="paginate($event)" :aria-busy="loading.toString()">
+@include('frontend.community.faq-results')
+</div>
+<p class="editorial-copy mt-8" role="status" aria-live="polite" x-cloak x-show="!loading && total>0" x-text="total+' published '+(total===1?'answer':'answers')"></p>
 </section>
 <x-site.cta />
 </x-site.layout>

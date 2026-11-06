@@ -27,5 +27,6 @@
 </h2>
 <p class="editorial-copy mt-6">Our personal introduction and behind-the-scenes portraits are being prepared. We look forward to sharing the people behind TheLeyria.</p>
 </section>
+<x-site.testimonials :items="$testimonials" :empty="true" />
 <x-site.cta />
 </x-site.layout>

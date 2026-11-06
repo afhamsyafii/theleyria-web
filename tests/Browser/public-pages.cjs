@@ -31,13 +31,19 @@ if(await page.locator('.collection-card').count()) {
  await page.keyboard.press('Escape');
  if(await page.locator('dialog[x-ref]').evaluate(el=>el.open)) failures.push('Escape close');
 } else if(!await page.getByRole('heading',{name:'Stories in the making.'}).count()) failures.push('Portfolio empty state');
-await page.goto(base+'/faq');await page.getByLabel('Find an answer').fill('zzzz');
-await page.getByRole('status').waitFor({state:'visible'});
-await page.getByLabel('Find an answer').fill('cost');
-await page.waitForFunction(() => [...document.querySelectorAll('details.faq-item')].filter(el => getComputedStyle(el).display !== 'none').length === 1);
-if(await page.locator('details:visible').count()!==1)failures.push('FAQ search');
-await page.locator('summary:visible').click();
-if(!await page.locator('details:visible').evaluate(el=>el.open))failures.push('FAQ accordion');
+await page.goto(base+'/faq');
+const firstQuestion=await page.locator('.faq-question').count()?await page.locator('.faq-question').first().textContent():null;
+await page.getByLabel('Find an answer').fill('zzzz');
+await page.getByRole('status').filter({hasText:'No matching questions.'}).waitFor({state:'visible'});
+if(firstQuestion){
+ await page.getByLabel('Find an answer').fill(firstQuestion.trim());
+ await page.locator('.faq-question').filter({hasText:firstQuestion.trim()}).first().waitFor();
+ await page.locator('details.faq-item summary').first().click();
+ if(!await page.locator('details.faq-item').first().evaluate(el=>el.open))failures.push('FAQ accordion');
+}else{
+ await page.getByLabel('Find an answer').fill('');
+ await page.getByRole('heading',{name:'Answers are being prepared.'}).waitFor();
+}
 await page.setViewportSize({width:1440,height:1100});
 await page.goto(base+'/about');
 await page.setViewportSize({width:375,height:850});await page.goto(base+'/contact');

@@ -36,5 +36,9 @@ $schema=['@context'=>'https://schema.org','@type'=>'BlogPosting','headline'=>$ti
 @if(!$preview)<nav class="editorial-wrap pb-16 flex flex-wrap gap-8 justify-between" aria-label="Adjacent wedding stories">@if($previous)<a class="link-underline" href="{{ route('stories.show',$previous->slug) }}">← {{ $previous->title }}</a>@endif @if($next)<a class="link-underline" href="{{ route('stories.show',$next->slug) }}">{{ $next->title }} →</a>@endif</nav>@if($related->isNotEmpty())<section class="editorial-wrap section-space">
 <p class="eyebrow mb-10">More wedding stories</p>
 <div class="gallery-grid">@foreach($related as $relatedStory)<x-site.story-card :story="$relatedStory" />@endforeach</div>
-</section>@endif @endif<x-site.cta />
+</section>@endif @endif
+@if(!$preview)
+<x-site.testimonials :items="$testimonials??collect()" />
+@endif
+<x-site.cta />
 </x-site.layout>

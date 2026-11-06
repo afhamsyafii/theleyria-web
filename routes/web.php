@@ -3,6 +3,7 @@
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicCommunityController;
 use App\Http\Controllers\PublicOfferingController;
 use App\Http\Controllers\PublicPortfolioController;
 use App\Http\Controllers\PublicWeddingStoryController;
@@ -12,9 +13,11 @@ Route::get('/', function () {
     return view('frontend.home');
 });
 
-foreach (['about', 'experience', 'faq'] as $page) {
+foreach (['experience'] as $page) {
     Route::view('/'.$page, 'frontend.pages.'.$page)->name($page);
 }
+Route::get('/about', [PublicCommunityController::class, 'about'])->name('about');
+Route::get('/faq', [PublicCommunityController::class, 'faq'])->name('faq');
 Route::get('/stories', [PublicWeddingStoryController::class, 'index'])->name('stories');
 Route::get('/stories/{slug}', [PublicWeddingStoryController::class, 'show'])->name('stories.show');
 Route::get('/portfolio', [PublicPortfolioController::class, 'index'])->name('portfolio');

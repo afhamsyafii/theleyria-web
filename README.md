@@ -60,7 +60,7 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 ## TheLeyria public website development
 
-See [project overview](docs/PROJECT_OVERVIEW.md), [design system](docs/DESIGN_SYSTEM.md) and [feature roadmap](docs/FEATURE_ROADMAP.md). The homepage remains the approved visual foundation. Public interiors are implemented on `feature/public-website-pages`; real stories, approved collections, final prices, CMS and notifications remain pending.
+See [project overview](docs/PROJECT_OVERVIEW.md), [design system](docs/DESIGN_SYSTEM.md) and [feature roadmap](docs/FEATURE_ROADMAP.md). The homepage remains the approved visual foundation. Public interiors were introduced in Phase 2; the phase sections below describe the completed content CMS modules. Real approved content, broader settings/notifications and release verification remain owner work.
 
 For local development use PHP 8.2+ (the locked dependencies are validated on 8.4), Composer, Node 22.12+ or a compatible newer release, and SQLite or MySQL. Install with `composer install` and `npm ci`, copy `.env.example` to `.env` only if absent, configure the database, generate a key only for a new environment, and run `php artisan migrate`. Use `npm run build`, `composer test`, then `php artisan serve` and optionally `npm run dev`. Managed cloud runtime specifics are in [deployment notes](docs/DEPLOYMENT.md).
 
@@ -87,3 +87,8 @@ Wedding Stories now has staff CRUD, categories, a nine-block editorial editor, s
 ## Phase 3C.1 services and wedding packages
 
 Services, packages and reusable add-ons now use the existing staff CMS, approval, media and preview workflows. Public Services/Packages pages and details read approved current content with editorial galleries, comparisons, optional MYR/SGD pricing, related work and enquiry CTAs. Selected offerings are validated again on enquiry submission; their names and displayed package prices are preserved in private historical snapshots. Existing enquiry fields and booking rules remain intact. No offerings, prices or inclusions are seeded. See the [creation/pricing workflow](docs/ADMIN_GUIDE.md#phase-3c1-services-packages-and-add-ons), [schema](docs/DATABASE_SCHEMA.md#phase-3c1-services-packages-and-enquiry-selections), [release notes](docs/DEPLOYMENT.md#phase-3c1-services-and-packages-release) and [validation report](docs/VALIDATION.md).
+
+
+## Phase 3C.2 testimonials and central FAQs
+
+Staff can prepare testimonials and central FAQs with saved private previews, audit/version protection and Admin publication. Client identity/details/photos default private; testimonials require dated, referenced permission and explicit approval. Approved client words appear on About and relevant service/package/portfolio/story pages; the homepage is unchanged. One formatted FAQ answer can serve multiple offerings and the main FAQ page, with instant full-catalogue search, categories, native accordions and pagination. Private/deleted offering placements withdraw dependent FAQs. No reviews, identities, ratings, consent or answers are seeded. See the [workflow](docs/ADMIN_GUIDE.md#phase-3c2-testimonials-and-central-faqs), [schema](docs/DATABASE_SCHEMA.md#phase-3c2-testimonials-and-central-faqs), [release notes](docs/DEPLOYMENT.md#phase-3c2-testimonials-and-faqs-release) and [validation/change manifest](docs/VALIDATION.md).

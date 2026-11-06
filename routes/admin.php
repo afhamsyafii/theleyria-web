@@ -1,18 +1,39 @@
 <?php
 
 use App\Http\Controllers\Admin\BusinessController;
+use App\Http\Controllers\Admin\FaqCategoryController;
+use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\OfferingCategoryController;
 use App\Http\Controllers\Admin\OfferingController;
 use App\Http\Controllers\Admin\PackageAddonController;
 use App\Http\Controllers\Admin\PortfolioCategoryController;
 use App\Http\Controllers\Admin\PortfolioController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\WeddingStoryCategoryController;
 use App\Http\Controllers\Admin\WeddingStoryController;
 use App\Http\Middleware\PrivateAdminResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->middleware([PrivateAdminResponse::class, 'auth', 'can:access-admin'])->group(function () {
+    Route::middleware('can:manage-community')->group(function () {
+        foreach (['testimonials' => TestimonialController::class, 'faqs' => FaqController::class] as $prefix => $controller) {
+            Route::get('/'.$prefix, [$controller, 'index'])->name($prefix.'.index');
+            Route::get('/'.$prefix.'/create', [$controller, 'create'])->name($prefix.'.create');
+            Route::post('/'.$prefix, [$controller, 'store'])->name($prefix.'.store');
+            Route::post('/'.$prefix.'/order', [$controller, 'order'])->middleware('can:publish-community')->name($prefix.'.order');
+            Route::get('/'.$prefix.'/{item}/edit', [$controller, 'edit'])->whereNumber('item')->name($prefix.'.edit');
+            Route::put('/'.$prefix.'/{item}', [$controller, 'update'])->whereNumber('item')->name($prefix.'.update');
+            Route::delete('/'.$prefix.'/{item}', [$controller, 'destroy'])->whereNumber('item')->name($prefix.'.destroy');
+            Route::get('/'.$prefix.'/{item}/preview', [$controller, 'preview'])->whereNumber('item')->name($prefix.'.preview');
+        }
+        Route::middleware('can:publish-community')->group(function () {
+            Route::get('/faq-categories', [FaqCategoryController::class, 'index'])->name('faq-categories.index');
+            Route::post('/faq-categories', [FaqCategoryController::class, 'store'])->name('faq-categories.store');
+            Route::put('/faq-categories/{category}', [FaqCategoryController::class, 'update'])->name('faq-categories.update');
+            Route::delete('/faq-categories/{category}', [FaqCategoryController::class, 'destroy'])->name('faq-categories.destroy');
+        });
+    });
     Route::prefix('catalog/{kind}')->where(['kind' => 'service|package'])->middleware('can:manage-offerings')->group(function () {
         Route::get('/', [OfferingController::class, 'index'])->name('offerings.index');
         Route::get('/create', [OfferingController::class, 'create'])->name('offerings.create');
