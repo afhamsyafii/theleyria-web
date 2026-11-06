@@ -10,3 +10,6 @@
 - No production deployment, destructive migrations or external customer communications without explicit authorisation.
 - Use the existing isolated checkout rather than creating a worktree unless requested.
 - Validate with `composer test`, `npm run build`, actual browser interactions and responsive checks. Report untested capabilities accurately.
+- Phase 3A: all admin routes require `access-admin`; enquiry/calendar/export routes additionally require `manage-business`. Only Super Admin may change annual capacity. Do not broaden Editor access to private customer records.
+- Keep every calendar/capacity mutation under `BookingSetting::lockCurrent()` within a database transaction. Retain date/enquiry unique constraints and the enquiry confirmation invariant. Run the independent-process concurrency regressions when changing bookings.
+- Grant staff through the trusted `staff:grant` console command; never add role fields to public mass assignment or seed shared admin credentials. Audit sensitive changes without logging passwords, hashes, tokens or message bodies.

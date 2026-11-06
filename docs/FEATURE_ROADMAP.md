@@ -23,3 +23,9 @@ Founder biography/portraits, approved real collections and wedding stories, actu
 5. Sitemap, structured data, responsive image pipeline, full accessibility/performance and production security review.
 
 This increment is reviewable public UI and an enquiry storage workflow, not a release-ready CMS or booking system. No automatic date reservation or payment flow exists.
+
+## Phase 3A — administration increment
+
+Implemented on `feature/admin-phase-3a`, based on reviewed `origin/main` merge `cd2a5d3` (PR #1). Added role-protected admin dashboard, real enquiry counts, upcoming weddings, activity summary, private enquiry search/filter/detail/status/notes/assignment/follow-up, audited CSV export, monthly availability cards, manual linked booking confirmations, annual capacity and conflict protection. Existing login/reset/profile is reused; roles are provisioned through `staff:grant`, not public registration. Super Admin/Admin manage business records; Editor has only aggregate overview access until content tools arrive.
+
+Phase 3B remains next: media library, approved portfolio collection publishing and wedding story CMS. Phase 3C covers services/packages/testimonials/FAQ/blog; Phase 3D covers settings/structured content/notifications/SEO and final admin QA. No automatic merge or deployment was performed. See ADMIN_GUIDE.md and VALIDATION.md for operation and tested limits.

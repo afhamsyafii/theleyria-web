@@ -65,3 +65,7 @@ See [project overview](docs/PROJECT_OVERVIEW.md), [design system](docs/DESIGN_SY
 For local development use PHP 8.2+ (the locked dependencies are validated on 8.4), Composer, Node 22.12+ or a compatible newer release, and SQLite or MySQL. Install with `composer install` and `npm ci`, copy `.env.example` to `.env` only if absent, configure the database, generate a key only for a new environment, and run `php artisan migrate`. Use `npm run build`, `composer test`, then `php artisan serve` and optionally `npm run dev`. Managed cloud runtime specifics are in [deployment notes](docs/DEPLOYMENT.md).
 
 The enquiry form saves submissions without sending email or reserving dates. Do not accept production customer data until privacy/retention requirements and studio review procedures are approved.
+
+## Phase 3A studio administration
+
+Role-protected `/admin` now includes enquiries, internal notes, CSV export, availability and manual booking confirmations. Provision the owner using the trusted `staff:grant` console command; no default admin is seeded. See [admin guide](docs/ADMIN_GUIDE.md) for permissions, provisioning, calendar rules and limitations. The annual booking capacity begins at 24. Content CMS and notifications remain Phase 3B–D work.
