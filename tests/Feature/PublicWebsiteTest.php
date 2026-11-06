@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Enquiry;
+use App\Services\OfferingManager;
 use Illuminate\Support\Facades\Mail;
 
 it('renders the public pages with distinct titles and connected navigation', function (string $page, string $title) {
@@ -13,6 +14,11 @@ it('renders the public pages with distinct titles and connected navigation', fun
 ]);
 
 it('renders confirmed services and returns 404 for unknown ones', function () {
+    $this->get('/services/wedding-photography')->assertNotFound();
+    $data = offeringFixture();
+    foreach (['wedding-photography' => 'Wedding Photography', 'wedding-films' => 'Wedding Films'] as $slug => $name) {
+        app(OfferingManager::class)->save('service', [...$data, 'slug' => $slug, 'name' => $name, 'status' => 'published', 'content_approved' => true]);
+    }
     $this->get('/services/wedding-photography')->assertOk()->assertSee('Wedding Photography');
     $this->get('/services/wedding-films')->assertOk()->assertSee('Wedding Films');
     $this->get('/services/not-published')->assertNotFound();

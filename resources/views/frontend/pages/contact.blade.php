@@ -31,7 +31,18 @@
 @foreach(['event_type' => ['Event type', ['Wedding', 'Solemnisation / Nikah', 'Reception', 'Other']], 'service' => ['Interested service', ['Wedding Photography', 'Wedding Films', 'Photography & Film', 'Please advise']]] as $field => [$label, $options])<div>
 <label for="{{ $field }}">{{ $label }} *</label>
 <select class="editorial-input mt-2" id="{{ $field }}" name="{{ $field }}" required @error($field) aria-invalid="true" aria-describedby="{{ $field }}-error" @enderror>
-<option value="">Please select</option>@foreach($options as $option)<option @selected(old($field) === $option)>{{ $option }}</option>@endforeach</select>@error($field)<p id="{{ $field }}-error" class="text-red-800 mt-2">{{ $message }}</p>@enderror</div>@endforeach
+<option value="">Please select</option>@foreach($options as $option)<option @selected(old($field, $field === 'service' && ($selectedServiceId || $selectedPackageId) ? 'Please advise' : null) === $option)>{{ $option }}</option>@endforeach</select>@error($field)<p id="{{ $field }}-error" class="text-red-800 mt-2">{{ $message }}</p>@enderror</div>@endforeach
+@foreach(['service_id'=>['Selected service',$services,$selectedServiceId],'package_id'=>['Selected package',$packages,$selectedPackageId]] as $field=>[$label,$options,$selected])
+<div class="sm:col-span-2">
+<label for="{{ $field }}">{{ $label }} (optional)</label>
+<select class="editorial-input mt-2" id="{{ $field }}" name="{{ $field }}" @error($field) aria-invalid="true" aria-describedby="{{ $field }}-error" @enderror>
+<option value="">Please advise / no selection</option>
+@foreach($options as $option)<option value="{{ $option->id }}" @selected(is_scalar(old($field,$selected)) && (string)old($field,$selected)===(string)$option->id)>{{ $option->name }}</option>@endforeach
+</select>
+@error($field)<p id="{{ $field }}-error" class="text-red-800 mt-2">{{ $message }}</p>@enderror
+</div>
+@endforeach
+<p class="sm:col-span-2 text-sm">Selections identify your interest. Prices and availability require a written quotation; no total or date is confirmed here.</p>
 @foreach(['preferred_package' => 'Preferred collection', 'budget' => 'Estimated budget', 'referral' => 'How did you find us?'] as $field => $label)<div>
 <label for="{{ $field }}">{{ $label }} (optional)</label>
 <input class="editorial-input mt-2" id="{{ $field }}" name="{{ $field }}" value="{{ old($field) }}" maxlength="255" @error($field) aria-invalid="true" aria-describedby="{{ $field }}-error" @enderror>@error($field)<p id="{{ $field }}-error" class="text-red-800 mt-2">{{ $message }}</p>@enderror</div>@endforeach
