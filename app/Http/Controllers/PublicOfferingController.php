@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Offering;
 use App\Models\OfferingCategory;
 use App\Models\OfferingSlug;
+use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -65,7 +66,10 @@ class PublicOfferingController extends Controller
         $portfolios = $offering->portfolios()->visible()->with(['category', 'cover'])->editorialOrder()->limit(3)->get();
         $stories = $offering->stories()->visible()->with(['category', 'cover'])->editorialOrder()->limit(3)->get();
 
-        return $this->noStore(response()->view('frontend.offerings.show', compact('offering', 'preview', 'services', 'packages', 'addons', 'portfolios', 'stories')));
+        $faqs = $preview ? collect() : $offering->faqs()->visible()->with('category')->editorialOrder()->limit(6)->get();
+        $testimonials = $preview ? collect() : Testimonial::visible()->withPublicRelations()->where($offering->kind.'_id', $offering->id)->editorialOrder()->limit(3)->get();
+
+        return $this->noStore(response()->view('frontend.offerings.show', compact('offering', 'preview', 'services', 'packages', 'addons', 'portfolios', 'stories', 'faqs', 'testimonials')));
     }
 
     private function noStore($response)

@@ -352,3 +352,15 @@ blockquote {
 .public-page .offering-addons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
 @media(max-width:767px){.public-page .offering-comparison,.public-page .offering-addons{grid-template-columns:1fr;}}
 @media(prefers-reduced-motion:reduce){.public-page .offering-card-photo{transition:none;}}
+
+/* Approved client words and central answers use the existing editorial tokens. */
+.public-page .testimonial-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,5vw,5rem); }
+.public-page .testimonial-card { min-width:0; padding-top:2rem; border-top:1px solid var(--beige); }
+.public-page .testimonial-quote { font-family:"Cormorant Garamond",serif; font-size:clamp(1.6rem,3vw,2.25rem); line-height:1.45; font-style:italic; }
+.public-page .testimonial-cover { width:100%; height:auto; margin-bottom:2rem; object-fit:contain; }
+.public-page .testimonial-client { width:100px; height:auto; max-height:150px; object-fit:contain; }
+.public-page .faq-answer p+p,.public-page .faq-answer ul,.public-page .faq-answer ol { margin-top:1rem; }
+.public-page .faq-answer ul { list-style:disc; padding-left:1.5rem; }.public-page .faq-answer ol { list-style:decimal; padding-left:1.5rem; }
+.public-page .faq-answer li+li { margin-top:.5rem; }.public-page .faq-answer a { text-decoration:underline; text-underline-offset:4px; }
+.public-page .faq-item { scroll-margin-top:7rem; }
+@media(max-width:767px){.public-page .testimonial-grid{grid-template-columns:1fr;}}

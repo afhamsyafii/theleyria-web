@@ -79,6 +79,8 @@ if($offering->kind==='package' && $offering->price_mode==='exact' && $offering->
 @endforeach</div></section>
 @endif
 <p class="editorial-wrap pb-12"><a class="link-underline" href="{{ route('faq') }}">Questions before you enquire</a></p>
+<x-site.related-faqs :faqs="$faqs" />
+<x-site.testimonials :items="$testimonials" />
 <x-site.cta />
 @endif
 </x-site.layout>

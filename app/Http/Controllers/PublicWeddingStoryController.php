@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PortfolioCollection;
+use App\Models\Testimonial;
 use App\Models\WeddingStory;
 use App\Models\WeddingStoryCategory;
 use App\Models\WeddingStorySlug;
@@ -31,7 +32,9 @@ class PublicWeddingStoryController extends Controller
         $next = WeddingStory::visible()->where('id', '>', $story->id)->orderBy('id')->first();
         $portfolio = $story->portfolio_collection_id ? PortfolioCollection::visible()->with(['category', 'cover'])->find($story->portfolio_collection_id) : null;
 
-        return $this->noStore(response()->view('frontend.stories.show', compact('story', 'related', 'previous', 'next', 'portfolio') + ['preview' => false]));
+        $testimonials = Testimonial::visible()->withPublicRelations()->where('wedding_story_id', $story->id)->editorialOrder()->limit(3)->get();
+
+        return $this->noStore(response()->view('frontend.stories.show', compact('story', 'related', 'previous', 'next', 'portfolio', 'testimonials') + ['preview' => false]));
     }
 
     private function noStore($response)

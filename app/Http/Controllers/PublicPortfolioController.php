@@ -7,6 +7,7 @@ use App\Models\Offering;
 use App\Models\PortfolioCategory;
 use App\Models\PortfolioCollection;
 use App\Models\PortfolioSlug;
+use App\Models\Testimonial;
 use App\Models\WeddingStory;
 use App\Services\MediaProcessor;
 use App\Services\PublicMediaAccess;
@@ -37,7 +38,9 @@ class PublicPortfolioController extends Controller
 
         $relatedStories = WeddingStory::visible()->with(['category', 'cover'])->where('portfolio_collection_id', $collection->id)->editorialOrder()->limit(3)->get();
 
-        return $this->noStore(response()->view('frontend.portfolio.show', ['collection' => $collection, 'preview' => false, 'relatedStories' => $relatedStories, 'related' => $related, 'previous' => $previous, 'next' => $next]));
+        $testimonials = Testimonial::visible()->withPublicRelations()->where('portfolio_collection_id', $collection->id)->editorialOrder()->limit(3)->get();
+
+        return $this->noStore(response()->view('frontend.portfolio.show', ['collection' => $collection, 'preview' => false, 'relatedStories' => $relatedStories, 'testimonials' => $testimonials, 'related' => $related, 'previous' => $previous, 'next' => $next]));
     }
 
     public function image(MediaAsset $media, string $variant, PublicMediaAccess $policy)
