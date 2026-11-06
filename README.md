@@ -57,3 +57,11 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## TheLeyria public website development
+
+See [project overview](docs/PROJECT_OVERVIEW.md), [design system](docs/DESIGN_SYSTEM.md) and [feature roadmap](docs/FEATURE_ROADMAP.md). The homepage remains the approved visual foundation. Public interiors are implemented on `feature/public-website-pages`; real stories, approved collections, final prices, CMS and notifications remain pending.
+
+For local development use PHP 8.2+ (the locked dependencies are validated on 8.4), Composer, Node 22.12+ or a compatible newer release, and SQLite or MySQL. Install with `composer install` and `npm ci`, copy `.env.example` to `.env` only if absent, configure the database, generate a key only for a new environment, and run `php artisan migrate`. Use `npm run build`, `composer test`, then `php artisan serve` and optionally `npm run dev`. Managed cloud runtime specifics are in [deployment notes](docs/DEPLOYMENT.md).
+
+The enquiry form saves submissions without sending email or reserving dates. Do not accept production customer data until privacy/retention requirements and studio review procedures are approved.
