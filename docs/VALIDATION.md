@@ -296,3 +296,93 @@ README, AGENTS, roadmap, schema, admin workflow, deployment and this report are 
 - `tests/Feature/OfferingPublicTest.php`
 - `tests/Feature/PublicWebsiteTest.php`
 - `tests/Support/offering-worker.php`
+
+
+# Phase 3C.2 validation — 6 November 2026 (MYT)
+
+PR #6 was confirmed merged into freshly fetched main 6d764f9. Work is isolated on `feature/admin-phase-3c2-testimonials-faqs`, created with no unrelated edits. Backend approval/consent/reference/category/answer/placement/order tests and both new process races passed before admin/public integration (21 tests / 169 assertions at that milestone).
+
+- Final `composer test`: **180 passed / 1,366 assertions**, including all 149 prior tests. New coverage includes testimonial CRUD, role restrictions, genuine optional rating bounds, consent evidence and withdrawal, Editor inability to change consent/retain approval, private-by-default material, media approval/references/deletion protection, stale edits, shared owner access, actual owner/attachment requirements, private metadata exclusion/escaping and related content. It also covers FAQ/category CRUD, stable unique immutable anchors, controlled Markdown/unsafe-node/URL rejection, publication/active/category/time rules, central reuse, placement withdrawal/deleted markers/review, atomic ordering and stale batches, full-catalogue search/filter/pagination/JSON, admin forms and private previews. Raw MYT times survive invalid edits without an eight-hour shift.
+- Eight independent-process SQLite races pass: both existing booking cases, portfolio/story edits, service/package edits and new testimonial/FAQ edits. Each community race produces one save and one stale conflict. Additive rollback checks preserve prior offerings, enquiries and historical snapshots, annual capacity, existing CMS tables and media, while removing this phase's tables and real references. No earlier assertions were weakened.
+- Vite production build, Blade compilation/compiled-PHP lint, Pint and `git diff --check` pass. No Composer/npm dependency was added; the locked CommonMark 2.10 library is reused. Homepage template, original image assets, BookingManager, enquiry controller/workflow, pricing/snapshot service and existing publishing managers have no diff against main. Other detail-template/controller changes only add eligible related content; Offering gains a central FAQ relationship.
+- New Chromium workflow: **78 route/viewport combinations** at 320, 375, 768, 1024, 1440 and 1920px across admin lists/forms/categories/previews and About/FAQ/service/package/story/portfolio pages. Editor drafts and boundaries, private saved previews, unsaved warning, Admin consent/approval/publication, hidden default names/photos, explicit identity/photo/rating display, private evidence exclusion, master denial, native drag/keyboard ordering and persistence, answer formatting, instant answer-text search, categories, no matches, keyboard accordion expand/collapse, central updates on three pages, offering withdrawal, schedules, invalid Markdown recovery, MYT preservation, consent withdrawal/reapproval, shared independent image ownership and category deactivation all pass.
+- Existing Chromium regressions pass: public pages/navigation/gallery/FAQ **48**, enquiries/calendar/CSV **25**, media upload/metadata/picker/delete **15**, Portfolio CMS **30**, Wedding Stories **36**, Services/Packages/pricing/historical enquiry **78**. Total with the new suite: **310 route/viewport combinations**, no reported page JavaScript exceptions or horizontal overflow. The public smoke runner now tests actual CMS FAQs or the honest empty state instead of relying on static questions. Desktop testimonials, expanded mobile FAQ and mobile consent-editor screenshots were reviewed after imagery/reveal loading.
+
+All mutation QA used isolated SQLite/private storage, synthetic accounts/customers and explicitly labelled geometric photos/reviews/answers. No synthetic content or account was seeded into the application database. The local application database was privately backed up and migrated additively. Only the isolated QA server/database/scripts/photos are removed afterward; original photography and the backup remain intact. No client email/invitation, booking, payment, merge or deployment was performed.
+
+Design/SEO decisions: the homepage's existing labelled illustrative section is preserved byte-for-byte; real CMS testimonials appear on About and relevant detail pages, without a new page or autoplay carousel. Legacy static FAQ answers are preserved in source but not silently imported/published. Google's official [May 2026 retirement notice](https://developers.google.com/search/updates#faq-deprecation), verified during this milestone, says FAQ rich results stopped appearing on 7 May 2026; the old FAQ documentation redirects to its updates page. FAQPage/Review/aggregate-rating schema is therefore omitted. Normal canonical metadata, crawlable visible answers, stable anchors and the existing `/faq` sitemap entry remain.
+
+Validation findings: no production/customer records were used. Limited Markdown is validated as an AST rather than treated as executable HTML; its derived search text normalizes visible text across emphasis/list markup. Deleted-offering null markers prevent an orphaned contextual FAQ becoming public automatically. Form date handling uses the raw MYT value during validation recovery. Initial screenshots were taken before lazy images/reveal animation settled; loaded viewport captures were reviewed instead. No unresolved failure remains in the executed checks.
+
+Limits: authenticity and the validity of recorded permission still require owner review; no external consent-source verification is performed. Privacy switches do not semantically redact names in free review/title/answer/alt text. Production database locking/deadlock behaviour, proxy/CDN/header enforcement, live crawler/social checks, physical devices, full WCAG 2.2 AA and Core Web Vitals remain release-specific verification. Already downloaded/external cached copies cannot be recalled. FAQ publication depends conservatively on every linked offering being public; missing-parent markers need explicit Admin review. Public FAQs paginate by 20, related FAQ placements show up to six, About testimonials up to six and detail testimonials up to three. Answers are limited to 12,000 characters/3,000 parsed nodes/depth 10; links are restricted to approved index pages. Admin ordering covers the current unfiltered page, with explicit Display order for global positions. Journal/Blog and Phase 3D are not started.
+
+README, AGENTS, roadmap, schema, admin/deployment guides and this report are updated. Historical validation sections above describe earlier milestones. The following manifest lists only this phase relative to its main base.
+
+## Phase 3C.2 changed-file manifest
+
+- `AGENTS.md`
+- `README.md`
+- `app/Http/Controllers/Admin/CommunityContentController.php`
+- `app/Http/Controllers/Admin/FaqCategoryController.php`
+- `app/Http/Controllers/Admin/FaqController.php`
+- `app/Http/Controllers/Admin/TestimonialController.php`
+- `app/Http/Controllers/PublicCommunityController.php`
+- `app/Http/Controllers/PublicOfferingController.php`
+- `app/Http/Controllers/PublicPortfolioController.php`
+- `app/Http/Controllers/PublicWeddingStoryController.php`
+- `app/Http/Requests/Concerns/PreparesCommunityInput.php`
+- `app/Http/Requests/FaqRequest.php`
+- `app/Http/Requests/TestimonialRequest.php`
+- `app/Models/Faq.php`
+- `app/Models/FaqCategory.php`
+- `app/Models/FaqPlacement.php`
+- `app/Models/Offering.php`
+- `app/Models/Testimonial.php`
+- `app/Models/TestimonialMedia.php`
+- `app/Providers/AppServiceProvider.php`
+- `app/Services/CommunityOrdering.php`
+- `app/Services/CommunityPublishing.php`
+- `app/Services/FaqAnswer.php`
+- `app/Services/FaqManager.php`
+- `app/Services/MediaLibrary.php`
+- `app/Services/PublicMediaAccess.php`
+- `app/Services/TestimonialManager.php`
+- `database/migrations/2026_11_06_600000_create_testimonials_faqs_cms.php`
+- `docs/ADMIN_GUIDE.md`
+- `docs/DATABASE_SCHEMA.md`
+- `docs/DEPLOYMENT.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/VALIDATION.md`
+- `resources/css/admin.css`
+- `resources/css/app.css`
+- `resources/js/app.js`
+- `resources/js/community-content.js`
+- `resources/js/faq-search.js`
+- `resources/views/admin/community/categories.blade.php`
+- `resources/views/admin/community/faq-form.blade.php`
+- `resources/views/admin/community/index.blade.php`
+- `resources/views/admin/community/preview.blade.php`
+- `resources/views/admin/community/testimonial-form.blade.php`
+- `resources/views/admin/media/show.blade.php`
+- `resources/views/components/admin/community-history.blade.php`
+- `resources/views/components/admin/community-publication.blade.php`
+- `resources/views/components/admin/content-field.blade.php`
+- `resources/views/components/admin/layout.blade.php`
+- `resources/views/components/site/faq-item.blade.php`
+- `resources/views/components/site/related-faqs.blade.php`
+- `resources/views/components/site/testimonial-card.blade.php`
+- `resources/views/components/site/testimonials.blade.php`
+- `resources/views/frontend/community/faq-results.blade.php`
+- `resources/views/frontend/offerings/show.blade.php`
+- `resources/views/frontend/pages/about.blade.php`
+- `resources/views/frontend/pages/faq.blade.php`
+- `resources/views/frontend/portfolio/show.blade.php`
+- `resources/views/frontend/stories/show.blade.php`
+- `routes/admin.php`
+- `routes/web.php`
+- `tests/Browser/public-pages.cjs`
+- `tests/Browser/testimonials-faqs.cjs`
+- `tests/Feature/CommunityBackendTest.php`
+- `tests/Feature/CommunityConcurrencyTest.php`
+- `tests/Feature/CommunityPublicTest.php`
+- `tests/Support/community-worker.php`

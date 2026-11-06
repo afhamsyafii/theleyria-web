@@ -18,9 +18,9 @@ This prompts for a display name and a hidden, strong password when creating an a
 | Private enquiries, notes, CSV | Yes | Yes | No | No |
 | Calendar / manual confirmation | Yes | Yes | No | No |
 | Annual capacity | Yes | No | No | No |
-| Content tools | Phase 3B–D | Phase 3B–D | Phase 3B–D | No |
+| Implemented content tools | Author / approve / publish | Author / approve / publish | Draft authoring | No |
 
-Editors see only aggregate overview metrics and an explicit content-tools pending state. Upcoming couple details and administrative activity are not rendered to them. Every business route enforces permissions independently of hidden navigation.
+Editors see aggregate overview metrics and their authorised content tools. Upcoming couple details and administrative activity are not rendered to them. Every business route enforces permissions independently of hidden navigation.
 
 ## Enquiries
 
@@ -150,3 +150,38 @@ Visitors can compare two or three published packages selected on the current lis
 Service/package CTAs open Contact with the selected published offering identified. The existing Interested service, preferred collection free text, customer details, consent, honeypot, validation and throttling remain. New **Selected service** / **Selected package** fields are optional and show only currently visible offerings. If both are chosen, the service must belong to that package. A withdrawn/invalid direct link is unavailable; if an offering is withdrawn while the visitor completes the form, validation preserves their other details and asks them to change the selection.
 
 The server rechecks visibility/approval and creates the snapshot at submission; posted price/snapshot fields cannot override it. Admin enquiry details show the name and displayed price at submission. Later renaming, price changes, withdrawal or deletion never rewrite this history; deletion only nulls the optional FK. Legacy records remain unchanged without invented snapshots. Use the established assignment/follow-up/note workflow. Submission still creates a New enquiry only: no booking/date reservation, quote, payment or customer email is created.
+
+
+## Phase 3C.2 testimonials and central FAQs
+
+Open **Testimonials** or **FAQs** in the Studio navigation. Staff can search, filter status, sort, paginate, create drafts and inspect saved private previews. Admin/Super Admin manage publication/deletion/consent, FAQ categories and list ordering. Editors edit drafts only, cannot override consent, and reset content approval when saving. Private enquiry/booking permissions are unchanged.
+
+### Testimonial creation, permission and withdrawal
+
+Enter the authentic client words, title and a private client display name; partner, event details, rating and photographs are optional. Rating starts blank and must be a genuine client rating from 1–5. No review invitation, client import, consent inference or external message is generated. Nothing is seeded into the application. The optional relation selectors reuse visible portfolios/stories/services/packages; a retained withdrawn relation is allowed but its public link is omitted.
+
+Every name/detail/photo display switch starts off. Select approved images through the existing picker, then explicitly choose whether each client/cover image may appear. A selected but hidden photo remains deletion-protected and private unless another legitimate visible owner independently publishes it. Review all public title/review wording and image alt text too: switches cannot detect identities written into free copy. Internal notes and consent evidence remain private.
+
+Only an Admin records permission status, actual recorded date (MYT) and source/reference, then checks approval of the authentic review, selected details and imagery. Publication requires Granted consent, a past/current recorded date and nonempty reference, current content approval and approved images with alt text. An optional rating is not automatically inferred. Admin must verify authenticity/permission; the application records that decision rather than verifying an external consent source itself.
+
+Choose Draft/Pending Approval/Approved for private authoring/review, Published for immediate publication, or Scheduled with a MYT time. A future Published time also stays private until due. Save before previewing; previews require staff login and send noindex/private no-store. Editors cannot edit a record outside Draft. A stale version requires reload/reapplication.
+
+To revoke permission, select **Withdrawn** and save. An existing published testimonial moves to Draft and clears content approval atomically; it disappears from About/related pages and loses its own media-delivery authority at the next request. This works with retained revoked imagery, without asking for renewed image approval merely to withdraw. Re-granting requires recorded permission and fresh Admin content approval before publication. Archive also hides while retaining references. Deletion keeps library images. Other independently approved owners may keep a shared image public; revoke global image approval to withdraw all dependent owners. See DEPLOYMENT.md for cache/download limitations.
+
+Approved cards appear on About (up to six) and associated service/package/portfolio/story details (up to three). They share one testimonial record, keep natural photographic proportions and use static editorial quotation layouts. No new testimonial page or automatic carousel was introduced. The homepage, including its existing clearly labelled illustrative section, is unchanged.
+
+### FAQ authoring and central placements
+
+Admins create active FAQ categories with unique slugs, descriptions and order. Deactivating a category hides its questions without deleting them; in-use categories cannot be deleted. Add a question and answer with controlled Markdown: blank lines create paragraphs, `- item` creates lists, `*text*` / `**text**` add emphasis and `[Ask us](/contact)` adds a safe link. Allowed link targets are `/about`, `/contact`, `/faq`, `/portfolio`, `/stories`, `/services`, `/packages`, `/experience`. HTML, images, headings, code, external URLs and individual unpublished/detail paths are not accepted. Business answers must be supplied/reviewed by the owner; legacy config answers are not silently imported or published.
+
+Each FAQ receives an immutable public anchor when first saved; changing its question/answer does not change that key. Mark Active and select optional related services/packages with Ctrl/Command or Shift/arrow keys. The main FAQ and every related page read this same record; editing it once updates all eligible placements. Public detail pages show up to six related FAQs and keep their existing enquiry CTA/full FAQ link.
+
+An offering-specific FAQ is hidden everywhere while any linked offering is private, revoked or deleted. This prevents its contextual details remaining on the general FAQ page or other placements. A deleted offering leaves a missing-placement marker. To reuse that FAQ as general content, an Admin must review/remove obsolete wording, clear the named missing-placement confirmation and approve it again. Ordinary edits preserve the marker; removing a private association requires the same content review before publication. No service/package record stores a duplicate answer.
+
+Publication requires Admin approval, Active FAQ, active category, supported format and public placements. Pending/Approved remain private; Scheduled requires a MYT timestamp. Private saved preview works for staff. Unsupported future answer versions remain stored/read-only and private until the editor supports them. Limits are 12,000 answer characters, 3,000 parsed nodes, depth 10 and 50 offering placements.
+
+The public page preserves Find an answer and native accordions. Typing searches all current questions, visible answer text and category names after a short debounce; category filters and 20-result pagination preserve search state. Native GET forms/links remain usable without JavaScript. Loading, failed refresh, no matches and empty-catalogue states are explicit. Enter/Space on a focused summary expands/collapses it. Public results expose only eligible question/answer/category/anchor content.
+
+Admin list ordering uses explicit drag handles or Up/Down in the unfiltered Display order view, then **Save display order**. It reorders the current page; Featured records remain first publicly. Use a record's Display order field for a specific global position. A stale batch rejects all changes. Unsaved form/order navigation warns before leaving.
+
+Normal metadata, stable internal anchors and `/faq` in the sitemap remain. FAQPage/Review/aggregate-rating markup is intentionally absent: Google's [May 2026 changelog](https://developers.google.com/search/updates#faq-deprecation) confirms FAQ rich results were retired. No ranking or rich-result promise is made.
