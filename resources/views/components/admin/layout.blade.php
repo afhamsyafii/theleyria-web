@@ -22,7 +22,8 @@
 <div class="admin-shell">
 <nav aria-label="Studio navigation" class="admin-nav">
 <a href="{{ route('admin.dashboard') }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>Overview</a>@can('manage-business')<a href="{{ route('admin.enquiries') }}" @if(request()->routeIs('admin.enquiries*')) aria-current="page" @endif>Wedding enquiries</a>
-<a href="{{ route('admin.calendar') }}" @if(request()->routeIs('admin.calendar*')) aria-current="page" @endif>Availability calendar</a>@endcan<a href="/">View public website</a>
+<a href="{{ route('admin.calendar') }}" @if(request()->routeIs('admin.calendar*')) aria-current="page" @endif>Availability calendar</a>@endcan
+@can('manage-media')<a href="{{ route('admin.media.index') }}" @if(request()->routeIs('admin.media.*')) aria-current="page" @endif>Media library</a>@endcan<a href="/">View public website</a>
 <p>Photography &amp; cinematic films<br>Kluang, Johor</p>
 </nav>
 <main id="admin-main" tabindex="-1">

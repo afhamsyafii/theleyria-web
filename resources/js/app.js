@@ -1,6 +1,8 @@
 import './bootstrap';
 
 import Alpine from 'alpinejs';
+import { registerMediaLibrary } from './media-library';
+registerMediaLibrary(Alpine);
 import collapse from '@alpinejs/collapse'
 
 Alpine.plugin(collapse)
