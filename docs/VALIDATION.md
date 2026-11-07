@@ -570,3 +570,105 @@ Remaining release checks: owner authenticity/legal/privacy/permission review, pr
 - `tests/Feature/WebsiteSettingsTest.php`
 - `tests/Fixtures/homepage-approved.json`
 - `tests/Support/site-content-worker.php`
+
+## Phase 3D.2 validation — 7 November 2026 MYT
+
+Base: refreshed `origin/main` at `167155830781a95bb8d6cd58f486f29f763f1b3f`, after PR #9 was confirmed merged. Branch: `feature/admin-phase-3d2-communications`. The event/delivery design preceded implementation. Foundation passed 20 tests/70 assertions before integration; workflow and administration checks followed. The unchanged baseline was 240 tests/1,892 assertions.
+
+Final local PHP 8.4 validation: **285 tests, 2,199 assertions passed**. This includes 45 communication cases and all prior public/enquiry/calendar/media/Portfolio/Stories/offering/community/Journal/settings/legal/consent/homepage tests. All sixteen independent-process SQLite races pass: the twelve existing cases plus competing delivery claims, duplicate manual confirmations, reminder deduplication and cancel-versus-confirm transitions. The new rollback checks preserve prior settings versions/content revisions, customer records and capacity; earlier migration/media/snapshot preservation tests remain green.
+
+Communication tests cover disabled/unapproved defaults, safe variable lists and Markdown, script/private-token/header rejection, escaped client substitutions and readable plaintext/trusted absolute links, immutable encrypted snapshots, private routing/secrets/role boundaries, CSRF-backed manual review/nonce/version handling, actual booking/release eligibility, stale generation cancellation, MYT boundaries/browser numeric-string normalization, current staff email preferences, native notification ownership/read state, durable broker failure recovery, after-commit/rollback, two-worker claims, bounded transient rejection, permanent/ambiguous failures, provider-review retry restrictions, accepted-state protections, retention and explicit terminal redaction. Queued/failed jobs carry IDs, audits contain references/keys and provider errors are safe categories. A broker-outage test proves a valid enquiry/outbox snapshot survives and can be queued after recovery.
+
+**490 standard Chromium page/viewport combinations passed**, with no overflow failures or JavaScript errors:
+
+| Suite | Combinations |
+| --- | ---: |
+| Public pages | 48 |
+| Enquiries/calendar/business | 25 |
+| Private Media Library | 15 |
+| Portfolio | 30 |
+| Wedding Stories | 36 |
+| Services/packages | 78 |
+| Testimonials/central FAQs | 78 |
+| Journal | 48 |
+| Website Settings/page/legal/consent | 72 |
+| Communications | 60 |
+
+Two additional focused 320/375px checks verify stacked, usable notification preference controls after visual review. Communication browser interactions cover Editor drafts/synthetic-only rendering and denied business access, Admin approval/denied routing, Super Admin settings, template conflict handling, fixed-recipient synthetic preview/cancel, valid public enquiry acknowledgement/studio records, a real database queue worker using **array mail only**, exact manual snapshot/confirmation, simulated acceptance, accepted retry prevention, unconfirmed-booking rejection, cancellation after real release, assignee preferences, overdue indicators/reminders, deduplication and notification read/unread/all-read. Desktop and mobile communication/template/notification screenshots were inspected. The form test found and fixed string lead-day arithmetic; backend regression coverage was added.
+
+The homepage's main/header DOM matches the published baseline at **375/768/1440px**, and all six corresponding screenshots are **pixel-identical**. The source homepage and approved fixture are unchanged. An intermediate mismatch was traced to the synthetic Website Settings suite's intentional brand/WhatsApp overrides; only that isolated QA database's overrides were cleared before the final no-override comparison. No homepage correction/redesign was needed.
+
+`npm run build`, global Pint (including `--test`), `php artisan view:cache`, syntax checks of compiled Blade and app/config/migrations/routes/tests, and `git diff --check` pass. All browser mutations used an isolated SQLite database/private volume with synthetic photography/accounts/customers. A separate backup preceded the additive migration of the **local draft** database; every prior table's row count remained unchanged, routing remains disabled and no approved template was seeded. Actual environment/provider credentials were not changed.
+
+Artifacts remain private outside Git under `/workspace/tooling/communications-qa/` and `/workspace/tooling/communications-*.log`; the prior published homepage cache/baselines remain under `/workspace/tooling/site-settings-qa/baseline/`. Test helpers/fixtures and the isolated server/database are removed after QA; screenshots/verification logs and the private pre-migration backup remain outside Git.
+
+**Email evidence:** Laravel Mail/Notification/Queue fakes, explicit array simulation and an independent-process marker transport only. No live SMTP/provider/real receiving-mailbox test, customer email, production configuration change, merge, deployment or environment publication occurred. Acceptance is labelled as transport acceptance; no delivery webhook/inbox guarantee or exactly-once external guarantee exists. Owner-approved wording/routing, domain/provider verification, supervised queue/cron, applicable metadata/privacy retention decisions and production-engine/infrastructure/physical-device/accessibility/performance checks remain operational release work. See COMMUNICATION_OPERATIONS.md.
+
+### Phase 3D.2 changed-file manifest
+
+- `.env.example`
+- `AGENTS.md`
+- `README.md`
+- `app/Http/Controllers/Admin/BusinessController.php`
+- `app/Http/Controllers/Admin/CommunicationController.php`
+- `app/Http/Controllers/EnquiryController.php`
+- `app/Jobs/DeliverCommunication.php`
+- `app/Mail/CommunicationMessage.php`
+- `app/Models/CalendarEntry.php`
+- `app/Models/CommunicationAttempt.php`
+- `app/Models/CommunicationDelivery.php`
+- `app/Models/CommunicationEvent.php`
+- `app/Models/CommunicationSetting.php`
+- `app/Models/EmailTemplate.php`
+- `app/Models/EmailTemplateRevision.php`
+- `app/Models/Enquiry.php`
+- `app/Models/NotificationPreference.php`
+- `app/Notifications/StaffActivity.php`
+- `app/Providers/AppServiceProvider.php`
+- `app/Services/BookingManager.php`
+- `app/Services/Communications/CommunicationSettings.php`
+- `app/Services/Communications/DeliveryMaintenance.php`
+- `app/Services/Communications/DeliveryManager.php`
+- `app/Services/Communications/DeliveryRunner.php`
+- `app/Services/Communications/DeliveryTransport.php`
+- `app/Services/Communications/MessageContext.php`
+- `app/Services/Communications/SafeDeliveryFailure.php`
+- `app/Services/Communications/StaffNotifications.php`
+- `app/Services/Communications/TemplateManager.php`
+- `app/Services/Communications/TemplateRenderer.php`
+- `app/Services/Communications/WorkflowCommunications.php`
+- `app/Services/OfferingEnquiries.php`
+- `config/communication-templates.php`
+- `config/communications.php`
+- `config/mail.php`
+- `database/migrations/2026_11_07_900000_create_communications.php`
+- `docs/ADMIN_GUIDE.md`
+- `docs/COMMUNICATION_ARCHITECTURE.md`
+- `docs/COMMUNICATION_OPERATIONS.md`
+- `docs/DATABASE_SCHEMA.md`
+- `docs/DEPLOYMENT.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/VALIDATION.md`
+- `resources/css/admin.css`
+- `resources/views/admin/booking.blade.php`
+- `resources/views/admin/communications/compose.blade.php`
+- `resources/views/admin/communications/delivery.blade.php`
+- `resources/views/admin/communications/index.blade.php`
+- `resources/views/admin/communications/nav.blade.php`
+- `resources/views/admin/communications/notifications.blade.php`
+- `resources/views/admin/communications/settings.blade.php`
+- `resources/views/admin/communications/template.blade.php`
+- `resources/views/admin/communications/templates.blade.php`
+- `resources/views/admin/enquiry.blade.php`
+- `resources/views/components/admin/layout.blade.php`
+- `resources/views/emails/communication-text.blade.php`
+- `resources/views/emails/communication.blade.php`
+- `resources/views/frontend/pages/contact.blade.php`
+- `routes/admin.php`
+- `routes/console.php`
+- `tests/Browser/communications.cjs`
+- `tests/Feature/CommunicationAdminTest.php`
+- `tests/Feature/CommunicationConcurrencyTest.php`
+- `tests/Feature/CommunicationFoundationTest.php`
+- `tests/Feature/CommunicationWorkflowsTest.php`
+- `tests/Support/communication-worker.php`

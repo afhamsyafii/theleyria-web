@@ -14,6 +14,9 @@
 </a>
 <div class="admin-account">
 <span>{{ auth()->user()->name }} · {{ auth()->user()->admin_role }}</span>
+@can('manage-communications')
+<a href="{{ route('admin.communications.notifications') }}">Notifications ({{ app(App\Services\Communications\StaffNotifications::class)->visible(auth()->user())->whereNull('read_at')->count() }})</a>
+@endcan
 <a href="{{ route('profile.edit') }}">Your profile</a>
 <form method="post" action="{{ route('logout') }}">@csrf<button>Sign out</button>
 </form>
@@ -23,6 +26,7 @@
 <nav aria-label="Studio navigation" class="admin-nav">
 <a href="{{ route('admin.dashboard') }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>Overview</a>@can('manage-business')<a href="{{ route('admin.enquiries') }}" @if(request()->routeIs('admin.enquiries*')) aria-current="page" @endif>Wedding enquiries</a>
 <a href="{{ route('admin.calendar') }}" @if(request()->routeIs('admin.calendar*')) aria-current="page" @endif>Availability calendar</a>@endcan
+@can('manage-communications')<a href="{{ route('admin.communications.index') }}" @if(request()->routeIs('admin.communications.*')) aria-current="page" @endif>Communications</a>@elsecan('manage-email-templates')<a href="{{ route('admin.communications.templates') }}">Email templates</a>@endcan
 @can('manage-site-content')<a href="{{ route('admin.website-content.index') }}" @if(request()->routeIs('admin.website-content.*')) aria-current="page" @endif>Website Content</a>@endcan
 @can('manage-site-settings')<a href="{{ route('admin.website-settings.index') }}" @if(request()->routeIs('admin.website-settings.*')) aria-current="page" @endif>Website Settings</a>@endcan
 @can('manage-journal')<a href="{{ route('admin.journal.index') }}" @if(request()->routeIs('admin.journal.*')) aria-current="page" @endif>Journal</a>@endcan

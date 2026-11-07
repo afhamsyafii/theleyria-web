@@ -41,6 +41,10 @@ class AppServiceProvider extends ServiceProvider
             });
         }
         Gate::define('edit-media-metadata', fn (User $user, MediaAsset $media) => $user->isStaff() && ($user->managesBusiness() || (! app(SiteAssets::class)->publishedOwnerQuery($media->id)->exists() && ! PortfolioCollection::where('status', 'published')->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! WeddingStory::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! Offering::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! Testimonial::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! JournalArticle::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists())));
+        Gate::define('manage-communications', fn (User $user) => $user->managesBusiness());
+        Gate::define('configure-communications', fn (User $user) => $user->admin_role === 'super-admin');
+        Gate::define('manage-email-templates', fn (User $user) => $user->isStaff());
+        Gate::define('approve-email-templates', fn (User $user) => $user->managesBusiness());
         Gate::define('manage-site-settings', fn (User $user) => $user->managesBusiness());
         Gate::define('manage-integrations', fn (User $user) => $user->admin_role === 'super-admin');
         Gate::define('manage-site-content', fn (User $user) => $user->isStaff());

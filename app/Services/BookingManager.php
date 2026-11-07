@@ -54,6 +54,8 @@ class BookingManager
                 }
                 AuditEvent::record($id ? 'calendar.updated' : 'calendar.created', $entry, ['before' => $before, 'after' => $entry->only(['date', 'status', 'enquiry_id'])]);
 
+                app(Communications\WorkflowCommunications::class)->booking($entry, $before);
+
                 return $entry;
             }, 3);
         } catch (QueryException $e) {

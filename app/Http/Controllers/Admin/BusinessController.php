@@ -11,6 +11,8 @@ use App\Models\PortfolioCollection;
 use App\Models\User;
 use App\Models\WeddingStory;
 use App\Services\BookingManager;
+use App\Services\Communications\CommunicationSettings;
+use App\Services\Communications\WorkflowCommunications;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -73,6 +75,7 @@ class BusinessController extends Controller
             if (! empty($data['note'])) {
                 $enquiry->notes()->create(['author_id' => auth()->id(), 'body' => $data['note']]);
             }
+            app(WorkflowCommunications::class)->assigned($enquiry, $before);
             AuditEvent::record('enquiry.updated', $enquiry, ['before' => $before, 'after' => $enquiry->only(['status', 'assigned_to', 'follow_up_date']), 'note_added' => ! empty($data['note'])]);
         });
 
@@ -121,7 +124,7 @@ class BusinessController extends Controller
             'enquiry_id' => ['nullable', 'integer', 'exists:enquiries,id', 'required_if:status,confirmed'], 'notes' => ['nullable', 'string', 'max:5000']]);
         $entry = $manager->save($data, $entry?->id);
 
-        return to_route('admin.calendar', ['month' => $entry->date->format('Y-m')])->with('status', 'Calendar saved. No customer email was sent.');
+        return to_route('admin.calendar', ['month' => $entry->date->format('Y-m')])->with('status', app(CommunicationSettings::class)->values()['enabled'] ? 'Calendar saved. Review Communications for any configured notification workflow; this is not inbox confirmation.' : 'Calendar saved. No customer email was sent.');
     }
 
     public function capacity(Request $request)
