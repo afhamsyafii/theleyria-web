@@ -1,4 +1,5 @@
 <?php
+
 // Stable component keys; layouts, ordering and source photography are not editable.
 return json_decode(<<<'JSON'
 {
