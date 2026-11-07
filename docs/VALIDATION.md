@@ -467,3 +467,106 @@ SQLite/Chromium validation does not establish production MySQL/PostgreSQL lock/d
 - `tests/Feature/JournalPublicTest.php`
 - `tests/Feature/MediaLibraryTest.php`
 - `tests/Support/journal-worker.php`
+
+# Phase 3D.1 validation — 7 November 2026 (MYT)
+
+PR #8 was confirmed merged and main fetched at c8ace80 before creating `feature/admin-phase-3d1-site-settings`. The content inventory/schema/reuse plan was recorded in SITE_CONTENT_ARCHITECTURE.md before implementation. Baseline `composer test` passed **209 tests / 1,609 assertions**. Settings foundation then passed **13 tests / 47 assertions** before page authoring/public integration; workflow/security and independent-process tests followed.
+
+- Final `composer test`: **240 passed / 1,892 assertions**, preserving all earlier regressions. Coverage adds typed approved settings/group keys, role boundaries, invalid URLs/credential queries/tokens/tracking IDs/script snippets, versioned cache refresh, stale edits, explicit brand use/real references/dimensions/deletion protection/revocation/private masters, fixed-key page drafts, publication/reversion/fallbacks, immutable bodies/history, unsupported future versions, safe legal sections/dates/approval/visibility, saved private previews, public/private separation, SEO inheritance, contact consistency/clearing, legal footer/sitemap/contact-notice links, no analytics on private previews and policy/consent gating.
+- **Twelve independent-process SQLite race cases** pass: the nine previous booking/CMS cases plus settings, page drafts and legal drafts. Each new race yields one saved update and one stale conflict. Additive rollback verifies previous media/files/registry ownership, Journal, earlier CMS tables, offering, enquiry/historical snapshot and annual capacity remain intact while this phase's tables/references are removed.
+- New website settings/content Chromium mutation suite: **72 route/viewport combinations**, at 320/375/768/1024/1440/1920px, across General/Branding/Contact/Social/Integrations, content index, homepage editor, legal editor and public homepage/About/Contact/legal. Interactions cover Editor restrictions and draft previews, unsaved navigation warning, Admin publication, later draft privacy, revision reversion, cross-tab stale conflicts, public contact/social updates, real brand picker/master denial/withdrawal, reviewed legal publication and sitemap, specific/global SEO, Search Console token, analytics refusal/opt-in/withdrawal, known first-party cookie cleanup, core fallback restoration and current-only page social images. No page JavaScript errors or horizontal overflow were reported.
+- Every earlier Chromium suite passes: Stories **36**, Services/Packages **78**, Testimonials/FAQs **78**, Journal **48**, Portfolio **30**, Media Library **15**, public website/navigation **48**, enquiries/calendar/CSV **25**. Combined with the new suite: **430 mutation/regression route/viewport combinations**. Dynamic CMS, enquiries/snapshots/pricing and booking/capacity implementations were preserved.
+- Production Vite build passes (Node 24 / Vite 7.3.6); Blade compilation and PHP syntax checks pass for **168 compiled views**. Repository-wide Pint and `git diff --check` pass. No new Composer/npm dependencies or production credentials were introduced.
+
+## Homepage preservation results
+
+A genuine pre-change baseline was captured from the approved homepage before editing templates, at **375, 768 and 1440px**. The capture records main/header DOM attributes and caches external font/image/vendor responses outside Git. Comparisons replay the same resources, suppress transient animation only within the test and compare the no-override layout. All three DOM comparisons pass and **all six main/header PNG pairs are pixel-identical**, including unchanged dimensions: main 375×12164 / 768×11079 / 1440×9194 and header height 81 at each width.
+
+The committed `tests/Fixtures/homepage-approved.json` is derived from that pre-change browser capture, not the modified template. `HomepagePreservationTest` checks element structure, copy, classes, asset URLs, attributes and motion hooks in ordinary PHP CI. It normalizes class ordering, AOS/runtime menu additions, local origins and HTML/SVG parser casing; the browser comparison retains the complete runtime attributes. Do not regenerate the fixture merely to accept a layout change. Existing images/files/tokens and motion behavior remain unchanged. Homepage changes are registered escaped values and approved route attributes in existing elements; demo wedding/pricing/testimonial material stays outside this editor.
+
+Full-footer pixel identity is intentionally not claimed: the original homepage footer had four empty hrefs and repeated incorrect labels. Unconfigured socials now disappear and configured icons preserve their existing classes, with correct platform labels. Approved contact values/clearing and published legal links also use controlled footer slots. The new interior footer contact component was corrected to use the existing beige palette on ink; supplementary browser measurement is **13.36:1 contrast**, with desktop/mobile legal checks passing. This specific check is not a complete WCAG audit. Settled legal-desktop/mobile and settings/content-editor mobile screenshots were reviewed.
+
+## Workflow, privacy and test execution notes
+
+Settings are empty until approved; the singleton cache uses a fresh version read plus driver/host/port/database-scoped keys. Reads are memoized for one request, media ACL stays fresh, and invalid edits are transactional. Untouched contact fields retain the original legacy values, including unverified phone/hours. Approved blank optional contact details hide them; other blank fixed copy uses original fallbacks. Contact settings never configure mail delivery or affect enquiry storage/consent/spam checks/selection snapshots. Once a real Privacy Policy is published, the existing enquiry notice links to it without changing form fields or consent semantics.
+
+The editor maps fourteen fixed page/component identities to source slots. Core routes cannot be disabled; restore clears only their override and retains history. Saved revision bodies are immutable, private until approved, and reversion selects a previous reviewed body. Legal pages require owner-supplied title/sections/effective date and approval, have published-only fixed URLs, and no ordinary hide toggle after publication. No legal terms, business facts or staff identities are auto-published. Shared CTA exposes only actual component fields, not unsupported page SEO/social slots.
+
+Brand and page social assets use private-library derivatives, actual attachments and matching real owner FKs/registry. All selected assets need client approval/alt text and explicit public approval at the owning workflow. Draft and historical references still protect deletion, while only current eligible owners grant delivery. Logo ratio 1:3–2:1 protects the fixed header; custom favicon is square. Old public owner resolvers and independent shared delivery stay intact. Original masters remain unavailable publicly.
+
+Super Admin alone controls indexing/verification/analytics IDs. Public IDs are not credentials; secret/snippet fields are rejected and audits store key names/version/IDs only. Analytics remains disabled until explicitly enabled with approved Privacy/Cookie policies and visitor opt-in; every admin/private preview is excluded. Essential-only refusal, a consent signature for policy/ID revisions, withdrawal/reload and known accessible first-party analytics cookie cleanup are validated. Browser tests intercept the synthetic GA4 script, so no real analytics is sent. Existing design CDN/font/image/vendor requests remain unchanged and are not universally consent-blocked.
+
+All mutations ran on isolated `/workspace/tooling/site-settings-qa/database.sqlite` and private files with synthetic accounts/geometric labelled test photos. Earlier suites used their documented categories/related content and exclusive images before each sole-owner withdrawal. New settings/legal/page test data were reset separately between harness runs. An initial multi-tab harness setup was corrected to use an explicit Playwright context. The homepage snapshot caught an unclosed Blade conditional during optional-contact editing; it was corrected and all compiled PHP, snapshots and final tests passed before handoff. No earlier assertion was weakened.
+
+The application SQLite database was privately backed up before its additive migration; earlier table row counts remain unchanged. Only empty settings and fixed page keys are initialized: zero actual content/legal revisions or brand attachments are seeded. Isolated test database/accounts/content/photos/helper scripts are removed after validation; screenshots/logs and the private backup remain outside Git. Environment configuration was neither reapplied nor published. Work is reviewable in logical feature-branch commits; no merge/deployment/force push.
+
+Remaining release checks: owner authenticity/legal/privacy/permission review, production MySQL/PostgreSQL lock/deadlock/rollback behavior, cache/CDN/HTTPS/crawlers, real Google/GTM configuration and consent obligations, physical touch/browser/favicon/apple icon behavior, full WCAG and Core Web Vitals. Legacy external design dependencies need owner privacy review. Nonessential scripts already loaded and third-party/HttpOnly storage cannot be universally removed by this client; no production tag audit is claimed. There is no new quantified pre/post performance baseline beyond bounded request-scoped access and responsive checks. Email/notifications (Phase 3D.2), payments, redesign and deployment remain unfinished by scope.
+
+## Phase 3D.1 changed-file manifest
+
+- `AGENTS.md`
+- `README.md`
+- `app/Http/Controllers/Admin/WebsiteContentController.php`
+- `app/Http/Controllers/Admin/WebsiteSettingController.php`
+- `app/Http/Controllers/PublicLegalController.php`
+- `app/Http/Middleware/SitePublicResponse.php`
+- `app/Models/ContentPage.php`
+- `app/Models/ContentRevision.php`
+- `app/Models/SiteAsset.php`
+- `app/Models/SiteSetting.php`
+- `app/Providers/AppServiceProvider.php`
+- `app/Services/MediaLibrary.php`
+- `app/Services/PagePublishing.php`
+- `app/Services/PublicMediaAccess.php`
+- `app/Services/SiteAssets.php`
+- `app/Services/SiteContent.php`
+- `app/Services/WebsiteSettings.php`
+- `bootstrap/app.php`
+- `config/website-content.php`
+- `config/website-settings.php`
+- `database/migrations/2026_11_07_800000_create_site_content_cms.php`
+- `docs/ADMIN_GUIDE.md`
+- `docs/DATABASE_SCHEMA.md`
+- `docs/DEPLOYMENT.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/SITE_CONTENT_ARCHITECTURE.md`
+- `docs/VALIDATION.md`
+- `resources/css/app.css`
+- `resources/js/app.js`
+- `resources/js/tracking-consent.js`
+- `resources/views/admin/website/cta-preview.blade.php`
+- `resources/views/admin/website/page-form.blade.php`
+- `resources/views/admin/website/pages.blade.php`
+- `resources/views/admin/website/settings.blade.php`
+- `resources/views/components/admin/layout.blade.php`
+- `resources/views/components/footer.blade.php`
+- `resources/views/components/front-layout.blade.php`
+- `resources/views/components/header.blade.php`
+- `resources/views/components/site/contact-details.blade.php`
+- `resources/views/components/site/cta.blade.php`
+- `resources/views/components/site/footer.blade.php`
+- `resources/views/components/site/layout.blade.php`
+- `resources/views/components/site/social-links.blade.php`
+- `resources/views/components/site/tracking-consent.blade.php`
+- `resources/views/components/site/verification.blade.php`
+- `resources/views/frontend/home.blade.php`
+- `resources/views/frontend/journal/index.blade.php`
+- `resources/views/frontend/offerings/index.blade.php`
+- `resources/views/frontend/pages/about.blade.php`
+- `resources/views/frontend/pages/contact.blade.php`
+- `resources/views/frontend/pages/experience.blade.php`
+- `resources/views/frontend/pages/faq.blade.php`
+- `resources/views/frontend/pages/legal.blade.php`
+- `resources/views/frontend/pages/portfolio.blade.php`
+- `resources/views/frontend/pages/stories.blade.php`
+- `resources/views/frontend/portfolio/sitemap.blade.php`
+- `routes/admin.php`
+- `routes/web.php`
+- `tests/Browser/homepage-preservation.cjs`
+- `tests/Browser/site-settings-content.cjs`
+- `tests/Feature/HomepagePreservationTest.php`
+- `tests/Feature/SiteContentConcurrencyTest.php`
+- `tests/Feature/WebsiteContentTest.php`
+- `tests/Feature/WebsiteSettingsTest.php`
+- `tests/Fixtures/homepage-approved.json`
+- `tests/Support/site-content-worker.php`

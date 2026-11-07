@@ -1,5 +1,5 @@
-<x-site.layout title="Frequently Asked Questions" description="Planning, collections and booking questions for TheLeyria." :canonical="route('faq')">
-<x-site.hero eyebrow="A few things to know" title="Before we begin." intro="Thoughtful answers to the questions you may be holding." />
+<x-site.layout :title="app(App\Services\SiteContent::class)->text('faq', 'seo_title')" :description="app(App\Services\SiteContent::class)->text('faq', 'seo_description')" :canonical="route('faq')">
+<x-site.hero :eyebrow="app(App\Services\SiteContent::class)->text('faq', 'hero_eyebrow')" :title="app(App\Services\SiteContent::class)->text('faq', 'hero_title')" :intro="app(App\Services\SiteContent::class)->text('faq', 'hero_intro')" />
 <section class="editorial-wrap section-space" x-data="faqSearch({ search: {{ Illuminate\Support\Js::from($search) }}, category: {{ Illuminate\Support\Js::from($category) }}, total: {{ $faqs->total() }}, url: {{ Illuminate\Support\Js::from(route('faq')) }} })">
 <form method="get" action="{{ route('faq') }}" @submit.prevent="load()">
 <label for="faq-search" class="eyebrow">Find an answer</label>

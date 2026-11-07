@@ -1,15 +1,22 @@
-<x-site.layout title="Contact & Wedding Enquiry" description="Share your celebration with TheLeyria. Enquire about wedding photography and films in Malaysia and Singapore.">
-<x-site.hero eyebrow="Begin a conversation" title="Tell us your story." intro="A date. A place. The people you want beside you. We would love to hear what you are imagining." />
+<x-site.layout :title="app(App\Services\SiteContent::class)->text('contact', 'seo_title')" :description="app(App\Services\SiteContent::class)->text('contact', 'seo_description')">
+<x-site.hero :eyebrow="app(App\Services\SiteContent::class)->text('contact', 'hero_eyebrow')" :title="app(App\Services\SiteContent::class)->text('contact', 'hero_title')" :intro="app(App\Services\SiteContent::class)->text('contact', 'hero_intro')" />
 <section class="editorial-wrap section-space editorial-split">
 <div>
-<p class="eyebrow">Kluang, Johor</p>
-<h2 class="editorial-heading mt-6">Let’s make room<br>for <em>your memories.</em>
+<p class="eyebrow">{{ app(App\Services\SiteContent::class)->text('contact', 'section_1_p_1') }}</p>
+<h2 class="editorial-heading mt-6">{{ app(App\Services\SiteContent::class)->text('contact', 'section_1_h2_1') }}<br>{{ app(App\Services\SiteContent::class)->text('contact', 'section_1_h2_2') }} <em>{{ app(App\Services\SiteContent::class)->text('contact', 'section_1_em_1') }}</em>
 </h2>
-<p class="editorial-copy mt-6">Serving celebrations across Malaysia and Singapore. Share the details you know, and tell us where you would like some guidance.</p>
-<p class="editorial-copy mt-6">An enquiry does not reserve your date or confirm a booking. Availability and all terms are verified personally.</p>
+<p class="editorial-copy mt-6">{{ app(App\Services\SiteContent::class)->text('contact', 'section_1_p_2') }}</p>
+<p class="editorial-copy mt-6">{{ app(App\Services\SiteContent::class)->text('contact', 'section_1_p_3') }}</p>
+<x-site.contact-details />
+<x-site.social-links />
 <details class="mt-8 editorial-copy" id="enquiry-privacy">
 <summary class="cursor-pointer underline">How your enquiry information is used</summary>
-<p class="mt-4">We store the details you submit so the studio can assess and respond to your enquiry. Please share only information needed to discuss your celebration, and avoid sensitive personal details. This notice covers this enquiry form; the full studio privacy policy is awaiting owner approval.</p>
+<p class="mt-4">We store the details you submit so the studio can assess and respond to your enquiry. Please share only information needed to discuss your celebration, and avoid sensitive personal details. This notice covers this enquiry form;
+@if(app(App\Services\SiteContent::class)->revision('privacy'))
+the full studio <a class="underline" href="{{ route('privacy') }}">Privacy Policy</a> is available separately.
+@else
+the full studio privacy policy is awaiting owner approval.
+@endif</p>
 </details>
 </div>
 <div>

@@ -1,5 +1,5 @@
-<x-site.layout title="Wedding Stories" description="A space for the people, places and moments behind each celebration.">
-<x-site.hero eyebrow="The journal of a day" title="Stories worth holding." intro="A space for the people, places and moments behind each celebration." />
+<x-site.layout :title="app(App\Services\SiteContent::class)->text('stories', 'seo_title')" :description="app(App\Services\SiteContent::class)->text('stories', 'seo_description')">
+<x-site.hero :eyebrow="app(App\Services\SiteContent::class)->text('stories', 'hero_eyebrow')" :title="app(App\Services\SiteContent::class)->text('stories', 'hero_title')" :intro="app(App\Services\SiteContent::class)->text('stories', 'hero_intro')" />
 <section class="editorial-wrap section-space">
 <nav class="flex flex-wrap gap-3 mb-10" aria-label="Filter wedding stories">
 <a class="gallery-filter" href="{{ route('stories') }}" @if(!request('category')) aria-current="page" @endif>All stories</a>@foreach($categories as $category)<a class="gallery-filter" href="{{ route('stories',['category'=>$category->slug]) }}" @if(request('category')===$category->slug) aria-current="page" @endif>{{ $category->name }}</a>@endforeach</nav>

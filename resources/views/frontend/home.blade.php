@@ -12,32 +12,31 @@
             <div class="relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
                 <div class="max-w-3xl">
                     <p class="fade-up text-[10px] font-[300] uppercase tracking-[0.3em] text-ivory-70 sm:tracking-[0.34em]">
-                        Wedding Photography · Kluang, Johor & Beyond
+                        {{ app(App\Services\SiteContent::class)->text('home', 'hero_p_1') }} {{ app(App\Services\SiteContent::class)->text('home', 'hero_p_2') }} {{ app(App\Services\SiteContent::class)->text('home', 'hero_p_3') }}
                     </p>
                     <h1 
                     class="fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]">
-                        The moments between <br> <span class="italic">the moments</span> you planned.
+                        {{ app(App\Services\SiteContent::class)->text('home', 'hero_h1_1') }} <br> <span class="italic">{{ app(App\Services\SiteContent::class)->text('home', 'hero_span_1') }}</span> {{ app(App\Services\SiteContent::class)->text('home', 'hero_h1_2') }}
                     </h1>
                     <p class="fade-up fade-up-2 mt-7 max-w-xl text-sm font-[300] leading-7 text-ivory-70 sm:mt-8 sm:text-[0.975rem]">
-                        Candid, emotional wedding photography for couples in Kluang, Johor and
-                        across Malaysia. We watch more than we direct — and the gallery shows it.
+                        {{ app(App\Services\SiteContent::class)->text('home', 'hero_p_4') }}
                     </p>
                     <div class="fade-up fade-up-3 mt-11 flex flex-col gap-3 sm:flex-row">
-                        <a href="/contact" class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
-                            Book a Session
+                        <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_1_path') }}" class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
+                            {{ app(App\Services\SiteContent::class)->text('home', 'hero_a_1') }}
                         </a>
-                        <a href="/portfolio" class="inline-flex h-12 items-center justify-center border border-ivory-50 bg-ivory-10 px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-500 ease-out hover:border-white hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
-                            View Portfolio
+                        <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_2_path') }}" class="inline-flex h-12 items-center justify-center border border-ivory-50 bg-ivory-10 px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-500 ease-out hover:border-white hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
+                            {{ app(App\Services\SiteContent::class)->text('home', 'hero_a_2') }}
                         </a>
                     </div>
                 </div>
 
                 <div class="mt-14 hidden items-end justify-between border-t border-white/15 pt-6 lg:flex">
                     <p class="max-w-xs text-[10px] font-normal uppercase leading-relaxed tracking-[0.16em] text-ivory-50">
-                        Documentary · Editorial · Cinematic
+                        {{ app(App\Services\SiteContent::class)->text('home', 'hero_p_5') }}
                     </p>
                     <a href="" target="_blank" rel="noopener noreferrer" class="link-underline text-[10px] tracking-[0.2em] uppercase text-ivory-70 hover:text-ivory transition-colors">
-                        Enquire on Whatsapp
+                        {{ app(App\Services\SiteContent::class)->text('home', 'hero_a_3') }}
                     </a>
                 </div>
             </div>
@@ -52,28 +51,28 @@
             <div class="mx-auto grid max-w-[1500px] gap-8 px-5 py-14 sm:grid-cols-3 sm:px-8 lg:px-12">
                 <div class="text-center sm:text-left">
                     <p class="text-[0.6875rem] font-[400] uppercase tracking-[0.2em] text-gray-500">
-                        Based in
+                        {{ app(App\Services\SiteContent::class)->text('home', 'at_a_glance_p_1') }}
                     </p>
                     <p class="mt-3 font-display text-xl text-ink">
-                        Kluang, Johor
+                        {{ app(App\Services\SiteContent::class)->text('home', 'at_a_glance_p_2') }}
                     </p>
                 </div>
 
                 <div class="text-center sm:text-left">
                     <p class="text-[0.6875rem] font-[400] uppercase tracking-[0.2em] text-gray-500">
-                        Available
+                        {{ app(App\Services\SiteContent::class)->text('home', 'at_a_glance_p_3') }}
                     </p>
                     <p class="mt-3 font-display text-xl text-ink">
-                        Malaysia &amp; Singapore
+                        {{ app(App\Services\SiteContent::class)->text('home', 'at_a_glance_p_4') }} &amp; {{ app(App\Services\SiteContent::class)->text('home', 'at_a_glance_p_5') }}
                     </p>
                 </div>
 
                 <div class="text-center sm:text-left">
                     <p class="text-[0.6875rem] font-[400] uppercase tracking-[0.2em] text-gray-500">
-                        Weddings a Year
+                        {{ app(App\Services\SiteContent::class)->text('home', 'at_a_glance_p_6') }}
                     </p>
                     <p class="mt-3 font-display text-xl text-ink">
-                        Commemorate to Memories
+                        {{ app(App\Services\SiteContent::class)->text('home', 'at_a_glance_p_7') }}
                     </p>
                 </div>
             </div>
@@ -103,17 +102,13 @@
                     <div>
                         <div class="" data-aos="fade-up" data-aos-duration="1000">
                             <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-[#4d3e27] sm:text-[11px]">
-                                Our philosophy
+                                {{ app(App\Services\SiteContent::class)->text('home', 'philosophy_p_1') }}
                             </p>
                             <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">
-                                The moments between<br>are the<span class="italic">whole story</span>.
+                                {{ app(App\Services\SiteContent::class)->text('home', 'philosophy_h2_1') }}<br>{{ app(App\Services\SiteContent::class)->text('home', 'philosophy_h2_2') }}<span class="italic">{{ app(App\Services\SiteContent::class)->text('home', 'philosophy_span_1') }}</span>{{ app(App\Services\SiteContent::class)->text('home', 'philosophy_h2_3') }}
                             </h2>
                             <p class="mt-6 max-w-xl text-sm leading-7 text-gray-600 sm:mt-7 sm:text-[0.975rem]">
-                                A wedding is remembered in fragments — the glance across
-                                the dewan, the grandmother straightening a veil, the five
-                                quiet minutes before six hundred guests arrive. TheLeyria
-                                exists to hold on to those. We photograph the celebration
-                                you planned, and everything that happened around it.
+                                {{ app(App\Services\SiteContent::class)->text('home', 'philosophy_p_2') }}
                             </p>
                         </div>
                         <dl class="mt-10 space-y-7 border-t border-[#cfc5b7] pt-8 sm:mt-12 sm:space-y-8 sm:pt-10">
@@ -149,7 +144,7 @@
                         </dl>
                         <div data-aos="fade-up" data-aos-duration="1000" class=" mt-10 sm:mt-12">
                             <a href="{{ url('/about') }}" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
-                                More About the Studio
+                                {{ app(App\Services\SiteContent::class)->text('home', 'philosophy_a_1') }}
                             </a>
                         </div>
                     </div>
@@ -285,15 +280,14 @@
                     data-aos-once="true"
                     class="max-w-2xl">
                     <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]">
-                        Selected work
+                        {{ app(App\Services\SiteContent::class)->text('home', 'selected_work_p_1') }}
                     </p>
                     <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] tracking-[-0.01em] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">
-                        Frames from recent
-                        <span class="italic">seasons</span>
+                        {{ app(App\Services\SiteContent::class)->text('home', 'selected_work_h2_1') }}
+                        <span class="italic">{{ app(App\Services\SiteContent::class)->text('home', 'selected_work_span_1') }}</span>
                     </h2>
                     <p class="mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]">
-                        A short edit from weddings, pre-weddings and engagements
-                        across Johor and beyond.
+                        {{ app(App\Services\SiteContent::class)->text('home', 'selected_work_p_2') }}
                     </p>
                 </div>
                
@@ -305,7 +299,7 @@
                     class="mt-12 text-center sm:mt-16">
                     <a href="{{ url('/portfolio') }}"
                     class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
-                        Explore the Full Portfolio
+                        {{ app(App\Services\SiteContent::class)->text('home', 'selected_work_a_1') }}
                     </a>
                 </div>
             </div>
@@ -315,13 +309,13 @@
             <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
                 <div class="flex flex-col items-start gap-8 border-y border-border py-14 md:flex-row md:items-center md:justify-between md:gap-16">
                     <div class="max-w-xl">
-                        <p class="eyebrow">Dates go quickly</p>
-                        <h2 class="mt-4 font-display text-[1.7rem] leading-[1.2] text-ink sm:text-[2.1rem]">Tell us your wedding date — we'll confirm in a day.</h2>
-                        <p class="mt-4 text-[0.925rem] leading-relaxed text-muted-foreground">Grab your preferred date, and we'll get back to you within 24 hours.</p>
+                        <p class="eyebrow">{{ app(App\Services\SiteContent::class)->text('home', 'enquiry_p_1') }}</p>
+                        <h2 class="mt-4 font-display text-[1.7rem] leading-[1.2] text-ink sm:text-[2.1rem]">{{ app(App\Services\SiteContent::class)->text('home', 'enquiry_h2_1') }}</h2>
+                        <p class="mt-4 text-[0.925rem] leading-relaxed text-muted-foreground">{{ app(App\Services\SiteContent::class)->text('home', 'enquiry_p_2') }}</p>
                     </div>
                     <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:shrink-0">
                         <a href="" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
-                            Whatsapp Us
+                            {{ app(App\Services\SiteContent::class)->text('home', 'enquiry_a_1') }}
                         </a>
                     </div>
                 </div>
@@ -409,7 +403,7 @@
 
                 </div>
                 <div class="mt-16 text-center">
-                    <a href="/stories" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
+                    <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_3_path') }}" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
                         Read all stories
                     </a>
                 </div>
@@ -420,19 +414,18 @@
             <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
                 <div class="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
                     <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                        <p class="eyebrow">Investment</p>
+                        <p class="eyebrow">{{ app(App\Services\SiteContent::class)->text('home', 'investment_p_1') }}</p>
                         <h2 class="mt-6 text-[2.1rem] leading-[1.12] sm:text-4xl lg:text-[3rem]">
-                            Three ways to be
+                            {{ app(App\Services\SiteContent::class)->text('home', 'investment_h2_1') }}
                             <br />
-                            <span class="italic">photographed</span>.
+                            <span class="italic">{{ app(App\Services\SiteContent::class)->text('home', 'investment_span_1') }}</span>{{ app(App\Services\SiteContent::class)->text('home', 'investment_h2_2') }}
                         </h2>
                         <p class="mt-7 max-w-md text-[0.975rem] leading-relaxed text-muted-foreground">
-                            From an intimate akad nikah to multi-day celebrations with film coverage. Every
-                            package includes a private online gallery and edits done in-house.
+                            {{ app(App\Services\SiteContent::class)->text('home', 'investment_p_2') }}
                         </p>
                         <div class="mt-10">
-                            <a href="/packages" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-ink px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-ivory transition-all duration-500 hover:border-[#4d3e27] hover:bg-charcoal hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
-                                See Packages & Pricing
+                            <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_4_path') }}" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-ink px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-ivory transition-all duration-500 hover:border-[#4d3e27] hover:bg-charcoal hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
+                                {{ app(App\Services\SiteContent::class)->text('home', 'investment_a_1') }} {{ app(App\Services\SiteContent::class)->text('home', 'investment_a_2') }} {{ app(App\Services\SiteContent::class)->text('home', 'investment_a_3') }}
                             </a>
                         </div>
                         <div class="media-zoom photo-skeleton mt-14 hidden aspect-[3/2] bg-muted lg:block">
@@ -490,67 +483,63 @@
             <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
                 <div class="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
                     <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                        <p class="eyebrow">Where we shoot</p>
+                        <p class="eyebrow">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_1') }}</p>
                         <h2 class="mt-6 text-[2.1rem] leading-[1.9] sm:text-4xl lg:text-[3rem] " >
-                            Wedding photography in<br/>
-                            <span class="italic">Kluang, Johor</span> — and beyond.
+                            {{ app(App\Services\SiteContent::class)->text('home', 'coverage_h2_1') }}<br/>
+                            <span class="italic">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_span_1') }}</span> {{ app(App\Services\SiteContent::class)->text('home', 'coverage_h2_2') }}
                         </h2>
                         <p class="mt-7 max-w-md text-[0.975rem] leading-[1.9] text-muted-foreground">
-                            TheLeyria is a Kluang-based wedding photography studio covering Malay,
-                            Chinese and mixed-culture weddings across Johor. Because we live here, we
-                            plan around the weather, the traffic and the way afternoon light falls in the
-                            venues you're considering — not a generic timeline.
+                            {{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_2') }}
                         </p>
                         <p class="mt-5 max-w-md text-[0.975rem] leading-[1.9] text-muted-foreground">
-                            Travel within Johor is included in every package. Melaka, Kuala Lumpur and
-                            Singapore are quoted on request.
+                            {{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_3') }}
                         </p>
-                        <a href="/contact" class="link-underline mt-9 inline-block text-[0.68rem] tracking-[0.26em] uppercase text-ink">
-                            Check your date
+                        <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_5_path') }}" class="link-underline mt-9 inline-block text-[0.68rem] tracking-[0.26em] uppercase text-ink">
+                            {{ app(App\Services\SiteContent::class)->text('home', 'coverage_a_1') }}
                         </a>
                     </div>
 
                     <div class="grid gap-px sm:grid-cols-2">
                         <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">01</p>
-                            <h3 class="mt-4 font-display text-xl text-ink">Kluang</h3>
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_4') }}</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_1') }}</h3>
                             <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
-                                Home base. Garden akad nikah, family homes along Jalan Mersing and the rain-tree light we know hour by hour.
+                                {{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_5') }}
                             </p>
                         </div>
                         <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">02</p>
-                            <h3 class="mt-4 font-display text-xl text-ink">Johor Bahru & Iskandar</h3>
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_6') }}</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_2') }} {{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_3') }} {{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_4') }}</h3>
                             <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
-                                Hotel ballrooms, waterfront receptions and same-day city portraits — under an hour and a half from the studio.
+                                {{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_7') }}
                             </p>
                         </div>
                         <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">03</p>
-                            <h3 class="mt-4 font-display text-xl text-ink">Batu Pahat & Muar</h3>
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_8') }}</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_5') }} {{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_6') }} {{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_7') }}</h3>
                             <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
-                                Dewan receptions with hundreds of guests, photographed with two shooters so nothing is missed.
+                                {{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_9') }}
                             </p>
                         </div>
                         <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">04</p>
-                            <h3 class="mt-4 font-display text-xl text-ink">Segamat & Mersing</h3>
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_10') }}</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_8') }} {{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_9') }} {{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_10') }}</h3>
                             <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
-                                Hometown kenduri and east-coast beach pre-weddings at Air Papan, timed to the last twenty minutes of light.
+                                {{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_11') }}
                             </p>
                         </div>
                         <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">05</p>
-                            <h3 class="mt-4 font-display text-xl text-ink">Melaka</h3>
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_12') }}</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_11') }}</h3>
                             <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
-                                Heritage shophouses, riverside portraits and evening receptions — a favourite escape just over the state line.
+                                {{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_13') }}
                             </p>
                         </div>
                         <div class="border-t border-border pt-8 sm:pr-8" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">06</p>
-                            <h3 class="mt-4 font-display text-xl text-ink">Kuala Lumpur & Singapore</h3>
+                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_14') }}</p>
+                            <h3 class="mt-4 font-display text-xl text-ink">{{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_12') }} {{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_13') }} {{ app(App\Services\SiteContent::class)->text('home', 'coverage_h3_14') }}</h3>
                             <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
-                                Quoted on request. We travel light, arrive early, and bring the same unhurried approach wherever the wedding is.
+                                {{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_15') }}
                             </p>
                         </div>
                     </div>
@@ -631,12 +620,7 @@
             </div>
         </section>
 
-        @php 
-
-            $whatsappNumber = '601160734852'; 
-            $whatsappMessage = urlencode( "Hi TheLeyria, I'd like to check availability for my wedding date." ); 
-            $whatsappUrl = "https://wa.me/{$whatsappNumber}?text={$whatsappMessage}"; 
-        @endphp
+        @php($whatsappUrl=app(App\Services\SiteContent::class)->whatsapp())
       
         <section class="relative isolate overflow-hidden bg-ink">
             <div class="absolute inset-0">
@@ -645,24 +629,25 @@
             </div>
             <div class="relative mx-auto max-w-3xl px-5 py-28 text-center sm:px-8 sm:py-36">
                 <Reveal>
-                <p class="text-[0.65rem] tracking-[0.32em] uppercase text-ivory-50">Check availability</p>
+                <p class="text-[0.65rem] tracking-[0.32em] uppercase text-ivory-50">{{ app(App\Services\SiteContent::class)->text('home', 'closing_p_1') }}</p>
                 <h2 class="mt-7 font-display text-[2rem] leading-[1.12] text-ivory sm:text-4xl md:text-[3.1rem]">
-                    Your date is only one detail. <br />
-                    <span class="italic">Your memories are forever.</span>
+                    {{ app(App\Services\SiteContent::class)->text('home', 'closing_h2_1') }} <br />
+                    <span class="italic">{{ app(App\Services\SiteContent::class)->text('home', 'closing_span_1') }}</span>
                 </h2>
                 <p class="mx-auto mt-8 max-w-xl text-[0.95rem] leading-relaxed text-ivory-70">
-                    Tell us when and where you're getting married. We'll reply within one working day with availability and a full package guide.
+                    {{ app(App\Services\SiteContent::class)->text('home', 'closing_p_2') }}
                 </p>
                 <div class="mt-11 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <a href="/contact" class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
-                        Check Availability
+                    <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_6_path') }}" class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
+                        {{ app(App\Services\SiteContent::class)->text('home', 'closing_a_1') }}
                     </a>
-                    <a href="{{ $whatsappUrl }}" class="inline-flex h-12 items-center justify-center border border-ivory-50 bg-ivory-10 px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-500 ease-out hover:border-white hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
-                        WhatsApp Us
+                    @if($whatsappUrl)<a href="{{ $whatsappUrl }}" class="inline-flex h-12 items-center justify-center border border-ivory-50 bg-ivory-10 px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-500 ease-out hover:border-white hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
+                        {{ app(App\Services\SiteContent::class)->text('home', 'closing_a_2') }}
                     </a>
+                    @endif
                 </div>
                 <p class="mt-10 text-[0.65rem] tracking-[0.22em] uppercase text-ivory-45">
-                    Wedding Photography · Kluang, Johor & Beyond
+                    {{ app(App\Services\SiteContent::class)->text('home', 'closing_p_3') }} {{ app(App\Services\SiteContent::class)->text('home', 'closing_p_4') }} {{ app(App\Services\SiteContent::class)->text('home', 'closing_p_5') }}
                 </p>
                 </Reveal>
             </div>

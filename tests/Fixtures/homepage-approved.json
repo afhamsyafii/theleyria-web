@@ -1,0 +1,4002 @@
+[
+  {
+    "tag": "HEADER",
+    "attributes": [
+      [
+        "class",
+        "backdrop-blur-md bg-transparent border-b border-gray-900/15 duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] fixed left-0 right-0 top-0 transition-all z-50"
+      ],
+      [
+        "id",
+        "header"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "NAV",
+    "attributes": [
+      [
+        "aria-label",
+        "Global"
+      ],
+      [
+        "class",
+        "flex gap-x-64 items-center justify-between lg:px-8 max-w-7xl mx-auto p-4"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "hidden justify-between lg:flex lg:flex-1"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "duration-500 header-nav-link hover:text-white relative text-[0.68rem] text-white/75 tracking-[0.22em] transition-colors uppercase"
+      ],
+      [
+        "href",
+        "/"
+      ]
+    ],
+    "text": [
+      "Homepage"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "duration-500 header-nav-link hover:text-white relative text-[0.68rem] text-white/75 tracking-[0.22em] transition-colors uppercase"
+      ],
+      [
+        "href",
+        "/about"
+      ]
+    ],
+    "text": [
+      "About"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "duration-500 header-nav-link hover:text-white relative text-[0.68rem] text-white/75 tracking-[0.22em] transition-colors uppercase"
+      ],
+      [
+        "href",
+        "/services"
+      ]
+    ],
+    "text": [
+      "Services"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "flex-shrink-0"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "block"
+      ],
+      [
+        "href",
+        "/"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "sr-only"
+      ]
+    ],
+    "text": [
+      "TheLeyria"
+    ]
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        "TheLeyria"
+      ],
+      [
+        "class",
+        "h-8 m-2 object-contain sm:h-8 w-auto"
+      ],
+      [
+        "id",
+        "header-logo"
+      ],
+      [
+        "src",
+        "/img/logo png hitam-01.png"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "flex lg:hidden"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "BUTTON",
+    "attributes": [
+      [
+        "class",
+        "-m-2.5 inline-flex items-center justify-center p-2.5 rounded-md text-gray-400"
+      ],
+      [
+        "command",
+        "show-modal"
+      ],
+      [
+        "commandfor",
+        "mobile-menu"
+      ],
+      [
+        "type",
+        "button"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "sr-only"
+      ]
+    ],
+    "text": [
+      "Open main menu"
+    ]
+  },
+  {
+    "tag": "SVG",
+    "attributes": [
+      [
+        "aria-hidden",
+        "true"
+      ],
+      [
+        "class",
+        "size-6"
+      ],
+      [
+        "data-slot",
+        "icon"
+      ],
+      [
+        "fill",
+        "none"
+      ],
+      [
+        "stroke",
+        "currentColor"
+      ],
+      [
+        "stroke-width",
+        "1.5"
+      ],
+      [
+        "viewbox",
+        "0 0 24 24"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "PATH",
+    "attributes": [
+      [
+        "d",
+        "M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+      ],
+      [
+        "stroke-linecap",
+        "round"
+      ],
+      [
+        "stroke-linejoin",
+        "round"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "hidden justify-between lg:flex lg:flex-1"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "duration-500 header-nav-link hover:text-white relative text-[0.68rem] text-white/75 tracking-[0.22em] transition-colors uppercase"
+      ],
+      [
+        "href",
+        "/stories"
+      ]
+    ],
+    "text": [
+      "Story"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "duration-500 header-nav-link hover:text-white relative text-[0.68rem] text-white/75 tracking-[0.22em] transition-colors uppercase"
+      ],
+      [
+        "href",
+        "/portfolio"
+      ]
+    ],
+    "text": [
+      "Portfolio"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "duration-500 header-nav-link hover:text-white relative text-[0.68rem] text-white/75 tracking-[0.22em] transition-colors uppercase"
+      ],
+      [
+        "href",
+        "/contact"
+      ]
+    ],
+    "text": [
+      "Contact"
+    ]
+  },
+  {
+    "tag": "EL-DIALOG",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "DIALOG",
+    "attributes": [
+      [
+        "class",
+        "backdrop:bg-transparent lg:hidden"
+      ],
+      [
+        "id",
+        "mobile-menu"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "fixed focus:outline-none inset-0"
+      ],
+      [
+        "tabindex",
+        "0"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "EL-DIALOG-PANEL",
+    "attributes": [
+      [
+        "class",
+        "bg-white fixed inset-y-0 overflow-y-auto p-6 right-0 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10 w-full z-50"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "flex items-center justify-between"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "-m-1.5 p-1.5"
+      ],
+      [
+        "href",
+        "/"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "sr-only"
+      ]
+    ],
+    "text": [
+      "Theleyria"
+    ]
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "class",
+        "h-8 w-auto"
+      ],
+      [
+        "src",
+        "/img/logo png hitam-01.png"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "BUTTON",
+    "attributes": [
+      [
+        "class",
+        "-m-2.5 p-2.5 rounded-md text-gray-400"
+      ],
+      [
+        "command",
+        "close"
+      ],
+      [
+        "commandfor",
+        "mobile-menu"
+      ],
+      [
+        "type",
+        "button"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "sr-only"
+      ]
+    ],
+    "text": [
+      "Close menu"
+    ]
+  },
+  {
+    "tag": "SVG",
+    "attributes": [
+      [
+        "aria-hidden",
+        "true"
+      ],
+      [
+        "class",
+        "size-6"
+      ],
+      [
+        "data-slot",
+        "icon"
+      ],
+      [
+        "fill",
+        "none"
+      ],
+      [
+        "stroke",
+        "currentColor"
+      ],
+      [
+        "stroke-width",
+        "1.5"
+      ],
+      [
+        "viewbox",
+        "0 0 24 24"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "PATH",
+    "attributes": [
+      [
+        "d",
+        "M6 18 18 6M6 6l12 12"
+      ],
+      [
+        "stroke-linecap",
+        "round"
+      ],
+      [
+        "stroke-linejoin",
+        "round"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "flow-root mt-6"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "-my-6 divide-white/10 divide-y"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "py-6 space-y-2"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "-mx-3 block px-3 py-2 text-ink text-xs uppercase"
+      ],
+      [
+        "href",
+        "/packages"
+      ]
+    ],
+    "text": [
+      "Packages"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "-mx-3 block px-3 py-2 text-ink text-xs uppercase"
+      ],
+      [
+        "href",
+        "/experience"
+      ]
+    ],
+    "text": [
+      "Experience"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "-mx-3 block px-3 py-2 text-ink text-xs uppercase"
+      ],
+      [
+        "href",
+        "/faq"
+      ]
+    ],
+    "text": [
+      "FAQ"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "-mx-3 block font-semixsld hover:bg-white/5 px-3 py-2 rounded-lg text-ink text-xs/6 uppercase"
+      ],
+      [
+        "href",
+        "/"
+      ]
+    ],
+    "text": [
+      "Homepage"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "-mx-3 block font-semixsld hover:bg-white/5 px-3 py-2 rounded-lg text-ink text-xs/6 uppercase"
+      ],
+      [
+        "href",
+        "/about"
+      ]
+    ],
+    "text": [
+      "About"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "-mx-3 block font-semixsld hover:bg-white/5 px-3 py-2 rounded-lg text-ink text-xs/6 uppercase"
+      ],
+      [
+        "href",
+        "/services"
+      ]
+    ],
+    "text": [
+      "Services"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "-mx-3 block font-semixsld hover:bg-white/5 px-3 py-2 rounded-lg text-ink text-xs/6 uppercase"
+      ],
+      [
+        "href",
+        "/stories"
+      ]
+    ],
+    "text": [
+      "Stories"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "-mx-3 block font-semixsld hover:bg-white/5 px-3 py-2 rounded-lg text-ink text-xs/6 uppercase"
+      ],
+      [
+        "href",
+        "/portfolio"
+      ]
+    ],
+    "text": [
+      "Portfolio"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "-mx-3 block font-semixsld hover:bg-white/5 px-3 py-2 rounded-lg text-ink text-xs/6 uppercase"
+      ],
+      [
+        "href",
+        "/contact"
+      ]
+    ],
+    "text": [
+      "Contact"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "py-12"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "-mx-3 block font-semixsld hover:bg-white/5 px-3 py-2.5 rounded-lg text-ink text-xs/6 uppercase"
+      ],
+      [
+        "href",
+        "/login"
+      ]
+    ],
+    "text": [
+      "Log in"
+    ]
+  },
+  {
+    "tag": "MAIN",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "SECTION",
+    "attributes": [
+      [
+        "class",
+        "bg-ink flex flex-col isolate justify-end min-h-[100svh] overflow-hidden relative"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "-z-20 absolute inset-0"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "class",
+        "h-full object-center object-cover w-full"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1519741497674-611481863552"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "-z-10 absolute bg-gradient-to-t from-black/80 inset-0 to-black/10 via-black/30"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "-z-10 absolute bg-gradient-to-t bottom-0 from-black/40 h-1/2 inset-x-0 to-transparent"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:pb-24 lg:px-12 max-w-[1500px] mx-auto pb-14 px-5 relative sm:pb-20 sm:px-8 w-full"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "max-w-3xl"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "fade-up font-[300] sm:tracking-[0.34em] text-[10px] text-ivory-70 tracking-[0.3em] uppercase"
+      ]
+    ],
+    "text": [
+      "Wedding Photography · Kluang, Johor & Beyond"
+    ]
+  },
+  {
+    "tag": "H1",
+    "attributes": [
+      [
+        "class",
+        "fade-up fade-up-1 font-display font-normal leading-[1.04] lg:text-[4.75rem] mt-6 sm:mt-7 sm:text-6xl text-[2.5rem] text-ivory tracking-[-0.02em]"
+      ]
+    ],
+    "text": [
+      "The moments between",
+      "you planned."
+    ]
+  },
+  {
+    "tag": "BR",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "italic"
+      ]
+    ],
+    "text": [
+      "the moments"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "fade-up fade-up-2 font-[300] leading-7 max-w-xl mt-7 sm:mt-8 sm:text-[0.975rem] text-ivory-70 text-sm"
+      ]
+    ],
+    "text": [
+      "Candid, emotional wedding photography for couples in Kluang, Johor and across Malaysia. We watch more than we direct — and the gallery shows it."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "fade-up fade-up-3 flex flex-col gap-3 mt-11 sm:flex-row"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "bg-white duration-500 ease-out focus:outline-none focus:ring-2 focus:ring-white/50 font-normal h-12 hover:bg-[#e8dfd2] inline-flex items-center justify-center px-8 sm:px-9 text-[11px] text-black tracking-[0.22em] transition-all uppercase"
+      ],
+      [
+        "href",
+        "/contact"
+      ]
+    ],
+    "text": [
+      "Book a Session"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "backdrop-blur-sm bg-ivory-10 border border-ivory-50 duration-500 ease-out focus:outline-none focus:ring-2 focus:ring-white/50 font-normal h-12 hover:bg-white hover:border-white hover:text-black inline-flex items-center justify-center px-8 sm:px-9 text-[11px] text-white tracking-[0.22em] transition-all uppercase"
+      ],
+      [
+        "href",
+        "/portfolio"
+      ]
+    ],
+    "text": [
+      "View Portfolio"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "border-t border-white/15 hidden items-end justify-between lg:flex mt-14 pt-6"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-normal leading-relaxed max-w-xs text-[10px] text-ivory-50 tracking-[0.16em] uppercase"
+      ]
+    ],
+    "text": [
+      "Documentary · Editorial · Cinematic"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "hover:text-ivory link-underline text-[10px] text-ivory-70 tracking-[0.2em] transition-colors uppercase"
+      ],
+      [
+        "href",
+        ""
+      ],
+      [
+        "rel",
+        "noopener noreferrer"
+      ],
+      [
+        "target",
+        "_blank"
+      ]
+    ],
+    "text": [
+      "Enquire on Whatsapp"
+    ]
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "aria-hidden",
+        "true"
+      ],
+      [
+        "class",
+        "-translate-x-1/2 absolute bg-gradient-to-b bottom-6 from-white/0 h-14 hidden left-1/2 lg:block pointer-events-none to-white/0 via-white/40 w-px"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "SECTION",
+    "attributes": [
+      [
+        "class",
+        "bg-ivory border-b border-gray-200"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-8 grid lg:px-12 max-w-[1500px] mx-auto px-5 py-14 sm:grid-cols-3 sm:px-8"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "sm:text-left text-center"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-[400] text-[0.6875rem] text-gray-500 tracking-[0.2em] uppercase"
+      ]
+    ],
+    "text": [
+      "Based in"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-display mt-3 text-ink text-xl"
+      ]
+    ],
+    "text": [
+      "Kluang, Johor"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "sm:text-left text-center"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-[400] text-[0.6875rem] text-gray-500 tracking-[0.2em] uppercase"
+      ]
+    ],
+    "text": [
+      "Available"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-display mt-3 text-ink text-xl"
+      ]
+    ],
+    "text": [
+      "Malaysia & Singapore"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "sm:text-left text-center"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-[400] text-[0.6875rem] text-gray-500 tracking-[0.2em] uppercase"
+      ]
+    ],
+    "text": [
+      "Weddings a Year"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-display mt-3 text-ink text-xl"
+      ]
+    ],
+    "text": [
+      "Commemorate to Memories"
+    ]
+  },
+  {
+    "tag": "SECTION",
+    "attributes": [
+      [
+        "class",
+        "bg-sand"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:px-12 lg:py-32 max-w-[1500px] mx-auto px-5 py-20 sm:px-8 sm:py-28"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-14 grid items-center lg:gap-20 lg:grid-cols-[1.05fr_1fr]"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "relative"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "aspect-[4/5] bg-gray-200 group overflow-hidden relative"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        "Wedding photography by TheLeyria"
+      ],
+      [
+        "class",
+        "duration-1000 ease-out group-hover:scale-[1.03] h-full object-cover transition-transform w-full"
+      ],
+      [
+        "loading",
+        "lazy"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1519741497674-611481863552"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "-bottom-10 -right-4 absolute aspect-square bg-gray-200 border-8 border-[#e9e1d5] group hidden lg:block overflow-hidden w-44 xl:w-56"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "class",
+        "duration-1000 ease-out group-hover:scale-[1.05] h-full object-cover transition-transform w-full"
+      ],
+      [
+        "loading",
+        "lazy"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1519741497674-611481863552"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        ""
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-normal sm:text-[11px] text-[#4d3e27] text-[10px] tracking-[0.28em] uppercase"
+      ]
+    ],
+    "text": [
+      "Our philosophy"
+    ]
+  },
+  {
+    "tag": "H2",
+    "attributes": [
+      [
+        "class",
+        "font-display font-normal leading-[1.12] lg:text-[3rem] mt-5 sm:mt-6 sm:text-4xl text-[#1f1f1f] text-[2.1rem]"
+      ]
+    ],
+    "text": [
+      "The moments between",
+      "are the",
+      "."
+    ]
+  },
+  {
+    "tag": "BR",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "italic"
+      ]
+    ],
+    "text": [
+      "whole story"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-7 max-w-xl mt-6 sm:mt-7 sm:text-[0.975rem] text-gray-600 text-sm"
+      ]
+    ],
+    "text": [
+      "A wedding is remembered in fragments — the glance across the dewan, the grandmother straightening a veil, the five quiet minutes before six hundred guests arrive. TheLeyria exists to hold on to those. We photograph the celebration you planned, and everything that happened around it."
+    ]
+  },
+  {
+    "tag": "DL",
+    "attributes": [
+      [
+        "class",
+        "border-[#cfc5b7] border-t mt-10 pt-8 sm:mt-12 sm:pt-10 sm:space-y-8 space-y-7"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-2 grid sm:gap-6 sm:grid-cols-[9rem_1fr]"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DT",
+    "attributes": [
+      [
+        "class",
+        "font-normal sm:text-[0.68rem] text-[#1f1f1f] text-[10px] tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Candid"
+    ]
+  },
+  {
+    "tag": "DD",
+    "attributes": [
+      [
+        "class",
+        "leading-7 text-gray-600 text-sm"
+      ]
+    ],
+    "text": [
+      "No shot lists performed for the camera. We stay at the edge of the room and photograph what actually happens."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-2 grid sm:gap-6 sm:grid-cols-[9rem_1fr]"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DT",
+    "attributes": [
+      [
+        "class",
+        "font-normal sm:text-[0.68rem] text-[#1f1f1f] text-[10px] tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Emotional"
+    ]
+  },
+  {
+    "tag": "DD",
+    "attributes": [
+      [
+        "class",
+        "leading-7 text-gray-600 text-sm"
+      ]
+    ],
+    "text": [
+      "A mother's hand, a brother's laugh, the pause before the akad. These are the frames couples return to years later."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-2 grid sm:gap-6 sm:grid-cols-[9rem_1fr]"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DT",
+    "attributes": [
+      [
+        "class",
+        "font-normal sm:text-[0.68rem] text-[#1f1f1f] text-[10px] tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Intimate"
+    ]
+  },
+  {
+    "tag": "DD",
+    "attributes": [
+      [
+        "class",
+        "leading-7 text-gray-600 text-sm"
+      ]
+    ],
+    "text": [
+      "Small rooms, natural light, one lens. We work quietly enough that you forget we're there."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "mt-10 sm:mt-12"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "bg-transparent border border-[#4d3e27]/50 duration-500 focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 font-normal h-12 hover:bg-[#4d3e27] hover:border-[#4d3e27] hover:text-white inline-flex items-center justify-center px-8 sm:px-9 text-[#4d3e27] text-[10px] tracking-[0.2em] transition-all uppercase"
+      ],
+      [
+        "href",
+        "/about"
+      ]
+    ],
+    "text": [
+      "More About the Studio"
+    ]
+  },
+  {
+    "tag": "SECTION",
+    "attributes": [
+      [
+        "class",
+        "bg-[#1f1f1f] overflow-hidden relative text-white"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:px-12 lg:py-32 max-w-[1500px] mx-auto px-5 py-20 sm:px-8 sm:py-28"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "900"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "sm:text-[0.65rem] text-[10px] text-white/50 tracking-[0.32em] uppercase"
+      ]
+    ],
+    "text": [
+      "Featured wedding story"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-display italic mt-4 sm:mt-5 text-white/70 text-xl"
+      ]
+    ],
+    "text": [
+      "Aisha & Rayyan"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "sm:text-[0.65rem] text-[10px] text-white/45 tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Kluang, Johor · 14 March 2026"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-8 grid items-end lg:gap-0 lg:grid-cols-12 lg:mt-16 mt-10 sm:mt-12"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:col-span-8"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "aspect-[4/5] bg-[#292929] group overflow-hidden relative sm:aspect-[16/10]"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        "Featured wedding story"
+      ],
+      [
+        "class",
+        "duration-[1200ms] ease-out group-hover:scale-[1.09] h-full object-cover scale-[1.06] transition-transform w-full"
+      ],
+      [
+        "loading",
+        "lazy"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1519741497674-611481863552"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:-ml-24 lg:col-span-4 lg:pb-14 relative xl:-ml-32 z-10"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-delay",
+        "120"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "bg-[#1f1f1f] lg:px-10 lg:py-10 px-0"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "H2",
+    "attributes": [
+      [
+        "class",
+        "font-display font-normal leading-[1.08] lg:text-[3rem] sm:text-[2.9rem] text-[2.2rem] text-white"
+      ]
+    ],
+    "text": [
+      "A garden akad in Kluang"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-[1.9] max-w-md mt-6 sm:mt-7 sm:text-[0.975rem] text-sm text-white/70"
+      ]
+    ],
+    "text": [
+      "A quiet morning ceremony under rain trees, followed by an evening reception lit almost entirely by candlelight."
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "mt-7 sm:mt-8 sm:text-[0.62rem] text-[9px] text-white/45 tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Full-day photography · Highlight film"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "group inline-block mt-8 relative sm:mt-9 sm:text-[0.68rem] text-[10px] text-white tracking-[0.26em] uppercase"
+      ],
+      [
+        "href",
+        ""
+      ]
+    ],
+    "text": [
+      "Read the full story"
+    ]
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "-bottom-2 absolute bg-white duration-500 group-hover:scale-x-0 h-px left-0 origin-left scale-x-100 transition-transform w-full"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-8 grid items-center lg:gap-12 lg:grid-cols-12 lg:mt-14 mt-10"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-delay",
+        "80"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:col-span-5 lg:col-start-2"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "aspect-[3/2] bg-[#292929] group overflow-hidden relative"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "class",
+        "duration-[1200ms] ease-out group-hover:scale-[1.04] h-full object-cover transition-transform w-full"
+      ],
+      [
+        "loading",
+        "lazy"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1519741497674-611481863552"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-display italic leading-[1.6] lg:col-span-4 text-white/60 text-xl"
+      ]
+    ],
+    "text": [
+      "“We watch more than we direct.”"
+    ]
+  },
+  {
+    "tag": "SECTION",
+    "attributes": [
+      [
+        "class",
+        "bg-ivory"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:px-12 lg:py-32 max-w-[1500px] mx-auto px-5 py-20 sm:px-8 sm:py-28"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "max-w-2xl"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "900"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-normal sm:text-[11px] text-[10px] text-gray-500 tracking-[0.28em] uppercase"
+      ]
+    ],
+    "text": [
+      "Selected work"
+    ]
+  },
+  {
+    "tag": "H2",
+    "attributes": [
+      [
+        "class",
+        "font-display font-normal leading-[1.12] lg:text-[3rem] mt-5 sm:mt-6 sm:text-4xl text-[#1f1f1f] text-[2.1rem] tracking-[-0.01em]"
+      ]
+    ],
+    "text": [
+      "Frames from recent"
+    ]
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "italic"
+      ]
+    ],
+    "text": [
+      "seasons"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-7 max-w-xl mt-5 sm:mt-6 sm:text-[0.975rem] text-gray-500 text-sm"
+      ]
+    ],
+    "text": [
+      "A short edit from weddings, pre-weddings and engagements across Johor and beyond."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "mt-12 sm:mt-16 text-center"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-delay",
+        "150"
+      ],
+      [
+        "data-aos-duration",
+        "900"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "bg-transparent border border-[#4d3e27]/50 duration-500 focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 font-normal h-12 hover:bg-[#4d3e27] hover:border-[#4d3e27] hover:text-white inline-flex items-center justify-center px-8 sm:px-9 text-[#4d3e27] text-[10px] tracking-[0.2em] transition-all uppercase"
+      ],
+      [
+        "href",
+        "/portfolio"
+      ]
+    ],
+    "text": [
+      "Explore the Full Portfolio"
+    ]
+  },
+  {
+    "tag": "SECTION",
+    "attributes": [
+      [
+        "class",
+        "bg-ivory"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:px-12 max-w-[1500px] mx-auto px-5 sm:px-8"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "border-border border-y flex flex-col gap-8 items-start md:flex-row md:gap-16 md:items-center md:justify-between py-14"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "max-w-xl"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "eyebrow"
+      ]
+    ],
+    "text": [
+      "Dates go quickly"
+    ]
+  },
+  {
+    "tag": "H2",
+    "attributes": [
+      [
+        "class",
+        "font-display leading-[1.2] mt-4 sm:text-[2.1rem] text-[1.7rem] text-ink"
+      ]
+    ],
+    "text": [
+      "Tell us your wedding date — we'll confirm in a day."
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-relaxed mt-4 text-[0.925rem] text-muted-foreground"
+      ]
+    ],
+    "text": [
+      "Grab your preferred date, and we'll get back to you within 24 hours."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "flex flex-col gap-3 sm:flex-row sm:shrink-0 sm:w-auto w-full"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "bg-transparent border border-[#4d3e27]/50 duration-500 focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 font-normal h-12 hover:bg-[#4d3e27] hover:border-[#4d3e27] hover:text-white inline-flex items-center justify-center px-8 sm:px-9 text-[#4d3e27] text-[10px] tracking-[0.2em] transition-all uppercase"
+      ],
+      [
+        "href",
+        ""
+      ]
+    ],
+    "text": [
+      "Whatsapp Us"
+    ]
+  },
+  {
+    "tag": "SECTION",
+    "attributes": [
+      [
+        "class",
+        "bg-sand"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:px-12 max-w-[1500px] mx-auto px-5 py-24 sm:px-8 sm:py-32"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "content-center justify-content justify-items-center max-w-full"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-delay",
+        "150"
+      ],
+      [
+        "data-aos-duration",
+        "900"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-normal sm:text-[11px] text-[10px] text-gray-500 tracking-[0.28em] uppercase"
+      ]
+    ],
+    "text": [
+      "Wedding Stories"
+    ]
+  },
+  {
+    "tag": "H2",
+    "attributes": [
+      [
+        "class",
+        "font-display font-normal leading-[1.12] lg:text-[3rem] mt-5 sm:mt-6 sm:text-4xl text-[#1f1f1f] text-[2.1rem] tracking-[-0.01em]"
+      ]
+    ],
+    "text": [
+      "Whole days, told"
+    ]
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "italic"
+      ]
+    ],
+    "text": [
+      "properly"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-7 max-w-xl mt-5 sm:mt-6 sm:text-[0.975rem] text-gray-500 text-sm"
+      ]
+    ],
+    "text": [
+      "Longer edits with the context that single images can't carry."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-12 grid md:gap-8 md:grid-cols-3 mt-16"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "aria-label",
+        "View story"
+      ],
+      [
+        "class",
+        "block group"
+      ],
+      [
+        "href",
+        ""
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "bg-muted media-zoom overflow-hidden photo-skeleton relative"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "class",
+        "duration-[1200ms] ease-out group-hover:scale-[1.03] h-full object-cover transition-transform w-full"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1519741497674-611481863552"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "absolute bg-ink/0 duration-700 group-hover:bg-ink/15 inset-0 transition-colors"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "absolute left-5 text-[0.62rem] text-ivory-80 top-5 tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "01"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "pt-7"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.62rem] text-muted-foreground tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Mersing, Johor · 2 February 2026"
+    ]
+  },
+  {
+    "tag": "H3",
+    "attributes": [
+      [
+        "class",
+        "font-display leading-snug mt-4 text-[1.65rem] text-ink"
+      ]
+    ],
+    "text": [
+      "Pre-wedding by the Mersing coast"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-relaxed max-w-md mt-3 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking."
+    ]
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "inline-block link-underline mt-6 text-[0.66rem] text-ink/75 tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Read the story"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "aria-label",
+        "View story"
+      ],
+      [
+        "class",
+        "block group"
+      ],
+      [
+        "href",
+        ""
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "bg-muted media-zoom overflow-hidden photo-skeleton relative"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "class",
+        "duration-[1200ms] ease-out group-hover:scale-[1.03] h-full object-cover transition-transform w-full"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1591604466107-ec97de577aff"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "absolute bg-ink/0 duration-700 group-hover:bg-ink/15 inset-0 transition-colors"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "absolute left-5 text-[0.62rem] text-ivory-80 top-5 tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "02"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "pt-7"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.62rem] text-muted-foreground tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Mersing, Johor · 2 February 2026"
+    ]
+  },
+  {
+    "tag": "H3",
+    "attributes": [
+      [
+        "class",
+        "font-display leading-snug mt-4 text-[1.65rem] text-ink"
+      ]
+    ],
+    "text": [
+      "Pre-wedding by the Mersing coast"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-relaxed max-w-md mt-3 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking."
+    ]
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "inline-block link-underline mt-6 text-[0.66rem] text-ink/75 tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Read the story"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "aria-label",
+        "View story"
+      ],
+      [
+        "class",
+        "block group"
+      ],
+      [
+        "href",
+        ""
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "bg-muted media-zoom overflow-hidden photo-skeleton relative"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "class",
+        "duration-[1200ms] ease-out group-hover:scale-[1.03] h-full object-cover transition-transform w-full"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "absolute bg-ink/0 duration-700 group-hover:bg-ink/15 inset-0 transition-colors"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "absolute left-5 text-[0.62rem] text-ivory-80 top-5 tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "03"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "pt-7"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.62rem] text-muted-foreground tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Mersing, Johor · 2 February 2026"
+    ]
+  },
+  {
+    "tag": "H3",
+    "attributes": [
+      [
+        "class",
+        "font-display leading-snug mt-4 text-[1.65rem] text-ink"
+      ]
+    ],
+    "text": [
+      "Pre-wedding by the Mersing coast"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-relaxed max-w-md mt-3 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking."
+    ]
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "inline-block link-underline mt-6 text-[0.66rem] text-ink/75 tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Read the story"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "mt-16 text-center"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "bg-transparent border border-[#4d3e27]/50 duration-500 focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 font-normal h-12 hover:bg-[#4d3e27] hover:border-[#4d3e27] hover:text-white inline-flex items-center justify-center px-8 sm:px-9 text-[#4d3e27] text-[10px] tracking-[0.2em] transition-all uppercase"
+      ],
+      [
+        "href",
+        "/stories"
+      ]
+    ],
+    "text": [
+      "Read all stories"
+    ]
+  },
+  {
+    "tag": "SECTION",
+    "attributes": [
+      [
+        "class",
+        "bg-background"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:px-12 max-w-[1500px] mx-auto px-5 py-24 sm:px-8 sm:py-32"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-14 grid lg:gap-20 lg:grid-cols-[0.9fr_1.1fr]"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "eyebrow"
+      ]
+    ],
+    "text": [
+      "Investment"
+    ]
+  },
+  {
+    "tag": "H2",
+    "attributes": [
+      [
+        "class",
+        "leading-[1.12] lg:text-[3rem] mt-6 sm:text-4xl text-[2.1rem]"
+      ]
+    ],
+    "text": [
+      "Three ways to be",
+      "."
+    ]
+  },
+  {
+    "tag": "BR",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "italic"
+      ]
+    ],
+    "text": [
+      "photographed"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-relaxed max-w-md mt-7 text-[0.975rem] text-muted-foreground"
+      ]
+    ],
+    "text": [
+      "From an intimate akad nikah to multi-day celebrations with film coverage. Every package includes a private online gallery and edits done in-house."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "mt-10"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "bg-ink border border-[#4d3e27]/50 duration-500 focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 font-normal h-12 hover:bg-charcoal hover:border-[#4d3e27] hover:text-white inline-flex items-center justify-center px-8 sm:px-9 text-[10px] text-ivory tracking-[0.2em] transition-all uppercase"
+      ],
+      [
+        "href",
+        "/packages"
+      ]
+    ],
+    "text": [
+      "See Packages & Pricing"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "aspect-[3/2] bg-muted hidden lg:block media-zoom mt-14 photo-skeleton"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "class",
+        "duration-[1200ms] ease-out group-hover:scale-[1.03] h-full object-cover transition-transform w-full"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "border-border border-t space-y-px"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "border-b border-border flex gap-6 group hover:bg-sand items-baseline justify-between py-8 transition-colors"
+      ],
+      [
+        "href",
+        ""
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-display text-2xl text-ink"
+      ]
+    ],
+    "text": [
+      "Essential"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "mt-2 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Basic coverage for your special day"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-relaxed max-w-sm mt-3 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Perfect for couples who want to capture their love story with a simple yet elegant approach."
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "shrink-0 text-[0.7rem] text-ink tracking-[0.2em] uppercase"
+      ]
+    ],
+    "text": [
+      "RM 1,880"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "border-b border-border flex gap-6 group hover:bg-sand items-baseline justify-between py-8 transition-colors"
+      ],
+      [
+        "href",
+        ""
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-display text-2xl text-ink"
+      ]
+    ],
+    "text": [
+      "Essential"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "mt-2 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Basic coverage for your special day"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-relaxed max-w-sm mt-3 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Perfect for couples who want to capture their love story with a simple yet elegant approach."
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "shrink-0 text-[0.7rem] text-ink tracking-[0.2em] uppercase"
+      ]
+    ],
+    "text": [
+      "RM 1,880"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "border-b border-border flex gap-6 group hover:bg-sand items-baseline justify-between py-8 transition-colors"
+      ],
+      [
+        "href",
+        ""
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-display text-2xl text-ink"
+      ]
+    ],
+    "text": [
+      "Essential"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "mt-2 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Basic coverage for your special day"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-relaxed max-w-sm mt-3 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Perfect for couples who want to capture their love story with a simple yet elegant approach."
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "shrink-0 text-[0.7rem] text-ink tracking-[0.2em] uppercase"
+      ]
+    ],
+    "text": [
+      "RM 1,880"
+    ]
+  },
+  {
+    "tag": "SECTION",
+    "attributes": [
+      [
+        "aria-labelledby",
+        "local-heading"
+      ],
+      [
+        "class",
+        "bg-background"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:px-12 max-w-[1500px] mx-auto px-5 py-24 sm:px-8 sm:py-32"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-14 grid lg:gap-24 lg:grid-cols-[0.85fr_1.15fr]"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "eyebrow"
+      ]
+    ],
+    "text": [
+      "Where we shoot"
+    ]
+  },
+  {
+    "tag": "H2",
+    "attributes": [
+      [
+        "class",
+        "leading-[1.9] lg:text-[3rem] mt-6 sm:text-4xl text-[2.1rem]"
+      ]
+    ],
+    "text": [
+      "Wedding photography in",
+      "— and beyond."
+    ]
+  },
+  {
+    "tag": "BR",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "italic"
+      ]
+    ],
+    "text": [
+      "Kluang, Johor"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-[1.9] max-w-md mt-7 text-[0.975rem] text-muted-foreground"
+      ]
+    ],
+    "text": [
+      "TheLeyria is a Kluang-based wedding photography studio covering Malay, Chinese and mixed-culture weddings across Johor. Because we live here, we plan around the weather, the traffic and the way afternoon light falls in the venues you're considering — not a generic timeline."
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-[1.9] max-w-md mt-5 text-[0.975rem] text-muted-foreground"
+      ]
+    ],
+    "text": [
+      "Travel within Johor is included in every package. Melaka, Kuala Lumpur and Singapore are quoted on request."
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "inline-block link-underline mt-9 text-[0.68rem] text-ink tracking-[0.26em] uppercase"
+      ],
+      [
+        "href",
+        "/contact"
+      ]
+    ],
+    "text": [
+      "Check your date"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-px grid sm:grid-cols-2"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "border-border border-t pt-8 sm:pr-8"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.62rem] text-muted-foreground tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "01"
+    ]
+  },
+  {
+    "tag": "H3",
+    "attributes": [
+      [
+        "class",
+        "font-display mt-4 text-ink text-xl"
+      ]
+    ],
+    "text": [
+      "Kluang"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-[1.8] mt-3 pb-8 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Home base. Garden akad nikah, family homes along Jalan Mersing and the rain-tree light we know hour by hour."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "border-border border-t pt-8 sm:pr-8"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.62rem] text-muted-foreground tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "02"
+    ]
+  },
+  {
+    "tag": "H3",
+    "attributes": [
+      [
+        "class",
+        "font-display mt-4 text-ink text-xl"
+      ]
+    ],
+    "text": [
+      "Johor Bahru & Iskandar"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-[1.8] mt-3 pb-8 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Hotel ballrooms, waterfront receptions and same-day city portraits — under an hour and a half from the studio."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "border-border border-t pt-8 sm:pr-8"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.62rem] text-muted-foreground tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "03"
+    ]
+  },
+  {
+    "tag": "H3",
+    "attributes": [
+      [
+        "class",
+        "font-display mt-4 text-ink text-xl"
+      ]
+    ],
+    "text": [
+      "Batu Pahat & Muar"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-[1.8] mt-3 pb-8 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Dewan receptions with hundreds of guests, photographed with two shooters so nothing is missed."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "border-border border-t pt-8 sm:pr-8"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.62rem] text-muted-foreground tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "04"
+    ]
+  },
+  {
+    "tag": "H3",
+    "attributes": [
+      [
+        "class",
+        "font-display mt-4 text-ink text-xl"
+      ]
+    ],
+    "text": [
+      "Segamat & Mersing"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-[1.8] mt-3 pb-8 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Hometown kenduri and east-coast beach pre-weddings at Air Papan, timed to the last twenty minutes of light."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "border-border border-t pt-8 sm:pr-8"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.62rem] text-muted-foreground tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "05"
+    ]
+  },
+  {
+    "tag": "H3",
+    "attributes": [
+      [
+        "class",
+        "font-display mt-4 text-ink text-xl"
+      ]
+    ],
+    "text": [
+      "Melaka"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-[1.8] mt-3 pb-8 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Heritage shophouses, riverside portraits and evening receptions — a favourite escape just over the state line."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "border-border border-t pt-8 sm:pr-8"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.62rem] text-muted-foreground tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "06"
+    ]
+  },
+  {
+    "tag": "H3",
+    "attributes": [
+      [
+        "class",
+        "font-display mt-4 text-ink text-xl"
+      ]
+    ],
+    "text": [
+      "Kuala Lumpur & Singapore"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-[1.8] mt-3 pb-8 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Quoted on request. We travel light, arrive early, and bring the same unhurried approach wherever the wedding is."
+    ]
+  },
+  {
+    "tag": "SECTION",
+    "attributes": [
+      [
+        "class",
+        "bg-sand"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:px-12 max-w-[1500px] mx-auto px-5 py-24 sm:px-8 sm:py-32"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "content-center justify-content justify-items-center max-w-full"
+      ],
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-delay",
+        "150"
+      ],
+      [
+        "data-aos-duration",
+        "900"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "font-normal sm:text-[11px] text-[10px] text-gray-500 tracking-[0.28em] uppercase"
+      ]
+    ],
+    "text": [
+      "Kind words"
+    ]
+  },
+  {
+    "tag": "H2",
+    "attributes": [
+      [
+        "class",
+        "font-display font-normal leading-[1.12] lg:text-[3rem] mt-5 sm:mt-6 sm:text-4xl text-[#1f1f1f] text-[2.1rem] tracking-[-0.01em]"
+      ]
+    ],
+    "text": [
+      "What couples"
+    ]
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "italic"
+      ]
+    ],
+    "text": [
+      "say"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-7 max-w-xl mt-5 sm:mt-6 sm:text-[0.975rem] text-gray-500 text-sm"
+      ]
+    ],
+    "text": [
+      "Illustrative demo testimonials, shown while real client words are collected."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "mt-20"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "sm:space-y-28 space-y-24"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-10 grid items-center lg:gap-16 lg:grid-cols-[0.85fr_1.15fr]"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "media-zoom photo-skeleton"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "sizes",
+        "(max-width: 1024px) 100vw, 40vw"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "aria-hidden",
+        ""
+      ],
+      [
+        "class",
+        "block font-display leading-none text-6xl text-beige"
+      ]
+    ],
+    "text": [
+      "“"
+    ]
+  },
+  {
+    "tag": "BLOCKQUOTE",
+    "attributes": [
+      [
+        "class",
+        "-mt-4 font-display italic leading-[1.38] sm:text-[2rem] text-[1.6rem] text-ink"
+      ]
+    ],
+    "text": [
+      "We forgot they were there. That's the highest compliment we can give — and then the gallery arrived and we cried through all four hundred photographs."
+    ]
+  },
+  {
+    "tag": "FIGCAPTION",
+    "attributes": [
+      [
+        "class",
+        "border-border border-t mt-9 pt-6"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.68rem] text-ink tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Demo couple — A & R"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "mt-2 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Garden akad · Kluang, Johor"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-10 grid items-center lg:gap-16 lg:grid-cols-[0.85fr_1.15fr]"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:order-1 md:order-2 sm:order-2"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "aria-hidden",
+        ""
+      ],
+      [
+        "class",
+        "block font-display leading-none text-6xl text-beige"
+      ]
+    ],
+    "text": [
+      "“"
+    ]
+  },
+  {
+    "tag": "BLOCKQUOTE",
+    "attributes": [
+      [
+        "class",
+        "-mt-4 font-display italic leading-[1.38] sm:text-[2rem] text-[1.6rem] text-ink"
+      ]
+    ],
+    "text": [
+      "Every frame looks like it belongs in a magazine, but it still feels like our family. Nothing staged, nothing stiff."
+    ]
+  },
+  {
+    "tag": "FIGCAPTION",
+    "attributes": [
+      [
+        "class",
+        "border-border border-t mt-9 pt-6"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.68rem] text-ink tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Demo couple — N & F"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "mt-2 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Pre-wedding · Mersing, Johor"
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "lg:order-2 md:order-1 media-zoom photo-skeleton sm:order-1"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "sizes",
+        "(max-width: 1024px) 100vw, 40vw"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "data-aos",
+        "fade-up"
+      ],
+      [
+        "data-aos-duration",
+        "1000"
+      ],
+      [
+        "data-aos-once",
+        "true"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "gap-10 grid items-center lg:gap-16 lg:grid-cols-[0.85fr_1.15fr]"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "media-zoom photo-skeleton"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "sizes",
+        "(max-width: 1024px) 100vw, 40vw"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "aria-hidden",
+        ""
+      ],
+      [
+        "class",
+        "block font-display leading-none text-6xl text-beige"
+      ]
+    ],
+    "text": [
+      "“"
+    ]
+  },
+  {
+    "tag": "BLOCKQUOTE",
+    "attributes": [
+      [
+        "class",
+        "-mt-4 font-display italic leading-[1.38] sm:text-[2rem] text-[1.6rem] text-ink"
+      ]
+    ],
+    "text": [
+      "Calm, kind and completely unflustered when our schedule fell apart. Worth every ringgit and then some."
+    ]
+  },
+  {
+    "tag": "FIGCAPTION",
+    "attributes": [
+      [
+        "class",
+        "border-border border-t mt-9 pt-6"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.68rem] text-ink tracking-[0.24em] uppercase"
+      ]
+    ],
+    "text": [
+      "Demo couple — H & I"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "mt-2 text-muted-foreground text-sm"
+      ]
+    ],
+    "text": [
+      "Engagement · Johor Bahru, Johor"
+    ]
+  },
+  {
+    "tag": "SECTION",
+    "attributes": [
+      [
+        "class",
+        "bg-ink isolate overflow-hidden relative"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "absolute inset-0"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "IMG",
+    "attributes": [
+      [
+        "alt",
+        ""
+      ],
+      [
+        "aria-hidden",
+        "true"
+      ],
+      [
+        "class",
+        "h-full object-cover opacity-30 w-full"
+      ],
+      [
+        "src",
+        "https://images.unsplash.com/photo-1522673607200-164d1b6ce486"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "absolute bg-gradient-to-b from-ink/70 inset-0 to-ink/80 via-ink/55"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "max-w-3xl mx-auto px-5 py-28 relative sm:px-8 sm:py-36 text-center"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "REVEAL",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "text-[0.65rem] text-ivory-50 tracking-[0.32em] uppercase"
+      ]
+    ],
+    "text": [
+      "Check availability"
+    ]
+  },
+  {
+    "tag": "H2",
+    "attributes": [
+      [
+        "class",
+        "font-display leading-[1.12] md:text-[3.1rem] mt-7 sm:text-4xl text-[2rem] text-ivory"
+      ]
+    ],
+    "text": [
+      "Your date is only one detail."
+    ]
+  },
+  {
+    "tag": "BR",
+    "attributes": [],
+    "text": []
+  },
+  {
+    "tag": "SPAN",
+    "attributes": [
+      [
+        "class",
+        "italic"
+      ]
+    ],
+    "text": [
+      "Your memories are forever."
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "leading-relaxed max-w-xl mt-8 mx-auto text-[0.95rem] text-ivory-70"
+      ]
+    ],
+    "text": [
+      "Tell us when and where you're getting married. We'll reply within one working day with availability and a full package guide."
+    ]
+  },
+  {
+    "tag": "DIV",
+    "attributes": [
+      [
+        "class",
+        "flex flex-col gap-3 items-center justify-center mt-11 sm:flex-row"
+      ]
+    ],
+    "text": []
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "bg-white duration-500 ease-out focus:outline-none focus:ring-2 focus:ring-white/50 font-normal h-12 hover:bg-[#e8dfd2] inline-flex items-center justify-center px-8 sm:px-9 text-[11px] text-black tracking-[0.22em] transition-all uppercase"
+      ],
+      [
+        "href",
+        "/contact"
+      ]
+    ],
+    "text": [
+      "Check Availability"
+    ]
+  },
+  {
+    "tag": "A",
+    "attributes": [
+      [
+        "class",
+        "backdrop-blur-sm bg-ivory-10 border border-ivory-50 duration-500 ease-out focus:outline-none focus:ring-2 focus:ring-white/50 font-normal h-12 hover:bg-white hover:border-white hover:text-black inline-flex items-center justify-center px-8 sm:px-9 text-[11px] text-white tracking-[0.22em] transition-all uppercase"
+      ],
+      [
+        "href",
+        "https://wa.me/601160734852?text=Hi+TheLeyria%2C+I%27d+like+to+check+availability+for+my+wedding+date."
+      ]
+    ],
+    "text": [
+      "WhatsApp Us"
+    ]
+  },
+  {
+    "tag": "P",
+    "attributes": [
+      [
+        "class",
+        "mt-10 text-[0.65rem] text-ivory-45 tracking-[0.22em] uppercase"
+      ]
+    ],
+    "text": [
+      "Wedding Photography · Kluang, Johor & Beyond"
+    ]
+  }
+]

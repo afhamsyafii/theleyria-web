@@ -12,12 +12,27 @@ use App\Http\Controllers\Admin\PackageAddonController;
 use App\Http\Controllers\Admin\PortfolioCategoryController;
 use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\Admin\WebsiteContentController;
+use App\Http\Controllers\Admin\WebsiteSettingController;
 use App\Http\Controllers\Admin\WeddingStoryCategoryController;
 use App\Http\Controllers\Admin\WeddingStoryController;
 use App\Http\Middleware\PrivateAdminResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->middleware([PrivateAdminResponse::class, 'auth', 'can:access-admin'])->group(function () {
+    Route::middleware('can:manage-site-content')->group(function () {
+        $controller = WebsiteContentController::class;
+        Route::get('/website-content', [$controller, 'index'])->name('website-content.index');
+        Route::get('/website-content/{page}/edit', [$controller, 'edit'])->whereNumber('page')->name('website-content.edit');
+        Route::post('/website-content/{page}', [$controller, 'store'])->whereNumber('page')->name('website-content.store');
+        Route::get('/website-content/{page}/preview/{revision}', [$controller, 'preview'])->whereNumber(['page', 'revision'])->name('website-content.preview');
+        Route::post('/website-content/{page}/publish', [$controller, 'publish'])->whereNumber('page')->middleware('can:publish-site-content')->name('website-content.publish');
+        Route::post('/website-content/{page}/reset', [$controller, 'reset'])->whereNumber('page')->middleware('can:publish-site-content')->name('website-content.reset');
+    });
+    Route::middleware('can:manage-site-settings')->group(function () {
+        Route::get('/website-settings', [WebsiteSettingController::class, 'index'])->name('website-settings.index');
+        Route::put('/website-settings/{group}', [WebsiteSettingController::class, 'update'])->name('website-settings.update');
+    });
     Route::middleware('can:manage-journal')->group(function () {
         $controller = JournalController::class;
         Route::get('/journal', [$controller, 'index'])->name('journal.index');

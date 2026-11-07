@@ -5,6 +5,7 @@ use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicCommunityController;
 use App\Http\Controllers\PublicJournalController;
+use App\Http\Controllers\PublicLegalController;
 use App\Http\Controllers\PublicOfferingController;
 use App\Http\Controllers\PublicPortfolioController;
 use App\Http\Controllers\PublicWeddingStoryController;
@@ -16,6 +17,9 @@ Route::get('/', function () {
 
 foreach (['experience'] as $page) {
     Route::view('/'.$page, 'frontend.pages.'.$page)->name($page);
+}
+foreach (['privacy' => '/privacy-policy', 'terms' => '/terms-and-conditions', 'cookies' => '/cookie-policy'] as $key => $path) {
+    Route::get($path, [PublicLegalController::class, 'show'])->name($key);
 }
 Route::get('/about', [PublicCommunityController::class, 'about'])->name('about');
 Route::get('/faq', [PublicCommunityController::class, 'faq'])->name('faq');

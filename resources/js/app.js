@@ -1,9 +1,11 @@
 import './bootstrap';
+import { registerTrackingConsent } from './tracking-consent';
 import { registerJournalEditor } from './journal-editor';
 
 import Alpine from 'alpinejs';
 import { registerFaqSearch } from './faq-search';
 registerFaqSearch(Alpine);
+registerTrackingConsent(Alpine);
 import { registerCommunityContent } from './community-content';
 registerCommunityContent(Alpine);
 import { registerOfferingEditor } from './offering-editor';

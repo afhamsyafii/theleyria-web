@@ -35,6 +35,6 @@ class PublicMediaAccess
             ->whereHas('mediaAttachments', fn ($q) => $q->where('media_asset_id', $media->id))
             ->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id)->where('owner_type', 'testimonial')->whereColumn('owner_id', 'testimonials.id'))->exists();
 
-        return $testimonial || JournalArticle::visible()->whereHas('attachments', fn ($q) => $q->where('media_asset_id', $media->id))->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id)->where('owner_type', 'journal')->whereColumn('owner_id', 'journal_articles.id'))->exists();
+        return $testimonial || app(SiteAssets::class)->allows($media) || JournalArticle::visible()->whereHas('attachments', fn ($q) => $q->where('media_asset_id', $media->id))->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id)->where('owner_type', 'journal')->whereColumn('owner_id', 'journal_articles.id'))->exists();
     }
 }
