@@ -13,12 +13,15 @@ use App\Services\Communications\CommunicationSettings;
 use App\Services\Communications\DeliveryMaintenance;
 use App\Services\Communications\DeliveryManager;
 use App\Services\Communications\DeliveryRunner;
+use App\Services\Communications\DeliveryTransport;
+use App\Services\Communications\SafeDeliveryFailure;
 use App\Services\Communications\StaffNotifications;
 use App\Services\Communications\TemplateManager;
 use App\Services\Communications\WorkflowCommunications;
 use App\Services\OfferingEnquiries;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -152,6 +155,81 @@ it('requires fresh manual preview and explicit confirmation with nonce duplicate
     $manager->confirm($d->id, $d->version);
     Queue::assertPushed(DeliverCommunication::class, 1);
     app(DeliveryRunner::class)->run($d->id);
-    Mail::assertSent(CommunicationMessage::class,1);
+    Mail::assertSent(CommunicationMessage::class, 1);
     expect($f['enquiry']->fresh()->status)->toBe('new');
+});
+
+it('revokes queued staff reminders when their email preference is withdrawn', function () {
+    $f = communicationFixture('staff_reminder');
+    workflowSettings(['staff_reminders' => true]);
+    $u = auth()->user();
+    app(StaffNotifications::class)->save($u, ['followup_upcoming' => ['email' => true]], 1);
+    $f['enquiry']->update(['assigned_to' => $u->id, 'follow_up_date' => today('Asia/Kuala_Lumpur')->format('Y-m-d')]);
+    app(WorkflowCommunications::class)->reminders();
+    $d = CommunicationDelivery::sole();
+    app(StaffNotifications::class)->save($u, ['followup_upcoming' => ['email' => false]], 2);
+    app(DeliveryRunner::class)->run($d->id);
+    expect($d->fresh()->status)->toBe('cancelled')->and($d->fresh()->attempts)->toBe(0);
+    Mail::assertNothingSent();
+});
+it('cancels queued messages when private routing or template activation changes', function (string $change) {
+    $f = communicationFixture();
+    $d = foundationDelivery($f);
+    if ($change === 'routing') {
+        workflowSettings(['sender_name' => 'Changed Studio']);
+    } else {
+        app(TemplateManager::class)->disable($f['t']->id, 3);
+    }app(DeliveryRunner::class)->run($d->id);
+    expect($d->fresh()->status)->toBe('cancelled')->and($d->fresh()->attempts)->toBe(0);
+    Mail::assertNothingSent();
+})->with(['routing', 'template']);
+it('bounds repeated temporary rejection and never retries after the last configured attempt', function () {
+    $f = communicationFixture();
+    $d = foundationDelivery($f);
+    app()->instance(DeliveryTransport::class, new class extends DeliveryTransport
+    {
+        public function send(array $snapshot): array
+        {
+            throw new SafeDeliveryFailure('transient');
+        }
+    });
+    for ($i = 0; $i < 3; $i++) {
+        app(DeliveryRunner::class)->run($d->id);
+        $this->travel(301)->seconds();
+        app(DeliveryManager::class)->kick($d->id);
+    }expect($d->fresh()->attempts)->toBe(3)->and($d->fresh()->next_attempt_at)->toBeNull()->and(fn () => app(DeliveryManager::class)->retry($d->id, $d->fresh()->version))->toThrow(ValidationException::class);
+    Mail::assertNothingSent();
+});
+
+it('normalizes browser-form reminder lead days before Malaysia calendar arithmetic', function () {
+    communicationFixture();
+    workflowSettings(['reminder_lead_days' => '2']);
+    expect(app(CommunicationSettings::class)->values()['reminder_lead_days'])->toBe(2);
+    $u = auth()->user();
+    businessEnquiry(['assigned_to' => $u->id, 'follow_up_date' => today('Asia/Kuala_Lumpur')->addDays(2)->format('Y-m-d')]);
+    expect(app(WorkflowCommunications::class)->reminders())->toBe(1);
+});
+
+it('keeps a valid enquiry and encrypted outbox intent when the queue broker is unavailable', function () {
+    communicationFixture();
+    $originalQueue = Queue::getFacadeRoot();
+    Log::spy();
+    Queue::shouldReceive('connection')->andReturn(new class
+    {
+        public function pushOn(...$arguments): void
+        {
+            throw new RuntimeException('Sensitive broker password MUST-NOT-LOG');
+        }
+    });
+    $data = validEnquiry();
+    unset($data['privacy_consent'],$data['website']);
+    $e = app(OfferingEnquiries::class)->create($data);
+    $d = CommunicationDelivery::where('enquiry_id', $e->id)->sole();
+    expect($e->exists)->toBeTrue()->and($d->status)->toBe('pending')->and($d->error_category)->toBe('queue_unavailable')->and($d->payload['recipient'])->toBe($e->email);
+    Log::shouldHaveReceived('warning')->with('Communication queue unavailable', ['delivery_id' => $d->id])->once();
+    Mail::assertNothingSent();
+    Queue::swap($originalQueue);
+    app(DeliveryMaintenance::class)->dispatch();
+    expect($d->fresh()->status)->toBe('queued');
+    Queue::assertPushed(DeliverCommunication::class, 1);
 });

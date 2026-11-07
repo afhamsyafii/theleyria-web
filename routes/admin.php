@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\BusinessController;
+use App\Http\Controllers\Admin\CommunicationController;
 use App\Http\Controllers\Admin\FaqCategoryController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\JournalCategoryController;
@@ -20,6 +21,37 @@ use App\Http\Middleware\PrivateAdminResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->middleware([PrivateAdminResponse::class, 'auth', 'can:access-admin'])->group(function () {
+    Route::prefix('communications')->name('communications.')->group(function () {
+        $c = CommunicationController::class;
+        Route::middleware('can:manage-email-templates')->group(function () use ($c) {
+            Route::get('/templates', [$c, 'templates'])->name('templates');
+            Route::get('/templates/{template}', [$c, 'template'])->whereNumber('template')->name('template');
+            Route::post('/templates/{template}', [$c, 'saveTemplate'])->whereNumber('template')->name('template.save');
+            Route::get('/templates/{template}/render/{revision}', [$c, 'renderTemplate'])->whereNumber(['template', 'revision'])->name('template.render');
+            Route::post('/templates/{template}/approve', [$c, 'publishTemplate'])->middleware('can:approve-email-templates')->name('template.approve');
+            Route::post('/templates/{template}/disable', [$c, 'disableTemplate'])->middleware('can:approve-email-templates')->name('template.disable');
+        });
+        Route::middleware('can:configure-communications')->group(function () use ($c) {
+            Route::get('/settings', [$c, 'settings'])->name('settings');
+            Route::put('/settings', [$c, 'saveSettings'])->name('settings.save');
+            Route::post('/deliveries/{delivery}/redact', [$c, 'redact'])->name('redact');
+            Route::post('/test-preview', [$c, 'testPreview'])->name('test-preview');
+        });
+        Route::middleware('can:manage-communications')->group(function () use ($c) {
+            Route::get('/', [$c, 'index'])->name('index');
+            Route::get('/notifications', [$c, 'notifications'])->name('notifications');
+            Route::patch('/notifications/all', [$c, 'readAll'])->name('notifications.all');
+            Route::patch('/notifications/{notification}', [$c, 'notification'])->whereUuid('notification')->name('notification');
+            Route::put('/preferences', [$c, 'preferences'])->name('preferences');
+            Route::get('/enquiries/{enquiry}/compose', [$c, 'compose'])->name('compose');
+            Route::post('/enquiries/{enquiry}/preview', [$c, 'preview'])->middleware('throttle:20,1')->name('preview');
+            Route::get('/deliveries/{delivery}', [$c, 'show'])->name('show');
+            Route::get('/deliveries/{delivery}/body', [$c, 'body'])->name('body');
+            Route::post('/deliveries/{delivery}/confirm', [$c, 'confirm'])->middleware('throttle:20,1')->name('confirm');
+            Route::post('/deliveries/{delivery}/retry', [$c, 'retry'])->middleware('throttle:20,1')->name('retry');
+            Route::post('/deliveries/{delivery}/cancel', [$c, 'cancel'])->name('cancel');
+        });
+    });
     Route::middleware('can:manage-site-content')->group(function () {
         $controller = WebsiteContentController::class;
         Route::get('/website-content', [$controller, 'index'])->name('website-content.index');

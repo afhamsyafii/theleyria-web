@@ -36,6 +36,9 @@ class TemplateRenderer
     {
         $this->validate($key, $subject, $body);
         $html = app(SafeEditorialText::class)->compile($body, SiteContent::PATHS)['html'];
+        $origin = app(MessageContext::class)->origin();
+        $html = preg_replace_callback('~href="(/[^"]*)"~', fn ($match) => 'href="'.e($origin.$match[1]).'"', $html);
+        $plain = html_entity_decode(strip_tags(preg_replace('~<a href="([^"]+)">(.*?)</a>~s', '$2 ($1)', $html)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $replace = function (string $text, bool $header = false, bool $markup = false) use ($context) {
             return preg_replace_callback('/\{\{\s*([a-z_]+)\s*\}\}/u', function ($match) use ($context, $header, $markup) {
                 $value = (string) ($context[$match[1]] ?? '');
@@ -43,11 +46,11 @@ class TemplateRenderer
                     return trim(preg_replace('/[\s\x00-\x1F]+/u', ' ', $value));
                 }
 
-return $markup ? nl2br(e($value), false) : $value;
+                return $markup ? nl2br(e($value), false) : $value;
             }, $text);
         };
 
-        return ['subject' => mb_substr($replace($subject, true), 0, 200), 'html' => $replace($html, false, true), 'text' => $replace($body)];
+        return ['subject' => mb_substr($replace($subject, true), 0, 200), 'html' => $replace($html, false, true), 'text' => trim($replace($plain))];
     }
 
     public static function address(string $value): string
@@ -60,13 +63,13 @@ return $markup ? nl2br(e($value), false) : $value;
             CommunityPublishing::fail('recipient', 'Use a valid email address.');
         }
 
-return $address->getAddress();
+        return $address->getAddress();
     }
 
     public static function mask(string $email): string
     {
-        [$local,$host] = explode('@',$email,2);
+        [$local,$host] = explode('@', $email, 2);
 
-        return mb_substr($local,0,1).'***@'.$host;
+        return mb_substr($local, 0, 1).'***@'.$host;
     }
 }

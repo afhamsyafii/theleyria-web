@@ -34,6 +34,8 @@ it('serializes communication claims confirmations and reminders across independe
         $pdo = new PDO('sqlite:'.$db);
         if ($kind === 'claim') {
             expect($out)->toBe(['processed', 'skipped'])->and(file_get_contents($marker))->toBe("accepted\n")->and((int) $pdo->query('SELECT count(*) FROM communication_attempts')->fetchColumn())->toBe(1)->and($pdo->query('SELECT status FROM communication_deliveries')->fetchColumn())->toBe('accepted');
+        } elseif ($kind === 'transition') {
+            expect($out)->toBe(['saved', 'stale'])->and((int) $pdo->query('SELECT count(*) FROM jobs')->fetchColumn())->toBeLessThanOrEqual(1)->and($pdo->query('SELECT status FROM communication_deliveries')->fetchColumn())->toBeIn(['queued', 'cancelled'])->and((int) $pdo->query('SELECT count(*) FROM communication_attempts')->fetchColumn())->toBe(0);
         } elseif ($kind === 'confirm') {
             expect($out)->toBe(['saved', 'saved'])->and((int) $pdo->query('SELECT count(*) FROM jobs')->fetchColumn())->toBe(1);
         } else {
@@ -42,6 +44,7 @@ it('serializes communication claims confirmations and reminders across independe
         // Additive rollback removes only this phase, leaving approved content and business records.
         (new Process([PHP_BINARY, 'artisan', 'migrate:rollback', '--step=1', '--force', '--no-interaction'], base_path(), ['DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => $db, 'APP_ENV' => 'testing']))->mustRun();
         expect((int) $pdo->query('SELECT count(*) FROM enquiries')->fetchColumn())->toBe(1)->and((int) $pdo->query('SELECT annual_capacity FROM booking_settings')->fetchColumn())->toBe(24)->and((int) $pdo->query('SELECT count(*) FROM content_pages')->fetchColumn())->toBeGreaterThan(0);
+        expect((int) $pdo->query('SELECT version FROM site_settings WHERE id=1')->fetchColumn())->toBe(3)->and($pdo->query('SELECT data FROM content_revisions')->fetchColumn())->toContain('Preserved earlier content');
         $pdo = null;
     } finally {
         foreach ($workers as $p) {
@@ -50,4 +53,4 @@ it('serializes communication claims confirmations and reminders across independe
             }
         }(new Filesystem)->deleteDirectory($dir);
     }
-})->with(['claim', 'confirm', 'remind']);
+})->with(['claim', 'confirm', 'remind', 'transition']);

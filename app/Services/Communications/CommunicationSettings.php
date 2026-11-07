@@ -29,6 +29,7 @@ class CommunicationSettings
         if (! $approved) {
             CommunityPublishing::fail('approved', 'Approve routing and transactional rules explicitly.');
         }
+        $values['reminder_lead_days'] = (int) $values['reminder_lead_days'];
         foreach (['from_address', 'reply_to', 'test_recipient'] as $key) {
             if (! empty($values[$key])) {
                 $values[$key] = TemplateRenderer::address($values[$key]);

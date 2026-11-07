@@ -30,11 +30,9 @@ class DeliveryTransport
         return null;
     }
 
-    private function safeMailer(string $name, bool $testing, array $seen = []): bool
+    private function safeMailer(string $name, bool $testing): bool
     {
-        if (in_array($name, $seen, true)) {
-            return false;
-        }$driver = config('mail.mailers.'.$name.'.transport');
+        $driver = config('mail.mailers.'.$name.'.transport');
         if ($driver === 'array') {
             return $testing;
         }if (in_array($driver, ['smtp', 'sendmail', 'ses', 'ses-v2', 'postmark', 'resend', 'mailgun'], true)) {

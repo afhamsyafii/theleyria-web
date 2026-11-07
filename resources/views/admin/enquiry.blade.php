@@ -1,5 +1,7 @@
 <x-admin.layout :title="'Enquiry #'.$enquiry->id">
 <a href="{{ route('admin.enquiries') }}">← All enquiries</a>
+<div class="admin-actions mt-8"><a href="{{ route('admin.communications.compose',$enquiry) }}">Send message · preview first</a><a href="{{ route('admin.communications.index',['enquiry'=>$enquiry->id]) }}">Communication history</a></div>
+@if($enquiry->follow_up_date && $enquiry->follow_up_date->lt(today('Asia/Kuala_Lumpur')))<p class="admin-notice">Follow-up overdue since {{ $enquiry->follow_up_date->format('d M Y') }} MYT.</p>@endif
 <div class="admin-columns mt-8">
 <section class="admin-card">
 <h2>{{ $enquiry->full_name }}</h2>

@@ -40,6 +40,7 @@ class DeliveryRunner
         if (($d->guard['audience'] ?? 'customer') === 'customer' && strcasecmp($recipient, $enquiry->email) !== 0) {
             return false;
         }
+        $user = null;
         if ($d->recipient_user_id) {
             $user = User::find($d->recipient_user_id);
             if (! $user?->managesBusiness() || strcasecmp($recipient, $user->email) !== 0) {
@@ -50,6 +51,19 @@ class DeliveryRunner
         }
         if (isset($d->guard['reminder_generation']) && ($enquiry->communication_version !== (int) $d->guard['reminder_generation'] || (int) $enquiry->assigned_to !== (int) $d->recipient_user_id || $enquiry->follow_up_date?->format('Y-m-d') !== ($d->guard['due_date'] ?? null))) {
             return false;
+        }
+        if (isset($d->guard['reminder_generation'])) {
+            $kind = $d->event?->kind;
+            $today = today('Asia/Kuala_Lumpur')->format('Y-m-d');
+            if (! $user || ! app(StaffNotifications::class)->enabled($user, $kind, 'email')) {
+                return false;
+            }
+            if ($kind === 'followup_upcoming' && $d->guard['due_date'] < $today) {
+                return false;
+            }
+            if ($kind === 'followup_overdue' && $d->guard['due_date'] >= $today) {
+                return false;
+            }
         }
         if (in_array($d->kind, ['booking_confirmation', 'booking_release'], true)) {
             $entry = CalendarEntry::find($d->guard['booking_id'] ?? null);

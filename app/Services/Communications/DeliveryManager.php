@@ -153,6 +153,20 @@ class DeliveryManager
         }, 3);
     }
 
+    public function redact(int $id, int $version): void
+    {
+        Gate::authorize('configure-communications');
+        DB::transaction(function () use ($id, $version) {
+            $d = $this->lock($id);
+            CommunityPublishing::checkVersion($d, $version);
+            if (! in_array($d->status, ['accepted', 'failed', 'cancelled'], true)) {
+                CommunityPublishing::fail('delivery', 'Cancel an unsent message before redacting its snapshot.');
+            }
+            CommunicationDelivery::whereKey($id)->update(['payload' => null, 'version' => $d->version + 1]);
+            AuditEvent::record('communications.snapshot_redacted', $d);
+        }, 3);
+    }
+
     public function preview(Enquiry $enquiry, string $key, string $nonce): CommunicationDelivery
     {
         Gate::authorize('manage-communications');

@@ -180,8 +180,14 @@ it('requires Super Admin provider review acknowledgement for ambiguous retries',
     $this->actingAs(businessStaff());
     expect(fn () => app(DeliveryManager::class)->retry($d->id, $version, true))->toThrow(AuthorizationException::class);
     $this->actingAs(businessStaff('super-admin'));
-    expect(fn () => app(DeliveryManager::class)->retry($d->id,$version,false))->toThrow(ValidationException::class);
-    app(DeliveryManager::class)->retry($d->id,$version,true);
+    expect(fn () => app(DeliveryManager::class)->retry($d->id, $version, false))->toThrow(ValidationException::class);
+    app(DeliveryManager::class)->retry($d->id, $version, true);
     expect($d->fresh()->status)->toBe('queued');
     Mail::assertNothingSent();
+});
+
+it('uses trusted absolute links and readable plaintext without parsing substituted customer markup', function () {
+    config(['app.url' => 'https://studio.example.test']);
+    $result = app(TemplateRenderer::class)->render('enquiry_ack', 'Hello', '**Hello {{customer_name}}**. [Ask the studio](/contact)', ['customer_name' => '<private> **literal**']);
+    expect($result['html'])->toContain('href="https://studio.example.test/contact"', '&lt;private&gt; **literal**')->and($result['text'])->toContain('Hello <private> **literal**', 'Ask the studio (https://studio.example.test/contact)')->not->toContain('**Hello');
 });

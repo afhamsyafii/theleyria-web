@@ -103,14 +103,14 @@ class WorkflowCommunications
         $count = 0;
         $settings = app(CommunicationSettings::class)->values();
         $today = today('Asia/Kuala_Lumpur');
-        Enquiry::whereNotNull('follow_up_date')->whereNotNull('assigned_to')->whereDate('follow_up_date', '<=', $today->copy()->addDays($settings['reminder_lead_days'] ?? 1))->orderBy('id')->chunkById(100, function ($items) use (&$count, $today, $settings) {
+        Enquiry::whereNotNull('follow_up_date')->whereNotNull('assigned_to')->whereDate('follow_up_date', '<=', $today->copy()->addDays((int) ($settings['reminder_lead_days'] ?? 1)))->orderBy('id')->chunkById(100, function ($items) use (&$count, $today, $settings) {
             foreach ($items as $item) {
                 DB::transaction(function () use ($item, &$count, $today, $settings) {
                     if (DB::connection()->getDriverName() === 'sqlite') {
                         DB::table('enquiries')->where('id', $item->id)->update(['communication_version' => DB::raw('communication_version')]);
                     }
                     $enquiry = Enquiry::lockForUpdate()->find($item->id);
-                    if (! $enquiry?->follow_up_date || ! $enquiry->assigned_to || $enquiry->follow_up_date->format('Y-m-d') > $today->copy()->addDays($settings['reminder_lead_days'] ?? 1)->format('Y-m-d')) {
+                    if (! $enquiry?->follow_up_date || ! $enquiry->assigned_to || $enquiry->follow_up_date->format('Y-m-d') > $today->copy()->addDays((int) ($settings['reminder_lead_days'] ?? 1))->format('Y-m-d')) {
                         return;
                     }
                     $user = User::find($enquiry->assigned_to);

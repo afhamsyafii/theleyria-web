@@ -10,7 +10,7 @@
 <p id="booking-help">Find the reference in Wedding enquiries. The event date must match. One entry per date and per linked enquiry. Confirmation counts toward annual capacity and updates the enquiry status.</p>
 <label for="notes">Internal booking notes</label>
 <textarea id="notes" name="notes" rows="5" maxlength="5000">{{ old('notes', $entry->notes) }}</textarea>
-<p>Saving “Confirmed” manually approves this booking. Releasing a confirmed booking changes its enquiry to Contacted. No payment is taken and no customer email is sent.</p>
+<p>Saving “Confirmed” manually approves this booking. Releasing a confirmed booking changes its enquiry to Contacted. No payment is taken. {{ app(App\Services\Communications\CommunicationSettings::class)->values()['enabled'] ? 'Emails follow explicitly approved communication rules. Review Communications for the actual delivery state.' : 'No customer email is sent.' }}</p>
 <button class="admin-button">Save date status</button>
 </form>
 </section>

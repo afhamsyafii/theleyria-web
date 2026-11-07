@@ -17,6 +17,7 @@ class DeliverCommunication implements ShouldQueue
 
     public function __construct(public int $deliveryId)
     {
+        $this->timeout = (int) config('communications.timeout', 30);
         $this->onConnection(config('communications.queue_connection'));
         $this->onQueue(config('communications.queue'));
         $this->afterCommit();

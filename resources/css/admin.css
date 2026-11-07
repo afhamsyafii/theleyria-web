@@ -106,3 +106,10 @@
 
 .studio-admin .content-status { border:1px solid var(--beige); padding:.25rem .5rem; font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; }
 .studio-admin code { overflow-wrap:anywhere; }
+
+/* Communication controls stay scoped to their new private screens. */
+.studio-admin .communication-preview { width:100%; min-height:520px; border:1px solid var(--beige); background:var(--ivory); }
+.studio-admin .communication-admin code { overflow-wrap:anywhere; }
+.studio-admin .communication-admin input[type="checkbox"] { appearance:auto; width:1.1rem; height:1.1rem; padding:0; accent-color:var(--ink); margin-right:.5rem; vertical-align:middle; }
+.studio-admin .communication-admin .admin-form strong { font:inherit; font-weight:500; overflow-wrap:anywhere; }
+.studio-admin .communication-admin fieldset label { display:block; line-height:1.6; margin:.5rem 0; }
