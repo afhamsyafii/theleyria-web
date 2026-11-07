@@ -376,3 +376,12 @@ blockquote {
 .public-page .journal-rich li {margin:.5rem 0;}
 .public-page .journal-rich a {text-decoration:underline;text-underline-offset:.2em;}
 @media(min-width:768px){.public-page .journal-featured {display:grid;grid-template-columns:3fr 2fr;gap:3rem;align-items:center;}}
+
+/* Shown only for explicitly enabled, consent-controlled integrations. */
+.site-consent {position:fixed;bottom:1rem;right:1rem;z-index:100;max-width:calc(100vw - 2rem);font-family:Jost,sans-serif;color:var(--ink);}
+.site-consent-button {padding:.7rem 1rem;border:1px solid var(--border);background:var(--ivory);font-size:.8rem;}
+.site-consent-panel {margin-top:.5rem;padding:1.5rem;background:var(--ivory);border:1px solid var(--border);max-width:30rem;box-shadow:0 8px 30px #0002;}
+.site-consent-panel h2 {font-family:'Cormorant Garamond',serif;font-size:1.8rem;}
+.site-consent-panel a {text-decoration:underline;}
+
+.public-page .site-contact-dark {color:var(--beige);}

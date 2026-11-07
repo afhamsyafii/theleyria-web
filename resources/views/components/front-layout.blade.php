@@ -1,18 +1,19 @@
+@php($site=app(App\Services\SiteContent::class))
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Default Title' }}</title>
+    <title>{{ $site->seo('seo_title',$title??null)??'Default Title' }}</title>
 
-    <meta name="description" content="{{ $description ?? 'TheLeyria' }}">
+    <meta name="description" content="{{ $site->seo('seo_description',$description??null)??'TheLeyria' }}">
     <meta name="keywords" content="{{ $keywords ?? 'TheLeyria' }}">
     <meta name="author" content="Afham Syafii">
 
     <!-- Favicon -->
-    <link rel="icon" href="{{ asset('img/logo png hitam-01.png') }}" type="image/png">
-    <link rel="shortcut icon" href="{{ asset('img/logo png hitam-01.png') }}" type="image/x-icon">
-    <link rel="apple-touch-icon" href="{{ asset('img/logo png hitam-01.png') }}">
+    <link rel="icon" href="{{ $site->brandAsset('favicon_id',asset('img/logo png hitam-01.png')) }}" type="{{ $site->brandAsset('favicon_id')?'image/webp':'image/png' }}">
+    <link rel="shortcut icon" href="{{ $site->brandAsset('favicon_id',asset('img/logo png hitam-01.png')) }}" type="{{ $site->brandAsset('favicon_id')?'image/webp':'image/x-icon' }}">
+    <link rel="apple-touch-icon" href="{{ $site->brandAsset('favicon_id',asset('img/logo png hitam-01.png')) }}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -47,6 +48,12 @@
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
+<link rel="canonical" href="{{ url('/') }}">
+@if($site->socialImage())<meta property="og:image" content="{{ $site->socialImage() }}">@endif
+<meta property="og:title" content="{{ $site->seo('seo_title',$title??null)??'Default Title' }}">
+<meta property="og:description" content="{{ $site->seo('seo_description',$description??null)??'TheLeyria' }}">
+@if($site->isPreview()||!empty($site->values()['noindex']))<meta name="robots" content="noindex,nofollow">@endif
+<x-site.verification />
 </head>
 <body>
     
@@ -55,8 +62,10 @@
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script> 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 
+    @if($site->isPreview())<p role="status">Private website content preview · Not a publication link.</p>@endif
     {{ $slot}}
 
 
+<x-site.tracking-consent />
 </body>
 </html>

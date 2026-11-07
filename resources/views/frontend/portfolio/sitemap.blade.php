@@ -17,4 +17,7 @@
 @foreach($articles as $article)
 <url><loc>{{ $article->publicUrl() }}</loc><lastmod>{{ $article->updated_at->toAtomString() }}</lastmod></url>
 @endforeach
+@foreach(app(App\Services\SiteContent::class)->legalPages() as $legal)
+<url><loc>{{ url(config('website-content.'.$legal->key.'.path')) }}</loc><lastmod>{{ $legal->publishedRevision->updated_at->toAtomString() }}</lastmod></url>
+@endforeach
 </urlset>

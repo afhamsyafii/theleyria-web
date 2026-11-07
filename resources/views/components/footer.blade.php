@@ -3,24 +3,13 @@
         <div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
             <div>
                 <p class="font-display text-2xl tracking-[0.16em] uppercase">
-                    The <span class="italic">Leyria</span>
+                    {{ app(App\Services\SiteContent::class)->setting('business_name','The') }} <span class="italic">{{ ((app(App\Services\SiteContent::class)->values()['business_name']??'')==='')?'Leyria':'' }}</span>
                 </p>
                 <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
-                    Your Story, beautifully remembered. Wedding photography and film for couples in Klunag, Johor and accross Malaysia.
+                    {{ app(App\Services\SiteContent::class)->setting('description', 'Your Story, beautifully remembered. Wedding photography and film for couples in Klunag, Johor and accross Malaysia.') }}
                 </p>
                 <div class="mt-7 flex items-center gap-5">
-                    <a href="" target="_blank" rel="noopener noreferrer" class="text-ivory-60 transition-colors hover:text-ivory" aria-label="Message TheLeyria on Whatsapp">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                    </a>
-                    <a href="" target="_blank" rel="noopener noreferrer" class="text-ivory-60 transition-colors hover:text-ivory" aria-label="Message TheLeyria on Whatsapp">
-                        <i class="fa-brands fa-instagram text-lg"></i>
-                    </a>
-                    <a href="" target="_blank" rel="noopener noreferrer" class="text-ivory-60 transition-colors hover:text-ivory" aria-label="Message TheLeyria on Whatsapp">
-                        <i class="fa-brands fa-facebook text-lg"></i>
-                    </a>
-                    <a href="" target="_blank" rel="noopener noreferrer" class="text-ivory-60 transition-colors hover:text-ivory" aria-label="Message TheLeyria on Whatsapp">
-                        <i class="fa-brands fa-tiktok text-lg"></i>
-                    </a>
+                    <x-site.social-links :icons="true" />
                 </div>
             </div>
 
@@ -39,24 +28,25 @@
             <div>
                 <p class="eyebrow text-ivory-45">Studio</p>
                 <ul class="mt-6 space-y-3 text-sm text-ivory-70">
-                    <li>
-                        Kluang, Johor, Malaysia
-                    </li>
-                    <li>Mon – Sun, 8am – 6pm (MYT) </li>
-                    <li>
-                        <a href="mailto:info@theleyria.com" class="link-underline">
-                            info@theleyria.com
+                    @if(app(App\Services\SiteContent::class)->setting('address'))<li>
+                        {{ app(App\Services\SiteContent::class)->setting('address') }}
+                    </li>@endif
+                    @if(app(App\Services\SiteContent::class)->setting('hours'))<li>{{ app(App\Services\SiteContent::class)->setting('hours') }} </li>@endif
+                    @if(app(App\Services\SiteContent::class)->setting('email'))<li>
+                        <a href="mailto:{{ app(App\Services\SiteContent::class)->setting('email') }}" class="link-underline">
+                            {{ app(App\Services\SiteContent::class)->setting('email') }}
                         </a>
-                    </li>
-                    <li class="text-ivory-45">+60 123 456 789</li>
+                    </li>@endif
+                    @if(app(App\Services\SiteContent::class)->setting('phone'))<li class="text-ivory-45">{{ app(App\Services\SiteContent::class)->setting('phone') }}</li>@endif
                 </ul>
             </div>
         </div>
+        @foreach(app(App\Services\SiteContent::class)->legalPages() as $legal)<a class="link-underline text-sm text-ivory-70 mr-6" href="{{ url(config('website-content.'.$legal->key.'.path')) }}">{{ config('website-content.'.$legal->key.'.label') }}</a>@endforeach
         <div class="mt-14 flex flex-col gap-3 border-t border-ivory-20 pt-7 text-[0.7rem] tracking-[0.14em] uppercase text-ivory-45 sm:flex-row sm:items-center sm:justify-between">
             <p>
-                © <script>document.write(new Date().getFullYear())</script> THELEYRIA
+                © <script>document.write(new Date().getFullYear())</script> {{ app(App\Services\SiteContent::class)->setting('copyright') }}
             </p>
-            <p>Serving Kluang · Johor · Malaysia</p>
+            <p>{{ app(App\Services\SiteContent::class)->setting('service_areas','Serving Kluang · Johor · Malaysia') }}</p>
         </div>
     </div>
 </footer>

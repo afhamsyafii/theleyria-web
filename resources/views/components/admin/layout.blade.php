@@ -23,6 +23,8 @@
 <nav aria-label="Studio navigation" class="admin-nav">
 <a href="{{ route('admin.dashboard') }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>Overview</a>@can('manage-business')<a href="{{ route('admin.enquiries') }}" @if(request()->routeIs('admin.enquiries*')) aria-current="page" @endif>Wedding enquiries</a>
 <a href="{{ route('admin.calendar') }}" @if(request()->routeIs('admin.calendar*')) aria-current="page" @endif>Availability calendar</a>@endcan
+@can('manage-site-content')<a href="{{ route('admin.website-content.index') }}" @if(request()->routeIs('admin.website-content.*')) aria-current="page" @endif>Website Content</a>@endcan
+@can('manage-site-settings')<a href="{{ route('admin.website-settings.index') }}" @if(request()->routeIs('admin.website-settings.*')) aria-current="page" @endif>Website Settings</a>@endcan
 @can('manage-journal')<a href="{{ route('admin.journal.index') }}" @if(request()->routeIs('admin.journal.*')) aria-current="page" @endif>Journal</a>@endcan
 @can('manage-community')<a href="{{ route('admin.testimonials.index') }}" @if(request()->routeIs('admin.testimonials.*')) aria-current="page" @endif>Testimonials</a><a href="{{ route('admin.faqs.index') }}" @if(request()->routeIs('admin.faqs.*','admin.faq-categories.*')) aria-current="page" @endif>FAQs</a>@endcan
 @can('manage-offerings')<a href="{{ route('admin.offerings.index','service') }}" @if(request()->is('admin/catalog/service*')) aria-current="page" @endif>Services</a><a href="{{ route('admin.offerings.index','package') }}" @if(request()->is('admin/catalog/package*')) aria-current="page" @endif>Packages</a>@endcan

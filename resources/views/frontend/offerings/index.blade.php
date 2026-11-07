@@ -1,5 +1,5 @@
-<x-site.layout :title="$kind==='service'?'Services':'Wedding Packages'" :description="$kind==='service'?'Explore our wedding photography and cinematic storytelling.':'A personal quotation for a celebration that is uniquely yours.'">
-<x-site.hero :eyebrow="$kind==='service'?'Photography & film':'The collections'" :title="$kind==='service'?'For every feeling.':'Considered around you.'" :intro="$kind==='service'?'Explore our wedding photography and cinematic storytelling.':'A personal quotation for a celebration that is uniquely yours.'" />
+<x-site.layout :title="app(App\Services\SiteContent::class)->text($kind.'s', 'seo_title')" :description="app(App\Services\SiteContent::class)->text($kind.'s', 'seo_description')">
+<x-site.hero :eyebrow="app(App\Services\SiteContent::class)->text($kind.'s', 'hero_eyebrow')" :title="app(App\Services\SiteContent::class)->text($kind.'s', 'hero_title')" :intro="app(App\Services\SiteContent::class)->text($kind.'s', 'hero_intro')" />
 <section class="editorial-wrap section-space">
 <nav class="flex flex-wrap gap-3 mb-12" aria-label="Filter {{ $kind }}s">
 <a class="gallery-filter" href="{{ route($kind.'s') }}" @if(!request('category')) aria-current="page" @endif>All {{ $kind==='package'?'collections':'services' }}</a>

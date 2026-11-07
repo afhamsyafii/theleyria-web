@@ -13,11 +13,11 @@
     
     <div class="flex-shrink-0">
         <a href="/" class="block">
-            <span class="sr-only">TheLeyria</span>
+            <span class="sr-only">{{ app(App\Services\SiteContent::class)->setting('business_name','TheLeyria') }}</span>
             <img
-                src="{{ asset('img/logo png hitam-01.png') }}"
+                src="{{ app(App\Services\SiteContent::class)->brandAsset('logo_dark_id',app(App\Services\SiteContent::class)->brandAsset('logo_id',asset('img/logo png hitam-01.png'))) }}"
                 id="header-logo"
-                alt="TheLeyria"
+                alt="{{ app(App\Services\SiteContent::class)->setting('business_name','TheLeyria') }}"
                 class="h-8 sm:h-8 m-2 w-auto object-contain"
             />
         </a>
@@ -42,8 +42,8 @@
         <el-dialog-panel class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
           <div class="flex items-center justify-between">
             <a href="/" class="-m-1.5 p-1.5">
-              <span class="sr-only">Theleyria</span>
-              <img src="{{ asset('img/logo png hitam-01.png') }}" alt="" class="h-8 w-auto" />
+              <span class="sr-only">{{ app(App\Services\SiteContent::class)->setting('business_name','Theleyria') }}</span>
+              <img src="{{ app(App\Services\SiteContent::class)->brandAsset('logo_dark_id',app(App\Services\SiteContent::class)->brandAsset('logo_id',asset('img/logo png hitam-01.png'))) }}" alt="" class="h-8 w-auto" />
             </a>
             <button type="button" command="close" commandfor="mobile-menu" class="-m-2.5 rounded-md p-2.5 text-gray-400">
               <span class="sr-only">Close menu</span>

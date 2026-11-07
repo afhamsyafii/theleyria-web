@@ -1,5 +1,5 @@
-<x-site.layout title="Portfolio" description="Explore TheLeyria’s photographic direction and wedding collections.">
-<x-site.hero eyebrow="Selected frames" title="The art of remembering." intro="Documentary feeling. An editorial eye. Room for the unexpected." />
+<x-site.layout :title="app(App\Services\SiteContent::class)->text('portfolio', 'seo_title')" :description="app(App\Services\SiteContent::class)->text('portfolio', 'seo_description')">
+<x-site.hero :eyebrow="app(App\Services\SiteContent::class)->text('portfolio', 'hero_eyebrow')" :title="app(App\Services\SiteContent::class)->text('portfolio', 'hero_title')" :intro="app(App\Services\SiteContent::class)->text('portfolio', 'hero_intro')" />
 <section class="editorial-wrap section-space">
 <nav class="flex flex-wrap gap-3 mb-10" aria-label="Filter collections">
 <a class="gallery-filter" href="{{ route('portfolio') }}" @if(!request('category')) aria-current="page" @endif>All collections</a>@foreach($categories as $category)<a class="gallery-filter" href="{{ route('portfolio',['category'=>$category->slug]) }}" @if(request('category')===$category->slug) aria-current="page" @endif>{{ $category->name }}</a>@endforeach</nav>

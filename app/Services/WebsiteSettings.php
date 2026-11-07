@@ -26,6 +26,7 @@ class WebsiteSettings
     public function save(string $group, array $data, int $version, bool $approved): SiteSetting
     {
         Gate::authorize($group === 'integrations' ? 'manage-integrations' : 'manage-site-settings');
+        abort_unless(array_key_exists($group, config('website-settings')), 404);
         $fields = config('website-settings.'.$group);
         abort_unless(is_array($fields), 404);
         $data = Validator::make(['values' => $data], ['values' => 'array:'.implode(',', array_keys($fields)), ...collect($fields)->mapWithKeys(fn ($spec, $key) => ['values.'.$key => $spec['rules']])->all()])->validate()['values'];
