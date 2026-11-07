@@ -4,6 +4,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicCommunityController;
+use App\Http\Controllers\PublicJournalController;
 use App\Http\Controllers\PublicOfferingController;
 use App\Http\Controllers\PublicPortfolioController;
 use App\Http\Controllers\PublicWeddingStoryController;
@@ -18,6 +19,8 @@ foreach (['experience'] as $page) {
 }
 Route::get('/about', [PublicCommunityController::class, 'about'])->name('about');
 Route::get('/faq', [PublicCommunityController::class, 'faq'])->name('faq');
+Route::get('/journal', [PublicJournalController::class, 'index'])->name('journal');
+Route::get('/journal/{slug}', [PublicJournalController::class, 'show'])->name('journal.show');
 Route::get('/stories', [PublicWeddingStoryController::class, 'index'])->name('stories');
 Route::get('/stories/{slug}', [PublicWeddingStoryController::class, 'show'])->name('stories.show');
 Route::get('/portfolio', [PublicPortfolioController::class, 'index'])->name('portfolio');

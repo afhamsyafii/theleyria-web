@@ -1,4 +1,4 @@
-@props(['title', 'description', 'canonical'=>null, 'socialImage'=>null, 'noindex'=>false, 'structuredData'=>null])
+@props(['title', 'description', 'canonical'=>null, 'socialImage'=>null, 'noindex'=>false, 'structuredData'=>null, 'socialType'=>'website'])
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +9,7 @@
     <link rel="canonical" href="{{ $canonical ?: url()->current() }}">
     <meta property="og:title" content="{{ $title }} | TheLeyria">
     <meta property="og:description" content="{{ $description }}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ $socialType }}">
     <meta property="og:url" content="{{ $canonical ?: url()->current() }}">
     @if($socialImage)<meta property="og:image" content="{{ $socialImage }}">@endif
     @if($noindex)<meta name="robots" content="noindex,nofollow">@endif

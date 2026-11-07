@@ -13,4 +13,8 @@
 @endforeach
 @foreach($offerings as $offering)<url><loc>{{ $offering->publicUrl() }}</loc><lastmod>{{ $offering->updated_at->toAtomString() }}</lastmod></url>
 @endforeach
+<url><loc>{{ route('journal') }}</loc></url>
+@foreach($articles as $article)
+<url><loc>{{ $article->publicUrl() }}</loc><lastmod>{{ $article->updated_at->toAtomString() }}</lastmod></url>
+@endforeach
 </urlset>

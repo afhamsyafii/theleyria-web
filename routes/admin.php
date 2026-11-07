@@ -3,6 +3,8 @@
 use App\Http\Controllers\Admin\BusinessController;
 use App\Http\Controllers\Admin\FaqCategoryController;
 use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\JournalCategoryController;
+use App\Http\Controllers\Admin\JournalController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\OfferingCategoryController;
 use App\Http\Controllers\Admin\OfferingController;
@@ -16,6 +18,23 @@ use App\Http\Middleware\PrivateAdminResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->middleware([PrivateAdminResponse::class, 'auth', 'can:access-admin'])->group(function () {
+    Route::middleware('can:manage-journal')->group(function () {
+        $controller = JournalController::class;
+        Route::get('/journal', [$controller, 'index'])->name('journal.index');
+        Route::get('/journal/create', [$controller, 'create'])->name('journal.create');
+        Route::post('/journal', [$controller, 'store'])->name('journal.store');
+        Route::get('/journal/{article}/edit', [$controller, 'edit'])->whereNumber('article')->name('journal.edit');
+        Route::put('/journal/{article}', [$controller, 'update'])->whereNumber('article')->name('journal.update');
+        Route::delete('/journal/{article}', [$controller, 'destroy'])->whereNumber('article')->name('journal.destroy');
+        Route::get('/journal/{article}/preview', [$controller, 'preview'])->whereNumber('article')->name('journal.preview');
+        Route::middleware('can:publish-journal')->group(function () {
+            $controller = JournalCategoryController::class;
+            Route::get('/journal-categories', [$controller, 'index'])->name('journal.categories.index');
+            Route::post('/journal-categories', [$controller, 'store'])->name('journal.categories.store');
+            Route::put('/journal-categories/{category}', [$controller, 'update'])->name('journal.categories.update');
+            Route::delete('/journal-categories/{category}', [$controller, 'destroy'])->name('journal.categories.destroy');
+        });
+    });
     Route::middleware('can:manage-community')->group(function () {
         foreach (['testimonials' => TestimonialController::class, 'faqs' => FaqController::class] as $prefix => $controller) {
             Route::get('/'.$prefix, [$controller, 'index'])->name($prefix.'.index');

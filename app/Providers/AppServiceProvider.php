@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\AuditEvent;
+use App\Models\JournalArticle;
 use App\Models\MediaAsset;
 use App\Models\Offering;
 use App\Models\PortfolioCollection;
@@ -37,7 +38,9 @@ class AppServiceProvider extends ServiceProvider
                 }
             });
         }
-        Gate::define('edit-media-metadata', fn (User $user, MediaAsset $media) => $user->isStaff() && ($user->managesBusiness() || (! PortfolioCollection::where('status', 'published')->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! WeddingStory::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! Offering::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! Testimonial::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists())));
+        Gate::define('edit-media-metadata', fn (User $user, MediaAsset $media) => $user->isStaff() && ($user->managesBusiness() || (! PortfolioCollection::where('status', 'published')->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! WeddingStory::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! Offering::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! Testimonial::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! JournalArticle::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists())));
+        Gate::define('manage-journal', fn (User $user) => $user->isStaff());
+        Gate::define('publish-journal', fn (User $user) => $user->managesBusiness());
         Gate::define('manage-community', fn (User $user) => $user->isStaff());
         Gate::define('publish-community', fn (User $user) => $user->managesBusiness());
         Gate::define('manage-offerings', fn (User $user) => $user->isStaff());

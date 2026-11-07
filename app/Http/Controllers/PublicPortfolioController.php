@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\JournalArticle;
 use App\Models\MediaAsset;
 use App\Models\Offering;
 use App\Models\PortfolioCategory;
@@ -59,7 +60,9 @@ class PublicPortfolioController extends Controller
         $stories = WeddingStory::visible()->get(['id', 'slug', 'updated_at']);
         $offerings = Offering::visible()->get(['id', 'kind', 'slug', 'updated_at']);
 
-        return $this->noStore(response()->view('frontend.portfolio.sitemap', compact('collections', 'stories', 'offerings'))->header('Content-Type', 'application/xml; charset=UTF-8'));
+        $articles = JournalArticle::visible()->get(['id', 'slug', 'updated_at']);
+
+        return $this->noStore(response()->view('frontend.portfolio.sitemap', compact('collections', 'stories', 'offerings', 'articles'))->header('Content-Type', 'application/xml; charset=UTF-8'));
     }
 
     private function noStore($response)

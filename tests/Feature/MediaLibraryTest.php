@@ -220,3 +220,14 @@ it('bounds portrait derivatives on both axes and de-duplicates small-image srcse
     $small = uploadLibraryImage();
     expect(explode(', ', $small->variantSrcset()))->toHaveCount(1);
 });
+
+it('retains upload feedback across authenticated thumbnails and picker reads until an HTML page consumes it', function () {
+    Storage::fake('media');
+    $this->actingAs(businessStaff('editor'));
+    $upload = $this->postJson('/admin/media', ['images' => [UploadedFile::fake()->image('feedback.jpg', 120, 80)]])->assertCreated()->assertSessionHas('status');
+    $id = $upload->json('data.0.id');
+    $this->get('/admin/media/'.$id.'/image/thumb')->assertOk()->assertSessionHas('status');
+    $this->getJson('/admin/media')->assertOk()->assertSessionHas('status');
+    $this->get('/admin/media')->assertOk()->assertSee('1 photographs uploaded privately. Add alternative text before using them.');
+    $this->get('/admin/media')->assertOk()->assertDontSee('1 photographs uploaded privately. Add alternative text before using them.');
+});
