@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ $snapshot['subject'] }}</title></head>
+<body style="margin:0;background:#fbf9f5;color:#13100e;font-family:Jost,Arial,sans-serif;line-height:1.7">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px"><tr><td style="font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;letter-spacing:2px;padding-bottom:28px;border-bottom:1px solid #e2d7ca">{{ $snapshot['studio_name'] }}</td></tr><tr><td style="padding:28px 0;font-size:15px">{!! $snapshot['html'] !!}</td></tr>
+@if(!empty($snapshot['admin_url']))<tr><td style="padding-bottom:24px"><a style="color:#13100e;text-decoration:underline" href="{{ $snapshot['admin_url'] }}">Open the authorised studio enquiry</a></td></tr>@endif
+<tr><td style="border-top:1px solid #e2d7ca;padding-top:24px;font-size:12px">Transactional studio communication · {{ $snapshot['reference'] }}<br>{{ $snapshot['studio_name'] }}</td></tr></table></td></tr></table>
+</body></html>

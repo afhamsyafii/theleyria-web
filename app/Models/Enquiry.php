@@ -37,6 +37,6 @@ class Enquiry extends Model
 
     protected function casts(): array
     {
-        return ['offering_snapshot' => 'array', 'event_date' => 'date', 'consented_at' => 'datetime', 'follow_up_date' => 'date'];
+        return ['communication_version' => 'integer', 'offering_snapshot' => 'array', 'event_date' => 'date', 'consented_at' => 'datetime', 'follow_up_date' => 'date'];
     }
 }
