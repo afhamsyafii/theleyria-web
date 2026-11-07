@@ -132,3 +132,23 @@ PagePublishing validates the immutable registry, approved route destinations, fi
 SiteAssets locks media deterministically and synchronizes attachment/registry/FK records in the owner's transaction. Client approval and alt text are required; settings saves also explicitly approve public brand use. Logo ratios must fit 1:3–2:1 without changing the fixed header; custom favicon is square. Public delivery requires current settings data or an actually published/approved/supported revision, actual attachment and matching real registry owner. Draft/history references prevent deletion but grant no independent delivery. Shared legitimate owners retain public derivatives after withdrawal; masters remain private.
 
 Rollback drops only new references/FKs/tables, removing this phase's settings/revision/legal history while preserving all prior CMS/business/enquiry/snapshot/media rows and files. Back up database/private media together and restore paired backups if new history must survive. Roll later dependent migrations back before earlier ones.
+
+## Phase 3D.2 communication schema
+
+Additive migration `2026_11_07_900000_create_communications` preserves all existing business/CMS/media records, adding only the following tables and counters. It seeds a disabled routing singleton and seven disabled template identities; no approved copy, revisions, staff, recipients or customer records are seeded.
+
+| Table / extension | Purpose and constraints |
+| --- | --- |
+| communication_settings | Singleton private allowlisted nonsecret routing/rules JSON, optimistic version and nullable staff updater FK. |
+| email_templates | Unique fixed key, display name, enabled flag, optimistic version and restricted nullable published revision FK. |
+| email_template_revisions | Actual template FK, unique template/number, supported schema version, immutable subject/body, private creator/reviewer FKs and approval time. Deactivation replaces deletion so history remains. |
+| enquiries / calendar_entries | Add unsigned communication_version counters solely for reminder/booking event generations; existing fields/constraints/snapshots remain. |
+| communication_events | Unique immutable logical key, kind, nullable real enquiry/calendar/actor FKs, generation, identifiers-only JSON and cancelled flag. No duplicated names/messages. |
+| communication_deliveries | Real event/revision FKs, nullable business/user FKs, unique keyed event/template/recipient idempotency hash, masked recipient/keyed hash, encrypted immutable rendered payload, eligibility guard JSON, bounded lifecycle/version/attempt count, confirmation/attempt/acceptance/retry/expiry times, safe error category, claim UUID, transport and simulation flag. State/retry and enquiry/history indexes. |
+| communication_attempts | Real delivery FK, unique delivery/attempt and unique claim UUID, state/category, optional provider message ID and start/end times. |
+| notification_preferences | Unique real user FK, allowlisted per-event/channel JSON and optimistic version. |
+| notifications | Laravel-native UUID/type/notifiable morph/data/read_at/timestamps. Data contains event/resource references only; deterministic UUIDv5 per event/user. |
+
+Delivery snapshots are encrypted through Laravel's application-key cast and hidden from model serialization, alongside recipient hashes/claim tokens. Exact rendered body/address retention is justified by review-to-send integrity and bounded by the configured terminal retention policy (default 90 days), with explicit Super Admin early redaction. Snapshot redaction preserves attempts/audit/business state. See [operations](COMMUNICATION_OPERATIONS.md) for remaining metadata retention and key/backup duties.
+
+Queue payloads contain a delivery ID only. Database claims serialize competing workers before any provider call; optimistic control versions prevent stale staff updates. Durable pending/retry/handoff recovery survives broker outages; ambiguous acceptance cannot safely auto-retry. Notification ownership and business gates are enforced on every route. The down migration drops these new tables/columns only, keeping earlier Website Settings/content revisions, CMS, private media, enquiries/snapshots and capacity data. Rollbacks require paired code/schema and an authorised maintenance procedure.
