@@ -61,7 +61,7 @@ class MediaLibrary
     // Actual owner-table foreign keys arrive with the corresponding CMS migrations.
     public function reference(int $id, string $type, int $ownerId, string $slot): void
     {
-        if (! in_array($type, ['portfolio', 'story', 'page', 'service', 'package', 'testimonial', 'journal'], true) || $ownerId < 1 || ! preg_match('/^[a-z0-9_-]{1,80}$/', $slot)) {
+        if (! in_array($type, ['portfolio', 'story', 'page', 'service', 'package', 'testimonial', 'journal', 'site_setting', 'page_revision'], true) || $ownerId < 1 || ! preg_match('/^[a-z0-9_-]{1,80}$/', $slot)) {
             throw new \InvalidArgumentException('Invalid media reference');
         }
         DB::transaction(function () use ($id, $type, $ownerId, $slot) {

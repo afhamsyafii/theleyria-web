@@ -10,6 +10,8 @@ use App\Models\PortfolioCollection;
 use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\WeddingStory;
+use App\Services\SiteAssets;
+use App\Services\SiteContent;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Event;
@@ -23,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->scoped(SiteContent::class, fn () => new SiteContent);
     }
 
     /**
@@ -38,7 +40,11 @@ class AppServiceProvider extends ServiceProvider
                 }
             });
         }
-        Gate::define('edit-media-metadata', fn (User $user, MediaAsset $media) => $user->isStaff() && ($user->managesBusiness() || (! PortfolioCollection::where('status', 'published')->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! WeddingStory::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! Offering::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! Testimonial::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! JournalArticle::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists())));
+        Gate::define('edit-media-metadata', fn (User $user, MediaAsset $media) => $user->isStaff() && ($user->managesBusiness() || (! app(SiteAssets::class)->publishedOwnerQuery($media->id)->exists() && ! PortfolioCollection::where('status', 'published')->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! WeddingStory::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! Offering::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! Testimonial::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists() && ! JournalArticle::whereIn('status', ['published', 'scheduled'])->whereHas('mediaReferences', fn ($q) => $q->where('media_asset_id', $media->id))->exists())));
+        Gate::define('manage-site-settings', fn (User $user) => $user->managesBusiness());
+        Gate::define('manage-integrations', fn (User $user) => $user->admin_role === 'super-admin');
+        Gate::define('manage-site-content', fn (User $user) => $user->isStaff());
+        Gate::define('publish-site-content', fn (User $user) => $user->managesBusiness());
         Gate::define('manage-journal', fn (User $user) => $user->isStaff());
         Gate::define('publish-journal', fn (User $user) => $user->managesBusiness());
         Gate::define('manage-community', fn (User $user) => $user->isStaff());
