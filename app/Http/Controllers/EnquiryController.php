@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CommunicationDelivery;
 use App\Services\OfferingEnquiries;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -30,8 +31,9 @@ class EnquiryController extends Controller
             'website' => ['prohibited'],
         ]);
         unset($data['privacy_consent'], $data['website']);
-        app(OfferingEnquiries::class)->create($data);
+        $enquiry = app(OfferingEnquiries::class)->create($data);
+        $acknowledgement = CommunicationDelivery::where('enquiry_id', $enquiry->id)->where('kind', 'enquiry_ack')->exists();
 
-        return to_route('contact')->with('enquiry_received', true);
+        return to_route('contact')->with(['enquiry_received' => true, 'acknowledgement_requested' => $acknowledgement]);
     }
 }

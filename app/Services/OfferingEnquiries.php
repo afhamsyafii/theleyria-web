@@ -47,7 +47,10 @@ class OfferingEnquiries
                 $snapshot = ['schema_version' => 1, 'captured_at' => now()->toIso8601String(), ...$snapshot];
             }
 
-            return Enquiry::create([...$data, 'offering_snapshot' => $snapshot ?: null, 'consented_at' => now(), 'status' => 'new']);
+            $enquiry = Enquiry::create([...$data, 'offering_snapshot' => $snapshot ?: null, 'consented_at' => now(), 'status' => 'new']);
+            app(Communications\WorkflowCommunications::class)->received($enquiry);
+
+            return $enquiry;
         }, 3);
     }
 }

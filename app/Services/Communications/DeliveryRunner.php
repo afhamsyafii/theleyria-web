@@ -31,7 +31,7 @@ class DeliveryRunner
             return false;
         }
         if (($d->guard['audience'] ?? '') === 'test') {
-            return true;
+            return ! $d->confirmed_by || User::find($d->confirmed_by)?->admin_role === 'super-admin';
         }
         $enquiry = $d->enquiry;
         if (! $enquiry || ! $enquiry->consented_at) {
@@ -173,10 +173,10 @@ class DeliveryRunner
                     return;
                 }$d->update(['status' => 'failed', 'error_category' => 'ambiguous', 'version' => $d->version + 1]);
                 CommunicationAttempt::where('token', $d->claim_token)->update(['status' => 'failed', 'error_category' => 'ambiguous', 'ended_at' => now()]);
-                AuditEvent::record('communications.ambiguous',$d,['attempt' => $d->attempts]);
+                AuditEvent::record('communications.ambiguous', $d, ['attempt' => $d->attempts]);
             }, 3);
         }
 
-return $ids->count();
+        return $ids->count();
     }
 }

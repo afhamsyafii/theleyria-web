@@ -24,7 +24,7 @@ class DeliveryManager
             DB::table('communication_deliveries')->where('id', $id)->update(['version' => DB::raw('version')]);
         }
 
-return CommunicationDelivery::lockForUpdate()->findOrFail($id);
+        return CommunicationDelivery::lockForUpdate()->findOrFail($id);
     }
 
     public function create(CommunicationEvent $event, string $key, string $recipient, array $context, array $guard = [], bool $automatic = true, ?int $recipientUser = null): ?CommunicationDelivery
@@ -58,7 +58,7 @@ return CommunicationDelivery::lockForUpdate()->findOrFail($id);
             DB::afterCommit(fn () => $this->kick($delivery->id));
         }
 
-return $delivery;
+        return $delivery->refresh();
     }
 
     public function kick(int $id): void
@@ -100,6 +100,9 @@ return $delivery;
         Gate::authorize('manage-communications');
         DB::transaction(function () use ($id, $version) {
             $d = $this->lock($id);
+            if (($d->guard['audience'] ?? '') === 'test') {
+                Gate::authorize('configure-communications');
+            }
             if ($d->confirmed_at) {
                 return;
             }CommunityPublishing::checkVersion($d, $version);
@@ -158,15 +161,19 @@ return $delivery;
             CommunityPublishing::fail('template', 'Choose an approved customer template.');
         }
 
-return DB::transaction(function () use ($enquiry, $key, $nonce) {
+        return DB::transaction(function () use ($enquiry, $key, $nonce) {
+            if (DB::connection()->getDriverName() === 'sqlite') {
+                DB::table('enquiries')->where('id', $enquiry->id)->update(['communication_version' => DB::raw('communication_version')]);
+            }
+            $enquiry = Enquiry::lockForUpdate()->findOrFail($enquiry->id);
             $guard = app(WorkflowCommunications::class)->guard($enquiry, $key);
             $event = CommunicationEvent::firstOrCreate(['key' => 'manual:'.auth()->id().':'.$enquiry->id.':'.$nonce], ['kind' => 'manual', 'enquiry_id' => $enquiry->id, 'actor_id' => auth()->id(), 'data' => []]);
-            $delivery = $this->create($event,$key,$enquiry->email,app(MessageContext::class)->forEnquiry($enquiry),$guard,false);
+            $delivery = $this->create($event, $key, $enquiry->email, app(MessageContext::class)->forEnquiry($enquiry), $guard, false);
             if (! $delivery) {
-                CommunityPublishing::fail('template','Approve and activate that template first.');
+                CommunityPublishing::fail('template', 'Approve and activate that template first.');
             }
 
-return $delivery;
+            return $delivery->refresh();
         }, 3);
     }
 }

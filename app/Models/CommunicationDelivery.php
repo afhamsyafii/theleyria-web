@@ -12,6 +12,17 @@ class CommunicationDelivery extends Model
 
     protected $hidden = ['payload', 'recipient_hash', 'claim_token'];
 
+    protected static function booted(): void
+    {
+        static::updating(function (self $delivery) {
+            foreach (['payload', 'guard', 'recipient_hash', 'recipient_mask', 'kind', 'idempotency_key', 'communication_event_id', 'email_template_revision_id', 'enquiry_id'] as $field) {
+                if ($delivery->isDirty($field)) {
+                    throw new \LogicException('Reviewed communication snapshots are immutable.');
+                }
+            }
+        });
+    }
+
     public function event()
     {
         return $this->belongsTo(CommunicationEvent::class, 'communication_event_id');
@@ -22,7 +33,7 @@ class CommunicationDelivery extends Model
         return $this->belongsTo(EmailTemplateRevision::class, 'email_template_revision_id');
     }
 
-    public function attemptsHistory()
+    public function attemptHistory()
     {
         return $this->hasMany(CommunicationAttempt::class)->orderByDesc('number');
     }

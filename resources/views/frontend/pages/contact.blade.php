@@ -22,7 +22,7 @@ the full studio privacy policy is awaiting owner approval.
 <div>
 @if(session('enquiry_received'))<div role="status" class="border border-border bg-sand p-8 mb-10">
 <h2 class="text-3xl">Your enquiry has been received.</h2>
-<p class="mt-4">Your details are saved for studio review. Your date is not yet reserved. No confirmation email has been sent.</p>
+<p class="mt-4">Your details are saved for studio review. Your date is not yet reserved. {{ session('acknowledgement_requested') ? 'An acknowledgement has been requested; email delivery is not guaranteed.' : 'No confirmation email has been sent.' }}</p>
 </div>@endif
 @if($errors->any())<div role="alert" tabindex="-1" id="form-errors" class="border border-red-700 p-6 mb-8">
 <h2 class="text-2xl">Please check your enquiry</h2>

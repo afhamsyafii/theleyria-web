@@ -27,7 +27,7 @@ class DeliveryTransport
             return 'https_required';
         }
 
-return null;
+        return null;
     }
 
     private function safeMailer(string $name, bool $testing, array $seen = []): bool
@@ -39,17 +39,10 @@ return null;
             return $testing;
         }if (in_array($driver, ['smtp', 'sendmail', 'ses', 'ses-v2', 'postmark', 'resend', 'mailgun'], true)) {
             return true;
-        }if (in_array($driver, ['failover', 'roundrobin'], true)) {
-            foreach (config('mail.mailers.'.$name.'.mailers', []) as $child) {
-                if (! $this->safeMailer($child, $testing, [...$seen, $name])) {
-                    return false;
-                }
-            }
-
-return (bool) config('mail.mailers.'.$name.'.mailers');
         }
+        // An automatic failover could resend after ambiguous acceptance. Use one transport.
 
-return false;
+        return false;
     }
 
     public function send(array $snapshot): array
