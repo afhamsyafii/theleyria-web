@@ -1,6 +1,6 @@
 <?php
 
-it('matches the approved pre-change homepage structure classes photography copy and animation attributes', function () {
+it('matches the original approved homepage with only the explicit performance review contract applied', function () {
     $html = $this->get('/')->assertOk()->getContent();
     $previous = libxml_use_internal_errors(true);
     $dom = new DOMDocument;
@@ -36,5 +36,26 @@ it('matches the approved pre-change homepage structure classes photography copy 
             }
         }$snapshot[] = ['tag' => strtoupper($node->nodeName), 'attributes' => array_map(fn ($key, $value) => [$key, $value], array_keys($attributes), array_values($attributes)), 'text' => $texts];
     }
-    expect($snapshot)->toBe(json_decode(file_get_contents(base_path('tests/Fixtures/homepage-approved.json')), true, 512, JSON_THROW_ON_ERROR));
+    $original = base_path('tests/Fixtures/homepage-approved.json');
+    $expected = json_decode(file_get_contents($original), true, 512, JSON_THROW_ON_ERROR);
+    $contract = json_decode(file_get_contents(base_path('tests/Fixtures/homepage-performance-changes.json')), true, 512, JSON_THROW_ON_ERROR);
+    expect(hash_file('sha256', $original))->toBe($contract['originalFixtureSha256']);
+    expect($contract['changes'])->toHaveCount(14);
+    foreach ($contract['changes'] as $change) {
+        $node = &$expected[$change['node']];
+        expect($node['tag'])->toBe($change['tag']);
+        $attributes = array_column($node['attributes'], 1, 0);
+        foreach ($change['before'] as $key => $value) {
+            expect($attributes[$key] ?? null)->toBe($value);
+        }
+        $allowed = $change['tag'] === 'IMG'
+            ? ['src', 'srcset', 'sizes', 'width', 'height', 'loading', 'decoding', 'fetchpriority']
+            : ['href', 'aria-label'];
+        expect(array_diff(array_keys($change['after']), $allowed))->toBe([]);
+        $attributes = array_replace($attributes, $change['after']);
+        ksort($attributes);
+        $node['attributes'] = array_map(fn ($key, $value) => [$key, $value], array_keys($attributes), array_values($attributes));
+        unset($node);
+    }
+    expect($snapshot)->toBe($expected);
 });

@@ -4,7 +4,7 @@
         
         <section class="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink">
             <div class="absolute inset-0 -z-20">
-                <img src="https://images.unsplash.com/photo-1519741497674-611481863552" alt="" class="h-full w-full object-cover object-center" />
+                <x-site.home-image src="https://images.unsplash.com/photo-1519741497674-611481863552" alt="" class="h-full w-full object-cover object-center"  sizes="max(100vw, 150svh)" :hero="true" />
             </div>
             <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
             <div class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-black/40 to-transparent" ></div>
@@ -83,20 +83,18 @@
                 <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
                     <div class="relative ">
                         <div class="group relative aspect-[4/5] overflow-hidden bg-gray-200">
-                            <img
+                            <x-site.home-image
                                 src="https://images.unsplash.com/photo-1519741497674-611481863552"
                                 alt="Wedding photography by TheLeyria"
-                                loading="lazy"
                                 class="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
-                            />
+                             sizes="(min-width: 1500px) 1214px, (min-width: 1024px) calc((100vw - 176px) * 0.9604), (min-width: 640px) calc((100vw - 64px) * 1.875), calc((100vw - 40px) * 1.875)" />
                         </div>
                         <div class="group absolute -bottom-10 -right-4 hidden aspect-square w-44 overflow-hidden border-8 border-[#e9e1d5] bg-gray-200 lg:block xl:w-56">
-                            <img
+                            <x-site.home-image
                                 src="https://images.unsplash.com/photo-1519741497674-611481863552"
                                 alt=""
-                                loading="lazy"
                                 class="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]"
-                            />
+                             sizes="(min-width: 1280px) 312px, 240px" />
                         </div>
                     </div>
                     <div>
@@ -181,11 +179,10 @@
                         data-aos-once="true"
                         class="lg:col-span-8">
                         <div class="group relative aspect-[4/5] overflow-hidden bg-[#292929] sm:aspect-[16/10]">
-                            <img
+                            <x-site.home-image
                                 src="{{ asset($story['cover'] ?? 'https://images.unsplash.com/photo-1519741497674-611481863552') }}"
                                 alt="{{ $story['title'] ?? 'Featured wedding story' }}"
-                                loading="lazy"
-                                class="h-full w-full scale-[1.06] object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.09]"/>
+                                class="h-full w-full scale-[1.06] object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.09]" sizes="(min-width: 1500px) 992px, (min-width: 1024px) calc((100vw - 96px) * 0.707), (min-width: 640px) calc((100vw - 64px) * 1.06), calc((100vw - 40px) * 1.9875)" />
                         </div>
                     </div>
                     <div
@@ -257,11 +254,10 @@
                         class="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
                         <div class="lg:col-span-5 lg:col-start-2">
                             <div class="group relative aspect-[3/2] overflow-hidden bg-[#292929]">
-                                <img
+                                <x-site.home-image
                                     src="{{ asset($story['cover'] ?? 'https://images.unsplash.com/photo-1519741497674-611481863552') }}"
                                     alt=""
-                                    loading="lazy"
-                                    class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"/>
+                                    class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" sizes="(min-width: 1500px) 557px, (min-width: 1024px) calc((100vw - 96px) * 0.4), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
                             </div>
                         </div>
                         <p class="font-display text-xl italic leading-[1.6] text-white/60 lg:col-span-4">
@@ -314,7 +310,7 @@
                         <p class="mt-4 text-[0.925rem] leading-relaxed text-muted-foreground">{{ app(App\Services\SiteContent::class)->text('home', 'enquiry_p_2') }}</p>
                     </div>
                     <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:shrink-0">
-                        <a href="" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
+                        <a href="{{ route('contact', [], false) }}" aria-label="{{ app(App\Services\SiteContent::class)->text('home', 'enquiry_a_1') }} — open contact and enquiry options" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
                             {{ app(App\Services\SiteContent::class)->text('home', 'enquiry_a_1') }}
                         </a>
                     </div>
@@ -333,11 +329,11 @@
                 <div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
                     <a href="" class="group block" aria-label="View story" >
                         <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
-                            <img
+                            <x-site.home-image
                                 src="https://images.unsplash.com/photo-1519741497674-611481863552"
                                 alt=""
                                 class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" 
-                                />
+                                 sizes="(min-width: 1500px) 447px, (min-width: 1024px) calc((100vw - 160px) / 3), (min-width: 768px) calc((100vw - 128px) / 3), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
                             <div class="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/15" ></div>
                             <span class="absolute left-5 top-5 text-[0.62rem] tracking-[0.24em] uppercase text-ivory-80" > 01 </span>
                         </div>
@@ -356,11 +352,11 @@
                     </a>
                     <a href="" class="group block" aria-label="View story" >
                         <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
-                            <img
+                            <x-site.home-image
                                 src="https://images.unsplash.com/photo-1591604466107-ec97de577aff"
                                 alt=""
                                 class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" 
-                                />
+                                 sizes="(min-width: 1500px) 447px, (min-width: 1024px) calc((100vw - 160px) / 3), (min-width: 768px) calc((100vw - 128px) / 3), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
                             <div class="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/15" ></div>
                             <span class="absolute left-5 top-5 text-[0.62rem] tracking-[0.24em] uppercase text-ivory-80" > 02 </span>
                         </div>
@@ -379,11 +375,11 @@
                     </a>
                     <a href="" class="group block" aria-label="View story" >
                         <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
-                            <img
+                            <x-site.home-image
                                 src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8"
                                 alt=""
                                 class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" 
-                                />
+                                 sizes="(min-width: 1500px) 447px, (min-width: 1024px) calc((100vw - 160px) / 3), (min-width: 768px) calc((100vw - 128px) / 3), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
                             <div class="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/15" ></div>
                             <span class="absolute left-5 top-5 text-[0.62rem] tracking-[0.24em] uppercase text-ivory-80" > 03 </span>
                         </div>
@@ -429,7 +425,7 @@
                             </a>
                         </div>
                         <div class="media-zoom photo-skeleton mt-14 hidden aspect-[3/2] bg-muted lg:block">
-                            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" alt="" class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" />
+                            <x-site.home-image src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" alt="" class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"  sizes="(min-width: 1500px) 596px, (min-width: 1024px) calc((100vw - 176px) * 0.45), calc(100vw - 40px)" />
                         </div>
                     </div>
 
@@ -559,7 +555,7 @@
                         <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
                             <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
                                 <div class="media-zoom photo-skeleton ">
-                                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" sizes="(max-width: 1024px) 100vw, 40vw" alt="" />
+                                    <x-site.home-image src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" alt=""  sizes="(min-width: 1500px) 570px, (min-width: 1024px) calc((100vw - 160px) * 0.425), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
                                 </div>
                                 <div>
                                     <span aria-hidden class="block font-display text-6xl leading-none text-beige" >
@@ -591,7 +587,7 @@
                                     </figcaption>
                                 </div>
                                 <div class="media-zoom photo-skeleton lg:order-2 md:order-1 sm:order-1">
-                                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" sizes="(max-width: 1024px) 100vw, 40vw" alt="" />
+                                    <x-site.home-image src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" alt=""  sizes="(min-width: 1500px) 771px, (min-width: 1024px) calc((100vw - 160px) * 0.575), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
                                 </div>
                             </div>
                         </div>
@@ -599,7 +595,7 @@
                         <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
                             <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
                                 <div class="media-zoom photo-skeleton ">
-                                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" sizes="(max-width: 1024px) 100vw, 40vw" alt="" />
+                                    <x-site.home-image src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" alt=""  sizes="(min-width: 1500px) 570px, (min-width: 1024px) calc((100vw - 160px) * 0.425), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
                                 </div>
                                 <div>
                                     <span aria-hidden class="block font-display text-6xl leading-none text-beige" >
@@ -624,7 +620,7 @@
       
         <section class="relative isolate overflow-hidden bg-ink">
             <div class="absolute inset-0">
-                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486" alt="" aria-hidden="true" class="h-full w-full object-cover opacity-30" />
+                <x-site.home-image src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486" alt="" aria-hidden="true" class="h-full w-full object-cover opacity-30"  sizes="max(100vw, 150svh)" />
                 <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/55 to-ink/80"></div>
             </div>
             <div class="relative mx-auto max-w-3xl px-5 py-28 text-center sm:px-8 sm:py-36">

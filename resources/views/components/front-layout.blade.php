@@ -38,6 +38,7 @@
 
     <!-- Application styles and scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
 
 <link rel="canonical" href="{{ url('/') }}">
 @if($site->socialImage())<meta property="og:image" content="{{ $site->socialImage() }}">@endif

@@ -55,6 +55,14 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
                     let complete = true, timeout = null;
                     try {await page.goto(base, {waitUntil: 'load', timeout: 25000});} catch (e) {complete = false; timeout = e.message.split('\n')[0];}
                     await page.waitForTimeout(1500);
+                    if (process.env.HOMEPAGE_SCROLL === '1') {
+                        await page.evaluate(async () => {
+                            for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,100));}
+                            await Promise.all([...document.querySelectorAll('main img')].filter(i=>i.getBoundingClientRect().width>0).map(i=>Promise.race([i.decode().catch(()=>{}),new Promise(r=>setTimeout(r,15000))])));
+                            scrollTo({top:0,behavior:'instant'});
+                        });
+                        await page.waitForTimeout(1500);
+                    }
                     const metrics = await page.evaluate(() => {
                         const n = performance.getEntriesByType('navigation')[0];
                         return {
@@ -71,7 +79,8 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
                     });
                     const waterfall = [...resources.values()];
                     const images = waterfall.filter(r => r.type === 'Image');
-                    const row = {width, sample, cache, complete, timeout, ...metrics, totalBytes: waterfall.reduce((n,r) => n+r.bytes, 0), imageBytes: images.reduce((n,r) => n+r.bytes, 0), imageRequests: images.length, failedRequests: waterfall.filter(r => r.failed || r.status >= 400), consoleErrors: errors, waterfall};
+                    const observed = list => list.reduce((n,r)=>n+(r.finished?r.bytes:r.receivedBytes),0);
+                    const row = {width, sample, cache, complete, timeout, scope:process.env.HOMEPAGE_SCROLL==='1'?'full-scroll':'initial-load', ...metrics, totalBytes: waterfall.reduce((n,r) => n+r.bytes, 0), observedBytesIncludingPartial:observed(waterfall), imageBytes: images.reduce((n,r) => n+r.bytes, 0), imageObservedBytesIncludingPartial:observed(images), imageRequests: images.length, failedRequests: waterfall.filter(r => r.failed || r.status >= 400), consoleErrors: errors, waterfall};
                     results.push(row);
                     fs.writeFileSync(output+'/samples.json', JSON.stringify({method: 'Three independent browser contexts per viewport, each cold followed by a fully primed warm-cache navigation; 1440px unshaped, others 4x CPU/200000 bytes per second/150ms; DPR1/1000px height, 25s load deadline +1.5s; unfinished transfers undercount totals; lab only', results}, null, 2));
                     console.log(JSON.stringify({width, sample, cache, complete, totalBytes: row.totalBytes, imageBytes: row.imageBytes, lcpMs: row.lcpMs, cls: row.cls}));
