@@ -1,6 +1,41 @@
-# Phase 3D.3 audit plan and evidence register
+# Final QA report — Phase 3D.3
 
 Started 10 November 2026 MYT. PR #10 verified merged 7 November 2026 at 06:03:53 UTC; freshly fetched main `f86c9e8dd323b2702c563413bb650002b8430f8d`. Branch `feature/phase-3d3-production-readiness`. This plan precedes application changes. No production deployment, configuration change, DNS change, live email or actual customer-data test is authorised.
+
+
+## Executive conclusion
+
+**Application audit/remediation is ready for review; production launch remains blocked by the open gates below.** No reproducible application P0 issue was found. Compatible dependency patches and confirmed P2 auth/privacy/headers/performance/accessibility/SEO corrections are implemented and validated. Staging-equivalent results do not prove the actual hosting, database, backups, provider or legal/content readiness.
+
+| Evidence | Final result / scope |
+| --- | --- |
+| Baseline | 285 tests / 2,199 assertions on refreshed main |
+| Backend | **300 tests / 2,312 assertions**, all prior suites retained; sixteen independent-process SQLite races included |
+| Chromium | **573** standard page/viewport combinations, no overflow/JS failures; requested 390px added |
+| Firefox | **112** combinations across all seven requested widths, mobile-menu fallback/lightbox and representative admin editors; no overflow/JS failures |
+| Acceptance / keyboard | Single package → enquiry snapshot → internal notice → assignment/reminder → real booking → approved preview → array queue → private history journey: **16/16** checks. Two additional keyboard-only Story/Journal Up/Down reorder/restore workflows pass without saving. |
+| Accessibility | Zero automated A/AA violations on **13 public + 7 admin** representative pages after footer/reflow fixes; manual scope and incomplete/physical-device limits documented |
+| MySQL | **8.4.13, seventeen independent-process cases**, including booking capacity/date conflicts, content/media-reference versions, delivery/reminder/confirmation/cancellation claims and an induced deadlock retry. Actual production-major match unknown. |
+| Recovery / integrity | Fresh migrations; populated pre-communications upgrade; **58 tables / 103 FKs**, unique booking indexes, exact decimal/MYT/history, FK transaction rollback, five private media-file checksums and synthetic-key/snapshot restore; latest down migration preserves prior fixture rows |
+| Performance | 26 route/profile navigation samples plus ten menu-interaction candidates; script transfer about **46% lower** on the profiled interior page. Homepage image cost/mobile deadline remains a launch gate. No field percentiles/real-user INP or production throughput claim. |
+| SEO / privacy | Meaningful homepage head metadata and pagination canonicals corrected; sitemap/publication/withdrawal/JSON-LD/private-marker checks; actual Google verification/indexing not performed |
+| Homepage | Original template and approved fixture unchanged. Main/header DOM identical at **375/768/1440px**, all **six screenshots pixel-identical**. Footer ivory opacity intentionally changed for contrast; no full-footer identity claim. |
+| Dependencies / build | Final Composer/npm audit zero known advisories; build, repository Pint, Blade compilation/compiled PHP, source PHP syntax and diff checks pass |
+| Communications | Fake/array/marker evidence only; real database queue worker exercised with array mail. Actual application fuse/routing approval defaults preserved; no live email/provider test. |
+
+## Unresolved launch blockers and remediation order
+
+1. **P1 / known performance risk:** original homepage photo transfer remains about 15.1MB desktop, and constrained mobile loading exceeded the deadline. Approve/implement responsive asset work and remeasure without replacing imagery or hiding visual regressions. Services/FAQ samples also need repeat performance review.
+2. **P1 / missing production evidence:** confirm actual database/major version, host/web server/proxy/CDN, HTTPS/canonical origin, private-volume/cache/session/worker/scheduler setup and monitoring. Repeat the disposable validation on an isolated match.
+3. **P1 / operational recovery:** configure and actually restore protected production-equivalent database/media/key/environment backups with agreed RPO/RTO, retention and incident ownership. The synthetic restore does not verify actual backup archives.
+4. **P1 / owner approvals:** authentic business/contact/pricing/photography/testimonial/legal/privacy/retention and third-party processing review. Do not publish illustrative or unapproved material as real client evidence.
+5. **P2 / existing navigation defect:** the protected homepage enquiry-strip link has an empty href. Its correction needs an explicitly reviewed source/fixture exception; it is not hidden by the visual baseline pass. Other tested package/contact journeys work.
+6. **P2 / external/device checks:** real mobile/assistive-technology/WCAG review, Search Console ownership/indexing, proxy/cache revocation and any chosen live email/provider/domain test require separate actual evidence/authorisation. Email may remain disabled; it must not be enabled merely to complete a checklist.
+7. **P2 / product/access decision:** decide whether ordinary public signup is needed and review staff-authentication/access policy. Signup is nonprivileged/rate limited, but existing duplicate-email behaviour is not enumeration-free.
+
+No unapproved live email, production migration/configuration change, DNS/provider registration, customer-data mutation, merge, deployment or cloud-environment publication occurred. See [security findings](SECURITY_AUDIT.md), [performance](PERFORMANCE_REPORT.md), [accessibility](ACCESSIBILITY_AUDIT.md), [SEO](SEO_AUDIT.md) and [consolidated launch/operations checklist](PRODUCTION_READINESS.md). A green application suite is not launch approval.
+
+## Original pre-change audit plan
 
 ## Audit order and acceptance evidence
 
@@ -28,3 +63,11 @@ Started 10 November 2026 MYT. PR #10 verified merged 7 November 2026 at 06:03:53
 | R08 | P1 | Live origin, legal/content approvals, domain/email/DNS, cache/proxy and physical devices remain unverified | Record owner/deployment launch gates; do not enable/send/deploy |
 
 Findings will be updated with reproducible evidence, remediation and verification rather than treated as failures merely because evidence is absent. Existing pre-change homepage fixture and external resource/screenshot baseline remain the source of truth and will not be regenerated.
+
+## Evidence and reproducibility
+
+Reports describe actually performed checks and separate open hypotheses/owner gates. Detailed private logs, aggregate raw browser output and screenshots are under `/workspace/tooling/readiness-qa/` and `/workspace/tooling/readiness-*.log`; published nonsecret lab aggregates are in `docs/evidence/READINESS_LAB.json`. Existing published homepage reference images/DOM/external-resource replay remain under `/workspace/tooling/site-settings-qa/baseline/` and were not recaptured/replaced. Only compare outputs were produced.
+
+Executable browser/regression fixtures are in `tests/Browser/` and `tests/Staging/seed-browser.php`; the new seed helper refuses production/nonisolated paths and requires an explicit synthetic password. MySQL scripts require explicit opt-in, fixed loopback staging and generated schema names, and only drop schemas they created. Test keys/fixtures/servers/databases are removed after validation; tools, reports and selected screenshots remain outside Git. The actual application database and existing photography are not used for destructive tests.
+
+Browser lab performance uses single navigations and unusually compressible synthetic CMS photographs, not a representative production wedding library or sustained workload. Broad CSP remains report-only; actual future analytics/provider/hosting integrations require their own compatibility and privacy review. No full WCAG, field CWV, live SMTP, actual backup, DNS or Google coverage guarantee is implied.
