@@ -2,19 +2,34 @@
 
 use App\Models\CommunicationDelivery;
 use App\Models\CommunicationEvent;
+use App\Models\ContentPage;
+use App\Models\ContentRevision;
 use App\Models\EmailTemplate;
 use App\Models\Enquiry;
 use App\Models\JournalArticle;
 use App\Models\Offering;
 use App\Models\User;
+use App\Services\PagePublishing;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
+
+if (PHP_SAPI !== 'cli' || getenv('THELEYRIA_MYSQL_AUDIT') !== '1'
+    || ! preg_match('/^theleyria_audit_[a-f0-9]{12}$/D', getenv('THELEYRIA_MYSQL_DATABASE') ?: '')
+    || ! in_array($argv[2] ?? '', ['prior', 'seed', 'verify'], true)) {
+    throw new RuntimeException('Disposable MySQL restore fixture opt-in required');
+}
 
 require __DIR__.'/../../vendor/autoload.php';
 $app = require __DIR__.'/../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 require __DIR__.'/../Support/mysql-audit-connection.php';
+if ($argv[2] === 'prior') {
+    auth()->setUser(User::first());
+    $page = ContentPage::where('key', 'home')->sole();
+    app(PagePublishing::class)->save($page->id, ['hero_h1_1' => 'Synthetic retained revision'], $page->version);
+    exit;
+}
 if ($argv[2] === 'seed') {
     $u = User::first();
     auth()->setUser($u);
@@ -43,8 +58,19 @@ if (! str_contains(json_encode(Enquiry::first()->offering_snapshot), 'Synthetic 
 }
 $tables = DB::select('SHOW TABLES');
 $counts = [];
+$hashes = [];
 foreach ($tables as $row) {
     $name = array_values((array) $row)[0];
-    $counts[$name] = DB::table($name)->count();
+    $query = DB::table($name);
+    foreach (DB::select('SHOW INDEX FROM `'.$name.'` WHERE Key_name = ?', ['PRIMARY']) as $index) {
+        $query->orderBy($index->Column_name);
+    }
+    $rows = $query->get();
+    $counts[$name] = $rows->count();
+    $hashes[$name] = hash('sha256', json_encode($rows, JSON_THROW_ON_ERROR));
 }ksort($counts);
-echo json_encode(['table_counts' => $counts, 'decimal' => '99999999.99', 'myt' => '2027-01-01 00:30', 'snapshot_decrypt' => true, 'history_preserved' => true]);
+if (ContentRevision::first()->data['hero_h1_1'] !== 'Synthetic retained revision') {
+    throw new RuntimeException('Prior CMS revision body lost');
+}
+ksort($hashes);
+echo json_encode(['table_counts' => $counts, 'table_sha256' => $hashes, 'decimal' => '99999999.99', 'myt' => '2027-01-01 00:30', 'snapshot_decrypt' => true, 'history_preserved' => true]);

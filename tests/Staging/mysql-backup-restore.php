@@ -36,6 +36,7 @@ try {
         }$run(['artisan', 'migrate', '--path=database/migrations/'.basename($migration), '--force', '--no-interaction']);
     }
     $run([$root.'/tests/Support/site-content-worker.php', $path, 'seed', '', 'settings']);
+    $run([$root.'/tests/Staging/mysql-restore-fixture.php', $path, 'prior']);
     $before = new PDO("mysql:host=127.0.0.1;port=33067;dbname=$db", 'root', '');
     $counts = [];
     foreach ($before->query('SHOW TABLES') as $row) {
@@ -109,7 +110,7 @@ try {
             throw new RuntimeException('Communication down migration changed prior rows');
         }
     }
-    echo json_encode(['mysql_version' => $pdo->query('SELECT VERSION()')->fetchColumn(), 'populated_upgrade_preserved' => true, 'database_tables' => count($original['table_counts']), 'foreign_keys' => $fk, 'database_restore' => true, 'private_media_files_restored' => count($manifest), 'media_sha256_matches' => true, 'synthetic_key_restore' => true, 'decimal_roundtrip' => true, 'utc_myt_roundtrip' => true, 'snapshot_history' => true, 'transaction_fk_rollback' => true, 'booking_unique_indexes' => true, 'latest_migration_down_preserved_prior_data' => true, 'production_backup_verified' => false])."\n";
+    echo json_encode(['mysql_version' => $pdo->query('SELECT VERSION()')->fetchColumn(), 'populated_upgrade_preserved' => true, 'database_tables' => count($original['table_counts']), 'foreign_keys' => $fk, 'database_restore' => true, 'all_table_sha256_matches' => true, 'prior_cms_revision_restored' => true, 'private_media_files_restored' => count($manifest), 'media_sha256_matches' => true, 'synthetic_key_restore' => true, 'decimal_roundtrip' => true, 'utc_myt_roundtrip' => true, 'snapshot_history' => true, 'transaction_fk_rollback' => true, 'booking_unique_indexes' => true, 'latest_migration_down_preserved_prior_data' => true, 'production_backup_verified' => false])."\n";
 } finally {
     if ($createdSource) {
         $pdo->exec("DROP DATABASE IF EXISTS `$db`");
