@@ -1,6 +1,6 @@
 # Production readiness and launch gates
 
-Phase 3D.3 prepares a reviewable application and evidence; **production launch is not approved or verified**. No production infrastructure/version, canonical domain, DNS, provider account, real content/permission/legal approval or actual backup system was supplied. Local MySQL 8.4.13 is a staging equivalent, not proof of the intended production engine. Do not merge/deploy/send/configure providers automatically.
+Phase 3D.3 and its Phase 3E.1 homepage follow-up prepare a reviewable application and evidence; **production launch is not approved or verified**. No production infrastructure/version, canonical domain, DNS, provider account, real content/permission/legal approval or actual backup system was supplied. Local MySQL 8.4.13 is a staging equivalent, not proof of the intended production engine. Do not merge/deploy/send/configure providers automatically.
 
 ## Consolidated launch checklist and order
 
@@ -9,12 +9,13 @@ Phase 3D.3 prepares a reviewable application and evidence; **production launch i
 | 1 / P1 | Production host and database | Confirm engine/major version, hosting, PHP/FPM/web server, storage, proxy/CDN, cache and canonical HTTPS origin. Repeat engine/lock/restore tests on an isolated match. | Owner / operator |
 | 2 / P1 | Recovery | Synthetic MySQL populated upgrade/restore, private media checksums and synthetic key recovery pass. Provision encrypted off-host backups, access/retention, restore drill and RPO/RTO for actual infrastructure. | Operator / owner |
 | 3 / P1 | Authentic content/privacy | Approve legal documents, actual contact details, original imagery rights, testimonial evidence/identity flags, pricing/copy and cross-border/third-party/retention obligations. Existing illustrative homepage content is not real client proof. | Owner / legal reviewer |
-| 4 / P1 | Large homepage transfer / field readiness | Lab found a roughly 15MB desktop homepage transfer from original remote photographs, and the constrained mobile load exceeded the measurement deadline. Approve responsive image/asset work without replacing photography or changing the preserved baseline; remeasure. Do not infer field CWV from local tests. | Owner / frontend reviewer |
+| 4 / P1 | Homepage review / production performance | Phase 3E.1 lab remediation: 15.091MB → 0.516MB initial desktop transfer; 1.105MB after full scroll; final constrained loads complete, cold LCP medians below 2.5s with individual outliers. Review the explicit photo/CTA contract and retained photographic/offline differences. Verify actual hosting, devices and field performance; lab results are not production CWV. See HOMEPAGE_PERFORMANCE.md. | Owner / frontend reviewer |
 | 5 / P1 | Delivery operations | Keep fuse off until separate authorisation. Choose verified sender/provider/domain, protected credentials, supervised dedicated worker, cron/cache locks, visibility/timeout settings and controlled mailbox procedure. | Owner / operator |
 | 6 / P2 | Accessibility / browsers | Automated and selected keyboard/reflow checks are recorded separately from conformance. Complete meaningful alt-text/contrast review against real imagery, assistive-technology and physical iPhone/Android tests. | Owner / accessibility reviewer |
 | 7 / P2 | Search/crawling | Confirm HTTPS/canonical origin, robots/noindex choices, Search Console ownership and sitemap inspection after release authorisation. No Google indexing or DNS verification claim exists. | Owner / SEO operator |
 | 8 / P2 | Public signup / staff auth | Decide whether ordinary public registration is wanted; it remains nonprivileged and rate limited. Review staff password/MFA/access policies and revocation responsibilities. | Owner |
 | 9 / P2 | Observability / release | Alert on errors, disk capacity, denied access anomalies, queue age/failures/ambiguous records, missed scheduler and backup age. Configure log retention and staged CSP monitoring. | Operator |
+| 10 / P2 | Legacy homepage demo navigation | The requested enquiry strip is fixed. Eight other original demo anchors still have empty destinations; supply authentic content and approved destinations without inventing client stories/package URLs. | Owner / content reviewer |
 
 Passed application checks, exact counts and residual issues are consolidated in FINAL_QA_REPORT.md. Security, performance, accessibility and SEO details are in their dedicated reports; avoid interpreting a green test count as launch approval.
 

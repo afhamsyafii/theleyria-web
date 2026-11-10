@@ -1,0 +1,192 @@
+{
+  "method": "All visible geometry within 0.1px, same photo paths and decoded images; pixel errors reported for owner review, not hidden by a replacement reference. Original offline differences remain explicit.",
+  "results": [
+    {
+      "width": 375,
+      "nodeCount": 307,
+      "maximumVisibleDocumentGeometryDeltaPx": 0.015625,
+      "geometryPassAt0_1Px": true,
+      "photographic": [
+        {
+          "region": "main",
+          "beforeSize": [
+            375,
+            13095
+          ],
+          "afterSize": [
+            375,
+            13095
+          ],
+          "pixelIdentical": false,
+          "meanAbsoluteRgbDifference": 0.5270885749437869,
+          "rmsRgbDifference": 1.6593394580430492
+        },
+        {
+          "region": "header",
+          "beforeSize": [
+            375,
+            81
+          ],
+          "afterSize": [
+            375,
+            81
+          ],
+          "pixelIdentical": false,
+          "meanAbsoluteRgbDifference": 1.4321207133058984,
+          "rmsRgbDifference": 1.555761930808386
+        }
+      ],
+      "originalOffline": [
+        {
+          "region": "main",
+          "beforeSize": [
+            375,
+            12164
+          ],
+          "afterSize": [
+            375,
+            13444
+          ],
+          "pixelIdentical": false
+        },
+        {
+          "region": "header",
+          "beforeSize": [
+            375,
+            81
+          ],
+          "afterSize": [
+            375,
+            81
+          ],
+          "pixelIdentical": true
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "nodeCount": 307,
+      "maximumVisibleDocumentGeometryDeltaPx": 0.015625,
+      "geometryPassAt0_1Px": true,
+      "photographic": [
+        {
+          "region": "main",
+          "beforeSize": [
+            768,
+            12532
+          ],
+          "afterSize": [
+            768,
+            12532
+          ],
+          "pixelIdentical": false,
+          "meanAbsoluteRgbDifference": 0.6459706553999539,
+          "rmsRgbDifference": 1.4865101210658322
+        },
+        {
+          "region": "header",
+          "beforeSize": [
+            768,
+            81
+          ],
+          "afterSize": [
+            768,
+            81
+          ],
+          "pixelIdentical": false,
+          "meanAbsoluteRgbDifference": 1.3950670867626886,
+          "rmsRgbDifference": 1.528314954182492
+        }
+      ],
+      "originalOffline": [
+        {
+          "region": "main",
+          "beforeSize": [
+            768,
+            11079
+          ],
+          "afterSize": [
+            768,
+            12609
+          ],
+          "pixelIdentical": false
+        },
+        {
+          "region": "header",
+          "beforeSize": [
+            768,
+            81
+          ],
+          "afterSize": [
+            768,
+            81
+          ],
+          "pixelIdentical": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "nodeCount": 307,
+      "maximumVisibleDocumentGeometryDeltaPx": 0.015625,
+      "geometryPassAt0_1Px": true,
+      "photographic": [
+        {
+          "region": "main",
+          "beforeSize": [
+            1440,
+            9821
+          ],
+          "afterSize": [
+            1440,
+            9821
+          ],
+          "pixelIdentical": false,
+          "meanAbsoluteRgbDifference": 0.5809967633604484,
+          "rmsRgbDifference": 1.4338564539718954
+        },
+        {
+          "region": "header",
+          "beforeSize": [
+            1440,
+            81
+          ],
+          "afterSize": [
+            1440,
+            81
+          ],
+          "pixelIdentical": false,
+          "meanAbsoluteRgbDifference": 1.719010059442158,
+          "rmsRgbDifference": 1.8360568020196375
+        }
+      ],
+      "originalOffline": [
+        {
+          "region": "main",
+          "beforeSize": [
+            1440,
+            9194
+          ],
+          "afterSize": [
+            1440,
+            9873
+          ],
+          "pixelIdentical": false
+        },
+        {
+          "region": "header",
+          "beforeSize": [
+            1440,
+            81
+          ],
+          "afterSize": [
+            1440,
+            81
+          ],
+          "pixelIdentical": true
+        }
+      ]
+    }
+  ],
+  "failures": []
+}
