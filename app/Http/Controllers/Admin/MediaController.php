@@ -10,6 +10,7 @@ use App\Services\MediaProcessor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -53,7 +54,7 @@ class MediaController extends Controller
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Throwable $e) {
-            report($e);
+            Log::error('Private media upload failed; inspect storage and database health');
             throw ValidationException::withMessages(['images' => 'The upload could not be completed. No images from this batch were added. Please retry or contact your administrator.']);
         }
         if ($request->expectsJson()) {

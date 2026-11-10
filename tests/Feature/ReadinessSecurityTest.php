@@ -1,8 +1,11 @@
 <?php
 
+use App\Models\AuditEvent;
 use App\Models\MediaAsset;
 use App\Models\User;
+use App\Services\MediaLibrary;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 
@@ -45,4 +48,31 @@ it('rejects active file extensions even when the bytes decode as a photograph', 
     $this->actingAs(businessStaff('editor'))->post('/admin/media', ['images' => [UploadedFile::fake()->image('unsafe.php')]])->assertSessionHasErrors('images.0');
     expect(MediaAsset::count())->toBe(0);
 });
-it('authorizes business capabilities before binding private IDs for Editors and ordinary accounts',function(){$e=businessEnquiry();foreach([User::factory()->create(),businessStaff('editor')]as$user){$this->actingAs($user);foreach([$e->id,999999]as$id){$this->get('/admin/enquiries/'.$id)->assertForbidden();$this->getJson('/admin/communications/deliveries/'.$id)->assertForbidden();$this->patch('/admin/enquiries/'.$id,['status'=>'new'])->assertForbidden();}}});
+it('authorizes business capabilities before binding private IDs for Editors and ordinary accounts', function () {
+    $e = businessEnquiry();
+    foreach ([User::factory()->create(), businessStaff('editor')] as $user) {
+        $this->actingAs($user);
+        foreach ([$e->id, 999999] as $id) {
+            $this->get('/admin/enquiries/'.$id)->assertForbidden();
+            $this->getJson('/admin/communications/deliveries/'.$id)->assertForbidden();
+            $this->patch('/admin/enquiries/'.$id, ['status' => 'new'])->assertForbidden();
+        }
+    }
+});
+it('does not copy customer search terms or raw upload failures into audit and application logs', function () {
+    Log::spy();
+    $this->actingAs(businessStaff());
+    $this->get('/admin/enquiries/export?search=private-customer%40example.test')->assertOk();
+    expect(json_encode(AuditEvent::where('action', 'enquiries.exported')->sole()->changes))->not->toContain('private-customer');
+    $this->mock(MediaLibrary::class)->shouldReceive('upload')->andThrow(new RuntimeException('PRIVATE ORIGINAL NAME AND PASSWORD'));
+    $this->post('/admin/media', ['images' => [UploadedFile::fake()->image('test.jpg')]])->assertSessionHasErrors('images');
+    Log::shouldHaveReceived('error')->with('Private media upload failed; inspect storage and database health')->once();
+});
+
+it('bounds invalid public signup attempts without creating accounts', function () {
+    for ($attempt = 0; $attempt < 5; $attempt++) {
+        $this->post('/register', [])->assertRedirect();
+    }
+    $this->post('/register', [])->assertStatus(429);
+    expect(User::count())->toBe(0);
+});
