@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Middleware\AdminAuthorization;
 use App\Http\Middleware\BrowserSecurity;
 use App\Http\Middleware\SitePublicResponse;
 use App\Support\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -15,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->prependToPriorityList(\Illuminate\Routing\Middleware\SubstituteBindings::class, \App\Http\Middleware\AdminAuthorization::class);
+        $middleware->prependToPriorityList(SubstituteBindings::class, AdminAuthorization::class);
         $middleware->append(BrowserSecurity::class);
         $middleware->web(append: [AuthenticateSession::class, SitePublicResponse::class]);
     })
