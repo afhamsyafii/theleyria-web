@@ -116,7 +116,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         const secondEdit=page.url(), secondId=secondEdit.match(/package\/(\d+)/)[1];
         const compare='/packages?compare[]='+packageId+'&compare[]='+secondId;
         let checks=0;
-        for(const width of [320,375,768,1024,1440,1920]) {
+        for(const width of [320,375,390,768,1024,1440,1920]) {
             for(const p of [page,guest]) await p.setViewportSize({width,height:1000});
             for(const [p,path] of [[page,'/admin/catalog/service'],[page,new URL(serviceEdit).pathname],[page,'/admin/catalog/package'],[page,new URL(packageEdit).pathname],[page,'/admin/catalog/service/categories'],[page,'/admin/catalog/package/categories'],[page,'/admin/add-ons'],[guest,'/services'],[guest,'/services/qa-photography-service'],[guest,'/packages'],[guest,'/packages/qa-signature-collection'],[guest,compare],[guest,'/contact?package_id='+packageId]]) {
                 const response=await p.goto(base+path);check(response.status()===200,path+' HTTP '+response.status());

@@ -20,6 +20,7 @@ $app->make(Kernel::class)->bootstrap();
 
 config(['app.env' => 'testing', 'database.default' => 'sqlite', 'database.connections.sqlite.database' => $argv[1], 'database.connections.sqlite.busy_timeout' => 10000, 'communications.live_delivery' => true, 'communications.allow_test_transport' => true, 'communications.mailer' => 'array', 'communications.queue_connection' => 'database']);
 DB::purge('sqlite');
+require __DIR__.'/mysql-audit-connection.php';
 $kind = $argv[5];
 if ($argv[2] === 'seed') {
     $u = User::factory()->create();

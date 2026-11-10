@@ -39,7 +39,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         const originalResponse=await page.request.get(mediaLink+'/image/master');
         if(originalResponse.status()!==404) failures.push('Master route exposed');
         let checks=0;
-        for(const width of [320,375,768,1024,1440]) {
+        for(const width of [320,375,390,768,1024,1440]) {
             await page.setViewportSize({width,height:1000});
             for(const path of ['/admin/media','/admin/media?view=list',new URL(mediaLink).pathname]) {
                 const response=await page.goto(base+path);
