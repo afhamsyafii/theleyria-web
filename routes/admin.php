@@ -20,7 +20,7 @@ use App\Http\Controllers\Admin\WeddingStoryController;
 use App\Http\Middleware\PrivateAdminResponse;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('admin')->name('admin.')->middleware([PrivateAdminResponse::class, 'auth', 'can:access-admin'])->group(function () {
+Route::prefix('admin')->name('admin.')->middleware([PrivateAdminResponse::class, 'auth', \App\Http\Middleware\AdminAuthorization::class, 'can:access-admin'])->group(function () {
     Route::prefix('communications')->name('communications.')->group(function () {
         $c = CommunicationController::class;
         Route::middleware('can:manage-email-templates')->group(function () use ($c) {

@@ -47,7 +47,7 @@ class MediaController extends Controller
 
     public function upload(Request $request, MediaLibrary $library)
     {
-        $request->validate(['images' => ['required', 'array', 'min:1', 'max:8'], 'images.*' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'mimetypes:image/jpeg,image/png,image/webp', 'max:20480']]);
+        $request->validate(['images' => ['required', 'array', 'min:1', 'max:8'], 'images.*' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'mimetypes:image/jpeg,image/png,image/webp', 'max:20480']]);
         try {
             $assets = $library->upload($request->file('images'));
         } catch (ValidationException $e) {
