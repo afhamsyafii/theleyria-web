@@ -1,6 +1,9 @@
 @props(['title', 'description', 'canonical'=>null, 'socialImage'=>null, 'noindex'=>false, 'structuredData'=>null, 'socialType'=>'website'])
 @php
 $site=app(App\Services\SiteContent::class);
+if (!$canonical && request()->routeIs('portfolio','stories','services','packages') && request()->integer('page') > 1) {
+    $canonical = url()->current().'?'.http_build_query(['page'=>request()->integer('page')]);
+}
 $title=$site->seo('seo_title',$title);$description=$site->seo('seo_description',$description);
 $socialImage=$site->socialImage($socialImage);$noindex=$noindex||$site->isPreview()||!empty($site->values()['noindex']);
 @endphp
