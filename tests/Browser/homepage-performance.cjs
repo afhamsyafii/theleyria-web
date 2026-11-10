@@ -6,12 +6,16 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     const base = process.env.PUBLIC_TEST_URL;
     const output = process.env.HOMEPAGE_REPORT_DIR;
     if (!base || !output) throw Error('Set PUBLIC_TEST_URL and HOMEPAGE_REPORT_DIR');
+    const sampleCount=Number(process.env.HOMEPAGE_SAMPLES||3);
+    if(!Number.isInteger(sampleCount)||sampleCount<1)throw Error('Positive integer HOMEPAGE_SAMPLES required');
+    const widths=process.env.HOMEPAGE_WIDTHS?process.env.HOMEPAGE_WIDTHS.split(',').map(Number):[1440,768,390,375,320];
+    if(!widths.length||widths.some(w=>!Number.isInteger(w)||w<320||w>1920))throw Error('Invalid HOMEPAGE_WIDTHS');
     fs.mkdirSync(output, {recursive: true});
     const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox']});
     const results = [];
     try {
-        for (const width of [1440, 768, 390, 375, 320]) {
-            for (let sample = 1; sample <= Number(process.env.HOMEPAGE_SAMPLES || 3); sample++) {
+        for (const width of widths) {
+            for (let sample = 1; sample <= sampleCount; sample++) {
                 const context = await browser.newContext({viewport: {width, height: 1000}, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block'});
                 const page = await context.newPage();
                 const cdp = await context.newCDPSession(page);
@@ -51,7 +55,9 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
                     const done = e => {const r = resources.get(e.requestId); if (r) Object.assign(r, {bytes: e.encodedDataLength, end: e.timestamp, finished: true});};
                     const failed = e => {const r = resources.get(e.requestId); if (r) Object.assign(r, {failed: e.errorText, cancelled: e.canceled, end: e.timestamp});};
                     const error = e => errors.push(e.message);
+                    const consoleError = message => {if(message.type()==='error')errors.push('console: '+message.text());};
                     cdp.on('Network.requestWillBeSent', start); cdp.on('Network.responseReceived', response); cdp.on('Network.dataReceived', data); cdp.on('Network.loadingFinished', done); cdp.on('Network.loadingFailed', failed); page.on('pageerror', error);
+                    page.on('console',consoleError);
                     let complete = true, timeout = null;
                     try {await page.goto(base, {waitUntil: 'load', timeout: 25000});} catch (e) {complete = false; timeout = e.message.split('\n')[0];}
                     await page.waitForTimeout(1500);
@@ -82,9 +88,10 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
                     const observed = list => list.reduce((n,r)=>n+(r.finished?r.bytes:r.receivedBytes),0);
                     const row = {width, sample, cache, complete, timeout, scope:process.env.HOMEPAGE_SCROLL==='1'?'full-scroll':'initial-load', ...metrics, totalBytes: waterfall.reduce((n,r) => n+r.bytes, 0), observedBytesIncludingPartial:observed(waterfall), imageBytes: images.reduce((n,r) => n+r.bytes, 0), imageObservedBytesIncludingPartial:observed(images), imageRequests: images.length, failedRequests: waterfall.filter(r => r.failed || r.status >= 400), consoleErrors: errors, waterfall};
                     results.push(row);
-                    fs.writeFileSync(output+'/samples.json', JSON.stringify({method: 'Three independent browser contexts per viewport, each cold followed by a fully primed warm-cache navigation; 1440px unshaped, others 4x CPU/200000 bytes per second/150ms; DPR1/1000px height, 25s load deadline +1.5s; unfinished transfers undercount totals; lab only', results}, null, 2));
+                    fs.writeFileSync(output+'/samples.json', JSON.stringify({method: sampleCount+' independent browser context(s) per viewport, each cold followed by a fully primed warm-cache navigation; 1440px unshaped, others 4x CPU/200000 bytes per second/150ms; DPR1/1000px height, 25s load deadline +1.5s; totalBytes counts completed requests, observedBytesIncludingPartial includes received pending payloads; '+(process.env.HOMEPAGE_SCROLL==='1'?'full-scroll transfer, not initial-load LCP':'initial-load')+'; lab only', results}, null, 2));
                     console.log(JSON.stringify({width, sample, cache, complete, totalBytes: row.totalBytes, imageBytes: row.imageBytes, lcpMs: row.lcpMs, cls: row.cls}));
                     cdp.off('Network.requestWillBeSent', start); cdp.off('Network.responseReceived', response); cdp.off('Network.dataReceived', data); cdp.off('Network.loadingFinished', done); cdp.off('Network.loadingFailed', failed); page.off('pageerror', error);
+                    page.off('console',consoleError);
                 }
                 await context.close();
             }
