@@ -5,7 +5,7 @@ const base = process.env.PUBLIC_TEST_URL || 'http://127.0.0.1:8000';
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',headless:true,args:['--no-sandbox']});
 const page = await browser.newPage(); const errors=[]; page.on('pageerror', e=>errors.push(e.message));
 const failures=[]; let checks=0;
-for(const width of [320,375,768,1024,1440,1920]){
+for(const width of [320,375,390,768,1024,1440,1920]){
  await page.setViewportSize({width,height:1000});
  for(const path of ['about','portfolio','stories','services','packages','experience','faq','contact']){
   const response=await page.goto(base+'/'+path); await page.waitForTimeout(100);

@@ -1,0 +1,53 @@
+# Production readiness and launch gates
+
+Phase 3D.3 prepares a reviewable application and evidence; **production launch is not approved or verified**. No production infrastructure/version, canonical domain, DNS, provider account, real content/permission/legal approval or actual backup system was supplied. Local MySQL 8.4.13 is a staging equivalent, not proof of the intended production engine. Do not merge/deploy/send/configure providers automatically.
+
+## Consolidated launch checklist and order
+
+| Order | Gate | Current evidence / required action | Responsibility |
+| --- | --- | --- | --- |
+| 1 / P1 | Production host and database | Confirm engine/major version, hosting, PHP/FPM/web server, storage, proxy/CDN, cache and canonical HTTPS origin. Repeat engine/lock/restore tests on an isolated match. | Owner / operator |
+| 2 / P1 | Recovery | Synthetic MySQL populated upgrade/restore, private media checksums and synthetic key recovery pass. Provision encrypted off-host backups, access/retention, restore drill and RPO/RTO for actual infrastructure. | Operator / owner |
+| 3 / P1 | Authentic content/privacy | Approve legal documents, actual contact details, original imagery rights, testimonial evidence/identity flags, pricing/copy and cross-border/third-party/retention obligations. Existing illustrative homepage content is not real client proof. | Owner / legal reviewer |
+| 4 / P1 | Large homepage transfer / field readiness | Lab found a roughly 15MB desktop homepage transfer from original remote photographs, and the constrained mobile load exceeded the measurement deadline. Approve responsive image/asset work without replacing photography or changing the preserved baseline; remeasure. Do not infer field CWV from local tests. | Owner / frontend reviewer |
+| 5 / P1 | Delivery operations | Keep fuse off until separate authorisation. Choose verified sender/provider/domain, protected credentials, supervised dedicated worker, cron/cache locks, visibility/timeout settings and controlled mailbox procedure. | Owner / operator |
+| 6 / P2 | Accessibility / browsers | Automated and selected keyboard/reflow checks are recorded separately from conformance. Complete meaningful alt-text/contrast review against real imagery, assistive-technology and physical iPhone/Android tests. | Owner / accessibility reviewer |
+| 7 / P2 | Search/crawling | Confirm HTTPS/canonical origin, robots/noindex choices, Search Console ownership and sitemap inspection after release authorisation. No Google indexing or DNS verification claim exists. | Owner / SEO operator |
+| 8 / P2 | Public signup / staff auth | Decide whether ordinary public registration is wanted; it remains nonprivileged and rate limited. Review staff password/MFA/access policies and revocation responsibilities. | Owner |
+| 9 / P2 | Observability / release | Alert on errors, disk capacity, denied access anomalies, queue age/failures/ambiguous records, missed scheduler and backup age. Configure log retention and staged CSP monitoring. | Operator |
+
+Passed application checks, exact counts and residual issues are consolidated in FINAL_QA_REPORT.md. Security, performance, accessibility and SEO details are in their dedicated reports; avoid interpreting a green test count as launch approval.
+
+## Runtime and release checklist
+
+- PHP 8.2+ compatible locked dependencies (locally PHP 8.4; verify target FPM), extensions PDO MySQL/SQLite as selected, GD JPEG/PNG/WebP, EXIF, mbstring, XML/DOM, curl, zip, intl as required; pcntl for supervised Linux worker timeouts.
+- Install locked Composer dependencies (`--no-dev --prefer-dist --no-interaction --optimize-autoloader` for release), build locked npm/Vite assets with compatible Node 22.12+ or current supported release. Deploy matching `public/build/manifest.json` and hashed files atomically; no development Vite/hot pointer.
+- Serve **only `public/`**, deny dotfiles/backups/environment/dependency/source paths, HTTPS and canonical redirects before PHP, APP_ENV=production / APP_DEBUG=false / trusted APP_URL. Preserve protected APP_KEY and previous-key plan; never generate a replacement key for existing snapshots.
+- Use a restricted application database identity, InnoDB/strict SQL, UTC server/session/timekeeping and correct charset/collation; migrations require backup, review and code/schema coordination. Never point staging scripts at a customer database.
+- Mount private masters/derivatives outside public roots; no `storage:link` or CDN/web-server alias to the media root. Set least-privilege ownership, upload/body/memory limits and disk alerts; no chmod 777. Verify revocation/no-store at every proxy layer.
+- Configure protected session/cache database or chosen infrastructure, secure HttpOnly/Lax cookies and appropriate lifetime, explicit trusted proxies, process supervision, queue broker visibility and scheduler cron. Check both web and worker PHP configuration.
+- Keep mail credentials in the environment/secrets manager; configure provider/domain only after owner approval. `COMMUNICATION_LIVE_DELIVERY=false` remains the starting point. COMMUNICATION_OPERATIONS.md owns the detailed safe test/monitor/retry runbook.
+- Restrict/encrypt database/media/key/environment/log backups; configure rotation, monitoring, restore access and incident contacts. Preserve database/private-file consistency using a maintenance/read-only window or a coordinated snapshot strategy that includes in-flight writes.
+- Stage full route, role, publication, enquiry/booking, media revocation, analytics refusal/withdrawal, queue recovery and backup restoration tests with synthetic data. Remove staging accounts/fixtures before any real release and restrict/noindex staging.
+- Obtain final owner review of the draft PR, unresolved gates and rollback plan before any separate merge/deployment decision.
+
+## Executable isolated MySQL verification
+
+Requires Docker and the application's matching PDO MySQL extension. These scripts intentionally use only a disposable loopback container, empty **test-only** root password and newly generated `theleyria_audit_<12 hex>` schemas; never copy those credentials into production. No destructive tests use an existing application/customer database.
+
+```sh
+# Tested official image digest; version observed: 8.4.13. Select a verified production-major match separately.
+docker --host=unix:///var/run/docker.sock run -d --name theleyria-readiness-mysql \
+  -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=theleyria_readiness \
+  -p 127.0.0.1:33067:3306 \
+  mysql:8.4@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+# Wait for mysqladmin ping inside that container before running tests.
+THELEYRIA_MYSQL_AUDIT=1 php tests/Staging/mysql-readiness.php
+THELEYRIA_MYSQL_AUDIT=1 php tests/Staging/mysql-backup-restore.php
+# Remove only this disposable audit container after collecting results.
+docker --host=unix:///var/run/docker.sock rm -f theleyria-readiness-mysql
+```
+
+The race runner reuses the existing independent workers through a guarded CLI-only adapter. It creates/migrates fresh random schemas, exercises seventeen pairs (including an induced deadlock and bounded Laravel retry), checks logical outcomes, then drops only its generated schemas. The restore runner creates a populated pre-communications schema, checks upgrade preservation, exact DECIMAL/MYT/snapshot integrity and FK rollback, then dumps/restores a new schema plus private files and an ephemeral synthetic encryption key. Full-table SHA-256 digests match after restore, including the saved pre-upgrade CMS revision body. All schemas/temp keys/files are cleaned in `finally`. Inspect failures before rerunning; do not weaken expected outcomes or transplant this destructive procedure into production.
+
+Native cloud Docker policy/proxy/CA instructions still apply. Do not change Docker credential configuration or point to a remote daemon accidentally. PostgreSQL, actual production MySQL settings/replication and managed-provider snapshots were not tested.

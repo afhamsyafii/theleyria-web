@@ -1,4 +1,3 @@
-import './bootstrap';
 import { registerTrackingConsent } from './tracking-consent';
 import { registerJournalEditor } from './journal-editor';
 

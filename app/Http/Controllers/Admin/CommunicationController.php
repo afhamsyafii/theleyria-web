@@ -105,7 +105,7 @@ class CommunicationController extends Controller
 
     public function template(EmailTemplate $template)
     {
-        return view('admin.communications.template', ['template' => $template->load('revisions'), 'spec' => config('communication-templates.'.$template->key)]);
+        return view('admin.communications.template', ['template' => $template->load('revisions.creator'), 'spec' => config('communication-templates.'.$template->key)]);
     }
 
     public function saveTemplate(Request $request, EmailTemplate $template)
@@ -179,7 +179,10 @@ class CommunicationController extends Controller
         $request->validate(['kind' => ['nullable', Rule::in(StaffNotifications::KINDS)], 'state' => ['nullable', Rule::in(['read', 'unread'])]]);
         $q = app(StaffNotifications::class)->visible($request->user())->when($request->filled('kind'), fn ($q) => $q->where('data->kind', $request->kind))->when($request->state === 'unread', fn ($q) => $q->whereNull('read_at'))->when($request->state === 'read', fn ($q) => $q->whereNotNull('read_at'));
 
-        return view('admin.communications.notifications', ['notifications' => $q->paginate(20)->withQueryString(), 'preference' => NotificationPreference::firstOrNew(['user_id' => $request->user()->id], ['data' => [], 'version' => 1])]);
+        $notifications = $q->paginate(20)->withQueryString();
+        $enquiryIds = Enquiry::whereKey($notifications->pluck('data.enquiry_id')->filter()->unique())->pluck('id')->all();
+
+        return view('admin.communications.notifications', ['notifications' => $notifications, 'enquiryIds' => $enquiryIds, 'preference' => NotificationPreference::firstOrNew(['user_id' => $request->user()->id], ['data' => [], 'version' => 1])]);
     }
 
     public function notification(Request $request, string $notification)

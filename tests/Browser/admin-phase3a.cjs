@@ -15,7 +15,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         await page.getByRole('button', {name:'Log in'}).click();
         await page.getByRole('heading', {name:'Studio overview'}).waitFor();
         let checks = 0;
-        for (const width of [320,375,768,1024,1440]) {
+        for (const width of [320,375,390,768,1024,1440]) {
             await page.setViewportSize({width,height:1000});
             for (const path of ['/admin','/admin/enquiries','/admin/enquiries/1','/admin/calendar?month=2027-06','/admin/calendar/create?date=2027-06-12']) {
                 const response = await page.goto(base+path);

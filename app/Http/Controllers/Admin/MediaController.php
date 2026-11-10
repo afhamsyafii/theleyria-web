@@ -10,6 +10,7 @@ use App\Services\MediaProcessor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -47,13 +48,13 @@ class MediaController extends Controller
 
     public function upload(Request $request, MediaLibrary $library)
     {
-        $request->validate(['images' => ['required', 'array', 'min:1', 'max:8'], 'images.*' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'mimetypes:image/jpeg,image/png,image/webp', 'max:20480']]);
+        $request->validate(['images' => ['required', 'array', 'min:1', 'max:8'], 'images.*' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'mimetypes:image/jpeg,image/png,image/webp', 'max:20480']]);
         try {
             $assets = $library->upload($request->file('images'));
         } catch (ValidationException $e) {
             throw $e;
         } catch (\Throwable $e) {
-            report($e);
+            Log::error('Private media upload failed; inspect storage and database health');
             throw ValidationException::withMessages(['images' => 'The upload could not be completed. No images from this batch were added. Please retry or contact your administrator.']);
         }
         if ($request->expectsJson()) {

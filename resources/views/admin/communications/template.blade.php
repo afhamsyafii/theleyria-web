@@ -18,7 +18,7 @@
 @endcan
 <h2 class="mt-8">Immutable version history</h2>
 @forelse($template->revisions as $revision)
-<article class="admin-card mt-8"><h3>Revision {{ $revision->number }} · {{ $revision->approved_at?'Approved':'Draft' }}</h3><p>{{ $revision->subject }}</p><p>Last author: {{ App\Models\User::find($revision->created_by)?->name ?? 'Former staff' }} · {{ $revision->created_at->timezone('Asia/Kuala_Lumpur')->format('d M Y H:i') }} MYT</p>
+<article class="admin-card mt-8"><h3>Revision {{ $revision->number }} · {{ $revision->approved_at?'Approved':'Draft' }}</h3><p>{{ $revision->subject }}</p><p>Last author: {{ $revision->creator?->name ?? 'Former staff' }} · {{ $revision->created_at->timezone('Asia/Kuala_Lumpur')->format('d M Y H:i') }} MYT</p>
 @if($revision->schema_version===1)
 <a href="{{ route('admin.communications.template.render',[$template,$revision]) }}" target="_blank" rel="noopener">Render synthetic preview · revision {{ $revision->number }}</a>
 @can('approve-email-templates')

@@ -14,7 +14,7 @@
             </div>
 
             <div class="Footer navigation">
-                <p class="eyebrow text-ivory-45">Explore</p>
+                <p class="eyebrow text-ivory-50">Explore</p>
                 <ul class="mt-6 space-y-3">
                     <li><a href="/portfolio" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">Portfolio</a></li>
                     <li><a href="/services" class="link-underline text-sm text-ivory-70 transition-colors hover:text-ivory">Services</a></li>
@@ -26,7 +26,7 @@
             </div>
 
             <div>
-                <p class="eyebrow text-ivory-45">Studio</p>
+                <p class="eyebrow text-ivory-50">Studio</p>
                 <ul class="mt-6 space-y-3 text-sm text-ivory-70">
                     @if(app(App\Services\SiteContent::class)->setting('address'))<li>
                         {{ app(App\Services\SiteContent::class)->setting('address') }}
@@ -37,12 +37,12 @@
                             {{ app(App\Services\SiteContent::class)->setting('email') }}
                         </a>
                     </li>@endif
-                    @if(app(App\Services\SiteContent::class)->setting('phone'))<li class="text-ivory-45">{{ app(App\Services\SiteContent::class)->setting('phone') }}</li>@endif
+                    @if(app(App\Services\SiteContent::class)->setting('phone'))<li class="text-ivory-50">{{ app(App\Services\SiteContent::class)->setting('phone') }}</li>@endif
                 </ul>
             </div>
         </div>
         @foreach(app(App\Services\SiteContent::class)->legalPages() as $legal)<a class="link-underline text-sm text-ivory-70 mr-6" href="{{ url(config('website-content.'.$legal->key.'.path')) }}">{{ config('website-content.'.$legal->key.'.label') }}</a>@endforeach
-        <div class="mt-14 flex flex-col gap-3 border-t border-ivory-20 pt-7 text-[0.7rem] tracking-[0.14em] uppercase text-ivory-45 sm:flex-row sm:items-center sm:justify-between">
+        <div class="mt-14 flex flex-col gap-3 border-t border-ivory-20 pt-7 text-[0.7rem] tracking-[0.14em] uppercase text-ivory-50 sm:flex-row sm:items-center sm:justify-between">
             <p>
                 © <script>document.write(new Date().getFullYear())</script> {{ app(App\Services\SiteContent::class)->setting('copyright') }}
             </p>

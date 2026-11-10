@@ -385,3 +385,9 @@ blockquote {
 .site-consent-panel a {text-decoration:underline;}
 
 .public-page .site-contact-dark {color:var(--beige);}
+
+/* Keep existing interior columns and controls usable at increased text sizes. */
+.public-page .editorial-split > *, .public-page form.grid > * { min-width:0; }
+.public-page .editorial-input { min-width:0; max-width:100%; }
+.public-page .editorial-heading, .public-page .page-hero h1 { overflow-wrap:anywhere; }
+.public-page footer a { min-width:0; max-width:100%; overflow-wrap:anywhere; }

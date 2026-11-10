@@ -672,3 +672,91 @@ Artifacts remain private outside Git under `/workspace/tooling/communications-qa
 - `tests/Feature/CommunicationFoundationTest.php`
 - `tests/Feature/CommunicationWorkflowsTest.php`
 - `tests/Support/communication-worker.php`
+
+## Phase 3D.3 final validation — 10 November 2026 MYT
+
+See FINAL_QA_REPORT.md for the executive result and unresolved launch gates; SECURITY_AUDIT.md, PERFORMANCE_REPORT.md, ACCESSIBILITY_AUDIT.md, SEO_AUDIT.md and PRODUCTION_READINESS.md carry specialised evidence/runbooks. This is a stabilisation audit based on verified merged PR #10 and refreshed main `f86c9e8`, not a deployment or blanket production-readiness claim.
+
+- Baseline **285 tests / 2,199 assertions**. Final **300 / 2,312**, preserving every prior suite and all sixteen independent-process SQLite races. New focused checks reproduce/cover reset enumeration/rate limits, password-session invalidation, production Host/HSTS/staged/private headers, extension validation, early cross-ID/JSON capabilities, safe audit/upload logging, bounded signup, profiled history/notification queries, pagination/homepage metadata and missing local stylesheet references.
+- Disposable official **MySQL 8.4.13**: **seventeen independent-process pairs** pass, including all existing content/booking/settings/communication fixture types plus induced deadlock/retry. Fresh migrations and populated earlier-schema upgrade pass. Actual restore verifies **58 tables / 103 FKs**, matching full-table SHA-256 digests, a saved pre-upgrade CMS revision, unique date/enquiry indexes, exact DECIMAL/MYT/history, FK transaction rollback, five private master/derivative checksums and encrypted snapshot access with a restored synthetic key. Latest migration down preserves prior fixture rows. The actual production major/configuration and backups remain unknown/unverified.
+- **573 Chromium** standard page/viewport combinations pass: public 56, business 30, media 18, Portfolio 35, Stories 42, offerings 91, community 91, Journal 56, settings/legal/consent 84, communications 70. Existing workflows retain all assertions and add 390px. **112 Firefox** public/admin combinations also pass at 320/375/390/768/1024/1440/1920px. No overflow or page-JavaScript failures in those suites. Physical iPhone/Android/Safari/assistive-technology tests were not performed.
+- The complete single package/customer/business journey passes **16 checks**, including trusted BookingManager confirmation, assigned reminders/deduplication, historical selections, actual database worker with array mail and private delivery history. Seven admin screens and thirteen public pages have zero final automated axe A/AA violations. Additional keyboard Story/Journal Up/Down and restoration pass without saving. Contact 200% text reflow was reproduced and corrected; footer contrast changed minimally. Incomplete/manual-review limitations remain explicit.
+- Browser CDP lab captures LCP/CLS/FCP/TTFB, transfer/image/script bytes on 26 route/profile samples, plus ten trusted menu-interaction candidates (48–104ms). These are not field CWV/percentiles. Heavy original homepage photographs and incomplete constrained loading remain a P1 launch gate. Source photography/URLs were not replaced; unused Axios/TinyMCE/dead stylesheet references and measured N+1 queries were removed. Do not infer production provider/queue throughput or full WCAG compliance.
+- Final locked Composer/npm audits report zero known advisories. Compatible dependencies were patched after the initial audit found sixteen PHP advisories/eight npm package entries. Existing PHP 8.4 CI leg now repeats the advisory checks. Build, global Pint/`--test`, view caching, compiled Blade/source PHP syntax and Git diff checks pass.
+- Original homepage template and fixture are unchanged; pre-existing published main/header DOM and all six screenshot comparisons at **375/768/1440px are identical**. No baseline regeneration. The explicit footer opacity/reflow/head-metadata corrections and unresolved empty enquiry CTA are documented, not concealed by the main/header result.
+
+All mutations used disposable synthetic databases/private files, fake/array/marker transports and opt-in guarded scripts. Master modes observed 0600/directories 0700. Actual application data/photography and email-off approval defaults remain preserved. No production migration, live SMTP/customer email, DNS/provider change, automatic merge/deployment or environment publication occurred. Owner/infrastructure/real-content/legal/retention/mobile/Search Console/provider/backup evidence remains required as detailed in PRODUCTION_READINESS.md.
+
+The first draft CI exposed Symfony 8 dependencies selected by the local PHP 8.4 resolver. Resolution is now pinned to the declared PHP 8.2 minimum through Composer platform configuration; patched Symfony 7.4 replacements, the full suite and advisory checks are revalidated. CI retains PHP 8.2/8.3/8.4, with fail-fast disabled so every result remains visible.
+
+### Phase 3D.3 changed-file manifest
+
+- `.github/workflows/tests.yml`
+- `AGENTS.md`
+- `README.md`
+- `app/Http/Controllers/Admin/BusinessController.php`
+- `app/Http/Controllers/Admin/CommunicationController.php`
+- `app/Http/Controllers/Admin/MediaController.php`
+- `app/Http/Controllers/Auth/PasswordResetLinkController.php`
+- `app/Http/Middleware/AdminAuthorization.php`
+- `app/Http/Middleware/BrowserSecurity.php`
+- `app/Models/EmailTemplateRevision.php`
+- `app/Support/SecurityHeaders.php`
+- `bootstrap/app.php`
+- `composer.json`
+- `composer.lock`
+- `config/session.php`
+- `docs/ACCESSIBILITY_AUDIT.md`
+- `docs/COMMUNICATION_OPERATIONS.md`
+- `docs/DEPLOYMENT.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/FINAL_QA_REPORT.md`
+- `docs/PERFORMANCE_REPORT.md`
+- `docs/PRODUCTION_READINESS.md`
+- `docs/SECURITY_AUDIT.md`
+- `docs/SEO_AUDIT.md`
+- `docs/VALIDATION.md`
+- `docs/evidence/READINESS_LAB.json`
+- `package-lock.json`
+- `package.json`
+- `resources/css/app.css`
+- `resources/js/app.js`
+- `resources/views/admin/communications/notifications.blade.php`
+- `resources/views/admin/communications/template.blade.php`
+- `resources/views/components/footer.blade.php`
+- `resources/views/components/front-layout.blade.php`
+- `resources/views/components/site/layout.blade.php`
+- `routes/admin.php`
+- `routes/auth.php`
+- `tests/Browser/admin-phase3a.cjs`
+- `tests/Browser/communications.cjs`
+- `tests/Browser/journal-cms.cjs`
+- `tests/Browser/media-foundation.cjs`
+- `tests/Browser/portfolio-cms.cjs`
+- `tests/Browser/public-pages.cjs`
+- `tests/Browser/readiness-audit.cjs`
+- `tests/Browser/readiness-firefox.cjs`
+- `tests/Browser/readiness-interactions.cjs`
+- `tests/Browser/readiness-journeys.cjs`
+- `tests/Browser/readiness-keyboard-editors.cjs`
+- `tests/Browser/services-packages.cjs`
+- `tests/Browser/site-settings-content.cjs`
+- `tests/Browser/testimonials-faqs.cjs`
+- `tests/Browser/wedding-stories.cjs`
+- `tests/Feature/ReadinessQueryTest.php`
+- `tests/Feature/ReadinessSecurityTest.php`
+- `tests/Feature/ReadinessSeoTest.php`
+- `tests/Staging/mysql-backup-restore.php`
+- `tests/Staging/mysql-readiness.php`
+- `tests/Staging/mysql-restore-fixture.php`
+- `tests/Staging/seed-browser.php`
+- `tests/Support/booking-worker.php`
+- `tests/Support/communication-worker.php`
+- `tests/Support/community-worker.php`
+- `tests/Support/journal-worker.php`
+- `tests/Support/mysql-audit-connection.php`
+- `tests/Support/mysql-deadlock-worker.php`
+- `tests/Support/offering-worker.php`
+- `tests/Support/portfolio-worker.php`
+- `tests/Support/site-content-worker.php`
+- `tests/Support/story-worker.php`

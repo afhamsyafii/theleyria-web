@@ -85,7 +85,7 @@ class BusinessController extends Controller
     public function export(Request $request)
     {
         $query = $this->filtered($request)->orderBy('id');
-        AuditEvent::record('enquiries.exported', null, $request->only(['search', 'status']));
+        AuditEvent::record('enquiries.exported', null, ['search_used' => $request->filled('search'), 'status' => $request->input('status')]);
 
         return response()->streamDownload(function () use ($query) {
             $out = fopen('php://output', 'w');

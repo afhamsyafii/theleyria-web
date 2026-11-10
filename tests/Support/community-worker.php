@@ -17,6 +17,7 @@ $app = require __DIR__.'/../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 config(['database.default' => 'sqlite', 'database.connections.sqlite.database' => $argv[1], 'database.connections.sqlite.busy_timeout' => 10000, 'filesystems.disks.media.root' => dirname($argv[1]).'/files']);
 DB::purge('sqlite');
+require __DIR__.'/mysql-audit-connection.php';
 $kind = $argv[4];
 if ($argv[2] === 'seed') {
     $u = User::factory()->create();

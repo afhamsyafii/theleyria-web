@@ -12,6 +12,11 @@ class EmailTemplateRevision extends Model
 
     protected $hidden = ['body', 'created_by', 'approved_by'];
 
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
     public function template()
     {
         return $this->belongsTo(EmailTemplate::class, 'email_template_id');
