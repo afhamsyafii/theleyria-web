@@ -687,6 +687,8 @@ See FINAL_QA_REPORT.md for the executive result and unresolved launch gates; SEC
 
 All mutations used disposable synthetic databases/private files, fake/array/marker transports and opt-in guarded scripts. Master modes observed 0600/directories 0700. Actual application data/photography and email-off approval defaults remain preserved. No production migration, live SMTP/customer email, DNS/provider change, automatic merge/deployment or environment publication occurred. Owner/infrastructure/real-content/legal/retention/mobile/Search Console/provider/backup evidence remains required as detailed in PRODUCTION_READINESS.md.
 
+The first draft CI exposed Symfony 8 dependencies selected by the local PHP 8.4 resolver. Resolution is now pinned to the declared PHP 8.2 minimum through Composer platform configuration; patched Symfony 7.4 replacements, the full suite and advisory checks are revalidated. CI retains PHP 8.2/8.3/8.4, with fail-fast disabled so every result remains visible.
+
 ### Phase 3D.3 changed-file manifest
 
 - `.github/workflows/tests.yml`
@@ -701,6 +703,7 @@ All mutations used disposable synthetic databases/private files, fake/array/mark
 - `app/Models/EmailTemplateRevision.php`
 - `app/Support/SecurityHeaders.php`
 - `bootstrap/app.php`
+- `composer.json`
 - `composer.lock`
 - `config/session.php`
 - `docs/ACCESSIBILITY_AUDIT.md`
