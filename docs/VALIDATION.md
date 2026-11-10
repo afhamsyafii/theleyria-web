@@ -805,3 +805,49 @@ No live email, production/customer data mutation, infrastructure/DNS/provider ch
 - `tests/Feature/HomepagePerformanceTest.php`
 - `tests/Feature/HomepagePreservationTest.php`
 - `tests/Fixtures/homepage-performance-changes.json`
+
+
+## Phase 3E.2 — Final navigation, content and user journeys
+
+Base: PR #12 verified merged, current fetched main `75ee6a6c0878173443f0ae94ad728ea2d5c9aae9`; branch `feature/phase-3e2-navigation-content`. GitHub has no submitted formal review record. The owner explicitly selected **keep unapproved demo destinations inactive**. See NAVIGATION_AUDIT.md for the full eight-link matrix, public interactive inventory and technical results; CONTENT_APPROVAL_CHECKLIST.md separates exact factual/rights/price/legal decisions from code defects.
+
+- Baseline **303 tests / 2,517 assertions**; final **314 / 2,759**. All previous suites retained. New cases verify no active empty destinations, real/cleared WhatsApp handling, legal CTA/Markdown availability and immutable wording, escaped renderer/private-target rejection, draft/withdrawn CMS targets/previews and testimonial relationships. No route, migration, approval/permission, booking or private-media rule was weakened.
+- H01 uses the existing WhatsApp resolver. H02–H08 have no href and explicit disabled/focus/unavailable metadata under the owner decision. No guessed record matching, invented destination or redirect to an unrelated listing. All six configured home CTAs/shared CTA/policy Markdown keep selected paths but deactivate unpublished policies. Contextual Journal/offering names are accessibility attributes only; source copy/classes/photos/hover behaviour remain.
+- Browser graph: **6,259 link/journey checks**, not distinct test cases. Three synthetic publication states reach **22/23/13 URL variants** (58 route observations). Publication/withdrawal/draft/private behaviour, related-label omission, valid package preselection/enquiry/historical snapshot, menu/Escape, real Tab/Enter order and all seven inactive controls pass.
+- **140 responsive page/viewport checks**: ten public routes × seven widths (320/375/390/768/1024/1440/1920) × Chromium/Firefox. No overflow/failure/page-JavaScript errors. Firefox uses a private QA profile trusting the supplied proxy CA, with TLS verification enabled. These are automated browser checks, not physical iPhone/Android/Safari or screen-reader certification.
+- The retained homepage runner adds **22 checks** (Contact/enquiry/no-JavaScript visibility, original motion/menu, source-pixel density/DPR and WebP/JPEG). Five final console/network/overflow profiles pass; two automated mobile/desktop accessibility scans show zero violations with incomplete/manual rules retained.
+- CSRF is independently checked on a separate **APP_ENV=local**, isolated loopback server, since testing-mode form success alone does not prove enforcement. Missing token **419**, invalid token **419**, valid synthetic form **302** plus success feedback. Mail fuse remains off and no date is confirmed.
+- Homepage original fixture and **entire Phase 3E.1 performance contract are byte-for-byte unchanged**. A separate exact eight-anchor navigation contract is applied after the performance contract; no wholesale baseline regeneration. All six optimized photographic comparisons at 375/768/1440px are **pixel-identical**, 307 main/header nodes retain geometry. Original failed-resource references remain historical with their earlier documented differences.
+- Matching lab before/after: three cold/warm pairs at 1440px and 390px, **12 observations each**. Cold desktop **515,646 → 517,964 bytes**, cold mobile **515,687 → 517,966**; about **+0.45%**, explanatory attributes plus 80-byte focus CSS. Image bytes and application JavaScript are unchanged. All loads complete; no failed requests/console errors. Medians/ranges/FCP/TTFB/CLS and actual methods are retained in NAVIGATION_QA.json, without field CWV/causal timing claims.
+- Full production Vite build, Blade compilation/compiled PHP syntax, repository source PHP syntax, repository-wide Pint/`--test`, browser script parsing and Git whitespace checks pass. Source fallback catalogue contains exact registered text/settings/homepage snippets, not actual customer records or approval guarantees.
+
+All mutation used guarded synthetic readiness fixtures and disabled delivery. Real application data, approved copy, original/private photographs, provider/DNS/production settings and live email remain unchanged. Owner approval is still required for seven actual destinations, authentic content/rights/contact/legal wording and existing infrastructure/recovery/field/device/Search Console gates. No new CMS, production publication/deployment or automatic merge.
+
+### Phase 3E.2 changed-file manifest
+
+- `AGENTS.md`
+- `app/Services/SafeEditorialText.php`
+- `app/Services/SiteContent.php`
+- `app/Support/PublicPageLinkRenderer.php`
+- `docs/CONTENT_APPROVAL_CHECKLIST.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/FINAL_QA_REPORT.md`
+- `docs/HOMEPAGE_PERFORMANCE.md`
+- `docs/NAVIGATION_AUDIT.md`
+- `docs/PRODUCTION_READINESS.md`
+- `docs/VALIDATION.md`
+- `docs/evidence/CONTENT_REVIEW_INVENTORY.json`
+- `docs/evidence/NAVIGATION_QA.json`
+- `resources/css/app.css`
+- `resources/views/components/site/cta.blade.php`
+- `resources/views/components/site/journal-card.blade.php`
+- `resources/views/components/site/offering-card.blade.php`
+- `resources/views/frontend/home.blade.php`
+- `resources/views/frontend/pages/legal.blade.php`
+- `tests/Browser/homepage-contract.cjs`
+- `tests/Browser/navigation-csrf.cjs`
+- `tests/Browser/navigation-readiness.cjs`
+- `tests/Feature/HomepagePreservationTest.php`
+- `tests/Feature/NavigationReadinessTest.php`
+- `tests/Fixtures/homepage-navigation-changes.json`
+- `tests/Staging/seed-navigation.php`
