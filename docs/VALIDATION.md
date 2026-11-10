@@ -760,3 +760,48 @@ The first draft CI exposed Symfony 8 dependencies selected by the local PHP 8.4 
 - `tests/Support/portfolio-worker.php`
 - `tests/Support/site-content-worker.php`
 - `tests/Support/story-worker.php`
+
+
+## Phase 3E.1 — Homepage performance and frontend remediation
+
+Base: verified merged PR #11 / fetched main `70bc2ecdd6ba9fe06f8c1630da4fe0162bfb34ca`; fresh `feature/phase-3e1-homepage-performance`. GitHub supplies no submitted formal review record; merge is confirmed. The audit plan and repeated unchanged baseline preceded implementation. Full implementation, source inventory/rights evidence, raw-method limitations, before/after tables and visual comparison scope are in HOMEPAGE_PERFORMANCE.md.
+
+- Baseline **300 tests / 2,312 assertions**; final **303 / 2,517**, all earlier suites retained. New checks cover same-photo bounded/noncropping variants, selective priority, intrinsic dimensions, unknown/private-source fallback, master denial and the Contact enquiry CTA. Preservation checks pin the original fixture hash and apply only the explicit thirteen-image/single-anchor contract; no original fixture regeneration or blanket attribute suppression.
+- Production Vite build, Blade compilation, compiled/source PHP syntax, repository-wide Pint / `--test`, browser script/Python parsing and Git whitespace checks pass. Dependency locks, public original files, application CSS/JS, migrations, bookings, delivery fuse and private-media ACL/no-store code are unchanged.
+- **326 representative Chromium page/viewport checks**: Stories 42, offerings 91, Portfolio 35, Media 18, settings/legal/consent 84 and public navigation 56. The last 140 settings/public cases were repeated after asset cleanup without inflating unique coverage. Enabled social icons are additionally checked for their retained Font Awesome styling. **22 homepage acceptance checks** pass, including a real isolated enquiry, keyboard/mobile Contact, original motion/menu, no-JavaScript rendering, every visible crop's pixel density at mobile DPR1/2/3 and desktop DPR1, and real WebP/JPEG negotiation.
+- Firefox 159 passes five additional homepage viewports with real image decoding, native/fallback menu and keyboard Contact; no final genuine resource failures/JS errors/overflow. The supplied proxy CA was trusted only in a private QA profile, without disabling TLS verification. Initial certificate failures are retained as environment diagnosis, not application regressions.
+- Five final Chromium console/network/overflow profiles pass. Final automated accessibility scans at 375/1440px show zero violations; incomplete colour/ARIA checks, physical mobile, Safari and assistive technology remain manual review limits. This does not claim full WCAG conformance.
+- Repeated lab baseline/final each contain **30 cold/warm observations** across 1440/768/390/375/320px. Final desktop initial transfer is **515,896 bytes median vs 15,091,073 (96.6% lower)**. Cold LCP medians are **508/2484/2276/2340/2300ms**; individual outliers remain in ranges. All fifteen final cold and fifteen warm loads complete. Ten additional full-scroll observations account for deferred photographs: desktop **1,105,151 bytes (92.7% lower than original)**. No scrolled LCP, single sample or local timing is represented as field CWV.
+- Failed evidence is retained: one incomplete series lost its local QA server; a complete 320px profile included external 503/font failures and was repeated in its entirety after connectivity recovered. All six original profile rows remain in HOMEPAGE_LAB.json. Valid slow observations are not discarded. Page-exception counts in navigation series are supplemented by a separate actual console-error audit at all five widths.
+- Loaded-photo references at 375/768/1440px retain thirteen decoded original photographs; **307 main/header nodes per width**, unchanged screenshot dimensions and maximum **0.015625px** visible geometry difference. RGB differences from resampling/compression/transparent-header backdrop are reported. Original offline header PNGs remain identical; original offline main PNGs differ because their failed-photo state now reserves intrinsic dimensions. Both reference sets are retained, never regenerated. New `compare-homepage-visuals.py` reproduces the checks and reports the differences.
+
+No live email, production/customer data mutation, infrastructure/DNS/provider change, merge, deployment or environment publication. No MySQL/restore test was repeated in this frontend-only phase; earlier Phase 3D.3 staging evidence is not production verification. Rights/authentic/legal content, actual infrastructure/recovery, field/device checks, eight remaining original demo destinations and owner review stay open in PRODUCTION_READINESS.md. Synthetic QA credentials/keys/data are not committed; reports and retained photographs/screenshots stay outside Git except public-URL metadata and nonsecret aggregates.
+
+### Phase 3E.1 changed-file manifest
+
+- `AGENTS.md`
+- `app/Support/HomepageImages.php`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/FINAL_QA_REPORT.md`
+- `docs/HOMEPAGE_PERFORMANCE.md`
+- `docs/PERFORMANCE_REPORT.md`
+- `docs/PRODUCTION_READINESS.md`
+- `docs/VALIDATION.md`
+- `docs/evidence/HOMEPAGE_ACCESSIBILITY.json`
+- `docs/evidence/HOMEPAGE_ASSET_REVIEW.json`
+- `docs/evidence/HOMEPAGE_IMAGE_INVENTORY.json`
+- `docs/evidence/HOMEPAGE_LAB.json`
+- `docs/evidence/HOMEPAGE_VISUAL_REVIEW.json`
+- `resources/views/components/front-layout.blade.php`
+- `resources/views/components/site/home-image.blade.php`
+- `resources/views/frontend/home.blade.php`
+- `tests/Browser/compare-homepage-visuals.py`
+- `tests/Browser/homepage-contract.cjs`
+- `tests/Browser/homepage-frontend.cjs`
+- `tests/Browser/homepage-performance.cjs`
+- `tests/Browser/homepage-preservation.cjs`
+- `tests/Browser/homepage-visual-review.cjs`
+- `tests/Browser/site-settings-content.cjs`
+- `tests/Feature/HomepagePerformanceTest.php`
+- `tests/Feature/HomepagePreservationTest.php`
+- `tests/Fixtures/homepage-performance-changes.json`

@@ -3,6 +3,13 @@
 Started 10 November 2026 MYT. PR #10 verified merged 7 November 2026 at 06:03:53 UTC; freshly fetched main `f86c9e8dd323b2702c563413bb650002b8430f8d`. Branch `feature/phase-3d3-production-readiness`. This plan precedes application changes. No production deployment, configuration change, DNS change, live email or actual customer-data test is authorised.
 
 
+## Phase 3E.1 frontend follow-up — 10 November 2026 MYT
+
+The requested homepage performance and enquiry-strip fixes are implemented on `feature/phase-3e1-homepage-performance` for review. Initial desktop transfer is **0.516MB vs 15.091MB (96.6% lower)**; full scrolling is **1.105MB (92.7% lower)**. All final repeated constrained cold/warm loads complete; cold LCP medians at 1440/768/390/375/320px are **508/2484/2276/2340/2300ms**, with individual outliers retained. Same photograph IDs, crop/classes/fonts/motion and original fixture remain; explicit delivery/CTA changes and nonidentical photographic/offline screenshots are documented, not hidden. A demonstrated no-JavaScript visibility defect and unused resource references are corrected.
+
+Final PHP regression: **303 tests / 2,517 assertions**. Existing Chromium coverage is **326 representative page/viewport checks**; settings/consent and public navigation were repeated after asset cleanup. Homepage acceptance adds 22 checks and five Firefox homepage viewports with real photo decoding; final five-width console/network checks and two automated accessibility scans pass. See [the complete implementation, source inventory, lab tables, visual evidence and limitations](HOMEPAGE_PERFORMANCE.md). The Phase 3D.3 table below is historical; its homepage transfer and specific enquiry-strip findings are superseded. All other production/recovery/content/rights/device gates remain, and **eight other original demo anchors still need owner-approved destinations**. No merge, deployment or live email is authorised/performed by this work.
+
+
 ## Executive conclusion
 
 **Application audit/remediation is ready for review; production launch remains blocked by the open gates below.** No reproducible application P0 issue was found. Compatible dependency patches and confirmed P2 auth/privacy/headers/performance/accessibility/SEO corrections are implemented and validated. Staging-equivalent results do not prove the actual hosting, database, backups, provider or legal/content readiness.
@@ -25,11 +32,11 @@ Started 10 November 2026 MYT. PR #10 verified merged 7 November 2026 at 06:03:53
 
 ## Unresolved launch blockers and remediation order
 
-1. **P1 / known performance risk:** original homepage photo transfer remains about 15.1MB desktop, and constrained mobile loading exceeded the deadline. Approve/implement responsive asset work and remeasure without replacing imagery or hiding visual regressions. Services/FAQ samples also need repeat performance review.
+1. **Phase 3E.1 lab remediation complete; production review remains:** the original 15.1MB homepage/timeout finding is addressed by responsive same-photo delivery and measured resource cleanup. See HOMEPAGE_PERFORMANCE.md for actual results, explicit review differences and remaining field/hosting dependencies. The earlier Services/FAQ timing observations have not been remeasured in this homepage-only phase.
 2. **P1 / missing production evidence:** confirm actual database/major version, host/web server/proxy/CDN, HTTPS/canonical origin, private-volume/cache/session/worker/scheduler setup and monitoring. Repeat the disposable validation on an isolated match.
 3. **P1 / operational recovery:** configure and actually restore protected production-equivalent database/media/key/environment backups with agreed RPO/RTO, retention and incident ownership. The synthetic restore does not verify actual backup archives.
 4. **P1 / owner approvals:** authentic business/contact/pricing/photography/testimonial/legal/privacy/retention and third-party processing review. Do not publish illustrative or unapproved material as real client evidence.
-5. **P2 / existing navigation defect:** the protected homepage enquiry-strip link has an empty href. Its correction needs an explicitly reviewed source/fixture exception; it is not hidden by the visual baseline pass. Other tested package/contact journeys work.
+5. **Phase 3E.1 specific enquiry CTA fixed / P2 demo follow-up remains:** the enquiry strip now opens Contact, covered by an explicit source/attribute contract and keyboard/form checks. Eight other legacy demo anchors remain empty; their content/destinations require owner review, not invented customer slugs.
 6. **P2 / external/device checks:** real mobile/assistive-technology/WCAG review, Search Console ownership/indexing, proxy/cache revocation and any chosen live email/provider/domain test require separate actual evidence/authorisation. Email may remain disabled; it must not be enabled merely to complete a checklist.
 7. **P2 / product/access decision:** decide whether ordinary public signup is needed and review staff-authentication/access policy. Signup is nonprivileged/rate limited, but existing duplicate-email behaviour is not enumeration-free.
 

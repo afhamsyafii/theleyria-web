@@ -1,4 +1,6 @@
-# Performance report — Phase 3D.3
+# Performance report — Phase 3D.3 historical baseline
+
+**Current frontend evidence: Phase 3E.1.** The original 15.1MB/timeout homepage finding below is superseded by [HOMEPAGE_PERFORMANCE.md](HOMEPAGE_PERFORMANCE.md): 0.516MB desktop initial transfer (96.6% lower), 1.105MB full-scroll desktop transfer (92.7% lower), and completed constrained loads. Final cold LCP medians span 0.508–2.484s; individual outliers and external failures remain reported. This is lab remediation, not field or production verification. The original measurements below are preserved rather than rewritten.
 
 ## Method and limits
 

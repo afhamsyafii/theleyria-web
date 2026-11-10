@@ -1,0 +1,120 @@
+{
+  "chromium": [
+    {
+      "width": 320,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failed": [],
+      "overflow": false
+    },
+    {
+      "width": 375,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failed": [],
+      "overflow": false,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "nodes": 5
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 14
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failed": [],
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failed": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failed": [],
+      "overflow": false,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "nodes": 4
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 22
+        }
+      ]
+    }
+  ],
+  "firefox": {
+    "viewports": [
+      {
+        "width": 320,
+        "status": 200,
+        "hero": {
+          "source": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=max&w=1536&q=85",
+          "width": 1500
+        },
+        "overflow": false
+      },
+      {
+        "width": 375,
+        "status": 200,
+        "hero": {
+          "source": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=max&w=1536&q=85",
+          "width": 1500
+        },
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "status": 200,
+        "hero": {
+          "source": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=max&w=1536&q=85",
+          "width": 1500
+        },
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "status": 200,
+        "hero": {
+          "source": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=max&w=1536&q=85",
+          "width": 1500
+        },
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "status": 200,
+        "hero": {
+          "source": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=max&w=1536&q=85",
+          "width": 1500
+        },
+        "overflow": false
+      }
+    ],
+    "failures": [],
+    "jsErrors": [],
+    "navigationCancellations": [],
+    "menuAndKeyboardContact": true
+  },
+  "firefoxRuntime": {
+    "version": "159.0",
+    "tlsVerification": true,
+    "setup": "Provided environment proxy CA imported only into the isolated QA profile. Default bundled profile initially returned SEC_ERROR_UNKNOWN_ISSUER; no TLS verification was disabled or application TLS configuration changed.",
+    "navigationCancellations": "Resize/navigation cancellations are recorded separately from failed responses, not hidden; final repeat has none."
+  }
+}
