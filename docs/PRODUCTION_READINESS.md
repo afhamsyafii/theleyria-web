@@ -1,6 +1,6 @@
 # Production readiness and launch gates
 
-Phase 3D.3 and its Phase 3E.1 homepage follow-up prepare a reviewable application and evidence; **production launch is not approved or verified**. No production infrastructure/version, canonical domain, DNS, provider account, real content/permission/legal approval or actual backup system was supplied. Local MySQL 8.4.13 is a staging equivalent, not proof of the intended production engine. Do not merge/deploy/send/configure providers automatically.
+Phase 3D.3 and its Phase 3E.1/3E.2 homepage/navigation follow-ups prepare a reviewable application and evidence; **production launch is not approved or verified**. No production infrastructure/version, canonical domain, DNS, provider account, real content/permission/legal approval or actual backup system was supplied. Local MySQL 8.4.13 is a staging equivalent, not proof of the intended production engine. Do not merge/deploy/send/configure providers automatically.
 
 ## Consolidated launch checklist and order
 
@@ -15,7 +15,7 @@ Phase 3D.3 and its Phase 3E.1 homepage follow-up prepare a reviewable applicatio
 | 7 / P2 | Search/crawling | Confirm HTTPS/canonical origin, robots/noindex choices, Search Console ownership and sitemap inspection after release authorisation. No Google indexing or DNS verification claim exists. | Owner / SEO operator |
 | 8 / P2 | Public signup / staff auth | Decide whether ordinary public registration is wanted; it remains nonprivileged and rate limited. Review staff password/MFA/access policies and revocation responsibilities. | Owner |
 | 9 / P2 | Observability / release | Alert on errors, disk capacity, denied access anomalies, queue age/failures/ambiguous records, missed scheduler and backup age. Configure log retention and staged CSP monitoring. | Operator |
-| 10 / P2 | Legacy homepage demo navigation | The requested enquiry strip is fixed. Eight other original demo anchors still have empty destinations; supply authentic content and approved destinations without inventing client stories/package URLs. | Owner / content reviewer |
+| 10 / P2 | Inactive demo content / destination approval | Phase 3E.2 repairs the hero WhatsApp action and makes the seven unapproved story/package demos explicitly inactive, per owner decision. No unexpected active empty links remain in tested states. Approve authentic copy/rights/prices and exact public targets before activation; see NAVIGATION_AUDIT.md and CONTENT_APPROVAL_CHECKLIST.md. | Owner / content reviewer |
 
 Passed application checks, exact counts and residual issues are consolidated in FINAL_QA_REPORT.md. Security, performance, accessibility and SEO details are in their dedicated reports; avoid interpreting a green test count as launch approval.
 
@@ -52,3 +52,5 @@ docker --host=unix:///var/run/docker.sock rm -f theleyria-readiness-mysql
 The race runner reuses the existing independent workers through a guarded CLI-only adapter. It creates/migrates fresh random schemas, exercises seventeen pairs (including an induced deadlock and bounded Laravel retry), checks logical outcomes, then drops only its generated schemas. The restore runner creates a populated pre-communications schema, checks upgrade preservation, exact DECIMAL/MYT/snapshot integrity and FK rollback, then dumps/restores a new schema plus private files and an ephemeral synthetic encryption key. Full-table SHA-256 digests match after restore, including the saved pre-upgrade CMS revision body. All schemas/temp keys/files are cleaned in `finally`. Inspect failures before rerunning; do not weaken expected outcomes or transplant this destructive procedure into production.
 
 Native cloud Docker policy/proxy/CA instructions still apply. Do not change Docker credential configuration or point to a remote daemon accidentally. PostgreSQL, actual production MySQL settings/replication and managed-provider snapshots were not tested.
+
+Phase 3E.2 verifies 314 PHP tests / 2,759 assertions, publication/withdrawal navigation, 140 Chromium/Firefox page/viewport checks and six pixel-identical optimized photographic comparisons. Unpublished policy destinations are rendered inactive without changing saved copy. Transfer remains comparable (about +0.45% navigation markup; unchanged image bytes). These results do not approve factual content, external contact ownership, legal terms, actual infrastructure/recovery or production launch.

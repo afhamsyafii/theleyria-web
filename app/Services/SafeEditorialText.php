@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\PublicPageLinkRenderer;
 use League\CommonMark\Environment\Environment;
 use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
 use League\CommonMark\Extension\CommonMark\Node\Block\ListBlock;
@@ -18,13 +19,16 @@ use League\CommonMark\Renderer\HtmlRenderer;
 
 class SafeEditorialText
 {
-    public function compile(string $source, array $paths): array
+    public function compile(string $source, array $paths, bool $publicLinks = false): array
     {
         if (! mb_check_encoding($source, 'UTF-8')) {
             CommunityPublishing::fail('answer', 'Use valid UTF-8 text for the answer.');
         }
         $environment = new Environment(['html_input' => 'strip', 'allow_unsafe_links' => false, 'max_nesting_level' => 10]);
         $environment->addExtension(new CommonMarkCoreExtension);
+        if ($publicLinks) {
+            $environment->addRenderer(Link::class, new PublicPageLinkRenderer, 10);
+        }
         $document = (new MarkdownParser($environment))->parse($source);
         $walker = $document->walker();
         $nodes = 0;

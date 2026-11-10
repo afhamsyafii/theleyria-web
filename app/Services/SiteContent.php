@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\ContentPage;
 use App\Models\ContentRevision;
 use App\Models\MediaAsset;
+use Illuminate\View\ComponentAttributeBag;
 
 class SiteContent
 {
@@ -123,6 +124,30 @@ class SiteContent
         }
 
         return 'https://wa.me/'.$this->setting('whatsapp').'?text='.urlencode($this->setting('whatsapp_text') ?? '');
+    }
+
+    public function unavailableLinkAttributes(string $reason): ComponentAttributeBag
+    {
+        return new ComponentAttributeBag(['role' => 'link', 'aria-disabled' => 'true', 'tabindex' => '0',
+            'title' => $reason, 'aria-description' => $reason, 'style' => 'cursor: not-allowed;']);
+    }
+
+    public function internalLinkAttributes(string $path): ComponentAttributeBag
+    {
+        $legal = ['/privacy-policy' => 'privacy', '/terms-and-conditions' => 'terms', '/cookie-policy' => 'cookies'];
+        if (! in_array($path, self::PATHS, true) || (isset($legal[$path]) && ! $this->revision($legal[$path]))) {
+            return $this->unavailableLinkAttributes('This page is not published yet; its destination is currently unavailable.');
+        }
+
+        return new ComponentAttributeBag(['href' => $path]);
+    }
+
+    public function whatsappLinkAttributes(): ComponentAttributeBag
+    {
+        $url = $this->whatsapp();
+
+        return $url !== '' ? new ComponentAttributeBag(['href' => $url])
+            : $this->unavailableLinkAttributes('WhatsApp is currently unavailable; please use the Contact enquiry page.');
     }
 
     public function socials(): array

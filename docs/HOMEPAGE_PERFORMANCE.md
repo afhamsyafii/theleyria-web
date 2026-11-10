@@ -1,5 +1,7 @@
 # Homepage performance — Phase 3E.1
 
+**Navigation follow-up:** Phase 3E.2 repairs the hero WhatsApp action and explicitly deactivates seven unapproved demos. The Phase 3E.1 delivery implementation/contract and historical measurements below are retained. Current navigation, unchanged image transfer, six pixel-identical optimized comparisons and owner decisions are in [NAVIGATION_AUDIT.md](NAVIGATION_AUDIT.md).
+
 ## Pre-change plan and provenance
 
 10 November 2026 MYT. PR #11 merged at 10:01:31 MYT into main `70bc2ecdd6ba9fe06f8c1630da4fe0162bfb34ca`. GitHub exposes no submitted formal review; merge is confirmed, separate review evidence is unavailable. Work starts from that main on `feature/phase-3e1-homepage-performance`.

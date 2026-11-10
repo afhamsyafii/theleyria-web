@@ -1,0 +1,2460 @@
+{
+  "page_fallbacks": [
+    {
+      "page": "home",
+      "field": "hero_p_1",
+      "fallback": "Wedding Photography · Kluang, Johor",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "hero_p_2",
+      "fallback": "&",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "hero_p_3",
+      "fallback": "Beyond",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "hero_h1_1",
+      "fallback": "The moments between",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "hero_span_1",
+      "fallback": "the moments",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "hero_h1_2",
+      "fallback": "you planned.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "hero_p_4",
+      "fallback": "Candid, emotional wedding photography for couples in Kluang, Johor and\n                        across Malaysia. We watch more than we direct — and the gallery shows it.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "hero_a_1",
+      "fallback": "Book a Session",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "hero_a_2",
+      "fallback": "View Portfolio",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "hero_p_5",
+      "fallback": "Documentary · Editorial · Cinematic",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "hero_a_3",
+      "fallback": "Enquire on Whatsapp",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "at_a_glance_p_1",
+      "fallback": "Based in",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "at_a_glance_p_2",
+      "fallback": "Kluang, Johor",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "at_a_glance_p_3",
+      "fallback": "Available",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "at_a_glance_p_4",
+      "fallback": "Malaysia",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "at_a_glance_p_5",
+      "fallback": "Singapore",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "at_a_glance_p_6",
+      "fallback": "Weddings a Year",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "at_a_glance_p_7",
+      "fallback": "Commemorate to Memories",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "philosophy_p_1",
+      "fallback": "Our philosophy",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "philosophy_h2_1",
+      "fallback": "The moments between",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "philosophy_h2_2",
+      "fallback": "are the",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "philosophy_span_1",
+      "fallback": "whole story",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "philosophy_h2_3",
+      "fallback": ".",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "philosophy_p_2",
+      "fallback": "A wedding is remembered in fragments — the glance across\n                                the dewan, the grandmother straightening a veil, the five\n                                quiet minutes before six hundred guests arrive. TheLeyria\n                                exists to hold on to those. We photograph the celebration\n                                you planned, and everything that happened around it.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "philosophy_a_1",
+      "fallback": "More About the Studio",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "selected_work_p_1",
+      "fallback": "Selected work",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "selected_work_h2_1",
+      "fallback": "Frames from recent",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "selected_work_span_1",
+      "fallback": "seasons",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "selected_work_p_2",
+      "fallback": "A short edit from weddings, pre-weddings and engagements\n                        across Johor and beyond.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "selected_work_a_1",
+      "fallback": "Explore the Full Portfolio",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "enquiry_p_1",
+      "fallback": "Dates go quickly",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "enquiry_h2_1",
+      "fallback": "Tell us your wedding date — we'll confirm in a day.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "enquiry_p_2",
+      "fallback": "Grab your preferred date, and we'll get back to you within 24 hours.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "enquiry_a_1",
+      "fallback": "Whatsapp Us",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "investment_p_1",
+      "fallback": "Investment",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "investment_h2_1",
+      "fallback": "Three ways to be",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "investment_span_1",
+      "fallback": "photographed",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "investment_h2_2",
+      "fallback": ".",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "investment_p_2",
+      "fallback": "From an intimate akad nikah to multi-day celebrations with film coverage. Every\n                            package includes a private online gallery and edits done in-house.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "investment_a_1",
+      "fallback": "See Packages",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "investment_a_2",
+      "fallback": "&",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "investment_a_3",
+      "fallback": "Pricing",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_1",
+      "fallback": "Where we shoot",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h2_1",
+      "fallback": "Wedding photography in",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_span_1",
+      "fallback": "Kluang, Johor",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h2_2",
+      "fallback": "— and beyond.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_2",
+      "fallback": "TheLeyria is a Kluang-based wedding photography studio covering Malay,\n                            Chinese and mixed-culture weddings across Johor. Because we live here, we\n                            plan around the weather, the traffic and the way afternoon light falls in the\n                            venues you're considering — not a generic timeline.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_3",
+      "fallback": "Travel within Johor is included in every package. Melaka, Kuala Lumpur and\n                            Singapore are quoted on request.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_a_1",
+      "fallback": "Check your date",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_4",
+      "fallback": "01",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_1",
+      "fallback": "Kluang",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_5",
+      "fallback": "Home base. Garden akad nikah, family homes along Jalan Mersing and the rain-tree light we know hour by hour.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_6",
+      "fallback": "02",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_2",
+      "fallback": "Johor Bahru",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_3",
+      "fallback": "&",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_4",
+      "fallback": "Iskandar",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_7",
+      "fallback": "Hotel ballrooms, waterfront receptions and same-day city portraits — under an hour and a half from the studio.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_8",
+      "fallback": "03",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_5",
+      "fallback": "Batu Pahat",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_6",
+      "fallback": "&",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_7",
+      "fallback": "Muar",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_9",
+      "fallback": "Dewan receptions with hundreds of guests, photographed with two shooters so nothing is missed.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_10",
+      "fallback": "04",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_8",
+      "fallback": "Segamat",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_9",
+      "fallback": "&",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_10",
+      "fallback": "Mersing",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_11",
+      "fallback": "Hometown kenduri and east-coast beach pre-weddings at Air Papan, timed to the last twenty minutes of light.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_12",
+      "fallback": "05",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_11",
+      "fallback": "Melaka",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_13",
+      "fallback": "Heritage shophouses, riverside portraits and evening receptions — a favourite escape just over the state line.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_14",
+      "fallback": "06",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_12",
+      "fallback": "Kuala Lumpur",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_13",
+      "fallback": "&",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_h3_14",
+      "fallback": "Singapore",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "coverage_p_15",
+      "fallback": "Quoted on request. We travel light, arrive early, and bring the same unhurried approach wherever the wedding is.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "closing_p_1",
+      "fallback": "Check availability",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "closing_h2_1",
+      "fallback": "Your date is only one detail.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "closing_span_1",
+      "fallback": "Your memories are forever.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "closing_p_2",
+      "fallback": "Tell us when and where you're getting married. We'll reply within one working day with availability and a full package guide.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "closing_a_1",
+      "fallback": "Check Availability",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "closing_a_2",
+      "fallback": "WhatsApp Us",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "closing_p_3",
+      "fallback": "Wedding Photography · Kluang, Johor",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "closing_p_4",
+      "fallback": "&",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "closing_p_5",
+      "fallback": "Beyond",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "seo_title",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "seo_description",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "cta_6_path",
+      "fallback": "/contact",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "cta_5_path",
+      "fallback": "/contact",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "cta_4_path",
+      "fallback": "/packages",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "cta_3_path",
+      "fallback": "/stories",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "cta_2_path",
+      "fallback": "/portfolio",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "home",
+      "field": "cta_1_path",
+      "fallback": "/contact",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "section_1_p_1",
+      "fallback": "The way we see",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "section_1_h2_1",
+      "fallback": "Your story,",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "section_1_em_1",
+      "fallback": "beautifully remembered.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "section_1_p_2",
+      "fallback": "We watch more than we direct. The fleeting glance before a ceremony, the hands held under a table, the embrace that lasts a little longer — these are the moments that give a wedding its meaning.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "section_1_p_3",
+      "fallback": "TheLeyria brings a documentary sensibility and an editorial eye to celebrations across Malaysia and Singapore. Our starting point is always the same: the people, the atmosphere, and the way it felt to be there.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "section_2_p_1",
+      "fallback": "What matters",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "section_3_p_1",
+      "fallback": "Behind the camera",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "section_3_h2_1",
+      "fallback": "Meet the",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "section_3_em_1",
+      "fallback": "studio.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "section_3_p_2",
+      "fallback": "Our personal introduction and behind-the-scenes portraits are being prepared. We look forward to sharing the people behind TheLeyria.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "fixed_item_3_title",
+      "fallback": "Intention",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "fixed_item_3_description",
+      "fallback": "Photographs and films shaped around the feeling of your celebration.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "fixed_item_2_title",
+      "fallback": "Attention",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "fixed_item_2_description",
+      "fallback": "Care for the small details and the people who make your day yours.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "fixed_item_1_title",
+      "fallback": "Presence",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "fixed_item_1_description",
+      "fallback": "Room to be yourselves, with gentle guidance when you need it.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "hero_eyebrow",
+      "fallback": "Our philosophy",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "hero_title",
+      "fallback": "Quiet presence. Lasting memories.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "hero_intro",
+      "fallback": "Wedding photography and cinematic films rooted in Kluang, Johor.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "seo_title",
+      "fallback": "About TheLeyria",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "seo_description",
+      "fallback": "Wedding photography and cinematic films rooted in Kluang, Johor.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "about",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "section_1_p_1",
+      "fallback": "A guide to the journey we can plan together. Your exact workflow, booking requirements and delivery schedule will be confirmed personally.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_8_title",
+      "fallback": "Remember",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_8_description",
+      "fallback": "Receive your gallery or film in the format and timeframe agreed in your proposal.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_7_title",
+      "fallback": "Curate",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_7_description",
+      "fallback": "Your photographs and film are edited with care and intention.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_6_title",
+      "fallback": "Celebrate",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_6_description",
+      "fallback": "Be with your people. Make room for the moments as they unfold.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_5_title",
+      "fallback": "Prepare",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_5_description",
+      "fallback": "Talk through your timeline, important people and meaningful details.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_4_title",
+      "fallback": "Confirm",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_4_description",
+      "fallback": "Review availability, your proposal and the booking requirements.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_3_title",
+      "fallback": "Connect",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_3_description",
+      "fallback": "Discuss your celebration and the coverage you are considering.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_2_title",
+      "fallback": "Enquire",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_2_description",
+      "fallback": "Share your date, venue, traditions and priorities.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_1_title",
+      "fallback": "Discover",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "fixed_item_1_description",
+      "fallback": "Explore our approach and think about what you want to remember.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "hero_eyebrow",
+      "fallback": "From first hello to final gallery",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "hero_title",
+      "fallback": "An unhurried journey.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "hero_intro",
+      "fallback": "A conversation, a celebration, and memories to return to.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "seo_title",
+      "fallback": "The Experience",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "seo_description",
+      "fallback": "A conversation, a celebration, and memories to return to.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "experience",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "section_1_p_1",
+      "fallback": "Kluang, Johor",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "section_1_h2_1",
+      "fallback": "Let’s make room",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "section_1_h2_2",
+      "fallback": "for",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "section_1_em_1",
+      "fallback": "your memories.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "section_1_p_2",
+      "fallback": "Serving celebrations across Malaysia and Singapore. Share the details you know, and tell us where you would like some guidance.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "section_1_p_3",
+      "fallback": "An enquiry does not reserve your date or confirm a booking. Availability and all terms are verified personally.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "hero_eyebrow",
+      "fallback": "Begin a conversation",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "hero_title",
+      "fallback": "Tell us your story.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "hero_intro",
+      "fallback": "A date. A place. The people you want beside you. We would love to hear what you are imagining.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "seo_title",
+      "fallback": "Contact & Wedding Enquiry",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "seo_description",
+      "fallback": "Share your celebration with TheLeyria. Enquire about wedding photography and films in Malaysia and Singapore.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "contact",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "portfolio",
+      "field": "hero_eyebrow",
+      "fallback": "Selected frames",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "portfolio",
+      "field": "hero_title",
+      "fallback": "The art of remembering.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "portfolio",
+      "field": "hero_intro",
+      "fallback": "Documentary feeling. An editorial eye. Room for the unexpected.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "portfolio",
+      "field": "seo_title",
+      "fallback": "Portfolio",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "portfolio",
+      "field": "seo_description",
+      "fallback": "Explore TheLeyria’s photographic direction and wedding collections.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "portfolio",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "portfolio",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "stories",
+      "field": "hero_eyebrow",
+      "fallback": "The journal of a day",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "stories",
+      "field": "hero_title",
+      "fallback": "Stories worth holding.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "stories",
+      "field": "hero_intro",
+      "fallback": "A space for the people, places and moments behind each celebration.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "stories",
+      "field": "seo_title",
+      "fallback": "Wedding Stories",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "stories",
+      "field": "seo_description",
+      "fallback": "A space for the people, places and moments behind each celebration.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "stories",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "stories",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "services",
+      "field": "hero_eyebrow",
+      "fallback": "Photography & film",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "services",
+      "field": "hero_title",
+      "fallback": "For every feeling.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "services",
+      "field": "hero_intro",
+      "fallback": "Explore our wedding photography and cinematic storytelling.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "services",
+      "field": "seo_title",
+      "fallback": "Services",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "services",
+      "field": "seo_description",
+      "fallback": "Explore our wedding photography and cinematic storytelling.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "services",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "services",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "packages",
+      "field": "hero_eyebrow",
+      "fallback": "The collections",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "packages",
+      "field": "hero_title",
+      "fallback": "Considered around you.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "packages",
+      "field": "hero_intro",
+      "fallback": "A personal quotation for a celebration that is uniquely yours.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "packages",
+      "field": "seo_title",
+      "fallback": "Wedding Packages",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "packages",
+      "field": "seo_description",
+      "fallback": "A personal quotation for a celebration that is uniquely yours.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "packages",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "packages",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "journal",
+      "field": "hero_eyebrow",
+      "fallback": "TheLeyria Journal",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "journal",
+      "field": "hero_title",
+      "fallback": "Notes on the meaningful.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "journal",
+      "field": "hero_intro",
+      "fallback": "A place for wedding inspiration, considered planning and the art of remembering.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "journal",
+      "field": "seo_title",
+      "fallback": "Journal",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "journal",
+      "field": "seo_description",
+      "fallback": "Wedding inspiration, photography perspectives and considered planning from TheLeyria.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "journal",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "journal",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "faq",
+      "field": "hero_eyebrow",
+      "fallback": "A few things to know",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "faq",
+      "field": "hero_title",
+      "fallback": "Before we begin.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "faq",
+      "field": "hero_intro",
+      "fallback": "Thoughtful answers to the questions you may be holding.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "faq",
+      "field": "seo_title",
+      "fallback": "Frequently Asked Questions",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "faq",
+      "field": "seo_description",
+      "fallback": "Planning, collections and booking questions for TheLeyria.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "faq",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "faq",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "shared",
+      "field": "section_1_p_1",
+      "fallback": "Begin your story",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "shared",
+      "field": "section_1_h2_1",
+      "fallback": "A day that is",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "shared",
+      "field": "section_1_em_1",
+      "fallback": "entirely yours.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "shared",
+      "field": "section_1_p_2",
+      "fallback": "Tell us what you are imagining. Let’s begin with a conversation.",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "shared",
+      "field": "section_1_a_1",
+      "fallback": "Enquire about your date",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "shared",
+      "field": "cta_path",
+      "fallback": "/contact",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "privacy",
+      "field": "title",
+      "fallback": "Privacy Policy",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "privacy",
+      "field": "sections",
+      "fallback": [],
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "privacy",
+      "field": "seo_title",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "privacy",
+      "field": "seo_description",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "privacy",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "privacy",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "terms",
+      "field": "title",
+      "fallback": "Terms and Conditions",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "terms",
+      "field": "sections",
+      "fallback": [],
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "terms",
+      "field": "seo_title",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "terms",
+      "field": "seo_description",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "terms",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "terms",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "cookies",
+      "field": "title",
+      "fallback": "Cookie Policy",
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "cookies",
+      "field": "sections",
+      "fallback": [],
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "cookies",
+      "field": "seo_title",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "cookies",
+      "field": "seo_description",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "cookies",
+      "field": "canonical_path",
+      "fallback": null,
+      "source": "config/website-content.php"
+    },
+    {
+      "page": "cookies",
+      "field": "social_image_id",
+      "fallback": null,
+      "source": "config/website-content.php"
+    }
+  ],
+  "setting_fallbacks": [
+    {
+      "group": "general",
+      "field": "business_name",
+      "fallback": "TheLeyria",
+      "source": "config/website-settings.php"
+    },
+    {
+      "group": "general",
+      "field": "location",
+      "fallback": "Kluang, Johor",
+      "source": "config/website-settings.php"
+    },
+    {
+      "group": "general",
+      "field": "service_areas",
+      "fallback": "Malaysia & Singapore",
+      "source": "config/website-settings.php"
+    },
+    {
+      "group": "contact",
+      "field": "email",
+      "fallback": "info@theleyria.com",
+      "source": "config/website-settings.php"
+    },
+    {
+      "group": "contact",
+      "field": "phone",
+      "fallback": "+60 123 456 789",
+      "source": "config/website-settings.php"
+    },
+    {
+      "group": "contact",
+      "field": "whatsapp",
+      "fallback": "601160734852",
+      "source": "config/website-settings.php"
+    },
+    {
+      "group": "contact",
+      "field": "whatsapp_text",
+      "fallback": "Hi TheLeyria, I'd like to check availability for my wedding date.",
+      "source": "config/website-settings.php"
+    },
+    {
+      "group": "contact",
+      "field": "address",
+      "fallback": "Kluang, Johor, Malaysia",
+      "source": "config/website-settings.php"
+    },
+    {
+      "group": "contact",
+      "field": "hours",
+      "fallback": "Mon – Sun, 8am – 6pm (MYT)",
+      "source": "config/website-settings.php"
+    },
+    {
+      "group": "branding",
+      "field": "contact_cta",
+      "fallback": "Enquire about your date",
+      "source": "config/website-settings.php"
+    },
+    {
+      "group": "branding",
+      "field": "copyright",
+      "fallback": "THELEYRIA",
+      "source": "config/website-settings.php"
+    }
+  ],
+  "homepage_text_nodes": [
+    {
+      "node": 3,
+      "tag": "A",
+      "text": [
+        "Homepage"
+      ]
+    },
+    {
+      "node": 4,
+      "tag": "A",
+      "text": [
+        "About"
+      ]
+    },
+    {
+      "node": 5,
+      "tag": "A",
+      "text": [
+        "Services"
+      ]
+    },
+    {
+      "node": 8,
+      "tag": "SPAN",
+      "text": [
+        "TheLeyria"
+      ]
+    },
+    {
+      "node": 12,
+      "tag": "SPAN",
+      "text": [
+        "Open main menu"
+      ]
+    },
+    {
+      "node": 16,
+      "tag": "A",
+      "text": [
+        "Story"
+      ]
+    },
+    {
+      "node": 17,
+      "tag": "A",
+      "text": [
+        "Portfolio"
+      ]
+    },
+    {
+      "node": 18,
+      "tag": "A",
+      "text": [
+        "Contact"
+      ]
+    },
+    {
+      "node": 25,
+      "tag": "SPAN",
+      "text": [
+        "Theleyria"
+      ]
+    },
+    {
+      "node": 28,
+      "tag": "SPAN",
+      "text": [
+        "Close menu"
+      ]
+    },
+    {
+      "node": 34,
+      "tag": "A",
+      "text": [
+        "Packages"
+      ]
+    },
+    {
+      "node": 35,
+      "tag": "A",
+      "text": [
+        "Experience"
+      ]
+    },
+    {
+      "node": 36,
+      "tag": "A",
+      "text": [
+        "FAQ"
+      ]
+    },
+    {
+      "node": 37,
+      "tag": "A",
+      "text": [
+        "Homepage"
+      ]
+    },
+    {
+      "node": 38,
+      "tag": "A",
+      "text": [
+        "About"
+      ]
+    },
+    {
+      "node": 39,
+      "tag": "A",
+      "text": [
+        "Services"
+      ]
+    },
+    {
+      "node": 40,
+      "tag": "A",
+      "text": [
+        "Stories"
+      ]
+    },
+    {
+      "node": 41,
+      "tag": "A",
+      "text": [
+        "Portfolio"
+      ]
+    },
+    {
+      "node": 42,
+      "tag": "A",
+      "text": [
+        "Contact"
+      ]
+    },
+    {
+      "node": 44,
+      "tag": "A",
+      "text": [
+        "Log in"
+      ]
+    },
+    {
+      "node": 53,
+      "tag": "P",
+      "text": [
+        "Wedding Photography · Kluang, Johor & Beyond"
+      ]
+    },
+    {
+      "node": 54,
+      "tag": "H1",
+      "text": [
+        "The moments between",
+        "you planned."
+      ]
+    },
+    {
+      "node": 56,
+      "tag": "SPAN",
+      "text": [
+        "the moments"
+      ]
+    },
+    {
+      "node": 57,
+      "tag": "P",
+      "text": [
+        "Candid, emotional wedding photography for couples in Kluang, Johor and across Malaysia. We watch more than we direct — and the gallery shows it."
+      ]
+    },
+    {
+      "node": 59,
+      "tag": "A",
+      "text": [
+        "Book a Session"
+      ]
+    },
+    {
+      "node": 60,
+      "tag": "A",
+      "text": [
+        "View Portfolio"
+      ]
+    },
+    {
+      "node": 62,
+      "tag": "P",
+      "text": [
+        "Documentary · Editorial · Cinematic"
+      ]
+    },
+    {
+      "node": 63,
+      "tag": "A",
+      "text": [
+        "Enquire on Whatsapp"
+      ]
+    },
+    {
+      "node": 68,
+      "tag": "P",
+      "text": [
+        "Based in"
+      ]
+    },
+    {
+      "node": 69,
+      "tag": "P",
+      "text": [
+        "Kluang, Johor"
+      ]
+    },
+    {
+      "node": 71,
+      "tag": "P",
+      "text": [
+        "Available"
+      ]
+    },
+    {
+      "node": 72,
+      "tag": "P",
+      "text": [
+        "Malaysia & Singapore"
+      ]
+    },
+    {
+      "node": 74,
+      "tag": "P",
+      "text": [
+        "Weddings a Year"
+      ]
+    },
+    {
+      "node": 75,
+      "tag": "P",
+      "text": [
+        "Commemorate to Memories"
+      ]
+    },
+    {
+      "node": 86,
+      "tag": "P",
+      "text": [
+        "Our philosophy"
+      ]
+    },
+    {
+      "node": 87,
+      "tag": "H2",
+      "text": [
+        "The moments between",
+        "are the",
+        "."
+      ]
+    },
+    {
+      "node": 89,
+      "tag": "SPAN",
+      "text": [
+        "whole story"
+      ]
+    },
+    {
+      "node": 90,
+      "tag": "P",
+      "text": [
+        "A wedding is remembered in fragments — the glance across the dewan, the grandmother straightening a veil, the five quiet minutes before six hundred guests arrive. TheLeyria exists to hold on to those. We photograph the celebration you planned, and everything that happened around it."
+      ]
+    },
+    {
+      "node": 93,
+      "tag": "DT",
+      "text": [
+        "Candid"
+      ]
+    },
+    {
+      "node": 94,
+      "tag": "DD",
+      "text": [
+        "No shot lists performed for the camera. We stay at the edge of the room and photograph what actually happens."
+      ]
+    },
+    {
+      "node": 96,
+      "tag": "DT",
+      "text": [
+        "Emotional"
+      ]
+    },
+    {
+      "node": 97,
+      "tag": "DD",
+      "text": [
+        "A mother's hand, a brother's laugh, the pause before the akad. These are the frames couples return to years later."
+      ]
+    },
+    {
+      "node": 99,
+      "tag": "DT",
+      "text": [
+        "Intimate"
+      ]
+    },
+    {
+      "node": 100,
+      "tag": "DD",
+      "text": [
+        "Small rooms, natural light, one lens. We work quietly enough that you forget we're there."
+      ]
+    },
+    {
+      "node": 102,
+      "tag": "A",
+      "text": [
+        "More About the Studio"
+      ]
+    },
+    {
+      "node": 107,
+      "tag": "P",
+      "text": [
+        "Featured wedding story"
+      ]
+    },
+    {
+      "node": 108,
+      "tag": "P",
+      "text": [
+        "Aisha & Rayyan"
+      ]
+    },
+    {
+      "node": 109,
+      "tag": "P",
+      "text": [
+        "Kluang, Johor · 14 March 2026"
+      ]
+    },
+    {
+      "node": 116,
+      "tag": "H2",
+      "text": [
+        "A garden akad in Kluang"
+      ]
+    },
+    {
+      "node": 117,
+      "tag": "P",
+      "text": [
+        "A quiet morning ceremony under rain trees, followed by an evening reception lit almost entirely by candlelight."
+      ]
+    },
+    {
+      "node": 118,
+      "tag": "P",
+      "text": [
+        "Full-day photography · Highlight film"
+      ]
+    },
+    {
+      "node": 119,
+      "tag": "A",
+      "text": [
+        "Read the full story"
+      ]
+    },
+    {
+      "node": 125,
+      "tag": "P",
+      "text": [
+        "“We watch more than we direct.”"
+      ]
+    },
+    {
+      "node": 129,
+      "tag": "P",
+      "text": [
+        "Selected work"
+      ]
+    },
+    {
+      "node": 130,
+      "tag": "H2",
+      "text": [
+        "Frames from recent"
+      ]
+    },
+    {
+      "node": 131,
+      "tag": "SPAN",
+      "text": [
+        "seasons"
+      ]
+    },
+    {
+      "node": 132,
+      "tag": "P",
+      "text": [
+        "A short edit from weddings, pre-weddings and engagements across Johor and beyond."
+      ]
+    },
+    {
+      "node": 134,
+      "tag": "A",
+      "text": [
+        "Explore the Full Portfolio"
+      ]
+    },
+    {
+      "node": 139,
+      "tag": "P",
+      "text": [
+        "Dates go quickly"
+      ]
+    },
+    {
+      "node": 140,
+      "tag": "H2",
+      "text": [
+        "Tell us your wedding date — we'll confirm in a day."
+      ]
+    },
+    {
+      "node": 141,
+      "tag": "P",
+      "text": [
+        "Grab your preferred date, and we'll get back to you within 24 hours."
+      ]
+    },
+    {
+      "node": 143,
+      "tag": "A",
+      "text": [
+        "Whatsapp Us"
+      ]
+    },
+    {
+      "node": 147,
+      "tag": "P",
+      "text": [
+        "Wedding Stories"
+      ]
+    },
+    {
+      "node": 148,
+      "tag": "H2",
+      "text": [
+        "Whole days, told"
+      ]
+    },
+    {
+      "node": 149,
+      "tag": "SPAN",
+      "text": [
+        "properly"
+      ]
+    },
+    {
+      "node": 150,
+      "tag": "P",
+      "text": [
+        "Longer edits with the context that single images can't carry."
+      ]
+    },
+    {
+      "node": 156,
+      "tag": "SPAN",
+      "text": [
+        "01"
+      ]
+    },
+    {
+      "node": 158,
+      "tag": "P",
+      "text": [
+        "Mersing, Johor · 2 February 2026"
+      ]
+    },
+    {
+      "node": 159,
+      "tag": "H3",
+      "text": [
+        "Pre-wedding by the Mersing coast"
+      ]
+    },
+    {
+      "node": 160,
+      "tag": "P",
+      "text": [
+        "Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking."
+      ]
+    },
+    {
+      "node": 161,
+      "tag": "SPAN",
+      "text": [
+        "Read the story"
+      ]
+    },
+    {
+      "node": 166,
+      "tag": "SPAN",
+      "text": [
+        "02"
+      ]
+    },
+    {
+      "node": 168,
+      "tag": "P",
+      "text": [
+        "Mersing, Johor · 2 February 2026"
+      ]
+    },
+    {
+      "node": 169,
+      "tag": "H3",
+      "text": [
+        "Pre-wedding by the Mersing coast"
+      ]
+    },
+    {
+      "node": 170,
+      "tag": "P",
+      "text": [
+        "Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking."
+      ]
+    },
+    {
+      "node": 171,
+      "tag": "SPAN",
+      "text": [
+        "Read the story"
+      ]
+    },
+    {
+      "node": 176,
+      "tag": "SPAN",
+      "text": [
+        "03"
+      ]
+    },
+    {
+      "node": 178,
+      "tag": "P",
+      "text": [
+        "Mersing, Johor · 2 February 2026"
+      ]
+    },
+    {
+      "node": 179,
+      "tag": "H3",
+      "text": [
+        "Pre-wedding by the Mersing coast"
+      ]
+    },
+    {
+      "node": 180,
+      "tag": "P",
+      "text": [
+        "Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking."
+      ]
+    },
+    {
+      "node": 181,
+      "tag": "SPAN",
+      "text": [
+        "Read the story"
+      ]
+    },
+    {
+      "node": 183,
+      "tag": "A",
+      "text": [
+        "Read all stories"
+      ]
+    },
+    {
+      "node": 188,
+      "tag": "P",
+      "text": [
+        "Investment"
+      ]
+    },
+    {
+      "node": 189,
+      "tag": "H2",
+      "text": [
+        "Three ways to be",
+        "."
+      ]
+    },
+    {
+      "node": 191,
+      "tag": "SPAN",
+      "text": [
+        "photographed"
+      ]
+    },
+    {
+      "node": 192,
+      "tag": "P",
+      "text": [
+        "From an intimate akad nikah to multi-day celebrations with film coverage. Every package includes a private online gallery and edits done in-house."
+      ]
+    },
+    {
+      "node": 194,
+      "tag": "A",
+      "text": [
+        "See Packages & Pricing"
+      ]
+    },
+    {
+      "node": 201,
+      "tag": "P",
+      "text": [
+        "Essential"
+      ]
+    },
+    {
+      "node": 202,
+      "tag": "P",
+      "text": [
+        "Basic coverage for your special day"
+      ]
+    },
+    {
+      "node": 203,
+      "tag": "P",
+      "text": [
+        "Perfect for couples who want to capture their love story with a simple yet elegant approach."
+      ]
+    },
+    {
+      "node": 204,
+      "tag": "P",
+      "text": [
+        "RM 1,880"
+      ]
+    },
+    {
+      "node": 207,
+      "tag": "P",
+      "text": [
+        "Essential"
+      ]
+    },
+    {
+      "node": 208,
+      "tag": "P",
+      "text": [
+        "Basic coverage for your special day"
+      ]
+    },
+    {
+      "node": 209,
+      "tag": "P",
+      "text": [
+        "Perfect for couples who want to capture their love story with a simple yet elegant approach."
+      ]
+    },
+    {
+      "node": 210,
+      "tag": "P",
+      "text": [
+        "RM 1,880"
+      ]
+    },
+    {
+      "node": 213,
+      "tag": "P",
+      "text": [
+        "Essential"
+      ]
+    },
+    {
+      "node": 214,
+      "tag": "P",
+      "text": [
+        "Basic coverage for your special day"
+      ]
+    },
+    {
+      "node": 215,
+      "tag": "P",
+      "text": [
+        "Perfect for couples who want to capture their love story with a simple yet elegant approach."
+      ]
+    },
+    {
+      "node": 216,
+      "tag": "P",
+      "text": [
+        "RM 1,880"
+      ]
+    },
+    {
+      "node": 221,
+      "tag": "P",
+      "text": [
+        "Where we shoot"
+      ]
+    },
+    {
+      "node": 222,
+      "tag": "H2",
+      "text": [
+        "Wedding photography in",
+        "— and beyond."
+      ]
+    },
+    {
+      "node": 224,
+      "tag": "SPAN",
+      "text": [
+        "Kluang, Johor"
+      ]
+    },
+    {
+      "node": 225,
+      "tag": "P",
+      "text": [
+        "TheLeyria is a Kluang-based wedding photography studio covering Malay, Chinese and mixed-culture weddings across Johor. Because we live here, we plan around the weather, the traffic and the way afternoon light falls in the venues you're considering — not a generic timeline."
+      ]
+    },
+    {
+      "node": 226,
+      "tag": "P",
+      "text": [
+        "Travel within Johor is included in every package. Melaka, Kuala Lumpur and Singapore are quoted on request."
+      ]
+    },
+    {
+      "node": 227,
+      "tag": "A",
+      "text": [
+        "Check your date"
+      ]
+    },
+    {
+      "node": 230,
+      "tag": "P",
+      "text": [
+        "01"
+      ]
+    },
+    {
+      "node": 231,
+      "tag": "H3",
+      "text": [
+        "Kluang"
+      ]
+    },
+    {
+      "node": 232,
+      "tag": "P",
+      "text": [
+        "Home base. Garden akad nikah, family homes along Jalan Mersing and the rain-tree light we know hour by hour."
+      ]
+    },
+    {
+      "node": 234,
+      "tag": "P",
+      "text": [
+        "02"
+      ]
+    },
+    {
+      "node": 235,
+      "tag": "H3",
+      "text": [
+        "Johor Bahru & Iskandar"
+      ]
+    },
+    {
+      "node": 236,
+      "tag": "P",
+      "text": [
+        "Hotel ballrooms, waterfront receptions and same-day city portraits — under an hour and a half from the studio."
+      ]
+    },
+    {
+      "node": 238,
+      "tag": "P",
+      "text": [
+        "03"
+      ]
+    },
+    {
+      "node": 239,
+      "tag": "H3",
+      "text": [
+        "Batu Pahat & Muar"
+      ]
+    },
+    {
+      "node": 240,
+      "tag": "P",
+      "text": [
+        "Dewan receptions with hundreds of guests, photographed with two shooters so nothing is missed."
+      ]
+    },
+    {
+      "node": 242,
+      "tag": "P",
+      "text": [
+        "04"
+      ]
+    },
+    {
+      "node": 243,
+      "tag": "H3",
+      "text": [
+        "Segamat & Mersing"
+      ]
+    },
+    {
+      "node": 244,
+      "tag": "P",
+      "text": [
+        "Hometown kenduri and east-coast beach pre-weddings at Air Papan, timed to the last twenty minutes of light."
+      ]
+    },
+    {
+      "node": 246,
+      "tag": "P",
+      "text": [
+        "05"
+      ]
+    },
+    {
+      "node": 247,
+      "tag": "H3",
+      "text": [
+        "Melaka"
+      ]
+    },
+    {
+      "node": 248,
+      "tag": "P",
+      "text": [
+        "Heritage shophouses, riverside portraits and evening receptions — a favourite escape just over the state line."
+      ]
+    },
+    {
+      "node": 250,
+      "tag": "P",
+      "text": [
+        "06"
+      ]
+    },
+    {
+      "node": 251,
+      "tag": "H3",
+      "text": [
+        "Kuala Lumpur & Singapore"
+      ]
+    },
+    {
+      "node": 252,
+      "tag": "P",
+      "text": [
+        "Quoted on request. We travel light, arrive early, and bring the same unhurried approach wherever the wedding is."
+      ]
+    },
+    {
+      "node": 256,
+      "tag": "P",
+      "text": [
+        "Kind words"
+      ]
+    },
+    {
+      "node": 257,
+      "tag": "H2",
+      "text": [
+        "What couples"
+      ]
+    },
+    {
+      "node": 258,
+      "tag": "SPAN",
+      "text": [
+        "say"
+      ]
+    },
+    {
+      "node": 259,
+      "tag": "P",
+      "text": [
+        "Illustrative demo testimonials, shown while real client words are collected."
+      ]
+    },
+    {
+      "node": 267,
+      "tag": "SPAN",
+      "text": [
+        "“"
+      ]
+    },
+    {
+      "node": 268,
+      "tag": "BLOCKQUOTE",
+      "text": [
+        "We forgot they were there. That's the highest compliment we can give — and then the gallery arrived and we cried through all four hundred photographs."
+      ]
+    },
+    {
+      "node": 270,
+      "tag": "P",
+      "text": [
+        "Demo couple — A & R"
+      ]
+    },
+    {
+      "node": 271,
+      "tag": "P",
+      "text": [
+        "Garden akad · Kluang, Johor"
+      ]
+    },
+    {
+      "node": 275,
+      "tag": "SPAN",
+      "text": [
+        "“"
+      ]
+    },
+    {
+      "node": 276,
+      "tag": "BLOCKQUOTE",
+      "text": [
+        "Every frame looks like it belongs in a magazine, but it still feels like our family. Nothing staged, nothing stiff."
+      ]
+    },
+    {
+      "node": 278,
+      "tag": "P",
+      "text": [
+        "Demo couple — N & F"
+      ]
+    },
+    {
+      "node": 279,
+      "tag": "P",
+      "text": [
+        "Pre-wedding · Mersing, Johor"
+      ]
+    },
+    {
+      "node": 287,
+      "tag": "SPAN",
+      "text": [
+        "“"
+      ]
+    },
+    {
+      "node": 288,
+      "tag": "BLOCKQUOTE",
+      "text": [
+        "Calm, kind and completely unflustered when our schedule fell apart. Worth every ringgit and then some."
+      ]
+    },
+    {
+      "node": 290,
+      "tag": "P",
+      "text": [
+        "Demo couple — H & I"
+      ]
+    },
+    {
+      "node": 291,
+      "tag": "P",
+      "text": [
+        "Engagement · Johor Bahru, Johor"
+      ]
+    },
+    {
+      "node": 298,
+      "tag": "P",
+      "text": [
+        "Check availability"
+      ]
+    },
+    {
+      "node": 299,
+      "tag": "H2",
+      "text": [
+        "Your date is only one detail."
+      ]
+    },
+    {
+      "node": 301,
+      "tag": "SPAN",
+      "text": [
+        "Your memories are forever."
+      ]
+    },
+    {
+      "node": 302,
+      "tag": "P",
+      "text": [
+        "Tell us when and where you're getting married. We'll reply within one working day with availability and a full package guide."
+      ]
+    },
+    {
+      "node": 304,
+      "tag": "A",
+      "text": [
+        "Check Availability"
+      ]
+    },
+    {
+      "node": 305,
+      "tag": "A",
+      "text": [
+        "WhatsApp Us"
+      ]
+    },
+    {
+      "node": 306,
+      "tag": "P",
+      "text": [
+        "Wedding Photography · Kluang, Johor & Beyond"
+      ]
+    }
+  ],
+  "scope": "Exact source fallbacks and approved homepage text, not a statement of truth or production approval. No actual customer records. Local read-only public CMS counts were zero at phase start. Unrouted legacy config/public-site.php examples are not treated as active published CMS content.",
+  "source_photo_ids": [
+    "photo-1519741497674-611481863552",
+    "photo-1591604466107-ec97de577aff",
+    "photo-1515934751635-c81c6bc9a2d8",
+    "photo-1522673607200-164d1b6ce486"
+  ],
+  "hardcoded_review_snippets": [
+    {
+      "source": "resources/views/components/footer.blade.php",
+      "text": "Your Story, beautifully remembered. Wedding photography and film for couples in Klunag, Johor and accross Malaysia.",
+      "review": "Owner spelling, description and service-area approval."
+    },
+    {
+      "source": "resources/views/components/front-layout.blade.php",
+      "text": "meta author: Afham Syafii",
+      "review": "Confirm intended creator metadata; not proof of founder/photographer identity."
+    },
+    {
+      "source": "resources/views/frontend/pages/contact.blade.php",
+      "text": "We store the details you submit so the studio can assess and respond to your enquiry. Please share only information needed to discuss your celebration, and avoid sensitive personal details. This notice covers this enquiry form;",
+      "review": "Owner/legal approval of enquiry-purpose/privacy notice."
+    },
+    {
+      "source": "resources/views/frontend/pages/contact.blade.php",
+      "text": "the full studio Privacy Policy is available separately. / the full studio privacy policy is awaiting owner approval.",
+      "review": "Conditional endings based on actual policy publication; preserve truthful state."
+    },
+    {
+      "source": "resources/views/frontend/pages/contact.blade.php",
+      "text": "I agree that TheLeyria may store these details and contact me about this enquiry, as described in the enquiry privacy notice.",
+      "review": "Owner/legal approval of explicit required consent wording."
+    },
+    {
+      "source": "resources/views/components/site/tracking-consent.blade.php",
+      "text": "Analytics is optional. We use essential storage to remember your choice. Optional analytics loads only after you allow it.",
+      "review": "Review actual processing, policies and third-party resources before enabling; no analytics enabled in this phase."
+    }
+  ]
+}
