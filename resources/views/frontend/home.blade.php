@@ -1,4 +1,5 @@
 <x-front-layout>
+    @php($homeLinks=app(App\Services\SiteContent::class))
     <x-header />
     <main>
         
@@ -22,10 +23,10 @@
                         {{ app(App\Services\SiteContent::class)->text('home', 'hero_p_4') }}
                     </p>
                     <div class="fade-up fade-up-3 mt-11 flex flex-col gap-3 sm:flex-row">
-                        <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_1_path') }}" class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
+                        <a {{ $homeLinks->internalLinkAttributes($homeLinks->text('home', 'cta_1_path')) }} class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
                             {{ app(App\Services\SiteContent::class)->text('home', 'hero_a_1') }}
                         </a>
-                        <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_2_path') }}" class="inline-flex h-12 items-center justify-center border border-ivory-50 bg-ivory-10 px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-500 ease-out hover:border-white hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
+                        <a {{ $homeLinks->internalLinkAttributes($homeLinks->text('home', 'cta_2_path')) }} class="inline-flex h-12 items-center justify-center border border-ivory-50 bg-ivory-10 px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-500 ease-out hover:border-white hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
                             {{ app(App\Services\SiteContent::class)->text('home', 'hero_a_2') }}
                         </a>
                     </div>
@@ -35,7 +36,7 @@
                     <p class="max-w-xs text-[10px] font-normal uppercase leading-relaxed tracking-[0.16em] text-ivory-50">
                         {{ app(App\Services\SiteContent::class)->text('home', 'hero_p_5') }}
                     </p>
-                    <a href="" target="_blank" rel="noopener noreferrer" class="link-underline text-[10px] tracking-[0.2em] uppercase text-ivory-70 hover:text-ivory transition-colors">
+                    <a {{ $homeLinks->whatsappLinkAttributes() }} target="_blank" rel="noopener noreferrer" class="link-underline text-[10px] tracking-[0.2em] uppercase text-ivory-70 hover:text-ivory transition-colors">
                         {{ app(App\Services\SiteContent::class)->text('home', 'hero_a_3') }}
                     </a>
                 </div>
@@ -216,7 +217,7 @@
                                 </a>
                             @endif -->
 
-                                <a href="" class="group relative mt-8 inline-block text-[10px] uppercase tracking-[0.26em] text-white sm:mt-9 sm:text-[0.68rem]">
+                                <a {{ $homeLinks->unavailableLinkAttributes('Illustrative story — awaiting owner content and destination approval.') }} data-home-demo="featured-story" class="group relative mt-8 inline-block text-[10px] uppercase tracking-[0.26em] text-white sm:mt-9 sm:text-[0.68rem]">
                                     Read the full story
                                     <span class="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-100 bg-white transition-transform duration-500 group-hover:scale-x-0"></span>
                                 </a>
@@ -327,7 +328,7 @@
                 </div>
 
                 <div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
-                    <a href="" class="group block" aria-label="View story" >
+                    <a {{ $homeLinks->unavailableLinkAttributes('Illustrative story — awaiting owner content and destination approval.') }} data-home-demo="story-01" class="group block" aria-label="Read the story — Pre-wedding by the Mersing coast, illustrative card 01, unavailable" >
                         <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
                             <x-site.home-image
                                 src="https://images.unsplash.com/photo-1519741497674-611481863552"
@@ -350,7 +351,7 @@
                             </span>
                         </div>
                     </a>
-                    <a href="" class="group block" aria-label="View story" >
+                    <a {{ $homeLinks->unavailableLinkAttributes('Illustrative story — awaiting owner content and destination approval.') }} data-home-demo="story-02" class="group block" aria-label="Read the story — Pre-wedding by the Mersing coast, illustrative card 02, unavailable" >
                         <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
                             <x-site.home-image
                                 src="https://images.unsplash.com/photo-1591604466107-ec97de577aff"
@@ -373,7 +374,7 @@
                             </span>
                         </div>
                     </a>
-                    <a href="" class="group block" aria-label="View story" >
+                    <a {{ $homeLinks->unavailableLinkAttributes('Illustrative story — awaiting owner content and destination approval.') }} data-home-demo="story-03" class="group block" aria-label="Read the story — Pre-wedding by the Mersing coast, illustrative card 03, unavailable" >
                         <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
                             <x-site.home-image
                                 src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8"
@@ -399,7 +400,7 @@
 
                 </div>
                 <div class="mt-16 text-center">
-                    <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_3_path') }}" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
+                    <a {{ $homeLinks->internalLinkAttributes($homeLinks->text('home', 'cta_3_path')) }} class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
                         Read all stories
                     </a>
                 </div>
@@ -420,7 +421,7 @@
                             {{ app(App\Services\SiteContent::class)->text('home', 'investment_p_2') }}
                         </p>
                         <div class="mt-10">
-                            <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_4_path') }}" class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-ink px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-ivory transition-all duration-500 hover:border-[#4d3e27] hover:bg-charcoal hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
+                            <a {{ $homeLinks->internalLinkAttributes($homeLinks->text('home', 'cta_4_path')) }} class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-ink px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-ivory transition-all duration-500 hover:border-[#4d3e27] hover:bg-charcoal hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
                                 {{ app(App\Services\SiteContent::class)->text('home', 'investment_a_1') }} {{ app(App\Services\SiteContent::class)->text('home', 'investment_a_2') }} {{ app(App\Services\SiteContent::class)->text('home', 'investment_a_3') }}
                             </a>
                         </div>
@@ -431,7 +432,7 @@
 
                     <div class="space-y-px border-t border-border">
                         <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                            <a href="" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
+                            <a {{ $homeLinks->unavailableLinkAttributes('Illustrative package — awaiting owner content and destination approval.') }} data-home-demo="package-01" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
                                 <div>
                                     <p class="font-display text-2xl text-ink">Essential</p>
                                     <p class="mt-2 text-sm text-muted-foreground">Basic coverage for your special day</p>
@@ -444,7 +445,7 @@
                                 </p>
                             </a>
 
-                            <a href="" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
+                            <a {{ $homeLinks->unavailableLinkAttributes('Illustrative package — awaiting owner content and destination approval.') }} data-home-demo="package-02" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
                                 <div>
                                     <p class="font-display text-2xl text-ink">Essential</p>
                                     <p class="mt-2 text-sm text-muted-foreground">Basic coverage for your special day</p>
@@ -457,7 +458,7 @@
                                 </p>
                             </a>
 
-                            <a href="" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
+                            <a {{ $homeLinks->unavailableLinkAttributes('Illustrative package — awaiting owner content and destination approval.') }} data-home-demo="package-03" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
                                 <div>
                                     <p class="font-display text-2xl text-ink">Essential</p>
                                     <p class="mt-2 text-sm text-muted-foreground">Basic coverage for your special day</p>
@@ -490,7 +491,7 @@
                         <p class="mt-5 max-w-md text-[0.975rem] leading-[1.9] text-muted-foreground">
                             {{ app(App\Services\SiteContent::class)->text('home', 'coverage_p_3') }}
                         </p>
-                        <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_5_path') }}" class="link-underline mt-9 inline-block text-[0.68rem] tracking-[0.26em] uppercase text-ink">
+                        <a {{ $homeLinks->internalLinkAttributes($homeLinks->text('home', 'cta_5_path')) }} class="link-underline mt-9 inline-block text-[0.68rem] tracking-[0.26em] uppercase text-ink">
                             {{ app(App\Services\SiteContent::class)->text('home', 'coverage_a_1') }}
                         </a>
                     </div>
@@ -634,7 +635,7 @@
                     {{ app(App\Services\SiteContent::class)->text('home', 'closing_p_2') }}
                 </p>
                 <div class="mt-11 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <a href="{{ app(App\Services\SiteContent::class)->text('home', 'cta_6_path') }}" class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
+                    <a {{ $homeLinks->internalLinkAttributes($homeLinks->text('home', 'cta_6_path')) }} class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">
                         {{ app(App\Services\SiteContent::class)->text('home', 'closing_a_1') }}
                     </a>
                     @if($whatsappUrl)<a href="{{ $whatsappUrl }}" class="inline-flex h-12 items-center justify-center border border-ivory-50 bg-ivory-10 px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-500 ease-out hover:border-white hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9">

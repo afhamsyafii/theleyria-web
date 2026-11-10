@@ -12,5 +12,5 @@
 <p class="editorial-copy mt-5">{{ $offering->excerpt }}</p>
 @if($offering->kind==='package' && $offering->priceLabel())<p class="offering-price mt-6">{{ $offering->priceLabel() }}</p>
 @endif
-<div class="mt-6 flex flex-wrap gap-6"><a class="link-underline" href="{{ $offering->publicUrl() }}">Explore {{ $offering->kind==='package'?'collection':'service' }}</a><a class="link-underline" href="{{ route('contact',[$offering->kind.'_id'=>$offering->id]) }}">{{ $offering->kind==='package'?'Request quotation':'Enquire' }}</a></div>
+<div class="mt-6 flex flex-wrap gap-6"><a class="link-underline" href="{{ $offering->publicUrl() }}" aria-label="Explore {{ $offering->kind==='package'?'collection':'service' }}: {{ $offering->name }}">Explore {{ $offering->kind==='package'?'collection':'service' }}</a><a class="link-underline" href="{{ route('contact',[$offering->kind.'_id'=>$offering->id]) }}" aria-label="{{ $offering->kind==='package'?'Request quotation':'Enquire' }}: {{ $offering->name }}">{{ $offering->kind==='package'?'Request quotation':'Enquire' }}</a></div>
 </article>

@@ -1,6 +1,6 @@
 <?php
 
-it('matches the original approved homepage with only the explicit performance review contract applied', function () {
+it('matches the original approved homepage with only the explicit performance and navigation review contracts applied', function () {
     $html = $this->get('/')->assertOk()->getContent();
     $previous = libxml_use_internal_errors(true);
     $dom = new DOMDocument;
@@ -53,6 +53,28 @@ it('matches the original approved homepage with only the explicit performance re
             : ['href', 'aria-label'];
         expect(array_diff(array_keys($change['after']), $allowed))->toBe([]);
         $attributes = array_replace($attributes, $change['after']);
+        ksort($attributes);
+        $node['attributes'] = array_map(fn ($key, $value) => [$key, $value], array_keys($attributes), array_values($attributes));
+        unset($node);
+    }
+    $navigation = json_decode(file_get_contents(base_path('tests/Fixtures/homepage-navigation-changes.json')), true, 512, JSON_THROW_ON_ERROR);
+    expect(hash_file('sha256', base_path('tests/Fixtures/homepage-performance-changes.json')))->toBe($navigation['performanceContractSha256']);
+    expect($navigation['changes'])->toHaveCount(8);
+    foreach ($navigation['changes'] as $change) {
+        $node = &$expected[$change['node']];
+        expect($node['tag'])->toBe('A');
+        $attributes = array_column($node['attributes'], 1, 0);
+        foreach ($change['before'] as $key => $value) {
+            expect($attributes[$key] ?? null)->toBe($value);
+        }
+        expect(array_diff(array_keys($change['after']), ['href', 'role', 'aria-disabled', 'tabindex', 'title', 'aria-description', 'style', 'data-home-demo', 'aria-label']))->toBe([]);
+        foreach ($change['after'] as $key => $value) {
+            if ($value === null) {
+                unset($attributes[$key]);
+            } else {
+                $attributes[$key] = $value;
+            }
+        }
         ksort($attributes);
         $node['attributes'] = array_map(fn ($key, $value) => [$key, $value], array_keys($attributes), array_values($attributes));
         unset($node);

@@ -162,6 +162,9 @@ blockquote {
   }
 }
 
+/* Disabled public destinations retain their design and remain identifiable by keyboard. */
+a[aria-disabled="true"]:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+
 .media-zoom {
   overflow: hidden;
   & img {

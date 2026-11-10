@@ -1,0 +1,198 @@
+{
+  "originalFixtureSha256": "04138e5130ccf6f9005341d6eb671801911193725b08c39692cf92864d244b33",
+  "performanceContractSha256": "f2ed0fc766d22e7793a8146e55f1b0e8c3b1d8aeeb7b20c5c94a79fc73ab4c89",
+  "changes": [
+    {
+      "node": 63,
+      "tag": "A",
+      "slot": "hero-whatsapp",
+      "before": {
+        "href": ""
+      },
+      "after": {
+        "href": "https://wa.me/601160734852?text=Hi+TheLeyria%2C+I%27d+like+to+check+availability+for+my+wedding+date."
+      }
+    },
+    {
+      "node": 119,
+      "tag": "A",
+      "slot": "featured-story",
+      "before": {
+        "href": "",
+        "role": null,
+        "aria-disabled": null,
+        "tabindex": null,
+        "title": null,
+        "aria-description": null,
+        "style": null,
+        "data-home-demo": null
+      },
+      "after": {
+        "href": null,
+        "role": "link",
+        "aria-disabled": "true",
+        "tabindex": "0",
+        "title": "Illustrative story — awaiting owner content and destination approval.",
+        "aria-description": "Illustrative story — awaiting owner content and destination approval.",
+        "style": "cursor: not-allowed;",
+        "data-home-demo": "featured-story"
+      }
+    },
+    {
+      "node": 152,
+      "tag": "A",
+      "slot": "story-01",
+      "before": {
+        "href": "",
+        "role": null,
+        "aria-disabled": null,
+        "tabindex": null,
+        "title": null,
+        "aria-description": null,
+        "style": null,
+        "data-home-demo": null,
+        "aria-label": "View story"
+      },
+      "after": {
+        "href": null,
+        "role": "link",
+        "aria-disabled": "true",
+        "tabindex": "0",
+        "title": "Illustrative story — awaiting owner content and destination approval.",
+        "aria-description": "Illustrative story — awaiting owner content and destination approval.",
+        "style": "cursor: not-allowed;",
+        "data-home-demo": "story-01",
+        "aria-label": "Read the story — Pre-wedding by the Mersing coast, illustrative card 01, unavailable"
+      }
+    },
+    {
+      "node": 162,
+      "tag": "A",
+      "slot": "story-02",
+      "before": {
+        "href": "",
+        "role": null,
+        "aria-disabled": null,
+        "tabindex": null,
+        "title": null,
+        "aria-description": null,
+        "style": null,
+        "data-home-demo": null,
+        "aria-label": "View story"
+      },
+      "after": {
+        "href": null,
+        "role": "link",
+        "aria-disabled": "true",
+        "tabindex": "0",
+        "title": "Illustrative story — awaiting owner content and destination approval.",
+        "aria-description": "Illustrative story — awaiting owner content and destination approval.",
+        "style": "cursor: not-allowed;",
+        "data-home-demo": "story-02",
+        "aria-label": "Read the story — Pre-wedding by the Mersing coast, illustrative card 02, unavailable"
+      }
+    },
+    {
+      "node": 172,
+      "tag": "A",
+      "slot": "story-03",
+      "before": {
+        "href": "",
+        "role": null,
+        "aria-disabled": null,
+        "tabindex": null,
+        "title": null,
+        "aria-description": null,
+        "style": null,
+        "data-home-demo": null,
+        "aria-label": "View story"
+      },
+      "after": {
+        "href": null,
+        "role": "link",
+        "aria-disabled": "true",
+        "tabindex": "0",
+        "title": "Illustrative story — awaiting owner content and destination approval.",
+        "aria-description": "Illustrative story — awaiting owner content and destination approval.",
+        "style": "cursor: not-allowed;",
+        "data-home-demo": "story-03",
+        "aria-label": "Read the story — Pre-wedding by the Mersing coast, illustrative card 03, unavailable"
+      }
+    },
+    {
+      "node": 199,
+      "tag": "A",
+      "slot": "package-01",
+      "before": {
+        "href": "",
+        "role": null,
+        "aria-disabled": null,
+        "tabindex": null,
+        "title": null,
+        "aria-description": null,
+        "style": null,
+        "data-home-demo": null
+      },
+      "after": {
+        "href": null,
+        "role": "link",
+        "aria-disabled": "true",
+        "tabindex": "0",
+        "title": "Illustrative package — awaiting owner content and destination approval.",
+        "aria-description": "Illustrative package — awaiting owner content and destination approval.",
+        "style": "cursor: not-allowed;",
+        "data-home-demo": "package-01"
+      }
+    },
+    {
+      "node": 205,
+      "tag": "A",
+      "slot": "package-02",
+      "before": {
+        "href": "",
+        "role": null,
+        "aria-disabled": null,
+        "tabindex": null,
+        "title": null,
+        "aria-description": null,
+        "style": null,
+        "data-home-demo": null
+      },
+      "after": {
+        "href": null,
+        "role": "link",
+        "aria-disabled": "true",
+        "tabindex": "0",
+        "title": "Illustrative package — awaiting owner content and destination approval.",
+        "aria-description": "Illustrative package — awaiting owner content and destination approval.",
+        "style": "cursor: not-allowed;",
+        "data-home-demo": "package-02"
+      }
+    },
+    {
+      "node": 211,
+      "tag": "A",
+      "slot": "package-03",
+      "before": {
+        "href": "",
+        "role": null,
+        "aria-disabled": null,
+        "tabindex": null,
+        "title": null,
+        "aria-description": null,
+        "style": null,
+        "data-home-demo": null
+      },
+      "after": {
+        "href": null,
+        "role": "link",
+        "aria-disabled": "true",
+        "tabindex": "0",
+        "title": "Illustrative package — awaiting owner content and destination approval.",
+        "aria-description": "Illustrative package — awaiting owner content and destination approval.",
+        "style": "cursor: not-allowed;",
+        "data-home-demo": "package-03"
+      }
+    }
+  ]
+}

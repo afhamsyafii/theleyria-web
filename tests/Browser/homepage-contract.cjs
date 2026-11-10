@@ -15,6 +15,14 @@ module.exports = function applyHomepageContract(original) {
         // Original browser capture uses JavaScript's default code-unit sorting.
         node.attributes.sort();
     }
+    const navigation=JSON.parse(fs.readFileSync(path.join(__dirname,'../Fixtures/homepage-navigation-changes.json')));
+    for(const change of navigation.changes){
+        const node=expected[change.node],attributes=Object.fromEntries(node.attributes);
+        if(node.tag!=='A')throw Error('Unexpected navigation node '+change.slot);
+        for(const [key,value] of Object.entries(change.before))if((attributes[key]??null)!==value)throw Error('Original navigation attribute mismatch: '+change.slot+'/'+key);
+        for(const [key,value] of Object.entries(change.after)){if(value===null)delete attributes[key];else attributes[key]=value;}
+        node.attributes=Object.entries(attributes).sort();
+    }
     return expected;
 };
 
