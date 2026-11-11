@@ -1,0 +1,289 @@
+{
+  "source": "origin/main 52e385d homepage Blade rendered without modification, all AOS sections made visible for both baseline and populated audit; no colour styles changed",
+  "results": [
+    {
+      "width": 375,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                ".text-white\\/45.sm\\:text-\\[0\\.65rem\\].text-\\[10px\\]"
+              ],
+              "html": "<p class=\"text-[10px] uppercase tracking-[0.24em] text-white/45 sm:text-[0.65rem]\">\n                        Kluang, Johor\n                        \u00b7\n                        14 March 2026\n                    </p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.4 (foreground color: #848484, background color: #1f1f1f, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#848484",
+                    "bgColor": "#1f1f1f",
+                    "contrastRatio": 4.4,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".text-\\[9px\\]"
+              ],
+              "html": "<p class=\"mt-7 text-[9px] uppercase tracking-[0.24em] text-white/45 sm:mt-8 sm:text-[0.62rem]\">\n                                    Full-day photography \u00b7 Highlight film\n                                </p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.4 (foreground color: #848484, background color: #1f1f1f, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#848484",
+                    "bgColor": "#1f1f1f",
+                    "contrastRatio": 4.4,
+                    "fontSize": "6.8pt (9px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+              ],
+              "html": "<p class=\"text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]\">Wedding Stories</p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#6b7280",
+                    "bgColor": "#f1ece4",
+                    "contrastRatio": 4.11,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+              ],
+              "html": "<p class=\"mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]\">Longer edits with the context that single images can't carry.</p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#6b7280",
+                    "bgColor": "#f1ece4",
+                    "contrastRatio": 4.11,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+              ],
+              "html": "<p class=\"text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]\">Kind words</p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#6b7280",
+                    "bgColor": "#f1ece4",
+                    "contrastRatio": 4.11,
+                    "fontSize": "7.5pt (10px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+              ],
+              "html": "<p class=\"mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]\">Illustrative demo testimonials, shown while real client words are collected.</p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#6b7280",
+                    "bgColor": "#f1ece4",
+                    "contrastRatio": 4.11,
+                    "fontSize": "10.5pt (14px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        "aria-valid-attr-value",
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 1440,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                ".text-white\\/45.sm\\:text-\\[0\\.65rem\\].text-\\[10px\\]"
+              ],
+              "html": "<p class=\"text-[10px] uppercase tracking-[0.24em] text-white/45 sm:text-[0.65rem]\">\n                        Kluang, Johor\n                        \u00b7\n                        14 March 2026\n                    </p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.4 (foreground color: #848484, background color: #1f1f1f, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#848484",
+                    "bgColor": "#1f1f1f",
+                    "contrastRatio": 4.4,
+                    "fontSize": "7.8pt (10.4px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".text-\\[9px\\]"
+              ],
+              "html": "<p class=\"mt-7 text-[9px] uppercase tracking-[0.24em] text-white/45 sm:mt-8 sm:text-[0.62rem]\">\n                                    Full-day photography \u00b7 Highlight film\n                                </p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.4 (foreground color: #848484, background color: #1f1f1f, font size: 7.4pt (9.92px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#848484",
+                    "bgColor": "#1f1f1f",
+                    "contrastRatio": 4.4,
+                    "fontSize": "7.4pt (9.92px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+              ],
+              "html": "<p class=\"text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]\">Wedding Stories</p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#6b7280",
+                    "bgColor": "#f1ece4",
+                    "contrastRatio": 4.11,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+              ],
+              "html": "<p class=\"mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]\">Longer edits with the context that single images can't carry.</p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 11.7pt (15.6px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#6b7280",
+                    "bgColor": "#f1ece4",
+                    "contrastRatio": 4.11,
+                    "fontSize": "11.7pt (15.6px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+              ],
+              "html": "<p class=\"text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]\">Kind words</p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#6b7280",
+                    "bgColor": "#f1ece4",
+                    "contrastRatio": 4.11,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            },
+            {
+              "target": [
+                ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+              ],
+              "html": "<p class=\"mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]\">Illustrative demo testimonials, shown while real client words are collected.</p>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 11.7pt (15.6px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "checks": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#6b7280",
+                    "bgColor": "#f1ece4",
+                    "contrastRatio": 4.11,
+                    "fontSize": "11.7pt (15.6px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        "aria-valid-attr-value",
+        "color-contrast"
+      ]
+    }
+  ],
+  "originalFixtureSha256": "04138e5130ccf6f9005341d6eb671801911193725b08c39692cf92864d244b33",
+  "mergeCommit": "52e385ddacc2d9b29f02d39bbf08d2735ffa70c3"
+}
