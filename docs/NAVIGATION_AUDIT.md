@@ -1,5 +1,8 @@
 # Navigation audit — Phase 3E.2
 
+**Current homepage follow-up (11 November 2026):** the dynamic CMS milestone supersedes the historical E2 demo-slot treatment below. The seven static story/package controls and three illustrative reviews are removed; eligible records independently populate the existing slots through their normal publication/consent rules. The owner approved up to three matching Selected Work collection cards. No demo-to-record name matching, factual approval or application content seeding occurred. The remaining fixed claims/contact/legal/rights decisions still apply. See [current mapping and verification](HOMEPAGE_CMS_INTEGRATION.md).
+
+
 ## Plan, provenance and owner decision
 
 10 November 2026 MYT. PR #12 merged at 14:52:28 MYT; fetched main `75ee6a6c0878173443f0ae94ad728ea2d5c9aae9`. GitHub has no submitted formal review record; merge is verified. Fresh branch: `feature/phase-3e2-navigation-content`. Read the existing rules, homepage/performance/final-QA/production/validation reports and public routes before implementation.

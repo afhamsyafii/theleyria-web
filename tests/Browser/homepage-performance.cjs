@@ -22,7 +22,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
                 await cdp.send('Network.enable');
                 await cdp.send('Network.setCacheDisabled', {cacheDisabled: false});
                 await page.addInitScript(() => {
-                    window.__homepageLab = {lcp: null, lcpElement: null, cls: 0};
+                    window.__homepageLab = {lcp: null, lcpElement: null, cls: 0, shifts: []};
                     new PerformanceObserver(list => {
                         for (const e of list.getEntries()) {
                             window.__homepageLab.lcp = e.startTime;
@@ -30,7 +30,10 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
                         }
                     }).observe({type: 'largest-contentful-paint', buffered: true});
                     new PerformanceObserver(list => {
-                        for (const e of list.getEntries()) if (!e.hadRecentInput) window.__homepageLab.cls += e.value;
+                        for (const e of list.getEntries()) if (!e.hadRecentInput) {
+                            window.__homepageLab.cls += e.value;
+                            window.__homepageLab.shifts.push({time:e.startTime,value:e.value,sources:e.sources.map(s=>({tag:s.node?.tagName,class:s.node?.className,text:s.node?.textContent?.slice(0,120),previous:s.previousRect.toJSON(),current:s.currentRect.toJSON()}))});
+                        }
                     }).observe({type: 'layout-shift', buffered: true});
                 });
                 for (const cache of ['cold', 'warm']) {
@@ -72,7 +75,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
                     const metrics = await page.evaluate(() => {
                         const n = performance.getEntriesByType('navigation')[0];
                         return {
-                            lcpMs: window.__homepageLab.lcp, lcpElement: window.__homepageLab.lcpElement, cls: window.__homepageLab.cls,
+                            lcpMs: window.__homepageLab.lcp, lcpElement: window.__homepageLab.lcpElement, cls: window.__homepageLab.cls, shifts: window.__homepageLab.shifts,
                             fcpMs: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null,
                             ttfbMs: n.responseStart - n.requestStart, loadMs: n.loadEventEnd || null,
                             overflow: document.documentElement.scrollWidth > innerWidth,

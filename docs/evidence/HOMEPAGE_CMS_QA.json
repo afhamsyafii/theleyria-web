@@ -1,0 +1,3778 @@
+{
+  "dateMyt": "2026-11-11",
+  "baseCommit": "52e385ddacc2d9b29f02d39bbf08d2735ffa70c3",
+  "baselinePhp": {
+    "tests": 314,
+    "assertions": 2759
+  },
+  "finalPhp": {
+    "tests": 335,
+    "assertions": 2937
+  },
+  "browser": {
+    "method": "Synthetic local records; Chromium/Firefox; seven widths; five content states; external communications disabled. No physical devices/field CWV/full WCAG claim.",
+    "responsive": [
+      {
+        "width": 320,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 375,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 768,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 1024,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 1920,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 375,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 768,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 1024,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 1920,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 375,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 768,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 1024,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 1920,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 375,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 768,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 1024,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 1920,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 375,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 768,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 1024,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 1920,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "\"Cormorant Garamond\", \"Times New Roman\", serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "chromium",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 375,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 768,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 1024,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 1920,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "empty",
+        "status": 200
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 375,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 768,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 1024,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 1920,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 0,
+          "portfolio": 1,
+          "package": 1,
+          "testimonial": 1
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "one",
+        "status": 200
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 375,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 768,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 1024,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 1920,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 1,
+          "portfolio": 2,
+          "package": 2,
+          "testimonial": 2
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "two",
+        "status": 200
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 375,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 768,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 1024,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 1920,
+        "overflow": false,
+        "counts": {
+          "featured-story": 1,
+          "story": 3,
+          "portfolio": 3,
+          "package": 3,
+          "testimonial": 3
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "full",
+        "status": 200
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 375,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 768,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 1024,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "withdrawn",
+        "status": 200
+      },
+      {
+        "width": 1920,
+        "overflow": false,
+        "counts": {
+          "featured-story": 0,
+          "story": 0,
+          "portfolio": 0,
+          "package": 0,
+          "testimonial": 0
+        },
+        "broken": [],
+        "privateLeak": false,
+        "emptyLinks": 0,
+        "fonts": [
+          "Cormorant Garamond, Times New Roman, serif",
+          "Jost, ui-sans-serif, system-ui, sans-serif"
+        ],
+        "browser": "firefox",
+        "state": "withdrawn",
+        "status": 200
+      }
+    ],
+    "accessibility": [
+      {
+        "width": 375,
+        "newFindings": [],
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".text-\\[9px\\]"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.4 (foreground color: #848484, background color: #1f1f1f, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          "aria-valid-attr-value",
+          "color-contrast"
+        ]
+      },
+      {
+        "width": 1440,
+        "newFindings": [],
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".text-\\[9px\\]"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.4 (foreground color: #848484, background color: #1f1f1f, font size: 7.4pt (9.92px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 11.7pt (15.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 11.7pt (15.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          "aria-valid-attr-value",
+          "color-contrast"
+        ]
+      }
+    ],
+    "styles": [
+      {
+        "browser": "chromium",
+        "pictures": [
+          {
+            "src": "http://127.0.0.1:8013/photographs/1/large",
+            "srcset": "http://127.0.0.1:8013/photographs/1/thumb 320w, http://127.0.0.1:8013/photographs/1/medium 960w, http://127.0.0.1:8013/photographs/1/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/2/large",
+            "srcset": "http://127.0.0.1:8013/photographs/2/thumb 320w, http://127.0.0.1:8013/photographs/2/medium 960w, http://127.0.0.1:8013/photographs/2/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/3/large",
+            "srcset": "http://127.0.0.1:8013/photographs/3/thumb 320w, http://127.0.0.1:8013/photographs/3/medium 960w, http://127.0.0.1:8013/photographs/3/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/2/large",
+            "srcset": "http://127.0.0.1:8013/photographs/2/thumb 320w, http://127.0.0.1:8013/photographs/2/medium 960w, http://127.0.0.1:8013/photographs/2/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/3/large",
+            "srcset": "http://127.0.0.1:8013/photographs/3/thumb 320w, http://127.0.0.1:8013/photographs/3/medium 960w, http://127.0.0.1:8013/photographs/3/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "5861 / 3907",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/4/large",
+            "srcset": "http://127.0.0.1:8013/photographs/4/thumb 320w, http://127.0.0.1:8013/photographs/4/medium 960w, http://127.0.0.1:8013/photographs/4/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/1/large",
+            "srcset": "http://127.0.0.1:8013/photographs/1/thumb 320w, http://127.0.0.1:8013/photographs/1/medium 960w, http://127.0.0.1:8013/photographs/1/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/2/large",
+            "srcset": "http://127.0.0.1:8013/photographs/2/thumb 320w, http://127.0.0.1:8013/photographs/2/medium 960w, http://127.0.0.1:8013/photographs/2/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/3/large",
+            "srcset": "http://127.0.0.1:8013/photographs/3/thumb 320w, http://127.0.0.1:8013/photographs/3/medium 960w, http://127.0.0.1:8013/photographs/3/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          }
+        ]
+      },
+      {
+        "browser": "firefox",
+        "pictures": [
+          {
+            "src": "http://127.0.0.1:8013/photographs/1/large",
+            "srcset": "http://127.0.0.1:8013/photographs/1/thumb 320w, http://127.0.0.1:8013/photographs/1/medium 960w, http://127.0.0.1:8013/photographs/1/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/2/large",
+            "srcset": "http://127.0.0.1:8013/photographs/2/thumb 320w, http://127.0.0.1:8013/photographs/2/medium 960w, http://127.0.0.1:8013/photographs/2/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/3/large",
+            "srcset": "http://127.0.0.1:8013/photographs/3/thumb 320w, http://127.0.0.1:8013/photographs/3/medium 960w, http://127.0.0.1:8013/photographs/3/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/2/large",
+            "srcset": "http://127.0.0.1:8013/photographs/2/thumb 320w, http://127.0.0.1:8013/photographs/2/medium 960w, http://127.0.0.1:8013/photographs/2/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/3/large",
+            "srcset": "http://127.0.0.1:8013/photographs/3/thumb 320w, http://127.0.0.1:8013/photographs/3/medium 960w, http://127.0.0.1:8013/photographs/3/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "5861 / 3907",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/4/large",
+            "srcset": "http://127.0.0.1:8013/photographs/4/thumb 320w, http://127.0.0.1:8013/photographs/4/medium 960w, http://127.0.0.1:8013/photographs/4/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/1/large",
+            "srcset": "http://127.0.0.1:8013/photographs/1/thumb 320w, http://127.0.0.1:8013/photographs/1/medium 960w, http://127.0.0.1:8013/photographs/1/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/2/large",
+            "srcset": "http://127.0.0.1:8013/photographs/2/thumb 320w, http://127.0.0.1:8013/photographs/2/medium 960w, http://127.0.0.1:8013/photographs/2/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          },
+          {
+            "src": "http://127.0.0.1:8013/photographs/3/large",
+            "srcset": "http://127.0.0.1:8013/photographs/3/thumb 320w, http://127.0.0.1:8013/photographs/3/medium 960w, http://127.0.0.1:8013/photographs/3/large 1600w",
+            "loading": "lazy",
+            "decoding": "async",
+            "ratio": "3 / 2",
+            "fit": "cover",
+            "position": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "message": "chromium/empty/320: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/320: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/320: approved font families",
+        "pass": true
+      },
+      {
+        "message": "Exact empty-state original DOM contract 320",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/375: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/375: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/375: approved font families",
+        "pass": true
+      },
+      {
+        "message": "Exact empty-state original DOM contract 375",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/390: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/390: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/390: approved font families",
+        "pass": true
+      },
+      {
+        "message": "Exact empty-state original DOM contract 390",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/768: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/768: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/768: approved font families",
+        "pass": true
+      },
+      {
+        "message": "Exact empty-state original DOM contract 768",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/1024: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/1024: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/1024: approved font families",
+        "pass": true
+      },
+      {
+        "message": "Exact empty-state original DOM contract 1024",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/1440: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/1440: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/1440: approved font families",
+        "pass": true
+      },
+      {
+        "message": "Exact empty-state original DOM contract 1440",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/1920: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/1920: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/empty/1920: approved font families",
+        "pass": true
+      },
+      {
+        "message": "Exact empty-state original DOM contract 1920",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/320: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/320: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/320: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/375: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/375: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/375: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/390: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/390: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/390: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/768: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/768: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/768: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/1024: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/1024: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/1024: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/1440: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/1440: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/1440: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/1920: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/1920: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/one/1920: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/320: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/320: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/320: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/375: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/375: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/375: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/390: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/390: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/390: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/768: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/768: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/768: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/1024: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/1024: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/1024: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/1440: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/1440: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/1440: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/1920: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/1920: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/two/1920: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/320: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/320: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/320: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/375: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/375: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/375: approved font families",
+        "pass": true
+      },
+      {
+        "message": "No accessibility regressions against unmodified merged-homepage scan 375",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/390: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/390: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/390: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/768: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/768: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/768: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/1024: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/1024: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/1024: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/1440: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/1440: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/1440: approved font families",
+        "pass": true
+      },
+      {
+        "message": "No accessibility regressions against unmodified merged-homepage scan 1440",
+        "pass": true
+      },
+      {
+        "message": "No repeated published destination chromium",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination chromium /stories/home-story-0",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination chromium /portfolio/home-collection-0",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination chromium /portfolio/home-collection-1",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination chromium /portfolio/home-collection-2",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination chromium /stories/home-story-1",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination chromium /stories/home-story-2",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination chromium /stories/home-story-3",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination chromium /packages/home-package-0",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination chromium /packages/home-package-1",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination chromium /packages/home-package-2",
+        "pass": true
+      },
+      {
+        "message": "CMS derivative markup and crop chromium",
+        "pass": true
+      },
+      {
+        "message": "Keyboard dynamic link focus chromium",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/1920: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/1920: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/full/1920: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/320: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/320: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/320: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/375: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/375: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/375: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/390: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/390: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/390: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/768: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/768: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/768: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/1024: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/1024: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/1024: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/1440: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/1440: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/1440: approved font families",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/1920: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/1920: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "chromium/withdrawn/1920: approved font families",
+        "pass": true
+      },
+      {
+        "message": "Mobile menu chromium",
+        "pass": true
+      },
+      {
+        "message": "Mobile menu Escape chromium",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/320: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/320: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/320: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/375: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/375: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/375: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/390: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/390: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/390: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/768: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/768: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/768: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/1024: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/1024: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/1024: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/1440: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/1440: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/1440: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/1920: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/1920: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/empty/1920: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/320: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/320: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/320: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/375: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/375: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/375: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/390: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/390: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/390: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/768: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/768: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/768: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/1024: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/1024: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/1024: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/1440: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/1440: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/1440: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/1920: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/1920: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/one/1920: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/320: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/320: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/320: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/375: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/375: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/375: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/390: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/390: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/390: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/768: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/768: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/768: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/1024: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/1024: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/1024: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/1440: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/1440: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/1440: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/1920: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/1920: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/two/1920: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/320: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/320: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/320: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/375: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/375: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/375: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/390: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/390: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/390: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/768: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/768: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/768: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/1024: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/1024: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/1024: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/1440: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/1440: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/1440: approved font families",
+        "pass": true
+      },
+      {
+        "message": "No repeated published destination firefox",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination firefox /stories/home-story-0",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination firefox /portfolio/home-collection-0",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination firefox /portfolio/home-collection-1",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination firefox /portfolio/home-collection-2",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination firefox /stories/home-story-1",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination firefox /stories/home-story-2",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination firefox /stories/home-story-3",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination firefox /packages/home-package-0",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination firefox /packages/home-package-1",
+        "pass": true
+      },
+      {
+        "message": "Published homepage destination firefox /packages/home-package-2",
+        "pass": true
+      },
+      {
+        "message": "CMS derivative markup and crop firefox",
+        "pass": true
+      },
+      {
+        "message": "Keyboard dynamic link focus firefox",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/1920: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/1920: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/full/1920: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/320: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/320: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/320: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/375: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/375: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/375: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/390: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/390: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/390: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/768: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/768: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/768: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/1024: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/1024: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/1024: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/1440: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/1440: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/1440: approved font families",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/1920: render privacy images reflow",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/1920: exact slot capacity",
+        "pass": true
+      },
+      {
+        "message": "firefox/withdrawn/1920: approved font families",
+        "pass": true
+      },
+      {
+        "message": "Mobile menu firefox",
+        "pass": true
+      },
+      {
+        "message": "Mobile menu Escape firefox",
+        "pass": true
+      },
+      {
+        "message": "Hidden and quotation amounts absent from HTML",
+        "pass": true
+      },
+      {
+        "message": "Homepage \u2192 package detail \u2192 Contact selection",
+        "pass": true
+      },
+      {
+        "message": "Synthetic enquiry success with normal CSRF",
+        "pass": true
+      },
+      {
+        "message": "Exactly one newly submitted enquiry and trusted snapshot verified",
+        "pass": true
+      },
+      {
+        "message": "Shared supporting photo public before withdrawal",
+        "pass": true
+      },
+      {
+        "message": "Next-request all groups withdrawn",
+        "pass": true
+      },
+      {
+        "message": "Owner-only media revoked",
+        "pass": true
+      },
+      {
+        "message": "Master inaccessible",
+        "pass": true
+      },
+      {
+        "message": "CMS rendering without JavaScript",
+        "pass": true
+      },
+      {
+        "message": "CMS package navigation without JavaScript",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "failures": []
+  },
+  "retainedFrontend": {
+    "checks": 22,
+    "failures": [],
+    "jsErrors": [],
+    "formats": [
+      {
+        "label": "webp",
+        "mime": "image/webp"
+      },
+      {
+        "label": "jpeg",
+        "mime": "image/jpeg"
+      }
+    ]
+  },
+  "csrf": {
+    "missingToken": 419,
+    "invalidToken": 419,
+    "validSubmission": 302,
+    "successFeedback": true
+  },
+  "visual": {
+    "method": "Compare retained fixed sections against pre-change loaded-photo references, geometry relative to section origin (0.1px). Actual whole-main height changes and unmasked pixel differences are reported; no baseline regenerated. Seven exact empty-state DOM comparisons and original populated component classes are checked separately.",
+    "results": [
+      {
+        "width": 375,
+        "intentionalMainHeightBefore": 13095,
+        "intentionalEmptyMainHeightAfter": 7581,
+        "sections": [
+          {
+            "section": "hero",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              375,
+              1000
+            ],
+            "afterSize": [
+              375,
+              1000
+            ],
+            "pixelIdentical": true,
+            "meanAbsoluteRgbDifference": 0.0
+          },
+          {
+            "section": "at-a-glance",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              375,
+              346
+            ],
+            "afterSize": [
+              375,
+              346
+            ],
+            "pixelIdentical": true,
+            "meanAbsoluteRgbDifference": 0.0
+          },
+          {
+            "section": "philosophy",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              375,
+              1420
+            ],
+            "afterSize": [
+              375,
+              1420
+            ],
+            "pixelIdentical": true,
+            "meanAbsoluteRgbDifference": 0.0
+          },
+          {
+            "section": "selected-work-empty",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              375,
+              443
+            ],
+            "afterSize": [
+              375,
+              442
+            ],
+            "pixelIdentical": false
+          },
+          {
+            "section": "enquiry",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              375,
+              355
+            ],
+            "afterSize": [
+              375,
+              356
+            ],
+            "pixelIdentical": false
+          },
+          {
+            "section": "coverage",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              375,
+              2022
+            ],
+            "afterSize": [
+              375,
+              2023
+            ],
+            "pixelIdentical": false
+          },
+          {
+            "section": "closing",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              375,
+              704
+            ],
+            "afterSize": [
+              375,
+              705
+            ],
+            "pixelIdentical": false
+          }
+        ],
+        "headerPixelIdentical": true
+      },
+      {
+        "width": 768,
+        "intentionalMainHeightBefore": 12532,
+        "intentionalEmptyMainHeightAfter": 7220,
+        "sections": [
+          {
+            "section": "hero",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              768,
+              1000
+            ],
+            "afterSize": [
+              768,
+              1000
+            ],
+            "pixelIdentical": true,
+            "meanAbsoluteRgbDifference": 0.0
+          },
+          {
+            "section": "at-a-glance",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              768,
+              198
+            ],
+            "afterSize": [
+              768,
+              198
+            ],
+            "pixelIdentical": true,
+            "meanAbsoluteRgbDifference": 0.0
+          },
+          {
+            "section": "philosophy",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              768,
+              1809
+            ],
+            "afterSize": [
+              768,
+              1809
+            ],
+            "pixelIdentical": true,
+            "meanAbsoluteRgbDifference": 0.0
+          },
+          {
+            "section": "selected-work-empty",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              768,
+              469
+            ],
+            "afterSize": [
+              768,
+              469
+            ],
+            "pixelIdentical": true,
+            "meanAbsoluteRgbDifference": 0.0
+          },
+          {
+            "section": "enquiry",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              768,
+              267
+            ],
+            "afterSize": [
+              768,
+              267
+            ],
+            "pixelIdentical": true,
+            "meanAbsoluteRgbDifference": 0.0
+          },
+          {
+            "section": "coverage",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              768,
+              1379
+            ],
+            "afterSize": [
+              768,
+              1379
+            ],
+            "pixelIdentical": false,
+            "meanAbsoluteRgbDifference": 1.0912578811135283
+          },
+          {
+            "section": "closing",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              768,
+              640
+            ],
+            "afterSize": [
+              768,
+              641
+            ],
+            "pixelIdentical": false
+          }
+        ],
+        "headerPixelIdentical": true
+      },
+      {
+        "width": 1440,
+        "intentionalMainHeightBefore": 9821,
+        "intentionalEmptyMainHeightAfter": 6403,
+        "sections": [
+          {
+            "section": "hero",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              1440,
+              1000
+            ],
+            "afterSize": [
+              1440,
+              1000
+            ],
+            "pixelIdentical": false,
+            "meanAbsoluteRgbDifference": 0.016530555555555555
+          },
+          {
+            "section": "at-a-glance",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              1440,
+              170
+            ],
+            "afterSize": [
+              1440,
+              170
+            ],
+            "pixelIdentical": true,
+            "meanAbsoluteRgbDifference": 0.0
+          },
+          {
+            "section": "philosophy",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              1440,
+              1065
+            ],
+            "afterSize": [
+              1440,
+              1065
+            ],
+            "pixelIdentical": true,
+            "meanAbsoluteRgbDifference": 0.0
+          },
+          {
+            "section": "selected-work-empty",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              1440,
+              501
+            ],
+            "afterSize": [
+              1440,
+              500
+            ],
+            "pixelIdentical": false
+          },
+          {
+            "section": "enquiry",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              1440,
+              267
+            ],
+            "afterSize": [
+              1440,
+              267
+            ],
+            "pixelIdentical": false,
+            "meanAbsoluteRgbDifference": 0.9169579692051603
+          },
+          {
+            "section": "coverage",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              1440,
+              867
+            ],
+            "afterSize": [
+              1440,
+              867
+            ],
+            "pixelIdentical": false,
+            "meanAbsoluteRgbDifference": 0.9539845785808877
+          },
+          {
+            "section": "closing",
+            "maximumLocalGeometryDeltaPx": 0,
+            "beforeSize": [
+              1440,
+              640
+            ],
+            "afterSize": [
+              1440,
+              641
+            ],
+            "pixelIdentical": false
+          }
+        ],
+        "headerPixelIdentical": true
+      }
+    ],
+    "failures": []
+  },
+  "performance": {
+    "performance-before": {
+      "method": "3 independent browser context(s) per viewport, each cold followed by a fully primed warm-cache navigation; 1440px unshaped, others 4x CPU/200000 bytes per second/150ms; DPR1/1000px height, 25s load deadline +1.5s; totalBytes counts completed requests, observedBytesIncludingPartial includes received pending payloads; initial-load; lab only",
+      "summary": [
+        {
+          "width": 1440,
+          "cache": "cold",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0.000288669750072338,
+          "totalBytes": {
+            "median": 517959,
+            "min": 517913,
+            "max": 532553
+          },
+          "imageBytes": {
+            "median": 93480,
+            "min": 93479,
+            "max": 108003
+          },
+          "lcpMs": {
+            "median": 1144,
+            "min": 584,
+            "max": 1304
+          },
+          "fcpMs": {
+            "median": 1144,
+            "min": 584,
+            "max": 1304
+          },
+          "ttfbMs": {
+            "median": 43.79999999998836,
+            "min": 42.20000000001164,
+            "max": 73.10000000003492
+          }
+        },
+        {
+          "width": 1440,
+          "cache": "warm",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0,
+          "totalBytes": {
+            "median": 365718,
+            "min": 365718,
+            "max": 365718
+          },
+          "imageBytes": {
+            "median": 40373,
+            "min": 40373,
+            "max": 40373
+          },
+          "lcpMs": {
+            "median": 256,
+            "min": 208,
+            "max": 324
+          },
+          "fcpMs": {
+            "median": 256,
+            "min": 208,
+            "max": 324
+          },
+          "ttfbMs": {
+            "median": 24.29999999998836,
+            "min": 22.5,
+            "max": 29.900000000023283
+          }
+        },
+        {
+          "width": 390,
+          "cache": "cold",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0.014756000000000002,
+          "totalBytes": {
+            "median": 517961,
+            "min": 517906,
+            "max": 517974
+          },
+          "imageBytes": {
+            "median": 93479,
+            "min": 93479,
+            "max": 93480
+          },
+          "lcpMs": {
+            "median": 2448,
+            "min": 2356,
+            "max": 2608
+          },
+          "fcpMs": {
+            "median": 2204,
+            "min": 2184,
+            "max": 2272
+          },
+          "ttfbMs": {
+            "median": 42.5,
+            "min": 25.900000000023283,
+            "max": 87.70000000001164
+          }
+        },
+        {
+          "width": 390,
+          "cache": "warm",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0,
+          "totalBytes": {
+            "median": 365718,
+            "min": 365718,
+            "max": 365718
+          },
+          "imageBytes": {
+            "median": 40373,
+            "min": 40373,
+            "max": 40373
+          },
+          "lcpMs": {
+            "median": 1820,
+            "min": 1772,
+            "max": 2416
+          },
+          "fcpMs": {
+            "median": 1692,
+            "min": 1668,
+            "max": 2068
+          },
+          "ttfbMs": {
+            "median": 27.400000000023283,
+            "min": 22.600000000034925,
+            "max": 34.90000000002328
+          }
+        }
+      ]
+    },
+    "performance-empty": {
+      "method": "3 independent browser context(s) per viewport, each cold followed by a fully primed warm-cache navigation; 1440px unshaped, others 4x CPU/200000 bytes per second/150ms; DPR1/1000px height, 25s load deadline +1.5s; totalBytes counts completed requests, observedBytesIncludingPartial includes received pending payloads; initial-load; lab only",
+      "summary": [
+        {
+          "width": 1440,
+          "cache": "cold",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0.0004061234537760417,
+          "totalBytes": {
+            "median": 487593,
+            "min": 487521,
+            "max": 502033
+          },
+          "imageBytes": {
+            "median": 93479,
+            "min": 93479,
+            "max": 108003
+          },
+          "lcpMs": {
+            "median": 904,
+            "min": 892,
+            "max": 960
+          },
+          "fcpMs": {
+            "median": 904,
+            "min": 892,
+            "max": 960
+          },
+          "ttfbMs": {
+            "median": 43.300000000046566,
+            "min": 42.699999999953434,
+            "max": 105.3000000002794
+          }
+        },
+        {
+          "width": 1440,
+          "cache": "warm",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0,
+          "totalBytes": {
+            "median": 335282,
+            "min": 335282,
+            "max": 335282
+          },
+          "imageBytes": {
+            "median": 40373,
+            "min": 40373,
+            "max": 40373
+          },
+          "lcpMs": {
+            "median": 240,
+            "min": 200,
+            "max": 260
+          },
+          "fcpMs": {
+            "median": 240,
+            "min": 200,
+            "max": 260
+          },
+          "ttfbMs": {
+            "median": 80.8000000002794,
+            "min": 31.800000000046566,
+            "max": 98.8000000002794
+          }
+        },
+        {
+          "width": 390,
+          "cache": "cold",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0.014756000000000002,
+          "totalBytes": {
+            "median": 487483,
+            "min": 487477,
+            "max": 512392
+          },
+          "imageBytes": {
+            "median": 93479,
+            "min": 93479,
+            "max": 117206
+          },
+          "lcpMs": {
+            "median": 2036,
+            "min": 1916,
+            "max": 2160
+          },
+          "fcpMs": {
+            "median": 1916,
+            "min": 1864,
+            "max": 1988
+          },
+          "ttfbMs": {
+            "median": 69.3000000002794,
+            "min": 54.6999999997206,
+            "max": 178.79999999981374
+          }
+        },
+        {
+          "width": 390,
+          "cache": "warm",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0,
+          "totalBytes": {
+            "median": 335282,
+            "min": 335282,
+            "max": 335282
+          },
+          "imageBytes": {
+            "median": 40373,
+            "min": 40373,
+            "max": 40373
+          },
+          "lcpMs": {
+            "median": 1564,
+            "min": 1544,
+            "max": 1648
+          },
+          "fcpMs": {
+            "median": 1564,
+            "min": 1544,
+            "max": 1648
+          },
+          "ttfbMs": {
+            "median": 40,
+            "min": 32.89999999990687,
+            "max": 42.5
+          }
+        }
+      ]
+    },
+    "performance-populated": {
+      "method": "3 independent browser context(s) per viewport, each cold followed by a fully primed warm-cache navigation; 1440px unshaped, others 4x CPU/200000 bytes per second/150ms; DPR1/1000px height, 25s load deadline +1.5s; totalBytes counts completed requests, observedBytesIncludingPartial includes received pending payloads; initial-load; lab only",
+      "summary": [
+        {
+          "width": 1440,
+          "cache": "cold",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0.000288669750072338,
+          "totalBytes": {
+            "median": 526431,
+            "min": 511925,
+            "max": 607901
+          },
+          "imageBytes": {
+            "median": 108003,
+            "min": 93479,
+            "max": 189413
+          },
+          "lcpMs": {
+            "median": 824,
+            "min": 784,
+            "max": 1108
+          },
+          "fcpMs": {
+            "median": 824,
+            "min": 784,
+            "max": 1108
+          },
+          "ttfbMs": {
+            "median": 99.10000000009313,
+            "min": 62.1999999997206,
+            "max": 99.29999999981374
+          }
+        },
+        {
+          "width": 1440,
+          "cache": "warm",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0,
+          "totalBytes": {
+            "median": 359713,
+            "min": 359713,
+            "max": 455647
+          },
+          "imageBytes": {
+            "median": 40373,
+            "min": 40373,
+            "max": 136307
+          },
+          "lcpMs": {
+            "median": 228,
+            "min": 204,
+            "max": 304
+          },
+          "fcpMs": {
+            "median": 228,
+            "min": 204,
+            "max": 304
+          },
+          "ttfbMs": {
+            "median": 41.10000000009313,
+            "min": 40.89999999990687,
+            "max": 46.200000000186265
+          }
+        },
+        {
+          "width": 390,
+          "cache": "cold",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0.2124798125,
+          "totalBytes": {
+            "median": 511978,
+            "min": 511972,
+            "max": 512023
+          },
+          "imageBytes": {
+            "median": 93479,
+            "min": 93479,
+            "max": 93479
+          },
+          "lcpMs": {
+            "median": 2328,
+            "min": 2324,
+            "max": 2592
+          },
+          "fcpMs": {
+            "median": 2152,
+            "min": 2052,
+            "max": 2228
+          },
+          "ttfbMs": {
+            "median": 99.60000000009313,
+            "min": 84.60000000009313,
+            "max": 107.20000000018626
+          }
+        },
+        {
+          "width": 390,
+          "cache": "warm",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0,
+          "totalBytes": {
+            "median": 359713,
+            "min": 359713,
+            "max": 359713
+          },
+          "imageBytes": {
+            "median": 40373,
+            "min": 40373,
+            "max": 40373
+          },
+          "lcpMs": {
+            "median": 1852,
+            "min": 1680,
+            "max": 1928
+          },
+          "fcpMs": {
+            "median": 1712,
+            "min": 1680,
+            "max": 1852
+          },
+          "ttfbMs": {
+            "median": 50.39999999990687,
+            "min": 41.39999999990687,
+            "max": 113.6999999997206
+          }
+        }
+      ]
+    },
+    "performance-populated-scroll": {
+      "method": "1 independent browser context(s) per viewport, each cold followed by a fully primed warm-cache navigation; 1440px unshaped, others 4x CPU/200000 bytes per second/150ms; DPR1/1000px height, 25s load deadline +1.5s; totalBytes counts completed requests, observedBytesIncludingPartial includes received pending payloads; full-scroll transfer, not initial-load LCP; lab only",
+      "summary": [
+        {
+          "width": 1440,
+          "cache": "cold",
+          "samples": 1,
+          "complete": 1,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0.000288669750072338,
+          "totalBytes": {
+            "median": 1222050,
+            "min": 1222050,
+            "max": 1222050
+          },
+          "imageBytes": {
+            "median": 803550,
+            "min": 803550,
+            "max": 803550
+          },
+          "lcpMs": {
+            "median": 1216,
+            "min": 1216,
+            "max": 1216
+          },
+          "fcpMs": {
+            "median": 1216,
+            "min": 1216,
+            "max": 1216
+          },
+          "ttfbMs": {
+            "median": 90.79999999981374,
+            "min": 90.79999999981374,
+            "max": 90.79999999981374
+          }
+        },
+        {
+          "width": 1440,
+          "cache": "warm",
+          "samples": 1,
+          "complete": 1,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0,
+          "totalBytes": {
+            "median": 596913,
+            "min": 596913,
+            "max": 596913
+          },
+          "imageBytes": {
+            "median": 277573,
+            "min": 277573,
+            "max": 277573
+          },
+          "lcpMs": {
+            "median": 192,
+            "min": 192,
+            "max": 192
+          },
+          "fcpMs": {
+            "median": 192,
+            "min": 192,
+            "max": 192
+          },
+          "ttfbMs": {
+            "median": 40.8000000002794,
+            "min": 40.8000000002794,
+            "max": 40.8000000002794
+          }
+        },
+        {
+          "width": 390,
+          "cache": "cold",
+          "samples": 1,
+          "complete": 1,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0.014756000000000002,
+          "totalBytes": {
+            "median": 1165298,
+            "min": 1165298,
+            "max": 1165298
+          },
+          "imageBytes": {
+            "median": 746827,
+            "min": 746827,
+            "max": 746827
+          },
+          "lcpMs": {
+            "median": 5184,
+            "min": 5184,
+            "max": 5184
+          },
+          "fcpMs": {
+            "median": 2288,
+            "min": 2288,
+            "max": 2288
+          },
+          "ttfbMs": {
+            "median": 96.20000000018626,
+            "min": 96.20000000018626,
+            "max": 96.20000000018626
+          }
+        },
+        {
+          "width": 390,
+          "cache": "warm",
+          "samples": 1,
+          "complete": 1,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0,
+          "totalBytes": {
+            "median": 596913,
+            "min": 596913,
+            "max": 596913
+          },
+          "imageBytes": {
+            "median": 277573,
+            "min": 277573,
+            "max": 277573
+          },
+          "lcpMs": {
+            "median": 5236,
+            "min": 5236,
+            "max": 5236
+          },
+          "fcpMs": {
+            "median": 2368,
+            "min": 2368,
+            "max": 2368
+          },
+          "ttfbMs": {
+            "median": 67.5,
+            "min": 67.5,
+            "max": 67.5
+          }
+        }
+      ]
+    },
+    "layout-shift-trace": {
+      "method": "3 independent browser context(s) per viewport, each cold followed by a fully primed warm-cache navigation; 1440px unshaped, others 4x CPU/200000 bytes per second/150ms; DPR1/1000px height, 25s load deadline +1.5s; totalBytes counts completed requests, observedBytesIncludingPartial includes received pending payloads; initial-load; lab only",
+      "summary": [
+        {
+          "width": 390,
+          "cache": "cold",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0.014756000000000002,
+          "totalBytes": {
+            "median": 511948,
+            "min": 511924,
+            "max": 511978
+          },
+          "imageBytes": {
+            "median": 93479,
+            "min": 93479,
+            "max": 93480
+          },
+          "lcpMs": {
+            "median": 3196,
+            "min": 2656,
+            "max": 3268
+          },
+          "fcpMs": {
+            "median": 2928,
+            "min": 2356,
+            "max": 3268
+          },
+          "ttfbMs": {
+            "median": 158.1999999997206,
+            "min": 61.10000000009313,
+            "max": 347.39999999990687
+          }
+        },
+        {
+          "width": 390,
+          "cache": "warm",
+          "samples": 3,
+          "complete": 3,
+          "failedRequests": 0,
+          "consoleErrors": 0,
+          "maximumCls": 0,
+          "totalBytes": {
+            "median": 359713,
+            "min": 359713,
+            "max": 359713
+          },
+          "imageBytes": {
+            "median": 40373,
+            "min": 40373,
+            "max": 40373
+          },
+          "lcpMs": {
+            "median": 1940,
+            "min": 1688,
+            "max": 2216
+          },
+          "fcpMs": {
+            "median": 1736,
+            "min": 1688,
+            "max": 1796
+          },
+          "ttfbMs": {
+            "median": 131.79999999981374,
+            "min": 41.299999999813735,
+            "max": 141.90000000037253
+          }
+        }
+      ]
+    }
+  },
+  "performanceLimitations": [
+    "One primary populated mobile cold sample had CLS 0.2124798125; preserved in report. Three additional cold traces did not reproduce it (all 0.014756). Cause of the original outlier is unresolved.",
+    "Primary mobile cold LCP 2324\u20132592ms; diagnostic repeats 2656\u20133268ms. No field/p75/INP or production CWV pass is claimed.",
+    "Full-scroll LCP is affected by scrolling and is not an initial-load measure. Synthetic geometric derivatives are not representative of real wedding photo byte sizes.",
+    "Shared cloud CPU and external resource timing are uncontrolled. Earlier phase full-scroll 1.105MB is historical, not a fresh same-series baseline."
+  ]
+}
