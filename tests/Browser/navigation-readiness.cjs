@@ -49,17 +49,18 @@ const {chromium,firefox}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
         const sitemap=await(await page.request.get(base+'/sitemap.xml')).text();check(!sitemap.includes('private-navigation'),'Private sitemap');
         await page.setViewportSize({width:390,height:1000});await page.goto(base+'/');
         await page.getByRole('button',{name:'Open main menu'}).click();check(await page.locator('#mobile-menu').evaluate(e=>e.open),'Mobile menu open');await page.keyboard.press('Escape');check(!await page.locator('#mobile-menu').evaluate(e=>e.open),'Mobile menu Escape');
-        // Real Tab order, including inactive controls with a truthful native/AT explanation.
-        await page.evaluate(()=>document.activeElement?.blur());const demos=new Set();
-        for(let n=0;n<90&&demos.size<7;n++){
-            await page.keyboard.press('Tab');const focus=await page.evaluate(()=>({demo:document.activeElement?.dataset.homeDemo,outline:parseFloat(getComputedStyle(document.activeElement).outlineWidth),style:getComputedStyle(document.activeElement).outlineStyle}));
-            if(focus.demo){demos.add(focus.demo);check(focus.outline>=2&&focus.style!=='none','Disabled focus '+focus.demo);const previous=page.url();await page.keyboard.press('Enter');check(page.url()===previous,'Inactive navigation '+focus.demo);}
+        // Real Tab order now follows genuine CMS destinations; the seven demo controls were removed.
+        const targets=new Set(await page.locator('a[data-home-content]').evaluateAll(es=>es.map(e=>e.href)));
+        await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});const reached=new Set();
+        for(let n=0;n<120&&reached.size<targets.size;n++){
+            await page.keyboard.press('Tab');const focus=await page.evaluate(()=>({kind:document.activeElement?.dataset.homeContent,href:document.activeElement?.href}));
+            if(focus.kind){reached.add(focus.href);check(targets.has(focus.href),'Keyboard reaches a genuine public CMS destination');}
         }
-        check(demos.size===7,'All seven demos reachable in Tab order');
+        check(reached.size===targets.size&&targets.size>0,'Every published homepage card is reachable in Tab order');
         await page.goto(base+'/packages');await page.getByRole('link',{name:'Request quotation: Synthetic navigation package',exact:true}).click();
         check(await page.locator('#package_id option:checked').innerText()==='Synthetic navigation package','Published package preselection');
         await page.locator('#full_name').fill('Synthetic Navigation Journey');await page.locator('#email').fill('navigation@example.test');await page.locator('#phone').fill('+60123456789');await page.locator('#venue').fill('Synthetic venue');await page.locator('#event_date').fill('2027-11-30');await page.locator('#event_type').selectOption('Wedding');await page.locator('#service').selectOption('Please advise');await page.locator('#message').fill('Synthetic navigation enquiry, no live communication.');await page.locator('#privacy_consent').check();await page.getByRole('button',{name:'Send your enquiry'}).click();await page.getByRole('heading',{name:'Your enquiry has been received.'}).waitFor();fixture('journey-check');check(true,'Stored historical package snapshot');
-        fixture('legal-cta');await page.goto(base+'/');check(await page.locator('main a[aria-disabled="true"]').count()===8,'Unpublished selected home policy CTA');
+        fixture('legal-cta');await page.goto(base+'/');check(await page.locator('main a[aria-disabled="true"]').count()===1,'Unpublished selected home policy CTA; no demo controls remain');
         await page.goto(base+'/about');check(await page.locator('a[aria-disabled="true"]').count()===1,'Unpublished shared CTA');
         fixture('publish-cookies');await crawl('policies-published');
         fixture('withdraw');await crawl('targets-withdrawn');

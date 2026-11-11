@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\PublicCommunityController;
+use App\Http\Controllers\PublicHomepageController;
 use App\Http\Controllers\PublicJournalController;
 use App\Http\Controllers\PublicOfferingController;
 use App\Http\Controllers\PublicPortfolioController;
@@ -70,7 +71,7 @@ class WebsiteContentController extends Controller
             $response = response()->view('frontend.pages.legal', compact('page', 'revision') + ['preview' => true]);
         } else {
             $response = match ($page->key) {
-                'home' => response()->view('frontend.home'),'about' => app(PublicCommunityController::class)->about(),'experience' => response()->view('frontend.pages.experience'),'contact' => app(ContactController::class)->index(request()),'portfolio' => app(PublicPortfolioController::class)->index(request()),'stories' => app(PublicWeddingStoryController::class)->index(request()),'journal' => app(PublicJournalController::class)->index(request()),'faq' => app(PublicCommunityController::class)->faq(request()),'services' => app(PublicOfferingController::class)->services(request()),'packages' => app(PublicOfferingController::class)->packages(request()),'shared' => response()->view('admin.website.cta-preview'),default => abort(404)
+                'home' => app()->call([app(PublicHomepageController::class), '__invoke']),'about' => app(PublicCommunityController::class)->about(),'experience' => response()->view('frontend.pages.experience'),'contact' => app(ContactController::class)->index(request()),'portfolio' => app(PublicPortfolioController::class)->index(request()),'stories' => app(PublicWeddingStoryController::class)->index(request()),'journal' => app(PublicJournalController::class)->index(request()),'faq' => app(PublicCommunityController::class)->faq(request()),'services' => app(PublicOfferingController::class)->services(request()),'packages' => app(PublicOfferingController::class)->packages(request()),'shared' => response()->view('admin.website.cta-preview'),default => abort(404)
             };
         }
 

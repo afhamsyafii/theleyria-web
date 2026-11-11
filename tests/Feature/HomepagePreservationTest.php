@@ -1,6 +1,6 @@
 <?php
 
-it('matches the original approved homepage with only the explicit performance and navigation review contracts applied', function () {
+it('matches the original approved homepage with exact performance navigation and CMS empty-state contracts applied', function () {
     $html = $this->get('/')->assertOk()->getContent();
     $previous = libxml_use_internal_errors(true);
     $dom = new DOMDocument;
@@ -78,6 +78,17 @@ it('matches the original approved homepage with only the explicit performance an
         ksort($attributes);
         $node['attributes'] = array_map(fn ($key, $value) => [$key, $value], array_keys($attributes), array_values($attributes));
         unset($node);
+    }
+    $cms = json_decode(file_get_contents(base_path('tests/Fixtures/homepage-cms-changes.json')), true, 512, JSON_THROW_ON_ERROR);
+    expect(hash_file('sha256', $original))->toBe($cms['originalFixtureSha256'])
+        ->and(hash_file('sha256', base_path('tests/Fixtures/homepage-performance-changes.json')))->toBe($cms['performanceContractSha256'])
+        ->and(hash_file('sha256', base_path('tests/Fixtures/homepage-navigation-changes.json')))->toBe($cms['navigationContractSha256']);
+    foreach ($cms['textChanges'] as $change) {
+        expect($expected[$change['node']]['text'])->toBe($change['before']);
+        $expected[$change['node']]['text'] = $change['after'];
+    }
+    foreach (array_reverse($cms['removedGroups']) as $group) {
+        array_splice($expected, $group['start'], $group['endExclusive'] - $group['start']);
     }
     expect($snapshot)->toBe($expected);
 });

@@ -151,6 +151,7 @@
             </div>
         </section>
 
+        @if($homepage['featured'])
         <section class="relative overflow-hidden bg-[#1f1f1f] text-white">
             <div class="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
                 <div
@@ -160,16 +161,14 @@
                     class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div>
                         <p class="text-[10px] uppercase tracking-[0.32em] text-white/50 sm:text-[0.65rem]">
-                            Featured wedding story
+                            {{ $homeLinks->text('home', 'featured_story_label') }}
                         </p>
                         <p class="mt-4 font-display text-xl italic text-white/70 sm:mt-5">
-                            Aisha & Rayyan
+                            {{ $homepage['featured']['couple'] }}
                         </p>
                     </div>
                     <p class="text-[10px] uppercase tracking-[0.24em] text-white/45 sm:text-[0.65rem]">
-                        Kluang, Johor
-                        ·
-                        14 March 2026
+                        {{ $homepage['featured']['details'] }}
                     </p>
                 </div>
 
@@ -180,9 +179,7 @@
                         data-aos-once="true"
                         class="lg:col-span-8">
                         <div class="group relative aspect-[4/5] overflow-hidden bg-[#292929] sm:aspect-[16/10]">
-                            <x-site.home-image
-                                src="{{ asset($story['cover'] ?? 'https://images.unsplash.com/photo-1519741497674-611481863552') }}"
-                                alt="{{ $story['title'] ?? 'Featured wedding story' }}"
+                            <x-site.home-cms-image :image="$homepage['featured']['image']"
                                 class="h-full w-full scale-[1.06] object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.09]" sizes="(min-width: 1500px) 992px, (min-width: 1024px) calc((100vw - 96px) * 0.707), (min-width: 640px) calc((100vw - 64px) * 1.06), calc((100vw - 40px) * 1.9875)" />
                         </div>
                     </div>
@@ -194,38 +191,25 @@
                         class="relative z-10 lg:col-span-4 lg:-ml-24 lg:pb-14 xl:-ml-32">
                         <div class="bg-[#1f1f1f] px-0 lg:px-10 lg:py-10">
                             <h2 class="font-display text-[2.2rem] font-normal leading-[1.08] text-white sm:text-[2.9rem] lg:text-[3rem]">
-                                A garden akad in Kluang
+                                {{ $homepage['featured']['title'] }}
                             </h2>
                             <p class="mt-6 max-w-md text-sm leading-[1.9] text-white/70 sm:mt-7 sm:text-[0.975rem]">
-                                A quiet morning ceremony under rain trees, followed by an evening reception lit almost entirely by candlelight.
+                                {{ $homepage['featured']['excerpt'] }}
                             </p>
 
-                            <!-- @if (!empty($story['services']))
                                 <p class="mt-7 text-[9px] uppercase tracking-[0.24em] text-white/45 sm:mt-8 sm:text-[0.62rem]">
-                                    {{ implode(' · ', $story['services']) }}
-                                </p>
-                            @endif -->
-
-                                <p class="mt-7 text-[9px] uppercase tracking-[0.24em] text-white/45 sm:mt-8 sm:text-[0.62rem]">
-                                    Full-day photography · Highlight film
+                                    {{ $homepage['featured']['category'] }}
                                 </p>
 
-                            <!-- @if (!empty($story['slug']))
-                                <a href="{{ url('/stories/' . $story['slug']) }}" class="group relative mt-8 inline-block text-[10px] uppercase tracking-[0.26em] text-white sm:mt-9 sm:text-[0.68rem]">
-                                    Read the full story
-                                    <span class="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-100 bg-white transition-transform duration-500 group-hover:scale-x-0"></span>
-                                </a>
-                            @endif -->
-
-                                <a {{ $homeLinks->unavailableLinkAttributes('Illustrative story — awaiting owner content and destination approval.') }} data-home-demo="featured-story" class="group relative mt-8 inline-block text-[10px] uppercase tracking-[0.26em] text-white sm:mt-9 sm:text-[0.68rem]">
-                                    Read the full story
+                                <a href="{{ $homepage['featured']['url'] }}" data-home-content="featured-story" class="group relative mt-8 inline-block text-[10px] uppercase tracking-[0.26em] text-white sm:mt-9 sm:text-[0.68rem]">
+                                    {{ $homeLinks->text('home', 'featured_story_cta') }}
                                     <span class="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-100 bg-white transition-transform duration-500 group-hover:scale-x-0"></span>
                                 </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- @if (!empty($secondary))
+                    @if($homepage['featured']['secondary'])
                     <div
                         data-aos="fade-up"
                         data-aos-delay="80"
@@ -234,40 +218,20 @@
                         class="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
                         <div class="lg:col-span-5 lg:col-start-2">
                             <div class="group relative aspect-[3/2] overflow-hidden bg-[#292929]">
-                                <img
-                                    src="{{ asset($secondary) }}"
-                                    alt=""
-                                    loading="lazy"
-                                    class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"/>
+                                <x-site.home-cms-image :image="$homepage['featured']['secondary']"
+                                class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" sizes="(min-width: 1500px) 557px, (min-width: 1024px) calc((100vw - 96px) * 0.4), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
                             </div>
                         </div>
                         <p class="font-display text-xl italic leading-[1.6] text-white/60 lg:col-span-4">
-                            “We watch more than we direct.”
+                            {{ $homeLinks->text('home', 'featured_story_quote') }}
                         </p>
                     </div>
-                @endif -->
-
-                    <div
-                        data-aos="fade-up"
-                        data-aos-delay="80"
-                        data-aos-duration="1000"
-                        data-aos-once="true"
-                        class="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
-                        <div class="lg:col-span-5 lg:col-start-2">
-                            <div class="group relative aspect-[3/2] overflow-hidden bg-[#292929]">
-                                <x-site.home-image
-                                    src="{{ asset($story['cover'] ?? 'https://images.unsplash.com/photo-1519741497674-611481863552') }}"
-                                    alt=""
-                                    class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" sizes="(min-width: 1500px) 557px, (min-width: 1024px) calc((100vw - 96px) * 0.4), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
-                            </div>
-                        </div>
-                        <p class="font-display text-xl italic leading-[1.6] text-white/60 lg:col-span-4">
-                            “We watch more than we direct.”
-                        </p>
-                    </div>
+                    @endif
             </div>
         </section>
 
+
+        @endif
 
         <section class="bg-ivory">
             <div class="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
@@ -288,6 +252,13 @@
                     </p>
                 </div>
                
+                @if($homepage['portfolios'])
+                <div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+                    @foreach($homepage['portfolios'] as $index => $item)
+                    <x-site.home-content-card :item="$item" :index="$index" kind="portfolio" />
+                    @endforeach
+                </div>
+                @endif
                 <div
                     data-aos="fade-up"
                     data-aos-duration="900"
@@ -322,86 +293,21 @@
         <section class="bg-sand">
             <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
                 <div class="max-w-full justify-content content-center justify-items-center" data-aos="fade-up" data-aos-duration="900" data-aos-delay="150" data-aos-once="true">
-                    <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]">Wedding Stories</p>
-                    <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] tracking-[-0.01em] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">Whole days, told <span class="italic">properly</span></h2>
-                    <p class="mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]">Longer edits with the context that single images can't carry.</p>
+                    <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]">{{ $homeLinks->text('home', 'stories_label') }}</p>
+                    <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] tracking-[-0.01em] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">{{ $homeLinks->text('home', 'stories_heading') }} <span class="italic">{{ $homeLinks->text('home', 'stories_heading_emphasis') }}</span></h2>
+                    <p class="mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]">{{ $homeLinks->text('home', 'stories_intro') }}</p>
                 </div>
 
+                @if($homepage['stories'])
                 <div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
-                    <a {{ $homeLinks->unavailableLinkAttributes('Illustrative story — awaiting owner content and destination approval.') }} data-home-demo="story-01" class="group block" aria-label="Read the story — Pre-wedding by the Mersing coast, illustrative card 01, unavailable" >
-                        <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
-                            <x-site.home-image
-                                src="https://images.unsplash.com/photo-1519741497674-611481863552"
-                                alt=""
-                                class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" 
-                                 sizes="(min-width: 1500px) 447px, (min-width: 1024px) calc((100vw - 160px) / 3), (min-width: 768px) calc((100vw - 128px) / 3), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
-                            <div class="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/15" ></div>
-                            <span class="absolute left-5 top-5 text-[0.62rem] tracking-[0.24em] uppercase text-ivory-80" > 01 </span>
-                        </div>
-                        <div class="pt-7">
-                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
-                                Mersing, Johor · 2 February 2026
-                            </p>
-                            <h3 class="mt-4 font-display text-[1.65rem] leading-snug text-ink">Pre-wedding by the Mersing coast</h3>
-                            <p class="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                                Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking.
-                            </p>
-                            <span class="link-underline mt-6 inline-block text-[0.66rem] tracking-[0.24em] uppercase text-ink/75">
-                                Read the story
-                            </span>
-                        </div>
-                    </a>
-                    <a {{ $homeLinks->unavailableLinkAttributes('Illustrative story — awaiting owner content and destination approval.') }} data-home-demo="story-02" class="group block" aria-label="Read the story — Pre-wedding by the Mersing coast, illustrative card 02, unavailable" >
-                        <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
-                            <x-site.home-image
-                                src="https://images.unsplash.com/photo-1591604466107-ec97de577aff"
-                                alt=""
-                                class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" 
-                                 sizes="(min-width: 1500px) 447px, (min-width: 1024px) calc((100vw - 160px) / 3), (min-width: 768px) calc((100vw - 128px) / 3), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
-                            <div class="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/15" ></div>
-                            <span class="absolute left-5 top-5 text-[0.62rem] tracking-[0.24em] uppercase text-ivory-80" > 02 </span>
-                        </div>
-                        <div class="pt-7">
-                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
-                                Mersing, Johor · 2 February 2026
-                            </p>
-                            <h3 class="mt-4 font-display text-[1.65rem] leading-snug text-ink">Pre-wedding by the Mersing coast</h3>
-                            <p class="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                                Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking.
-                            </p>
-                            <span class="link-underline mt-6 inline-block text-[0.66rem] tracking-[0.24em] uppercase text-ink/75">
-                                Read the story
-                            </span>
-                        </div>
-                    </a>
-                    <a {{ $homeLinks->unavailableLinkAttributes('Illustrative story — awaiting owner content and destination approval.') }} data-home-demo="story-03" class="group block" aria-label="Read the story — Pre-wedding by the Mersing coast, illustrative card 03, unavailable" >
-                        <div class="media-zoom photo-skeleton relative bg-muted overflow-hidden">
-                            <x-site.home-image
-                                src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8"
-                                alt=""
-                                class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" 
-                                 sizes="(min-width: 1500px) 447px, (min-width: 1024px) calc((100vw - 160px) / 3), (min-width: 768px) calc((100vw - 128px) / 3), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
-                            <div class="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/15" ></div>
-                            <span class="absolute left-5 top-5 text-[0.62rem] tracking-[0.24em] uppercase text-ivory-80" > 03 </span>
-                        </div>
-                        <div class="pt-7">
-                            <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
-                                Mersing, Johor · 2 February 2026
-                            </p>
-                            <h3 class="mt-4 font-display text-[1.65rem] leading-snug text-ink">Pre-wedding by the Mersing coast</h3>
-                            <p class="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                                Two hours before sunset on an empty stretch of beach, with nothing planned beyond walking and talking.
-                            </p>
-                            <span class="link-underline mt-6 inline-block text-[0.66rem] tracking-[0.24em] uppercase text-ink/75">
-                                Read the story
-                            </span>
-                        </div>
-                    </a>
-
+                    @foreach($homepage['stories'] as $index => $item)
+                    <x-site.home-content-card :item="$item" :index="$index" />
+                    @endforeach
                 </div>
+                @endif
                 <div class="mt-16 text-center">
                     <a {{ $homeLinks->internalLinkAttributes($homeLinks->text('home', 'cta_3_path')) }} class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9">
-                        Read all stories
+                        {{ $homeLinks->text('home', 'stories_cta') }}
                     </a>
                 </div>
             </div>
@@ -430,48 +336,24 @@
                         </div>
                     </div>
 
+                    @if($homepage['packages'])
                     <div class="space-y-px border-t border-border">
                         <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                            <a {{ $homeLinks->unavailableLinkAttributes('Illustrative package — awaiting owner content and destination approval.') }} data-home-demo="package-01" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
-                                <div>
-                                    <p class="font-display text-2xl text-ink">Essential</p>
-                                    <p class="mt-2 text-sm text-muted-foreground">Basic coverage for your special day</p>
-                                    <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                                        Perfect for couples who want to capture their love story with a simple yet elegant approach.
-                                    </p>
+                            @foreach($homepage['packages'] as $package)
+                            <a href="{{ $package['url'] }}" data-home-content="package" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
+                                <div class="min-w-0">
+                                    <p class="font-display text-2xl text-ink">{{ $package['name'] }}</p>
+                                    <p class="mt-2 text-sm text-muted-foreground">{{ $package['excerpt'] }}</p>
+                                    <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">{{ $package['description'] }}</p>
                                 </div>
-                                <p class="shrink-0 text-[0.7rem] tracking-[0.2em] uppercase text-ink">
-                                RM 1,880
-                                </p>
+                                @if($package['price'] !== null)
+                                <p class="max-w-[45%] shrink-0 text-[0.7rem] tracking-[0.2em] uppercase text-ink">{{ $package['price'] }}</p>
+                                @endif
                             </a>
-
-                            <a {{ $homeLinks->unavailableLinkAttributes('Illustrative package — awaiting owner content and destination approval.') }} data-home-demo="package-02" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
-                                <div>
-                                    <p class="font-display text-2xl text-ink">Essential</p>
-                                    <p class="mt-2 text-sm text-muted-foreground">Basic coverage for your special day</p>
-                                    <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                                        Perfect for couples who want to capture their love story with a simple yet elegant approach.
-                                    </p>
-                                </div>
-                                <p class="shrink-0 text-[0.7rem] tracking-[0.2em] uppercase text-ink">
-                                RM 1,880
-                                </p>
-                            </a>
-
-                            <a {{ $homeLinks->unavailableLinkAttributes('Illustrative package — awaiting owner content and destination approval.') }} data-home-demo="package-03" class="group flex items-baseline justify-between gap-6 border-b border-border py-8 transition-colors hover:bg-sand">
-                                <div>
-                                    <p class="font-display text-2xl text-ink">Essential</p>
-                                    <p class="mt-2 text-sm text-muted-foreground">Basic coverage for your special day</p>
-                                    <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                                        Perfect for couples who want to capture their love story with a simple yet elegant approach.
-                                    </p>
-                                </div>
-                                <p class="shrink-0 text-[0.7rem] tracking-[0.2em] uppercase text-ink">
-                                RM 1,880
-                                </p>
-                            </a>
+                            @endforeach
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         </section>
@@ -547,73 +429,41 @@
         <section class="bg-sand">
             <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
                 <div class="max-w-full justify-content content-center justify-items-center" data-aos="fade-up" data-aos-duration="900" data-aos-delay="150" data-aos-once="true">
-                    <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]">Kind words</p>
-                    <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] tracking-[-0.01em] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">What couples <span class="italic">say</span></h2>
-                    <p class="mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]">Illustrative demo testimonials, shown while real client words are collected.</p>
+                    <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]">{{ $homeLinks->text('home', 'testimonials_label') }}</p>
+                    <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] tracking-[-0.01em] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">{{ $homeLinks->text('home', 'testimonials_heading') }} <span class="italic">{{ $homeLinks->text('home', 'testimonials_heading_emphasis') }}</span></h2>
+                    <p class="mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]">{{ $homepage['testimonials'] ? $homeLinks->text('home', 'testimonials_intro') : 'Client words will be shared here once approved.' }}</p>
                 </div>
+                @if($homepage['testimonials'])
                 <div class="mt-20">
                     <div class="space-y-24 sm:space-y-28">
-                        <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
+                        @foreach($homepage['testimonials'] as $index => $testimonial)
+                        <div data-home-content="testimonial" data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
                             <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+                                @if($index !== 1)
                                 <div class="media-zoom photo-skeleton ">
-                                    <x-site.home-image src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" alt=""  sizes="(min-width: 1500px) 570px, (min-width: 1024px) calc((100vw - 160px) * 0.425), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
+                                    <x-site.home-cms-image :image="$testimonial['image']" ratio="3 / 2" class="h-full w-full object-cover" sizes="(min-width: 1500px) 570px, (min-width: 1024px) calc((100vw - 160px) * 0.425), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
                                 </div>
-                                <div>
-                                    <span aria-hidden class="block font-display text-6xl leading-none text-beige" >
-                                        “
-                                    </span>
-                                    <blockquote class="-mt-4 font-display text-[1.6rem] leading-[1.38] text-ink italic sm:text-[2rem]">
-                                        We forgot they were there. That's the highest compliment we can give — and then the gallery arrived and we cried through all four hundred photographs.
-                                    </blockquote>
+                                @endif
+                                <div @if($index === 1)class=" md:order-2 sm:order-2 lg:order-1"@endif>
+                                    <span aria-hidden class="block font-display text-6xl leading-none text-beige">“</span>
+                                    <blockquote class="-mt-4 font-display text-[1.6rem] leading-[1.38] text-ink italic sm:text-[2rem]">{{ $testimonial['review'] }}</blockquote>
                                     <figcaption class="mt-9 border-t border-border pt-6">
-                                        <p class="text-[0.68rem] tracking-[0.24em] uppercase text-ink">Demo couple — A & R</p>
-                                        <p class="mt-2 text-sm text-muted-foreground">Garden akad · Kluang, Johor</p>
+                                        <p class="text-[0.68rem] tracking-[0.24em] uppercase text-ink">{{ $testimonial['identity'] }}</p>
+                                        @if($testimonial['details'])<p class="mt-2 text-sm text-muted-foreground">{{ $testimonial['details'] }}</p>@endif
+                                        @if($testimonial['rating'] !== null)<p class="mt-2 text-sm text-muted-foreground" aria-label="Rated {{ $testimonial['rating'] }} out of 5">{{ $testimonial['rating'] }} / 5</p>@endif
                                     </figcaption>
                                 </div>
-                            </div>
-                        </div>
-
-                        <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                            <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 ">
-                                <div class=" md:order-2 sm:order-2 lg:order-1">
-                                    <span aria-hidden class="block font-display text-6xl leading-none text-beige">
-                                        “
-                                    </span>
-                                    <blockquote class="-mt-4 font-display text-[1.6rem] leading-[1.38] text-ink italic sm:text-[2rem]">
-                                        Every frame looks like it belongs in a magazine, but it still feels like our family. Nothing staged, nothing stiff.
-                                    </blockquote>
-                                    <figcaption class="mt-9 border-t border-border pt-6">
-                                        <p class="text-[0.68rem] tracking-[0.24em] uppercase text-ink">Demo couple — N & F</p>
-                                        <p class="mt-2 text-sm text-muted-foreground">Pre-wedding · Mersing, Johor</p>
-                                    </figcaption>
-                                </div>
+                                @if($index === 1)
                                 <div class="media-zoom photo-skeleton lg:order-2 md:order-1 sm:order-1">
-                                    <x-site.home-image src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" alt=""  sizes="(min-width: 1500px) 771px, (min-width: 1024px) calc((100vw - 160px) * 0.575), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
+                                    <x-site.home-cms-image :image="$testimonial['image']" ratio="3 / 2" class="h-full w-full object-cover" sizes="(min-width: 1500px) 771px, (min-width: 1024px) calc((100vw - 160px) * 0.575), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
                                 </div>
+                                @endif
                             </div>
                         </div>
-
-                        <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true">
-                            <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-                                <div class="media-zoom photo-skeleton ">
-                                    <x-site.home-image src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" alt=""  sizes="(min-width: 1500px) 570px, (min-width: 1024px) calc((100vw - 160px) * 0.425), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
-                                </div>
-                                <div>
-                                    <span aria-hidden class="block font-display text-6xl leading-none text-beige" >
-                                        “
-                                    </span>
-                                    <blockquote class="-mt-4 font-display text-[1.6rem] leading-[1.38] text-ink italic sm:text-[2rem]">
-                                        Calm, kind and completely unflustered when our schedule fell apart. Worth every ringgit and then some.
-                                    </blockquote>
-                                    <figcaption class="mt-9 border-t border-border pt-6">
-                                        <p class="text-[0.68rem] tracking-[0.24em] uppercase text-ink">Demo couple — H & I</p>
-                                        <p class="mt-2 text-sm text-muted-foreground">Engagement · Johor Bahru, Johor</p>
-                                    </figcaption>
-                                </div>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
+                @endif
             </div>
         </section>
 

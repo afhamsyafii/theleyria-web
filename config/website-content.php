@@ -8,6 +8,73 @@ return json_decode(<<<'JSON'
     "path": "/",
     "legal": false,
     "fields": {
+      "featured_story_label": {
+        "label": "Featured Story Label",
+        "type": "text",
+        "fallback": "Featured wedding story",
+        "max": 1000
+      },
+      "featured_story_cta": {
+        "label": "Featured Story Cta",
+        "type": "text",
+        "fallback": "Read the full story",
+        "max": 1000
+      },
+      "featured_story_quote": {
+        "label": "Featured Story Quote",
+        "type": "text",
+        "fallback": "“We watch more than we direct.”",
+        "max": 1000
+      },
+      "stories_label": {
+        "label": "Stories Label",
+        "type": "text",
+        "fallback": "Wedding Stories",
+        "max": 1000
+      },
+      "stories_heading": {
+        "label": "Stories Heading",
+        "type": "text",
+        "fallback": "Whole days, told",
+        "max": 1000
+      },
+      "stories_heading_emphasis": {
+        "label": "Stories Heading Emphasis",
+        "type": "text",
+        "fallback": "properly",
+        "max": 1000
+      },
+      "stories_intro": {
+        "label": "Stories Intro",
+        "type": "text",
+        "fallback": "Longer edits with the context that single images can't carry.",
+        "max": 1000
+      },
+      "stories_cta": {
+        "label": "Stories Cta",
+        "type": "text",
+        "fallback": "Read all stories",
+        "max": 1000
+      },
+      "testimonials_label": {
+        "label": "Testimonials Label",
+        "type": "text",
+        "fallback": "Kind words",
+        "max": 1000
+      },
+      "testimonials_heading": {
+        "label": "Testimonials Heading",
+        "type": "text",
+        "fallback": "What couples",
+        "max": 1000
+      },
+      "testimonials_heading_emphasis": {
+        "label": "Testimonials Heading Emphasis",
+        "type": "text",
+        "fallback": "say",
+        "max": 1000
+      },
+      "testimonials_intro": {"label": "Testimonials introduction", "type": "text", "fallback": "Shared with client permission.", "max": 1000},
       "hero_p_1": {
         "label": "Hero P 1",
         "type": "text",

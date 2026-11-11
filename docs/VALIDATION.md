@@ -851,3 +851,55 @@ All mutation used guarded synthetic readiness fixtures and disabled delivery. Re
 - `tests/Feature/NavigationReadinessTest.php`
 - `tests/Fixtures/homepage-navigation-changes.json`
 - `tests/Staging/seed-navigation.php`
+
+## Dynamic homepage CMS validation — 11 November 2026 (MYT)
+
+Base `52e385d`, merged PR #13 verified before creating `feature/homepage-dynamic-cms-integration`. Pre-change inventory/owner-approved Selected Work addition preceded implementation; approved loaded-photo references were captured before edits. Full mapping, methods, owner workflow, visual differences, exact datasets and limitations: [HOMEPAGE_CMS_INTEGRATION.md](HOMEPAGE_CMS_INTEGRATION.md), [evidence](evidence/HOMEPAGE_CMS_QA.json).
+
+- Baseline `composer test`: **314 tests / 2,759 assertions**. Final **335 tests / 2,937 assertions**, retaining all prior regression coverage and adding public selection/order/capacity/scheduling/privacy/pricing/withdrawal/media/snapshot/query/presentation checks. Homepage service is bounded at **12 queries** for one or eight published records per module. Original approved/performance/navigation fixtures and source image helper/CSS/JS are unchanged; explicit CMS empty-state and populated component contracts handle intentional differences.
+- Build, Blade compilation, **181 compiled view PHP / 240 source PHP syntax checks**, repository Pint/`--test`, JavaScript/Python syntax and `git diff --check` pass. The restored environment needed `npm ci` for a missing Vite dependency; lockfiles/dependencies were not changed. CSS96.14KB; same JavaScript hash/70.52KB.
+- **70** Chromium/Firefox state/viewport observations, **259** functional/regression checks, no overflow/JS errors/broken visible images/private markers/active empty links. Zero/one/two/full/withdrawn groups tested at all seven requested widths. Native keyboard/menu, no-JS navigation, exact published destinations, pricing secrecy and actual enquiry-count/snapshot checks pass. Retained frontend suite **22 checks** passes (fixed-photo density/negotiated WebP/JPEG, motion/menu, Contact). Separate normal local middleware CSRF: missing419 / invalid419 / valid302 with success feedback. No live email or automatic booking.
+- Seven exact empty-state Chromium DOM comparisons pass. Three header photographic comparisons are pixel-identical; 21 retained-section relative-geometry comparisons have zero difference. Main document height/content necessarily changes, and rounded-crop/subpixel photographic differences are reported unmasked. No old fixture or reference was regenerated.
+- Accessibility scans completed, **not zero violations**: untouched original six inherited contrast nodes per width versus populated five, no new class/computed-contrast finding at375/1440. Preserve palette; unresolved P2 review. Incomplete ARIA/contrast, physical devices and manual screen readers remain unverified.
+- Native-lazy lab: 36 initial observations +4 full-scroll +6 diagnostic traces, all complete/no network or console failures. Populated cold initial medians0.526MB desktop/0.512MB mobile; full-scroll1.222/1.165MB. One mobile CLS0.21248 remains unresolved, absent in extra traces; mobile cold LCP2324–2592ms primary and2656–3268ms diagnostic. No field/p75/INP/CWV or production equivalence claim.
+- Existing CMS/admin/booking/communications/legal/security paths pass the PHP suite. Existing broad admin-editor/browser/MySQL/restore audits were not rerun as new production evidence; this milestone's browser focus is the homepage and its actual package enquiry/publication/media journeys. No real owner content, actual infrastructure, external WhatsApp/contact ownership, production backup, live provider or Search Console approval was inferred.
+
+Earlier diagnostic artifacts remain outside Git and are not counted as final passes; exact reasons for harness corrections are recorded in the integration report. Synthetic DB/media/accounts/key/profile are isolated, mail array/fuseoff, and removed after verification. No actual client content, merge, deployment, DNS/provider change or environment publication is authorised/performed.
+
+### Dynamic homepage changed-file manifest
+
+- `AGENTS.md`
+- `app/Http/Controllers/Admin/WebsiteContentController.php`
+- `app/Http/Controllers/PublicHomepageController.php`
+- `app/Services/HomepageContentService.php`
+- `app/Support/HomepageCmsImages.php`
+- `config/website-content.php`
+- `docs/ACCESSIBILITY_AUDIT.md`
+- `docs/ADMIN_GUIDE.md`
+- `docs/CONTENT_APPROVAL_CHECKLIST.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/FINAL_QA_REPORT.md`
+- `docs/HOMEPAGE_CMS_INTEGRATION.md`
+- `docs/HOMEPAGE_PERFORMANCE.md`
+- `docs/NAVIGATION_AUDIT.md`
+- `docs/PRODUCTION_READINESS.md`
+- `docs/VALIDATION.md`
+- `docs/evidence/HOMEPAGE_CMS_QA.json`
+- `resources/views/components/site/home-cms-image.blade.php`
+- `resources/views/components/site/home-content-card.blade.php`
+- `resources/views/frontend/home.blade.php`
+- `routes/web.php`
+- `tests/Browser/compare-homepage-cms.py`
+- `tests/Browser/homepage-cms.cjs`
+- `tests/Browser/homepage-contract.cjs`
+- `tests/Browser/homepage-frontend.cjs`
+- `tests/Browser/homepage-performance.cjs`
+- `tests/Browser/navigation-readiness.cjs`
+- `tests/Feature/HomepageCmsTest.php`
+- `tests/Feature/HomepagePerformanceTest.php`
+- `tests/Feature/HomepagePreservationTest.php`
+- `tests/Feature/NavigationReadinessTest.php`
+- `tests/Fixtures/homepage-cms-accessibility-baseline.json`
+- `tests/Fixtures/homepage-cms-changes.json`
+- `tests/Staging/seed-homepage-cms.php`
+- `tests/Unit/HomepageCmsImagesTest.php`

@@ -4,6 +4,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicCommunityController;
+use App\Http\Controllers\PublicHomepageController;
 use App\Http\Controllers\PublicJournalController;
 use App\Http\Controllers\PublicLegalController;
 use App\Http\Controllers\PublicOfferingController;
@@ -11,9 +12,7 @@ use App\Http\Controllers\PublicPortfolioController;
 use App\Http\Controllers\PublicWeddingStoryController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('frontend.home');
-});
+Route::get('/', PublicHomepageController::class);
 
 foreach (['experience'] as $page) {
     Route::view('/'.$page, 'frontend.pages.'.$page)->name($page);

@@ -16,7 +16,8 @@ function homepagePerformanceDom(string $html): DOMXPath
 it('prioritises one hero and serves bounded same-photo variants without server-side fetching or cropping', function () {
     $xpath = homepagePerformanceDom($this->get('/')->assertOk()->getContent());
     $images = $xpath->query('//main//img');
-    expect($images->length)->toBe(13);
+    // Five fixed editorial photos remain; eight former demo photos are now CMS-owned slots.
+    expect($images->length)->toBe(5);
     $invalid = [];
     foreach ($images as $index => $image) {
         expect($image->getAttribute('loading'))->toBe($index === 0 ? 'eager' : 'lazy');
