@@ -39,7 +39,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:1000}}),staticPage=await nojs.newPage();
         await staticPage.goto(base,{waitUntil:'load'});
         check(await staticPage.locator('main img').first().evaluate(i=>i.complete&&i.naturalWidth>0),'Hero without JavaScript');
-        check(await staticPage.locator('main img').count()===13,'All photographic markup without JavaScript');
+        check(await staticPage.locator('main img').count()===5,'All five fixed photographs without JavaScript; empty CMS groups have no demo photos');
         const hidden=await staticPage.locator('[data-aos]').evaluateAll(nodes=>nodes.filter(e=>getComputedStyle(e).opacity==='0').length);
         check(hidden===0,'Editorial content hidden without JavaScript');
         await staticPage.locator('a[aria-label$="open contact and enquiry options"]').click();

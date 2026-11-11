@@ -21,18 +21,12 @@ function navigationDom(string $html): DOMXPath
     return new DOMXPath($dom);
 }
 
-it('repairs the real WhatsApp action and keeps exactly seven explicitly unapproved demos inactive', function () {
+it('retains the real WhatsApp action and removes unapproved demos from the dynamic homepage', function () {
     $xpath = navigationDom($this->get('/')->assertOk()->getContent());
     expect($xpath->query('//body//a[@href=""]')->length)->toBe(0);
     $demos = $xpath->query('//a[@data-home-demo]');
-    expect($demos->length)->toBe(7);
-    foreach ($demos as $demo) {
-        expect($demo->hasAttribute('href'))->toBeFalse()
-            ->and($demo->getAttribute('aria-disabled'))->toBe('true')
-            ->and($demo->getAttribute('role'))->toBe('link')
-            ->and($demo->getAttribute('tabindex'))->toBe('0')
-            ->and($demo->getAttribute('title'))->toContain('awaiting owner');
-    }
+    expect($demos->length)->toBe(0)
+        ->and($xpath->query('//a[@data-home-content]')->length)->toBe(0);
     $whatsapp = $xpath->query('//a[contains(@class,"link-underline") and @target="_blank"]')->item(0);
     expect($whatsapp->getAttribute('href'))->toBe(app(SiteContent::class)->whatsapp())
         ->and($whatsapp->getAttribute('rel'))->toContain('noopener', 'noreferrer');

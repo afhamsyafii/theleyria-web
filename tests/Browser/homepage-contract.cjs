@@ -23,6 +23,12 @@ module.exports = function applyHomepageContract(original) {
         for(const [key,value] of Object.entries(change.after)){if(value===null)delete attributes[key];else attributes[key]=value;}
         node.attributes=Object.entries(attributes).sort();
     }
+    const cms=JSON.parse(fs.readFileSync(path.join(__dirname,'../Fixtures/homepage-cms-changes.json')));
+    for(const change of cms.textChanges){
+        if(JSON.stringify(expected[change.node].text)!==JSON.stringify(change.before))throw Error('Unexpected CMS text source');
+        expected[change.node].text=change.after;
+    }
+    for(const group of [...cms.removedGroups].reverse())expected.splice(group.start,group.endExclusive-group.start);
     return expected;
 };
 

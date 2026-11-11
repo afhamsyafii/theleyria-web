@@ -1,0 +1,43 @@
+{
+  "originalFixtureSha256": "04138e5130ccf6f9005341d6eb671801911193725b08c39692cf92864d244b33",
+  "performanceContractSha256": "f2ed0fc766d22e7793a8146e55f1b0e8c3b1d8aeeb7b20c5c94a79fc73ab4c89",
+  "navigationContractSha256": "dfcd534387c646725a5050382f493a0b29afb750236d0b034f9b61aa0398a1b2",
+  "state": "No published CMS records and no fixed-content overrides",
+  "removedGroups": [
+    {
+      "start": 103,
+      "endExclusive": 126,
+      "reason": "No eligible featured story: collapse its whole presentation",
+      "originalGroupSha256": "af35604a16fa6608a91ef45bf7b37aad388b550724f4a238568ea0a9776c2ff9"
+    },
+    {
+      "start": 151,
+      "endExclusive": 182,
+      "reason": "No eligible remaining stories: omit three demo cards and their grid",
+      "originalGroupSha256": "37eebb93f6310ad6a08d11056285ba4f22747eac61330d3a0f4d1d4e12c00339"
+    },
+    {
+      "start": 197,
+      "endExclusive": 217,
+      "reason": "No published packages: omit demo prices/rows and their group",
+      "originalGroupSha256": "bcd5dc1fe15d22498f70dff0cb38765b79068d065e49fa855291105ef73c7c80"
+    },
+    {
+      "start": 260,
+      "endExclusive": 292,
+      "reason": "No consented testimonials: omit demo quotes/photos and their group",
+      "originalGroupSha256": "e3d037eeacd447b434fc514f152b1622a3d22f25c88018b88b4985f094f8f0c0"
+    }
+  ],
+  "textChanges": [
+    {
+      "node": 259,
+      "before": [
+        "Illustrative demo testimonials, shown while real client words are collected."
+      ],
+      "after": [
+        "Client words will be shared here once approved."
+      ]
+    }
+  ]
+}
