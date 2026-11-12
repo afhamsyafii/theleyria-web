@@ -42,7 +42,9 @@ it('serializes communication claims confirmations and reminders across independe
             expect($out)->toBe(['0', '1'])->and((int) $pdo->query("SELECT count(*) FROM communication_events WHERE kind='followup_upcoming'")->fetchColumn())->toBe(1)->and((int) $pdo->query('SELECT count(*) FROM notifications')->fetchColumn())->toBe(1);
         }
         // Additive rollback removes only this phase, leaving approved content and business records.
-        (new Process([PHP_BINARY, 'artisan', 'migrate:rollback', '--step=1', '--force', '--no-interaction'], base_path(), ['DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => $db, 'APP_ENV' => 'testing']))->mustRun();
+        $steps = (int) $pdo->query("SELECT count(*) FROM migrations WHERE migration >= '2026_11_07_900000_create_communications'")->fetchColumn();
+        (new Process([PHP_BINARY, 'artisan', 'migrate:rollback', '--step='.$steps, '--force', '--no-interaction'], base_path(), ['DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => $db, 'APP_ENV' => 'testing']))->mustRun();
+        expect((int) $pdo->query("SELECT count(*) FROM sqlite_master WHERE type='table' AND name IN ('communication_deliveries','communication_events','email_templates','communication_settings')")->fetchColumn())->toBe(0);
         expect((int) $pdo->query('SELECT count(*) FROM enquiries')->fetchColumn())->toBe(1)->and((int) $pdo->query('SELECT annual_capacity FROM booking_settings')->fetchColumn())->toBe(24)->and((int) $pdo->query('SELECT count(*) FROM content_pages')->fetchColumn())->toBeGreaterThan(0);
         expect((int) $pdo->query('SELECT version FROM site_settings WHERE id=1')->fetchColumn())->toBe(3)->and($pdo->query('SELECT data FROM content_revisions')->fetchColumn())->toContain('Preserved earlier content');
         $pdo = null;

@@ -27,7 +27,7 @@
     </h2>
     <p class="editorial-copy mt-6">{{ app(App\Services\SiteContent::class)->text('about', 'section_3_p_2') }}</p>
     @php($crew=app(App\Services\SiteContent::class)->pageImage('about','crew_image_id'))
-    @if($crew)<img class="gallery-photo mt-10" src="{{ $crew->editorialUrl('large', app(App\Services\SiteContent::class)->isPreview()) }}" srcset="{{ $crew->editorialSrcset(app(App\Services\SiteContent::class)->isPreview()) }}" sizes="(min-width:1500px) 1404px, (min-width:1024px) calc(100vw - 96px), (min-width:640px) calc(100vw - 64px), calc(100vw - 40px)" width="{{ $crew->width }}" height="{{ $crew->height }}" alt="{{ $crew->alt_text }}" loading="lazy" decoding="async">@endif
+    @if($crew)<img class="gallery-photo crew-lineup mt-10" src="{{ $crew->editorialUrl('large', app(App\Services\SiteContent::class)->isPreview()) }}" srcset="{{ $crew->editorialSrcset(app(App\Services\SiteContent::class)->isPreview()) }}" sizes="(min-width:1500px) 1404px, (min-width:1024px) calc(100vw - 96px), (min-width:640px) calc(100vw - 64px), calc(100vw - 40px)" width="{{ $crew->width }}" height="{{ $crew->height }}" alt="{{ $crew->alt_text }}" loading="lazy" decoding="async">@endif
 
     
 </section>

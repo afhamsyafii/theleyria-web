@@ -247,3 +247,15 @@ it('returns safe validation forms for malformed fields and rejects case-folded d
     $other = User::factory()->create(['email' => 'DUPLICATE@EXAMPLE.TEST']);
     $this->post('/admin/users', staffInput(overrides: ['email' => 'duplicate@example.test']))->assertSessionHasErrors('email');
 });
+
+it('keeps pending staff handoffs private and intact under public reset requests with uniform feedback', function () {
+    Notification::fake();
+    auth()->setUser(staffAccount());
+    $target = app(StaffAccounts::class)->save(staffInput());
+    $token = Password::broker()->createToken($target);
+    auth()->logout();
+    $this->post('/forgot-password', ['email' => $target->email])->assertSessionHas('status', 'If an account exists for that address, password reset instructions will be sent.');
+    expect(Password::broker()->tokenExists($target, $token))->toBeTrue();
+    $this->post('/forgot-password', ['email' => 'unknown-account@example.test'])->assertSessionHas('status', 'If an account exists for that address, password reset instructions will be sent.');
+    Notification::assertNothingSent();
+});

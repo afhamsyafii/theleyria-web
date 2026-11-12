@@ -83,9 +83,10 @@ class StaffAccounts
                 $user->staff_version = (int) ($user->getOriginal('staff_version') ?? 1) + 1;
                 $user->remember_token = Str::random(60);
             }
+            $changedFields = array_values(array_intersect(array_keys($user->getDirty()), ['name', 'email', 'admin_role', 'is_active', 'password_setup_required']));
             $user->save();
             $user->refresh();
-            AuditEvent::record($id ? 'staff.account_updated' : 'staff.account_created', $user, ['before' => $before, 'after' => $user->only(['admin_role', 'is_active', 'password_setup_required']), 'fields' => ['name', 'email', 'role', 'status'], 'version' => $user->staff_version]);
+            AuditEvent::record($id ? 'staff.account_updated' : 'staff.account_created', $user, ['before' => $before, 'after' => $user->only(['admin_role', 'is_active', 'password_setup_required']), 'fields' => $changedFields, 'version' => $user->staff_version]);
 
             return $user;
         }, 3);

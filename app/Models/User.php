@@ -107,7 +107,7 @@ class User extends Authenticatable
 
     public function sendPasswordResetNotification($token): void
     {
-        if ($this->is_active) {
+        if ($this->accountReady()) {
             parent::sendPasswordResetNotification($token);
         }
     }

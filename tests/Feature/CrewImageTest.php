@@ -75,7 +75,7 @@ it('requires current approval and real revision references while preserving inde
     $shared = $manager->save($other->id, ['social_image_id' => $images[0]->id], $other->version);
     $manager->publish($other->id, $shared->id, $other->fresh()->version, true);
     $manager->reset($page->id, $page->fresh()->version);
-    $this->get('/about')->assertDontSee('<img class="gallery-photo mt-10"', false);
+    $this->get('/about')->assertDontSee('<img class="gallery-photo crew-lineup mt-10"', false);
     $this->get($images[0]->editorialUrl('large'))->assertOk();
 });
 

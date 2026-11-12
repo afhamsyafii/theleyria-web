@@ -25,6 +25,7 @@ it('upgrades populated users and rolls back additive security fields without del
             ->and(array_column($rows, 'is_active'))->toBe([1, 1, 1])->and(array_column($rows, 'password_setup_required'))->toBe([0, 0, 0])
             ->and((int) $pdo->query('SELECT actor_id FROM audit_events')->fetchColumn())->toBe(1);
         (new Process([PHP_BINARY, 'artisan', 'migrate:rollback', '--step=1', '--force', '--no-interaction'], base_path(), $env))->mustRun();
+        expect(array_column($pdo->query('PRAGMA table_info(users)')->fetchAll(PDO::FETCH_ASSOC), 'name'))->not->toContain('is_active', 'was_staff', 'auth_version');
         expect((int) $pdo->query('SELECT count(*) FROM users')->fetchColumn())->toBe(3)
             ->and((int) $pdo->query('SELECT actor_id FROM audit_events')->fetchColumn())->toBe(1)
             ->and($pdo->query('SELECT admin_role FROM users WHERE id=1')->fetchColumn())->toBe('editor');

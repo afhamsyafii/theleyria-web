@@ -8,7 +8,7 @@
 <fieldset class="admin-form" @disabled($page->revisions->contains(fn($r)=>$r->schema_version!==1))>
 @php($previousGroup=null)
 @foreach($spec['fields'] as $key=>$field)
-@php($group=preg_replace('/_(p|h[123]|em|span|a)_\d+$/','',$key))
+@php($group=$field['group']??preg_replace('/_(p|h[123]|em|span|a)_\d+$/','',$key))
 @if($group!==$previousGroup)<h2 class="mt-8">{{ ucfirst(str_replace('_',' ',$group)) }}</h2>@php($previousGroup=$group)@endif
 @php($value=old('values.'.$key,$data[$key]??$field['fallback']??''))
 @if($field['type']==='sections')
@@ -18,11 +18,11 @@
 @elseif($field['type']==='asset')
 @php($pickerId=$key==='social_image_id'?'page-social':'page-'.$key)
 @php($label=$key==='social_image_id'?'Page social image':$field['label'])
-<div x-data="{selected:{{ Illuminate\Support\Js::from(is_scalar($value)?$value:'') }},image:{{ Illuminate\Support\Js::from(($assets[$key]??null)?->pickerData()) }} }" @media-selected.window="if($event.detail.picker==={{ Illuminate\Support\Js::from($pickerId) }}){selected=$event.detail.items[0]?.id||'';image=$event.detail.items[0]||null;dirty=true}">
-<label for="choose-{{ $pickerId }}">{{ $label }}</label><input type="hidden" name="values[{{ $key }}]" :value="selected">
-<button id="choose-{{ $pickerId }}" class="admin-button secondary" type="button" @click="document.getElementById({{ Illuminate\Support\Js::from($pickerId) }}).showModal()">Choose {{ $label }}</button>
+<div role="group" aria-labelledby="label-{{ $pickerId }}" x-data="{selected:{{ Illuminate\Support\Js::from(is_scalar($value)?$value:'') }},image:{{ Illuminate\Support\Js::from(($assets[$key]??null)?->pickerData()) }} }" @media-selected.window="if($event.detail.picker==={{ Illuminate\Support\Js::from($pickerId) }}){selected=$event.detail.items[0]?.id||'';image=$event.detail.items[0]||null;dirty=true}">
+<p id="label-{{ $pickerId }}" class="font-medium">{{ $label }}</p><input type="hidden" name="values[{{ $key }}]" :value="selected">
+<button id="choose-{{ $pickerId }}" class="admin-button secondary" type="button" @click="document.getElementById({{ Illuminate\Support\Js::from($pickerId) }}).showModal()">{{ $key==='social_image_id'?'Choose page social image':'Choose '.$label }}</button>
 <template x-if="image"><img class="portfolio-selected" :src="image.thumbnail" :alt="image.alt_text"></template>
-<button type="button" @click="selected='';image=null;dirty=true">Remove {{ $label }}</button>
+<button type="button" @click="selected='';image=null;dirty=true">{{ $key==='social_image_id'?'Remove page social image':'Remove '.$label }}</button>
 <a href="{{ route('admin.media.index') }}" target="_blank" rel="noopener">Upload photographs or edit alternative text in Media Library</a>
 </div>
 @elseif($field['type']==='path')
