@@ -152,3 +152,26 @@ Additive migration `2026_11_07_900000_create_communications` preserves all exist
 Delivery snapshots are encrypted through Laravel's application-key cast and hidden from model serialization, alongside recipient hashes/claim tokens. Exact rendered body/address retention is justified by review-to-send integrity and bounded by the configured terminal retention policy (default 90 days), with explicit Super Admin early redaction. Snapshot redaction preserves attempts/audit/business state. See [operations](COMMUNICATION_OPERATIONS.md) for remaining metadata retention and key/backup duties.
 
 Queue payloads contain a delivery ID only. Database claims serialize competing workers before any provider call; optimistic control versions prevent stale staff updates. Durable pending/retry/handoff recovery survives broker outages; ambiguous acceptance cannot safely auto-retry. Notification ownership and business gates are enforced on every route. The down migration drops these new tables/columns only, keeping earlier Website Settings/content revisions, CMS, private media, enquiries/snapshots and capacity data. Rollbacks require paired code/schema and an authorised maintenance procedure.
+
+
+## Staff account security and optional crew asset — 12 November 2026
+
+Additive migration: `2026_11_12_100000_add_staff_account_security`.
+
+| Table/column | Definition / purpose |
+| --- | --- |
+| users.is_active | Boolean, indexed, default true; native login/request/background eligibility |
+| users.password_setup_required | Boolean, default false; block login until native password setup |
+| users.was_staff | Boolean, indexed, default false; retain staff identity/deletion protection after role removal |
+| users.staff_version | Unsigned integer, default 1; optimistic account edits |
+| users.auth_version | Unsigned integer, default 1; session security epoch, hidden from model serialisation |
+| users.last_login_at | Nullable timestamp; successful native logins since rollout, stored UTC/display MYT |
+| staff_security_locks.id | Unsigned integer primary key; preinserted singleton 1; serialises account lifecycle/native reset claims independently of booking locks |
+
+Backfill marks existing non-null-role users and historical staff audit actors/User subjects as `was_staff`; existing passwords, roles, email verification, content/customer ownership and snapshots remain unchanged. Existing users remain active/password-ready. Ordinary registration remains nonprivileged. All role/status/setup changes use explicit assignment; public fillable fields are still only name/email/password.
+
+Transactions acquire the singleton before actor/target user rows, freshly recheck permission/current password/version and count only ready active Super Admins for recovery. Reset issuance/consumption share that lock. Model security changes rotate auth/remember versions and remove database sessions and old/new-address reset tokens. No separate user/role database, invitation table, internal notes or staff-delete endpoint exists.
+
+About's `crew_image_id` is a registered asset in immutable `content_revisions.data`. Existing `site_assets.content_revision_id`, slot and `media_asset_id`, plus `media_references` real revision foreign keys, protect current and historical attachments. Current approved published owner resolves public access; historical references protect deletion only. No media table/schema change is necessary.
+
+Fresh/populated SQLite migrations and non-destructive user/history rollback are tested in `StaffMigrationTest`; communications rollback tests now include later dependent migrations while retaining earlier content/business assertions. Down removes indexes before SQLite columns and preserves user/history rows, but **loses status/security/last-login evidence**. Old code could admit disabled staff: forward repair is preferred; a downgrade requires explicit state reconciliation and backup, never an automatic production rollback. Production-major locking/migration/session verification remains outstanding; see USER_MANAGEMENT.md.

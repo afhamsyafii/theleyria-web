@@ -1,5 +1,7 @@
 # Studio administration — Phase 3A
 
+Current staff and navigation additions are documented in [USER_MANAGEMENT.md](USER_MANAGEMENT.md), [ADMIN_NAVIGATION.md](ADMIN_NAVIGATION.md) and the crew workflow at the end of this guide. Earlier phase sections are historical.
+
 ## Access and provisioning
 
 Sign in through the existing `/login`. Staff are directed to `/admin`; `/dashboard` also redirects staff there. Sign out and profile/password editing use the existing Breeze workflows. Password reset uses the configured mail transport; live delivery has not been verified. No public form can create or grant a staff role. Ordinary public registration, if retained for client accounts, grants no administrative access.
@@ -249,3 +251,20 @@ The homepage now selects real records from the existing modules; no homepage rec
 Fewer records produce fewer cards/rows, with no duplication. With none, the featured-story section collapses, other empty record groups are omitted, fixed headings/index CTAs remain and the testimonial introduction explains that approved words are pending. Empty packages never display the former Essential/RM 1,880 demos. No new service/Journal/FAQ placements are added; those modules continue powering their public interiors.
 
 Changes are visible on the next request without rebuilding assets or editing code. Pages and derivatives use no-store; operators must preserve this at proxies/CDNs. Browser history, downloaded files or an external cache that ignores those headers cannot be recalled. Review long titles/descriptions and photography crops in context before publication; privacy switches do not sanitize free prose or photographic content.
+
+
+## Crew image, Users and grouped navigation — 12 November 2026
+
+Current staff workflows supersede the historical Phase 3A console-only limitation above. Super Admin can use **Administration → Users** to search/filter/list/create/review/edit retained staff; **Roles & permissions** is read-only. Each mutation requires current operator password, review and fresh version. New accounts cannot log in until private native password setup. Deactivate rather than delete; historical ownership, bookings and audits remain. Another ready Super Admin must change your own email/role/status/setup; the last ready owner is protected. Detailed no-email handoff, recovery, revocation and security boundaries: [USER_MANAGEMENT.md](USER_MANAGEMENT.md).
+
+### Publish an authentic crew photograph
+
+1. In **Website Management → Media library**, use the existing file chooser/drop uploader for an authentic owner-approved crew photograph. Current JPEG/PNG/WebP MIME/extension/signature, byte/pixel/memory rules still apply. Describe it with meaningful alt text through the existing metadata editor; obtain/record appropriate image permissions and mark approved. No sample crew is supplied.
+2. Open **Website Management → Website Content → About → Behind the Camera → Crew Lineup Image**. Choose an existing approved image; the same field links to Media library for upload/alt editing. The selected authorised thumbnail is private. Choose another to replace, or Remove to clear.
+3. Save a draft and use **Preview revision privately**. Editor may prepare/preview; Admin/Super Admin must explicitly approve the revision to publish. Review the entire revision, including editorial copy/social image, not only the photograph.
+4. Publish the reviewed revision. Exactly one optional, naturally proportioned image appears below the unchanged Behind the Camera copy. Responsive WebP derivatives have dimensions, srcset/sizes, lazy loading and async decoding; masters remain private. An empty/unapproved/revoked image leaves no placeholder.
+5. To remove publicly, save/publish a cleared slot, restore the original fallback, or publish a reviewed earlier revision without it. To revert, review and publish the intended historical revision; every asset must still be eligible. Media approval withdrawal hides the crew image and denies its otherwise unowned public derivatives on the next request.
+
+Draft/historical revision attachments protect deletion but do not independently grant public delivery. A photograph legitimately shared with another visible owner can remain public; revoke its media approval to withdraw globally. Already downloaded copies cannot be recalled. Preserve no-store/edge restrictions. This adds no new owner/reference table: registered crew and social slots both use existing SiteAssets/revision foreign keys and media references atomically.
+
+The eight-group expandable sidebar and actual route hierarchy are documented in [ADMIN_NAVIGATION.md](ADMIN_NAVIGATION.md). Enter/Space controls the native disclosures; current pages expand their group and receive an active indication. Preferences persist within the current user's tab. Profile, notifications and logout are retained. No new booking, audit-log or duplicate delivery-history endpoint was invented.

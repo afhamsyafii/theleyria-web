@@ -1,0 +1,3524 @@
+{
+  "dateMyt": "2026-11-12",
+  "baseCommit": "18fcc996bb59490ab2997cb40031449dbb5efd84",
+  "baselinePhp": {
+    "tests": 335,
+    "assertions": 2937
+  },
+  "fullPhp": {
+    "tests": 370,
+    "assertions": 3464,
+    "durationSeconds": 99.98
+  },
+  "finalCrewStaffRerun": {
+    "tests": 21,
+    "assertions": 241
+  },
+  "staffRaces": {
+    "engine": "SQLite",
+    "independentProcessPairs": 5,
+    "kinds": [
+      "last-owner",
+      "same-version",
+      "actor-revocation",
+      "status-revocation",
+      "reset-token"
+    ]
+  },
+  "checks": {
+    "viteBuild": true,
+    "bladeCache": true,
+    "sourceAndCompiledPhpSyntaxFiles": 445,
+    "repositoryPint": true,
+    "diffCheck": true,
+    "lockedComposerAdvisories": 0,
+    "npmAdvisories": 0
+  },
+  "browser": {
+    "completed": true,
+    "checks": [
+      {
+        "message": "Disclosure opens with accurate aria-expanded",
+        "pass": true
+      },
+      {
+        "message": "Current group auto-expanded",
+        "pass": true
+      },
+      {
+        "message": "Native disclosure keyboard",
+        "pass": true
+      },
+      {
+        "message": "Disclosure persists during navigation",
+        "pass": true
+      },
+      {
+        "message": "Confirmation Escape closes dialog",
+        "pass": true
+      },
+      {
+        "message": "Account confirmation traps focus",
+        "pass": true
+      },
+      {
+        "message": "Web-created staff starts password-pending",
+        "pass": true
+      },
+      {
+        "message": "Private owner-controlled setup file",
+        "pass": true
+      },
+      {
+        "message": "New Editor denied staff management",
+        "pass": true
+      },
+      {
+        "message": "Account confirmation traps focus",
+        "pass": true
+      },
+      {
+        "message": "Deactivation rejects existing session",
+        "pass": true
+      },
+      {
+        "message": "Deactivation persisted",
+        "pass": true
+      },
+      {
+        "message": "Account confirmation traps focus",
+        "pass": true
+      },
+      {
+        "message": "Updated Admin role has business access without Users",
+        "pass": true
+      },
+      {
+        "message": "Existing picker selects crew asset",
+        "pass": true
+      },
+      {
+        "message": "Private crew preview uses authorised derivative",
+        "pass": true
+      },
+      {
+        "message": "Draft crew remains publicly inaccessible",
+        "pass": true
+      },
+      {
+        "message": "Published crew appears in existing About section",
+        "pass": true
+      },
+      {
+        "message": "Crew natural responsive derivative 320",
+        "pass": true
+      },
+      {
+        "message": "Crew natural responsive derivative 375",
+        "pass": true
+      },
+      {
+        "message": "Accessibility crew-about-375",
+        "pass": true
+      },
+      {
+        "message": "Crew natural responsive derivative 390",
+        "pass": true
+      },
+      {
+        "message": "Crew natural responsive derivative 768",
+        "pass": true
+      },
+      {
+        "message": "Crew natural responsive derivative 1024",
+        "pass": true
+      },
+      {
+        "message": "Crew natural responsive derivative 1440",
+        "pass": true
+      },
+      {
+        "message": "Accessibility crew-about-1440",
+        "pass": true
+      },
+      {
+        "message": "Crew natural responsive derivative 1920",
+        "pass": true
+      },
+      {
+        "message": "Revoked crew omitted next request",
+        "pass": true
+      },
+      {
+        "message": "Revoked derivative denied",
+        "pass": true
+      },
+      {
+        "message": "Crew replacement publishes exact selected image",
+        "pass": true
+      },
+      {
+        "message": "Historical-only crew owner revoked",
+        "pass": true
+      },
+      {
+        "message": "Reviewed historical revision can be reverted",
+        "pass": true
+      },
+      {
+        "message": "Crew removal has no placeholder",
+        "pass": true
+      },
+      {
+        "message": "Original master remains inaccessible",
+        "pass": true
+      },
+      {
+        "message": "Role-aware Users menu chromium/owner",
+        "pass": true
+      },
+      {
+        "message": "Role-aware business menu chromium/owner",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/overview",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/calendar",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/portfolio",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/portfolio-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/stories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/story-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/services",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/packages",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/service-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/package-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/addons",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/journal",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/journal-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/testimonials",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/faqs",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/faq-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/website-content",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/website-settings",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/media",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/communication-history",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/email-templates",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/notifications",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/communication-settings",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/users",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/owner/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/320/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/320/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/320/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/320/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/320/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/320/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/375/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Accessibility /admin/users-375",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/375/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Accessibility /admin/users/create-375",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/375/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/375/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/375/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Accessibility /admin/users/permissions-375",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/375/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/390/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/390/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/390/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/390/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/390/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/390/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/768/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/768/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/768/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/768/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/768/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/768/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1024/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1024/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1024/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1024/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1024/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1024/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1440/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Accessibility /admin/users-1440",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1440/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Accessibility /admin/users/create-1440",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1440/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1440/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1440/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Accessibility /admin/users/permissions-1440",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1440/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1920/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1920/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1920/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1920/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1920/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/owner/1920/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Disclosure keyboard chromium/owner",
+        "pass": true
+      },
+      {
+        "message": "Stored expansion chromium/owner",
+        "pass": true
+      },
+      {
+        "message": "Role-aware Users menu chromium/manager",
+        "pass": true
+      },
+      {
+        "message": "Role-aware business menu chromium/manager",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/overview",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/calendar",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/portfolio",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/portfolio-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/stories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/story-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/services",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/packages",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/service-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/package-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/addons",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/journal",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/journal-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/testimonials",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/faqs",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/faq-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/website-content",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/website-settings",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/media",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/communication-history",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/email-templates",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/manager/notifications",
+        "pass": true
+      },
+      {
+        "message": "Direct role boundary chromium/manager",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/320/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/320/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/320/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/320/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/375/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/375/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/375/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/375/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/390/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/390/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/390/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/390/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/768/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/768/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/768/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/768/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1024/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1024/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1024/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1024/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1440/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1440/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1440/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1440/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1920/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1920/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1920/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/manager/1920/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Disclosure keyboard chromium/manager",
+        "pass": true
+      },
+      {
+        "message": "Stored expansion chromium/manager",
+        "pass": true
+      },
+      {
+        "message": "Role-aware Users menu chromium/editor",
+        "pass": true
+      },
+      {
+        "message": "Role-aware business menu chromium/editor",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/editor/overview",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/editor/portfolio",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/editor/stories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/editor/services",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/editor/packages",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/editor/journal",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/editor/testimonials",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/editor/faqs",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/editor/website-content",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/editor/media",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination chromium/editor/email-templates",
+        "pass": true
+      },
+      {
+        "message": "Direct role boundary chromium/editor",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/320/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/320/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/320/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/375/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/375/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/375/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/390/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/390/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/390/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/768/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/768/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/768/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/1024/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/1024/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/1024/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/1440/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/1440/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/1440/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/1920/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/1920/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/editor/1920/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Disclosure keyboard chromium/editor",
+        "pass": true
+      },
+      {
+        "message": "Stored expansion chromium/editor",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/320/",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/320/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/375/",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/375/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/390/",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/390/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/768/",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/768/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/1024/",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/1024/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/1440/",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/1440/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/1920/",
+        "pass": true
+      },
+      {
+        "message": "Responsive chromium/public/1920/about",
+        "pass": true
+      },
+      {
+        "message": "Role-aware Users menu firefox/owner",
+        "pass": true
+      },
+      {
+        "message": "Role-aware business menu firefox/owner",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/overview",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/calendar",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/portfolio",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/portfolio-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/stories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/story-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/services",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/packages",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/service-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/package-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/addons",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/journal",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/journal-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/testimonials",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/faqs",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/faq-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/website-content",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/website-settings",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/media",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/communication-history",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/email-templates",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/notifications",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/communication-settings",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/users",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/owner/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/320/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/320/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/320/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/320/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/320/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/320/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/375/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/375/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/375/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/375/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/375/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/375/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/390/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/390/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/390/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/390/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/390/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/390/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/768/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/768/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/768/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/768/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/768/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/768/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1024/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1024/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1024/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1024/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1024/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1024/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1440/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1440/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1440/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1440/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1440/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1440/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1920/admin/users",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1920/admin/users/create",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1920/admin/users/1",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1920/admin/users/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1920/admin/users/permissions",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/owner/1920/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Disclosure keyboard firefox/owner",
+        "pass": true
+      },
+      {
+        "message": "Stored expansion firefox/owner",
+        "pass": true
+      },
+      {
+        "message": "Role-aware Users menu firefox/manager",
+        "pass": true
+      },
+      {
+        "message": "Role-aware business menu firefox/manager",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/overview",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/calendar",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/portfolio",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/portfolio-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/stories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/story-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/services",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/packages",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/service-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/package-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/addons",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/journal",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/journal-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/testimonials",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/faqs",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/faq-categories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/website-content",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/website-settings",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/media",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/communication-history",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/email-templates",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/manager/notifications",
+        "pass": true
+      },
+      {
+        "message": "Direct role boundary firefox/manager",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/320/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/320/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/320/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/320/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/375/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/375/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/375/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/375/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/390/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/390/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/390/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/390/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/768/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/768/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/768/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/768/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1024/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1024/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1024/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1024/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1440/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1440/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1440/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1440/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1920/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1920/admin/enquiries",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1920/admin/calendar",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/manager/1920/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Disclosure keyboard firefox/manager",
+        "pass": true
+      },
+      {
+        "message": "Stored expansion firefox/manager",
+        "pass": true
+      },
+      {
+        "message": "Role-aware Users menu firefox/editor",
+        "pass": true
+      },
+      {
+        "message": "Role-aware business menu firefox/editor",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/editor/overview",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/editor/portfolio",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/editor/stories",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/editor/services",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/editor/packages",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/editor/journal",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/editor/testimonials",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/editor/faqs",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/editor/website-content",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/editor/media",
+        "pass": true
+      },
+      {
+        "message": "Permitted navigation destination firefox/editor/email-templates",
+        "pass": true
+      },
+      {
+        "message": "Direct role boundary firefox/editor",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/320/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/320/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/320/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/375/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/375/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/375/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/390/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/390/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/390/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/768/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/768/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/768/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/1024/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/1024/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/1024/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/1440/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/1440/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/1440/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/1920/admin",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/1920/admin/website-content/2/edit",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/editor/1920/admin/media",
+        "pass": true
+      },
+      {
+        "message": "Disclosure keyboard firefox/editor",
+        "pass": true
+      },
+      {
+        "message": "Stored expansion firefox/editor",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/320/",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/320/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/375/",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/375/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/390/",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/390/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/768/",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/768/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/1024/",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/1024/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/1440/",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/1440/about",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/1920/",
+        "pass": true
+      },
+      {
+        "message": "Responsive firefox/public/1920/about",
+        "pass": true
+      },
+      {
+        "message": "No browser JavaScript errors",
+        "pass": true
+      }
+    ],
+    "responsive": [
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 320,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 320,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 320,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 320,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 375,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 375,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 375,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 375,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 390,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 390,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 390,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 390,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 768,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 768,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 768,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 768,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1024,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1024,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1024,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1024,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1440,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1440,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1440,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1440,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1920,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1920,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1920,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "manager",
+        "width": 1920,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 320,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 320,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 320,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 375,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 375,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 375,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 390,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 390,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 390,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 768,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 768,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 768,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 1024,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 1024,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 1024,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 1440,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 1440,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 1440,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 1920,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 1920,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "editor",
+        "width": 1920,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 320,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 320,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 375,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 375,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 390,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 390,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 768,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 768,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 1024,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 1024,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 1440,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 1440,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 1920,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "chromium",
+        "role": "public",
+        "width": 1920,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 320,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 375,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 390,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 768,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1024,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1440,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/users",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/users/create",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/users/1",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/users/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/users/permissions",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "owner",
+        "width": 1920,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 320,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 320,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 320,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 320,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 375,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 375,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 375,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 375,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 390,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 390,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 390,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 390,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 768,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 768,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 768,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 768,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1024,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1024,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1024,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1024,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1440,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1440,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1440,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1440,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1920,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1920,
+        "url": "/admin/enquiries",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1920,
+        "url": "/admin/calendar",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "manager",
+        "width": 1920,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 320,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 320,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 320,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 375,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 375,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 375,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 390,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 390,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 390,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 768,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 768,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 768,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 1024,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 1024,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 1024,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 1440,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 1440,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 1440,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 1920,
+        "url": "/admin",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 1920,
+        "url": "/admin/website-content/2/edit",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "editor",
+        "width": 1920,
+        "url": "/admin/media",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 320,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 320,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 375,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 375,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 390,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 390,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 768,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 768,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 1024,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 1024,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 1440,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 1440,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 1920,
+        "url": "/",
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "browser": "firefox",
+        "role": "public",
+        "width": 1920,
+        "url": "/about",
+        "status": 200,
+        "overflow": false
+      }
+    ],
+    "accessibility": [
+      {
+        "name": "crew-about-375",
+        "violations": [],
+        "incomplete": [
+          "aria-valid-attr-value",
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "crew-about-1440",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "name": "/admin/users-375",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "name": "/admin/users/create-375",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "name": "/admin/users/permissions-375",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "name": "/admin/users-1440",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "name": "/admin/users/create-1440",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "name": "/admin/users/permissions-1440",
+        "violations": [],
+        "incomplete": []
+      }
+    ],
+    "errors": []
+  },
+  "visual": {
+    "method": "Immutable pre-change loaded-photo main/header captures; final blank CMS; reduced motion; all photos decoded; RGB pixel difference and exact DOM arrays at 375/768/1440; no baseline regeneration. Published synthetic crew is a deliberate additional photograph, separately inspected.",
+    "comparisons": [
+      {
+        "page": "home",
+        "width": 375,
+        "dom_identical": true,
+        "images": [
+          {
+            "region": "main",
+            "size": [
+              375,
+              7581
+            ],
+            "pixel_identical": true
+          },
+          {
+            "region": "header",
+            "size": [
+              375,
+              81
+            ],
+            "pixel_identical": true
+          }
+        ]
+      },
+      {
+        "page": "home",
+        "width": 768,
+        "dom_identical": true,
+        "images": [
+          {
+            "region": "main",
+            "size": [
+              768,
+              7220
+            ],
+            "pixel_identical": true
+          },
+          {
+            "region": "header",
+            "size": [
+              768,
+              81
+            ],
+            "pixel_identical": true
+          }
+        ]
+      },
+      {
+        "page": "home",
+        "width": 1440,
+        "dom_identical": true,
+        "images": [
+          {
+            "region": "main",
+            "size": [
+              1440,
+              6403
+            ],
+            "pixel_identical": true
+          },
+          {
+            "region": "header",
+            "size": [
+              1440,
+              81
+            ],
+            "pixel_identical": true
+          }
+        ]
+      },
+      {
+        "page": "about",
+        "width": 375,
+        "dom_identical": true,
+        "images": [
+          {
+            "region": "main",
+            "size": [
+              375,
+              3014
+            ],
+            "pixel_identical": true
+          },
+          {
+            "region": "header",
+            "size": [
+              375,
+              81
+            ],
+            "pixel_identical": true
+          }
+        ]
+      },
+      {
+        "page": "about",
+        "width": 768,
+        "dom_identical": true,
+        "images": [
+          {
+            "region": "main",
+            "size": [
+              768,
+              2434
+            ],
+            "pixel_identical": true
+          },
+          {
+            "region": "header",
+            "size": [
+              768,
+              81
+            ],
+            "pixel_identical": true
+          }
+        ]
+      },
+      {
+        "page": "about",
+        "width": 1440,
+        "dom_identical": true,
+        "images": [
+          {
+            "region": "main",
+            "size": [
+              1440,
+              2824
+            ],
+            "pixel_identical": true
+          },
+          {
+            "region": "header",
+            "size": [
+              1440,
+              81
+            ],
+            "pixel_identical": true
+          }
+        ]
+      }
+    ],
+    "protectedSourceSha256": {
+      "resources/views/frontend/home.blade.php": "964833c83bcce6bd7685098b52025612c5c361bd58ce926fd951b94e298a89d3",
+      "tests/Fixtures/homepage-approved.json": "04138e5130ccf6f9005341d6eb671801911193725b08c39692cf92864d244b33",
+      "tests/Fixtures/homepage-performance-changes.json": "f2ed0fc766d22e7793a8146e55f1b0e8c3b1d8aeeb7b20c5c94a79fc73ab4c89",
+      "tests/Fixtures/homepage-navigation-changes.json": "dfcd534387c646725a5050382f493a0b29afb750236d0b034f9b61aa0398a1b2",
+      "tests/Fixtures/homepage-cms-changes.json": "9f800d655bbdf510e0141110c3df6f2f60e4f6e7883f5c3a5fd4fb60f63285a5"
+    }
+  },
+  "limits": [
+    "No physical devices or assistive-technology certification",
+    "axe About has manual-review/incomplete items; existing homepage contrast and CLS/LCP gates retained",
+    "New staff races/upgrades use SQLite, not production MySQL/session-store proof",
+    "No actual crew/customer content, live mail, production migration, merge, deployment or environment publication"
+  ]
+}

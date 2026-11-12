@@ -64,3 +64,18 @@ A forced-visible accessibility comparison finds **six inherited contrast nodes a
 Remaining owner work includes authentic records/permissions; actual contact/legal/rights and fixed delivery/travel/inclusion promises; review of long content/crops and the "Three ways" fixed heading when fewer packages are public. Existing production database/recovery/provider/DNS/Search Console/physical-device/field-performance gates remain unchanged.
 
 Dynamic CMS performance follow-up: initial byte cost remains comparable in this laboratory, but one mobile CLS 0.21248 sample and cold LCP samples up to 3268ms remain an **open P2 staging investigation**. Additional traces did not reproduce the larger CLS. No field/CWV pass or production timing equivalence is claimed; see the full series in HOMEPAGE_CMS_INTEGRATION.md.
+
+
+## Crew/staff/navigation rollout gate — 12 November 2026
+
+Application implementation is ready for draft review; this is not production release approval. The optional crew image is blank until authentic imagery/rights/alt and a full revision are approved. Public Home is unchanged; blank About retains its existing visual/DOM baseline. Only the new crew slot adds a natural-ratio photograph. Existing homepage contrast and intermittent lab CLS/LCP findings above remain open and were not masked by fresh baselines.
+
+Before a separately authorised rollout:
+
+1. Back up database, private media and encryption/environment configuration. Verify the intended production database major, migration/lock behaviour and actual session driver in isolated staging. This milestone's five new staff races and populated upgrade/rollback run on disposable SQLite; earlier MySQL evidence is historical and does not validate the new staff implementation.
+2. Apply `2026_11_12_100000_add_staff_account_security` with matching code; verify singleton `staff_security_locks` row 1 and protected existing roles/status. Confirm at least one ready owner before access changes; maintain independently controlled recovery access. Do not migrate customer data during this review task.
+3. Check database/file/Redis session revocation on the chosen production store, remember credentials, role/status changes and queued notification/delivery eligibility. Long-running already-started requests/provider acceptance cannot be recalled. Restart authorised workers with matching code when deploying; preserve communications fuse off and native queue/claim protections.
+4. Provision a private owner-only handoff directory outside web aliases/exports; secure parent directories/backups, HTTPS APP_URL and log redaction for reset-token URLs/queries. Run `staff:setup-link` only after identity verification; never paste its output file into CI, tickets or Git. Clean files after use/expiry. No provider is needed for this private onboarding flow.
+5. Review real crew crop/alt/permissions, user records/least privilege, menu keyboard behaviour and actual assistive/physical devices. Do not infer a complete WCAG or production browser pass from the recorded automated scans.
+
+Migration down preserves user/history rows but discards status/epoch evidence; older code can restore blocked staff access. Prefer forward fixes or disable administration safely. Any rollback requires explicit owner/operator review and state reconciliation, not automatic `migrate:rollback`. See USER_MANAGEMENT.md for recovery, ADMIN_NAVIGATION.md for real menu routes and VALIDATION.md for evidence. Prior production infrastructure/recovery/provider/content/legal/search/accessibility/performance gates remain unchanged.
