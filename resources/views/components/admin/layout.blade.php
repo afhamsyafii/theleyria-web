@@ -20,8 +20,8 @@
                 @can('manage-communications')
                 <a href="{{ route('admin.communications.notifications') }}"><i class="fa-regular fa-bell"></i> ({{ app(App\Services\Communications\StaffNotifications::class)->visible(auth()->user())->whereNull('read_at')->count() }})</a>
                 @endcan
-                <a href="{{ route('profile.edit') }}">Your profile</a>
-                <form method="post" action="{{ route('logout') }}">@csrf<button>Sign out</button>
+                <a href="{{ route('profile.edit') }}"><i class="fa-regular fa-user"></i></a>
+                <form method="post" action="{{ route('logout') }}">@csrf<button><i class="fa-solid fa-right-from-bracket"></i></button>
                 </form>
             </div>
         </header>

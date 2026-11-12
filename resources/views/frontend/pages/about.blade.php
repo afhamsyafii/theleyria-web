@@ -22,10 +22,11 @@
 </div>
 </section>
 <section class="editorial-wrap section-space">
-<p class="eyebrow">{{ app(App\Services\SiteContent::class)->text('about', 'section_3_p_1') }}</p>
-<h2 class="editorial-heading mt-6">{{ app(App\Services\SiteContent::class)->text('about', 'section_3_h2_1') }} <em>{{ app(App\Services\SiteContent::class)->text('about', 'section_3_em_1') }}</em>
-</h2>
-<p class="editorial-copy mt-6">{{ app(App\Services\SiteContent::class)->text('about', 'section_3_p_2') }}</p>
+    <p class="eyebrow">{{ app(App\Services\SiteContent::class)->text('about', 'section_3_p_1') }}</p>
+    <h2 class="editorial-heading mt-6">{{ app(App\Services\SiteContent::class)->text('about', 'section_3_h2_1') }} <em>{{ app(App\Services\SiteContent::class)->text('about', 'section_3_em_1') }}</em>
+    </h2>
+    <p class="editorial-copy mt-6">{{ app(App\Services\SiteContent::class)->text('about', 'section_3_p_2') }}</p>
+    
 </section>
 <x-site.testimonials :items="$testimonials" :empty="true" />
 <x-site.cta />

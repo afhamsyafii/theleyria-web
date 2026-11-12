@@ -344,7 +344,6 @@
                                 <div class="min-w-0">
                                     <p class="font-display text-2xl text-ink">{{ $package['name'] }}</p>
                                     <p class="mt-2 text-sm text-muted-foreground">{{ $package['excerpt'] }}</p>
-                                    <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">{{ $package['description'] }}</p>
                                 </div>
                                 @if($package['price'] !== null)
                                 <p class="max-w-[45%] shrink-0 text-[0.7rem] tracking-[0.2em] uppercase text-ink">{{ $package['price'] }}</p>

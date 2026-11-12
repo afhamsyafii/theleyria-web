@@ -23,6 +23,8 @@ $socialImage=$site->socialImage($socialImage);$noindex=$noindex||$site->isPrevie
     @if($noindex)<meta name="robots" content="noindex,nofollow">@endif
     @if($structuredData)<script type="application/ld+json">{!! json_encode($structuredData, JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_SLASHES) !!}</script>@endif
     <link rel="icon" href="{{ $site->brandAsset('favicon_id',asset('img/logo png hitam-01.png')) }}">
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
@@ -35,6 +37,8 @@ $socialImage=$site->socialImage($socialImage);$noindex=$noindex||$site->isPrevie
     <x-header />
     <main id="main-content" tabindex="-1">{{ $slot }}</main>
     <x-site.footer />
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script> 
 <x-site.tracking-consent />
 </body>
 </html>
