@@ -20,7 +20,7 @@ class WorkflowCommunications
 
     private function notify(CommunicationEvent $event, ?User $only = null): void
     {
-        $users = $only ? collect([$only]) : User::whereIn('admin_role', ['admin', 'super-admin'])->get();
+        $users = $only ? collect([$only]) : User::whereIn('admin_role', ['admin', 'super-admin'])->where('is_active', true)->where('password_setup_required', false)->get();
         foreach ($users as $user) {
             app(StaffNotifications::class)->record($event, $user);
         }
@@ -35,6 +35,10 @@ class WorkflowCommunications
         $context = app(MessageContext::class)->forEnquiry($enquiry);
         if ($key === 'new_enquiry') {
             foreach (array_unique(array_map('strtolower', $settings['staff_recipients'] ?? [])) as $email) {
+                $staff = User::whereRaw('lower(email) = ?', [$email])->where('was_staff', true)->first();
+                if ($staff && ! $staff->managesBusiness()) {
+                    continue;
+                }
                 app(DeliveryManager::class)->create($event, $key, $email, $context, ['audience' => 'staff']);
             }
         } else {

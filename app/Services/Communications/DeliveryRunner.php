@@ -40,6 +40,12 @@ class DeliveryRunner
         if (($d->guard['audience'] ?? 'customer') === 'customer' && strcasecmp($recipient, $enquiry->email) !== 0) {
             return false;
         }
+        if (($d->guard['audience'] ?? '') === 'staff') {
+            $staff = User::whereRaw('lower(email) = ?', [strtolower($recipient)])->where('was_staff', true)->first();
+            if ($staff && ! $staff->managesBusiness()) {
+                return false;
+            }
+        }
         $user = null;
         if ($d->recipient_user_id) {
             $user = User::find($d->recipient_user_id);

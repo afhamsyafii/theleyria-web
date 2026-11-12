@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\AdminAuthorization;
 use App\Http\Middleware\BrowserSecurity;
+use App\Http\Middleware\EnsureActiveSession;
 use App\Http\Middleware\SitePublicResponse;
 use App\Support\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -18,8 +19,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prependToPriorityList(SubstituteBindings::class, AdminAuthorization::class);
+        $middleware->prependToPriorityList(AdminAuthorization::class, EnsureActiveSession::class);
         $middleware->append(BrowserSecurity::class);
-        $middleware->web(append: [AuthenticateSession::class, SitePublicResponse::class]);
+        $middleware->web(append: [EnsureActiveSession::class, AuthenticateSession::class, SitePublicResponse::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->respond(fn ($response) => SecurityHeaders::apply($response, request()));

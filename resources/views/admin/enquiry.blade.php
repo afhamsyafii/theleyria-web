@@ -36,7 +36,7 @@
 <p id="status-help">Confirm or release bookings through the calendar. Changing this status alone cannot confirm a date.</p>
 <label for="assigned_to">Assigned administrator</label>
 <select id="assigned_to" name="assigned_to">
-<option value="">Unassigned</option>@foreach($staff as $person)<option value="{{ $person->id }}" @selected((string)old('assigned_to', $enquiry->assigned_to) === (string)$person->id)>{{ $person->name }}</option>@endforeach</select>
+<option value="">Unassigned</option>@foreach($staff as $person)<option value="{{ $person->id }}" @selected((string)old('assigned_to', $enquiry->assigned_to) === (string)$person->id)>{{ $person->name }}{{ $person->managesBusiness()?'':' (Unavailable · historical assignment)' }}</option>@endforeach</select>
 <label for="follow_up_date">Follow-up date</label>
 <input id="follow_up_date" name="follow_up_date" type="date" value="{{ old('follow_up_date', $enquiry->follow_up_date?->format('Y-m-d')) }}">
 <label for="note">Add internal note (optional)</label>
