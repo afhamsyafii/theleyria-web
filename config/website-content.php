@@ -640,6 +640,7 @@ return json_decode(<<<'JSON'
     "path": "/about",
     "legal": false,
     "fields": {
+      "crew_image_id": {"label": "Crew Lineup Image · Behind the Camera", "type": "asset", "fallback": null},
       "section_1_p_1": {
         "label": "Section 1 P 1",
         "type": "text",

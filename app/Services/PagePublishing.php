@@ -66,7 +66,7 @@ class PagePublishing
             }
             $values = $this->validate($page, $values);
             $revision = $page->revisions()->create(['number' => $page->version, 'schema_version' => 1, 'data' => $values, 'effective_date' => $effective, 'created_by' => auth()->id()]);
-            app(SiteAssets::class)->attach($revision, ['social_image_id' => $values['social_image_id'] ?? null]);
+            app(SiteAssets::class)->attach($revision, collect(config('website-content.'.$page->key.'.fields'))->filter(fn ($field) => $field['type'] === 'asset')->mapWithKeys(fn ($field, $key) => [$key => $values[$key] ?? null])->all());
             $page->increment('version');
             AuditEvent::record('website.draft_saved', $page, ['revision' => $revision->id, 'version' => $page->version]);
 
@@ -88,7 +88,7 @@ class PagePublishing
             if (config('website-content.'.$page->key.'.legal') && (! $revision->effective_date || $revision->effective_date->format('Y-m-d') > now('Asia/Kuala_Lumpur')->format('Y-m-d') || empty($values['title']) || empty($values['sections']))) {
                 CommunityPublishing::fail('effective_date', 'Legal publication needs a title, sections and an effective date no later than today in MYT.');
             }
-            app(SiteAssets::class)->attach($revision, ['social_image_id' => $values['social_image_id'] ?? null]);
+            app(SiteAssets::class)->attach($revision, collect(config('website-content.'.$page->key.'.fields'))->filter(fn ($field) => $field['type'] === 'asset')->mapWithKeys(fn ($field, $key) => [$key => $values[$key] ?? null])->all());
             if (! $revision->approved_at) {
                 $revision->update(['approved_by' => auth()->id(), 'approved_at' => now()]);
             }
