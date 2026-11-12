@@ -47,6 +47,7 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
+        abort_if($user->was_staff || $user->hasStaffRole(), 403, 'Staff identities retain historical ownership. Use account deactivation.');
 
         Auth::logout();
 

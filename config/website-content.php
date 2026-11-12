@@ -700,6 +700,7 @@ return json_decode(<<<'JSON'
         "fallback": "Our personal introduction and behind-the-scenes portraits are being prepared. We look forward to sharing the people behind TheLeyria.",
         "max": 1000
       },
+      "crew_image_id": {"label": "Crew Lineup Image", "type": "asset", "group": "Behind the Camera", "fallback": null},
       "fixed_item_3_title": {
         "label": "Fixed Item 3 Title",
         "type": "text",

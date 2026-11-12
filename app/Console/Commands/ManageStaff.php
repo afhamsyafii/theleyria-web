@@ -2,16 +2,16 @@
 
 namespace App\Console\Commands;
 
-use App\Models\AuditEvent;
 use App\Models\User;
+use App\Services\StaffAccounts;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
 
 class ManageStaff extends Command
 {
-    protected $signature = 'staff:grant {email} {--role=admin : super-admin, admin, editor, or none} {--create : Create a new account with a securely prompted password}';
+    protected $signature = 'staff:grant {email} {--role=admin : super-admin, admin, editor, or none} {--create : Create a new account with a securely prompted password} {--activate : Restore an inactive account after owner review}';
 
     protected $description = 'Grant or revoke staff access from a trusted server console; never accepts passwords in arguments';
 
@@ -41,12 +41,13 @@ class ManageStaff extends Command
             }
             $user = new User(['name' => $name, 'email' => $email, 'password' => $password]);
         }
-        DB::transaction(function () use ($user, $role) {
-            $before = $user->admin_role;
-            $user->admin_role = $role === 'none' ? null : $role;
-            $user->save();
-            AuditEvent::record('staff.role_changed_via_console', $user, ['before' => $before, 'after' => $user->admin_role]);
-        });
+        try {
+            app(StaffAccounts::class)->grantFromConsole($user, $role === 'none' ? null : $role, (bool) $this->option('activate'));
+        } catch (ValidationException $e) {
+            $this->error(collect($e->errors())->flatten()->first());
+
+            return self::FAILURE;
+        }
         $this->info('Staff access updated. No credentials or email have been sent.');
 
         return self::SUCCESS;

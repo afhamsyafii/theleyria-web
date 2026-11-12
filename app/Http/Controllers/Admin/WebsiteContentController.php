@@ -31,9 +31,14 @@ class WebsiteContentController extends Controller
         $page->load(['revisions', 'publishedRevision']);
         $draft = $page->revisions->first();
         $data = $draft?->data ?? [];
-        $asset = MediaAsset::find(filter_var(old('values.social_image_id', $data['social_image_id'] ?? null), FILTER_VALIDATE_INT) ?: null);
+        $assets = [];
+        foreach (config('website-content.'.$page->key.'.fields') as $key => $field) {
+            if ($field['type'] === 'asset') {
+                $assets[$key] = MediaAsset::find(filter_var(old('values.'.$key, $data[$key] ?? null), FILTER_VALIDATE_INT) ?: null);
+            }
+        }
 
-        return view('admin.website.page-form', compact('page', 'draft', 'data', 'asset') + ['spec' => config('website-content.'.$page->key), 'history' => AuditEvent::with('actor')->where('subject_type', 'ContentPage')->where('subject_id', $page->id)->latest('id')->limit(50)->get()]);
+        return view('admin.website.page-form', compact('page', 'draft', 'data', 'assets') + ['spec' => config('website-content.'.$page->key), 'history' => AuditEvent::with('actor')->where('subject_type', 'ContentPage')->where('subject_id', $page->id)->latest('id')->limit(50)->get()]);
     }
 
     public function store(Request $request, ContentPage $page, PagePublishing $manager)

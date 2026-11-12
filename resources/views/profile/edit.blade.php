@@ -21,7 +21,9 @@
 
             <div class="p-4 sm:p-8 bg-white dark:bg-gray-800 shadow sm:rounded-lg">
                 <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
+                    @if(!$user->was_staff)
+@include('profile.partials.delete-user-form')
+                @else<p>Staff accounts retain historical ownership. Ask a Super Admin to deactivate access.</p>@endif
                 </div>
             </div>
         </div>

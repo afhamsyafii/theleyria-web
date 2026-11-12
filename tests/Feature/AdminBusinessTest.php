@@ -153,6 +153,9 @@ it('grants and revokes staff only through the trusted console with an audit', fu
     $user = User::factory()->create();
     $this->artisan('staff:grant', ['email' => $user->email, '--role' => 'super-admin'])->assertSuccessful();
     expect($user->fresh()->admin_role)->toBe('super-admin');
+    $this->artisan('staff:grant', ['email' => $user->email, '--role' => 'none'])->assertFailed();
+    expect($user->fresh()->admin_role)->toBe('super-admin');
+    businessStaff('super-admin'); // A reviewed recovery owner is required before revocation.
     $this->artisan('staff:grant', ['email' => $user->email, '--role' => 'none'])->assertSuccessful();
     expect($user->fresh()->admin_role)->toBeNull();
     expect(AuditEvent::where('action', 'staff.role_changed_via_console')->count())->toBe(2);

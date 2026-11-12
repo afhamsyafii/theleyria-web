@@ -394,3 +394,6 @@ a[aria-disabled="true"]:focus-visible { outline:2px solid currentColor; outline-
 .public-page .editorial-input { min-width:0; max-width:100%; }
 .public-page .editorial-heading, .public-page .page-hero h1 { overflow-wrap:anywhere; }
 .public-page footer a { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+
+/* About crew photographs retain their natural ratio within the existing section. */
+.public-page .crew-lineup { aspect-ratio:auto; height:auto; object-fit:contain; }

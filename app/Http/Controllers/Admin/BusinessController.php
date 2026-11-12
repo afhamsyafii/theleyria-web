@@ -54,14 +54,14 @@ class BusinessController extends Controller
     public function enquiry(Enquiry $enquiry)
     {
         return view('admin.enquiry', ['enquiry' => $enquiry->load(['notes.author', 'booking']),
-            'staff' => User::whereIn('admin_role', ['super-admin', 'admin'])->orderBy('name')->get(),
+            'staff' => User::where(fn ($q) => $q->where(fn ($q) => $q->whereIn('admin_role', ['super-admin', 'admin'])->where('is_active', true)->where('password_setup_required', false))->orWhere('id', $enquiry->assigned_to))->orderBy('name')->get(),
             'activity' => AuditEvent::with('actor')->where('subject_type', 'Enquiry')->where('subject_id', $enquiry->id)->latest('id')->get()]);
     }
 
     public function updateEnquiry(Request $request, Enquiry $enquiry)
     {
         $data = $request->validate(['status' => ['required', Rule::in(Enquiry::STATUSES)],
-            'assigned_to' => ['nullable', Rule::exists('users', 'id')->whereIn('admin_role', ['super-admin', 'admin'])],
+            'assigned_to' => ['nullable', 'integer', Rule::exists('users', 'id')],
             'follow_up_date' => ['nullable', 'date_format:Y-m-d'], 'note' => ['nullable', 'string', 'max:5000']]);
         DB::transaction(function () use ($data, $enquiry) {
             BookingSetting::lockCurrent();
@@ -69,6 +69,9 @@ class BusinessController extends Controller
             $confirmed = $enquiry->booking()->where('status', 'confirmed')->exists();
             if (($data['status'] === 'confirmed') !== $confirmed) {
                 throw ValidationException::withMessages(['status' => 'Confirm or release this booking through the calendar first.']);
+            }
+            if (! empty($data['assigned_to']) && (int) $data['assigned_to'] !== (int) $enquiry->assigned_to && ! User::find($data['assigned_to'])?->managesBusiness()) {
+                throw ValidationException::withMessages(['assigned_to' => 'Choose an active, password-ready Admin or Super Admin.']);
             }
             $before = $enquiry->only(['status', 'assigned_to', 'follow_up_date']);
             $enquiry->update(collect($data)->except('note')->all());

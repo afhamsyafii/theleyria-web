@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -32,7 +33,12 @@ class PasswordResetLinkController extends Controller
         ]);
 
         try {
-            Password::sendResetLink($request->only('email'));
+            // Pending staff need the reviewed private handoff; a public request must
+            // neither send an unapproved invitation nor invalidate its setup token.
+            $account = User::where('email', $request->input('email'))->first();
+            if ($account?->accountReady()) {
+                Password::sendResetLink($request->only('email'));
+            }
         } catch (\Throwable) {
             // Provider diagnostics must not disclose credentials or account existence.
             Log::warning('Password reset notification unavailable');

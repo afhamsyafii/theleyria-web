@@ -903,3 +903,152 @@ Earlier diagnostic artifacts remain outside Git and are not counted as final pas
 - `tests/Fixtures/homepage-cms-changes.json`
 - `tests/Staging/seed-homepage-cms.php`
 - `tests/Unit/HomepageCmsImagesTest.php`
+
+
+# Crew image, staff management and navigation — 12 November 2026
+
+Base: fetched main `18fcc996bb59490ab2997cb40031449dbb5efd84`; merged homepage CMS PR #14 and subsequent owner layout/indentation commit verified before a fresh `feature/admin-users-navigation-crew-image`. No later remediation PR was listed. The written pre-code inventory/plan remains at the beginning of USER_MANAGEMENT.md. All three requested features are implemented; rollout/authentic content approval remain separate.
+
+## Verification performed
+
+| Check | Result |
+| --- | --- |
+| Before-change `composer test` | **335 passed / 2,937 assertions** |
+| Full regression `composer test` | **370 passed / 3,464 assertions**, 99.98s, PHP 8.4/SQLite |
+| Final crew/staff rerun after crew-only aspect rule and defensive role-form fallback | **21 passed / 241 assertions** |
+| Staff independent-process races | Five passing pairs: competing last-owner demotions; same-version edit; actor demotion; actor deactivation; native one-time reset consumption |
+| Existing integrity races | Existing booking/capacity, CMS and communication race tests retained and pass in the full suite |
+| Schema upgrade/recovery | Fresh/populated earlier user schema migration and SQLite down preserve passwords/roles/audit ownership; removed fields/indexes checked. Communications rollback still removes its actual tables plus later dependencies while preserving prior content/business rows |
+| Build | Vite passes: CSS 96.90KB / gzip 17.37KB; JS unchanged 70.52KB / gzip 24.80KB; no new application dependency |
+| Blade/PHP/style | `php artisan view:cache`, **445 source/compiled PHP syntax checks**, repository-wide Pint test, browser JS syntax and `git diff --check` pass |
+| Dependency advisory checks | `composer audit --locked`: no advisories; `npm audit --audit-level=moderate`: zero vulnerabilities |
+| Browser | **399 checks**, **210 page/viewport combinations**, Chromium and Firefox; all responses 200, no page horizontal overflow or JavaScript exceptions |
+| Accessibility | Eight axe WCAG 2/2.1/2.2 A/AA-tagged scans, zero reported violations on tested Users/list/create/matrix and crew About at 375/1440; About incomplete/manual-review items retained |
+| Homepage/blank About preservation | Six exact DOM comparisons and **12 RGB pixel-identical main/header comparisons** at 375/768/1440 against immutable before-change captures |
+
+Machine-readable evidence: [evidence/ADMIN_CREW_QA.json](evidence/ADMIN_CREW_QA.json). Raw local logs/screenshots/captures live under `/workspace/tooling/admin-crew`; these are session artifacts, not a permanent external evidence service. No credentials, reset URLs, keys, token files, authentication HTML or fixture database/media are committed.
+
+### Coverage and browser method
+
+Four crew tests cover blank rendering, private drafts/preview, actual revision references, approval/publication/replacement/removal/reversion, historical reference-protected deletion, current revocation, independent visible shared owner, unsupported upload and public master denial. Existing Website Content/Homepage/PublicMedia regressions remain intact. The browser chooses the actual approved picker ID, waits for its existing async selection, saves/previews/approves/replaces/reverts/removes through real CSRF-protected forms, and separately revokes/reapproves only synthetic media through the guarded fixture. Native ratio/derivative/srcset/lazy/async output is checked at all seven widths. Original masters remain inaccessible. Synthetic coloured graphics represent QA fixtures, never the studio crew.
+
+Staff tests cover all three non-owner roles (including ordinary public accounts), cross-ID/JSON/pre-binding denials, protected creation/no email/no credential output, current password/review/uniqueness/version, former staff list/history, pending/inactive generic login rejection, actual successful login time, session/remember/epoch revocation, self/last-ready-owner protection, profile guards, native file permissions/expiry/one-time use, inactive reset state, pending public-reset handoff preservation, background eligibility and transactional audit rollback. Five races use two independently booted PHP processes and barriers against disposable databases; outcomes are invariant-checked, not a sequential mock. Original assertions were retained; the console grant regression now establishes a legitimate backup owner before exercising permitted last-owner revocation.
+
+Chromium completes web creation, confirmation focus/Escape, private console file handoff, native password setup/login, Editor direct-URL denial, existing-session deactivation rejection and reactivation/promotion. Token URLs/passwords are never reported. Both browsers then check Super Admin (six screens), Admin (four), Editor (three) and anonymous public (two) at **320, 375, 390, 768, 1024, 1440, 1920px**: 15 screens × seven widths × two browsers = 210. All permitted menu destinations resolve; role-hidden links and forbidden direct-ID JSON remain denied. Native disclosure keyboard operation, current-group expansion and persistence are verified. Users list/create/matrix screenshots and crew mobile/desktop were visually inspected.
+
+Visual captures use the pre-change owner base, actual decoded photographs/fonts, reduced motion and identical capture tooling. Main/header DOM arrays include all element attributes/text; CSS changes are limited to scoped admin navigation and the new `.crew-lineup` selector. No Home template/assets or approved/E1/E2/CMS fixtures changed. Blank About/Home match exactly; a published crew image deliberately adds one photograph below the existing third-section copy, with no other public structure change. No photographic baseline was regenerated.
+
+### Findings corrected during integration
+
+- Explicit readiness is needed in native `attemptWhen`; Laravel excludes credential keys containing “password” from provider filtering. Pending accounts now fail before native successful login events.
+- Public pending/inactive reset requests cannot issue mail or replace private handoff tokens. Every repeated require-setup action also invalidates previous links.
+- Staff/former profile deletion/email paths are guarded; sessions/remember/epochs and background eligibility respond to lifecycle changes without rewriting history.
+- SQLite index removal must precede dropping indexed security columns. Legacy persisted sessions are checked separately from fresh explicitly supplied non-session identities, retaining original role regressions.
+- Fresh session identity loading added a template-author query; reuse of the already-fresh actor and batched other creators preserves the original query budget instead of weakening its assertion.
+- Existing gallery CSS cropped the new crew slot at 4:5. A crew-only natural-ratio rule fixes that confirmed browser defect. Picker group labelling now preserves its visible button's accessible name and existing social-picker wording.
+
+Early failed/interrupted browser and full-suite runs exposed these defects and harness timing/ordering assumptions. Counts above refer only to completed successful runs after correction. Existing public homepage contrast findings and intermittent lab CLS/LCP concerns were not changed or concealed.
+
+## Reproducing isolated browser QA
+
+Install Playwright (Chromium/Firefox), axe-core Playwright and required PHP extensions outside application dependencies as appropriate for the environment. Use generated credentials and **a new disposable** SQLite database under a directory named `admin-crew`, never an application/customer path. The fixture refuses other basename/environment/media-root/mail/fuse combinations. An example shell setup (choose unused loopback port/private paths):
+
+```sh
+# Local disposable shell only; never copy generated credentials into Git/CI output.
+umask 077
+mkdir -p /tmp/admin-crew
+export APP_ENV=local APP_DEBUG=false APP_URL=http://127.0.0.1:8015
+export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
+export QA_PASSWORD="$(php -r 'echo bin2hex(random_bytes(24));')"
+export THELEYRIA_QA=1 DB_CONNECTION=sqlite DB_DATABASE=/tmp/admin-crew/admin-crew.sqlite DB_URL=
+export MEDIA_STORAGE_ROOT=/tmp/admin-crew/media MAIL_MAILER=array
+export COMMUNICATION_LIVE_DELIVERY=false COMMUNICATION_TEST_TRANSPORT=false
+export QUEUE_CONNECTION=database CACHE_STORE=array SESSION_DRIVER=database SESSION_COOKIE=isolated_admin_crew
+export PUBLIC_TEST_URL="$APP_URL" ADMIN_CREW_REPORT_DIR=/tmp/admin-crew/browser
+# Set PLAYWRIGHT_MODULE / AXE_MODULE to installed module entry points; CHROMIUM_PATH,
+# PLAYWRIGHT_BROWSERS_PATH and FIREFOX_QA_PROFILE to your browser setup as necessary.
+touch "$DB_DATABASE"
+npm run build
+php tests/Staging/seed-admin-crew.php reset
+php tests/Staging/seed-admin-crew.php seed
+php artisan serve --host=127.0.0.1 --port=8015 --no-reload
+# In a second shell with the same isolated environment:
+node tests/Browser/admin-crew.cjs
+```
+
+Never print/capture the generated environment values. Keep TLS validation enabled for external design resources; this environment's Firefox profile trusted the supplied session CA using the platform instructions. `FIREFOX_QA_PROFILE` must be private and disposable. Seed/reset deletes only the selected guarded QA database's schema/media/handoff; do not run the fixture merely to inspect real records. After evidence collection stop only this server and remove generated accounts/database/private media/environment/Firefox profile/setup files. This milestone's ephemeral fixtures were cleaned separately from retained reports.
+
+## Limits and remaining owner work
+
+No actual crew imagery was supplied or published. Owner must approve genuine crew rights/alt and the entire About revision. New migration has been run only in disposable fixtures, **not the application/customer database or production**. Production database major/infrastructure remain unspecified; no new MySQL staff/concurrency run, production session/cache/proxy test, live provider send, physical iPhone/Android or assistive-technology certification is claimed. Earlier MySQL/readiness reports are historical, not proof of these new security paths.
+
+Axe is partial evidence: public About includes incomplete contrast/ARIA review items; existing Home contrast and lab performance gates remain. No new Lighthouse/field performance claim is made for this functional milestone. MFA, staff hard-delete, arbitrary permission editor, invitation delivery automation and global audit viewer were not added. Already-started requests/provider acceptance and previously downloaded photos cannot be recalled. Private-path/HTTPS/log/backup handling and non-destructive security recovery require the operator procedure in USER_MANAGEMENT.md/PRODUCTION_READINESS.md.
+
+All mutations used generated accounts, synthetic editorial graphics and isolated databases/private storage with array/fake/marker mail. No customer data, original photography, actual crew publication, live mail, DNS/provider configuration, automatic merge, production migration/deployment or environment publication occurred.
+
+## Crew/staff/navigation complete changed-file manifest
+
+Manifest below is generated against the owner-approved base, including new files. Each feature/security change and documentation/evidence file is included; original homepage/visual fixtures/assets remain excluded because they are unchanged.
+
+- `AGENTS.md`
+- `app/Console/Commands/ManageStaff.php`
+- `app/Console/Commands/StaffSetupLink.php`
+- `app/Http/Controllers/Admin/BusinessController.php`
+- `app/Http/Controllers/Admin/CommunicationController.php`
+- `app/Http/Controllers/Admin/StaffUserController.php`
+- `app/Http/Controllers/Admin/WebsiteContentController.php`
+- `app/Http/Controllers/Auth/NewPasswordController.php`
+- `app/Http/Controllers/Auth/PasswordController.php`
+- `app/Http/Controllers/Auth/PasswordResetLinkController.php`
+- `app/Http/Controllers/ProfileController.php`
+- `app/Http/Middleware/EnsureActiveSession.php`
+- `app/Http/Requests/Auth/LoginRequest.php`
+- `app/Http/Requests/ProfileUpdateRequest.php`
+- `app/Models/User.php`
+- `app/Providers/AppServiceProvider.php`
+- `app/Services/AdminNavigation.php`
+- `app/Services/Communications/DeliveryRunner.php`
+- `app/Services/Communications/StaffNotifications.php`
+- `app/Services/Communications/WorkflowCommunications.php`
+- `app/Services/PagePublishing.php`
+- `app/Services/SiteContent.php`
+- `app/Services/StaffAccounts.php`
+- `app/Support/StaffPermissions.php`
+- `bootstrap/app.php`
+- `config/admin-navigation.php`
+- `config/website-content.php`
+- `database/migrations/2026_11_12_100000_add_staff_account_security.php`
+- `docs/ADMIN_GUIDE.md`
+- `docs/ADMIN_NAVIGATION.md`
+- `docs/COMMUNICATION_OPERATIONS.md`
+- `docs/DATABASE_SCHEMA.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/PRODUCTION_READINESS.md`
+- `docs/SECURITY_AUDIT.md`
+- `docs/USER_MANAGEMENT.md`
+- `docs/VALIDATION.md`
+- `docs/evidence/ADMIN_CREW_QA.json`
+- `resources/css/admin.css`
+- `resources/css/app.css`
+- `resources/views/admin/enquiry.blade.php`
+- `resources/views/admin/users/form.blade.php`
+- `resources/views/admin/users/index.blade.php`
+- `resources/views/admin/users/permissions.blade.php`
+- `resources/views/admin/users/show.blade.php`
+- `resources/views/admin/website/page-form.blade.php`
+- `resources/views/components/admin/layout.blade.php`
+- `resources/views/components/admin/navigation.blade.php`
+- `resources/views/frontend/pages/about.blade.php`
+- `resources/views/profile/edit.blade.php`
+- `resources/views/profile/partials/update-profile-information-form.blade.php`
+- `routes/admin.php`
+- `tests/Browser/admin-crew.cjs`
+- `tests/Feature/AdminBusinessTest.php`
+- `tests/Feature/AdminNavigationTest.php`
+- `tests/Feature/CommunicationConcurrencyTest.php`
+- `tests/Feature/CrewImageTest.php`
+- `tests/Feature/StaffConcurrencyTest.php`
+- `tests/Feature/StaffManagementTest.php`
+- `tests/Feature/StaffMigrationTest.php`
+- `tests/Staging/seed-admin-crew.php`
+- `tests/Support/staff-worker.php`

@@ -113,3 +113,12 @@
 .studio-admin .communication-admin input[type="checkbox"] { appearance:auto; width:1.1rem; height:1.1rem; padding:0; accent-color:var(--ink); margin-right:.5rem; vertical-align:middle; }
 .studio-admin .communication-admin .admin-form strong { font:inherit; font-weight:500; overflow-wrap:anywhere; }
 .studio-admin .communication-admin fieldset label { display:block; line-height:1.6; margin:.5rem 0; }
+
+/* Fixed permission-aware disclosures; public pages inherit none of these rules. */
+.studio-admin .admin-nav-group { border-bottom:1px solid var(--beige); min-width:0; }
+.studio-admin .admin-nav-group summary { padding:.9rem .8rem; cursor:pointer; font-size:.85rem; font-weight:500; overflow-wrap:anywhere; }
+.studio-admin .admin-nav-group summary:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.studio-admin .admin-nav-group a { font-size:.85rem; padding:.65rem .8rem .65rem 1.3rem; overflow-wrap:anywhere; }
+.studio-admin .admin-nav-group[open] { padding-bottom:.5rem; }
+@media(max-width:767px) { .studio-admin .admin-nav { display:block; } .studio-admin .admin-nav-group { width:100%; } }
+.studio-admin .admin-account { min-width:0; max-width:100%; overflow-wrap:anywhere; }

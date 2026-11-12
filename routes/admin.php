@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\OfferingController;
 use App\Http\Controllers\Admin\PackageAddonController;
 use App\Http\Controllers\Admin\PortfolioCategoryController;
 use App\Http\Controllers\Admin\PortfolioController;
+use App\Http\Controllers\Admin\StaffUserController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\WebsiteContentController;
 use App\Http\Controllers\Admin\WebsiteSettingController;
@@ -22,6 +23,16 @@ use App\Http\Middleware\PrivateAdminResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->middleware([PrivateAdminResponse::class, 'auth', AdminAuthorization::class, 'can:access-admin'])->group(function () {
+    Route::middleware('can:manage-users')->group(function () {
+        Route::get('/users', [StaffUserController::class, 'index'])->name('users.index');
+        Route::get('/users/create', [StaffUserController::class, 'create'])->name('users.create');
+        Route::get('/users/permissions', [StaffUserController::class, 'permissions'])->name('users.permissions');
+        Route::post('/users', [StaffUserController::class, 'store'])->middleware('throttle:10,1')->name('users.store');
+        Route::get('/users/{user}', [StaffUserController::class, 'show'])->whereNumber('user')->name('users.show');
+        Route::get('/users/{user}/edit', [StaffUserController::class, 'edit'])->whereNumber('user')->name('users.edit');
+        Route::put('/users/{user}', [StaffUserController::class, 'update'])->whereNumber('user')->middleware('throttle:10,1')->name('users.update');
+        Route::post('/users/{user}/password-setup', [StaffUserController::class, 'requireSetup'])->whereNumber('user')->middleware('throttle:10,1')->name('users.setup');
+    });
     Route::prefix('communications')->name('communications.')->group(function () {
         $c = CommunicationController::class;
         Route::middleware('can:manage-email-templates')->group(function () use ($c) {

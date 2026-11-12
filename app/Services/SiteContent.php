@@ -112,6 +112,17 @@ class SiteContent
         return $this->assetUrls[$key];
     }
 
+    public function pageImage(string $page, string $field): ?MediaAsset
+    {
+        if (config('website-content.'.$page.'.fields.'.$field.'.type') !== 'asset') {
+            return null;
+        }
+        $id = $this->override($page)[$field] ?? null;
+        $media = $id ? MediaAsset::find($id) : null;
+
+        return $media && (($this->isPreview() && auth()->user()?->isStaff()) || app(PublicMediaAccess::class)->allows($media)) ? $media : null;
+    }
+
     public function brandAsset(string $key, ?string $fallback = null): ?string
     {
         return $this->asset((int) ($this->values()[$key] ?? 0), 'thumb') ?? $fallback;

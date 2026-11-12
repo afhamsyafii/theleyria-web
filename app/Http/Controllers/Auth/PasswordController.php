@@ -17,12 +17,13 @@ class PasswordController extends Controller
     {
         $validated = $request->validateWithBag('updatePassword', [
             'current_password' => ['required', 'current_password'],
-            'password' => ['required', Password::defaults(), 'confirmed'],
+            'password' => ['required', $request->user()->was_staff ? Password::min(12)->mixedCase()->numbers()->symbols() : Password::defaults(), 'confirmed'],
         ]);
 
         $request->user()->update([
             'password' => Hash::make($validated['password']),
         ]);
+        $request->session()->put('auth.security_version', $request->user()->auth_version);
 
         return back()->with('status', 'password-updated');
     }

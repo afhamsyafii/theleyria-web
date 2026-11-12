@@ -10,6 +10,7 @@ use App\Models\EmailTemplate;
 use App\Models\EmailTemplateRevision;
 use App\Models\Enquiry;
 use App\Models\NotificationPreference;
+use App\Models\User;
 use App\Services\Communications\CommunicationSettings;
 use App\Services\Communications\DeliveryManager;
 use App\Services\Communications\DeliveryTransport;
@@ -105,7 +106,15 @@ class CommunicationController extends Controller
 
     public function template(EmailTemplate $template)
     {
-        return view('admin.communications.template', ['template' => $template->load('revisions.creator'), 'spec' => config('communication-templates.'.$template->key)]);
+        $template->load('revisions');
+        $actor = auth()->user(); // Already refreshed by the session security boundary.
+        $ids = $template->revisions->pluck('created_by')->filter()->unique()->reject(fn ($id) => (int) $id === $actor->id);
+        $creators = $ids->isEmpty() ? collect() : User::whereIn('id', $ids)->get()->keyBy('id');
+        foreach ($template->revisions as $revision) {
+            $revision->setRelation('creator', (int) $revision->created_by === $actor->id ? $actor : $creators->get($revision->created_by));
+        }
+
+        return view('admin.communications.template', ['template' => $template, 'spec' => config('communication-templates.'.$template->key)]);
     }
 
     public function saveTemplate(Request $request, EmailTemplate $template)

@@ -29,6 +29,7 @@ class StaffNotifications
 
     public function record(CommunicationEvent $event, User $user): void
     {
+        $user->refresh();
         if (! $user->managesBusiness() || empty(app(CommunicationSettings::class)->values()['in_app']) || ! $this->enabled($user, $event->kind, 'in_app')) {
             return;
         }
