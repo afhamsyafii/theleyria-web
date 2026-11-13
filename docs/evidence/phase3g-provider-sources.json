@@ -1,0 +1,83 @@
+[
+  {
+    "name": "plans",
+    "requested": "https://www.hostinger.com/web-hosting",
+    "final": "https://www.hostinger.com/web-hosting",
+    "status": 200,
+    "sha256": "7f4b517f78e11d0d55f51bb80be6e3fac3bdcceb0d1d98a0a9b4d65a12fa5a4b",
+    "retrieved_date_myt": "2026-11-13",
+    "scope": "public_provider_documentation_only"
+  },
+  {
+    "name": "laravel",
+    "requested": "https://www.hostinger.com/support/1583465-is-laravel-supported-at-hostinger/",
+    "final": "https://www.hostinger.com/support/1583465-how-to-set-up-a-cron-job-at-hostinger/",
+    "status": 200,
+    "sha256": "dca0f81d86ff2d1b362a36af0abb79024483e11a702b373c66e414a106adfa7c",
+    "retrieved_date_myt": "2026-11-13",
+    "scope": "public_provider_documentation_only"
+  },
+  {
+    "name": "ssh",
+    "requested": "https://www.hostinger.com/support/1583245-how-to-use-ssh-access-at-hostinger/",
+    "final": "https://www.hostinger.com/support/1583245-how-to-connect-to-a-hosting-plan-via-ssh-in-hostinger/",
+    "status": 200,
+    "sha256": "1892028a7684c683a9103f909ab75900bac3c88cbf8273917b2e1e1b6dec2c15",
+    "retrieved_date_myt": "2026-11-13",
+    "scope": "public_provider_documentation_only"
+  },
+  {
+    "name": "limits-current",
+    "requested": "https://www.hostinger.com/support/6976044-parameters-and-limits-of-hosting-plans-in-hostinger/",
+    "final": "https://www.hostinger.com/support/6976044-parameters-and-limits-of-hosting-plans-in-hostinger/",
+    "status": 200,
+    "sha256": "9d4259e245e7ee7b5c7eea4e9c5eab74aca6e7aa6285034d7c65680eee88d238",
+    "retrieved_date_myt": "2026-11-13",
+    "scope": "public_provider_documentation_only"
+  },
+  {
+    "name": "composer",
+    "requested": "https://www.hostinger.com/support/5792078-how-to-use-composer-at-hostinger/",
+    "final": "https://www.hostinger.com/support/5792078-how-to-use-composer-at-hostinger/",
+    "status": 200,
+    "sha256": "2242f6863ba0bcab5c8f0c55e4134a93e541756239d17507bf2ae89fdb6714f5",
+    "retrieved_date_myt": "2026-11-13",
+    "scope": "public_provider_documentation_only"
+  },
+  {
+    "name": "cron-count",
+    "requested": "https://www.hostinger.com/support/1583765-how-many-cron-jobs-can-you-set-up-in-hostinger/",
+    "final": "https://www.hostinger.com/support/1583765-how-many-cron-jobs-can-you-set-up-in-hostinger/",
+    "status": 200,
+    "sha256": "84199db0c90e4c0514e2e048551b18a3f8a20e5f34c382d43a9295ae3f02ab84",
+    "retrieved_date_myt": "2026-11-13",
+    "scope": "public_provider_documentation_only"
+  },
+  {
+    "name": "laravel-current",
+    "requested": "https://www.hostinger.com/support/6152127-how-to-deploy-laravel-8-at-hostinger/",
+    "final": "https://www.hostinger.com/support/6152127-how-to-deploy-laravel-8-at-hostinger/",
+    "status": 200,
+    "sha256": "d972e5b98745bc55f30d68d33d7be9cc2cdf5519339c2236367322671d80ddae",
+    "retrieved_date_myt": "2026-11-13",
+    "scope": "public_provider_documentation_only"
+  },
+  {
+    "name": "php-current",
+    "requested": "https://www.hostinger.com/support/1575755-how-to-change-the-php-version-of-your-hostinger-hosting-plan/",
+    "final": "https://www.hostinger.com/support/1575755-how-to-change-the-php-version-of-your-hostinger-hosting-plan/",
+    "status": 200,
+    "sha256": "5859dd409703fb9d5ac175dfaa7d87259c23e80b51e459b5b48c8923788b432e",
+    "retrieved_date_myt": "2026-11-13",
+    "scope": "public_provider_documentation_only"
+  },
+  {
+    "name": "extensions",
+    "requested": "https://www.hostinger.com/support/which-php-extensions-and-configuration-options-are-supported-at-hostinger/",
+    "final": "https://www.hostinger.com/support/which-php-extensions-and-configuration-options-are-supported-at-hostinger/",
+    "status": 200,
+    "sha256": "951587c3215ac2023f4c58f542dbfb00bc4c3da17427cc726596da55a1f9394f",
+    "retrieved_date_myt": "2026-11-13",
+    "scope": "public_provider_documentation_only"
+  }
+]

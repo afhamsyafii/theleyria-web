@@ -1,5 +1,15 @@
 # Accessibility and responsive audit — Phase 3D.3
 
+## Phase 3G addendum — 13 November 2026 (MYT)
+
+The five inherited populated-homepage contrast nodes were reproduced at 375/768/1440px on a clean merged-main artifact, then corrected with **CSS only**: the four Stories/Testimonials label/intro paragraphs on sand reuse the existing `--muted-foreground` token, and featured-story small print changes existing white opacity from 45% to 47% on the existing dark background. The rule also covers optional featured metadata using the same class. No palette variable, font, layout, markup, photograph, motion or business rule changed. Rules exclude `.public-page` and `.studio-admin` bodies.
+
+`tests/Browser/hosting-preflight.cjs` measured five colour-contrast nodes before and **zero after at each width**, forced-visible with axe WCAG 2.2-oriented tags. Six exact DOM/element-geometry comparisons passed. Twelve main/header RGB comparisons passed outside measured inline text rectangles: only Home main text pixels differ; About and every header remain identical. No original approved/E1/E2/navigation/CMS visual or accessibility baseline was updated. The earlier inherited-contrast JSON remains historical evidence; the new test separately requires zero contrast findings.
+
+The initial development-tree comparison showed unexpected About text pixels (3,886 at 375px) and was rejected, with captures retained. Repeating with **both releases freshly built/extracted from their committed revisions** removed all non-target differences. This controlled comparison, not a broad screenshot mask or overwritten baseline, supports preservation. Full results/pixel counts and broader Chromium/Firefox responsive contracts are in [VALIDATION.md](VALIDATION.md).
+
+This is selected automated/keyboard evidence, **not full WCAG conformance**. Owner review of minimal visual changes, real photo overlays/alt text, physical iOS/Android and VoiceOver/NVDA remain launch gates in [GO_LIVE_CHECKLIST.md](GO_LIVE_CHECKLIST.md). The previous sections remain historical findings.
+
 Scope: WCAG 2.2 A/AA-oriented automated and selected manual browser evaluation, 10 November 2026 MYT. This is **not a complete conformance claim**. Meaningful real-image descriptions, all states/contrast over photography, assistive technologies and physical devices require further review.
 
 ## Evidence and corrected findings

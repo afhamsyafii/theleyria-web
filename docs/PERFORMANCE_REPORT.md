@@ -1,5 +1,19 @@
 # Performance report — Phase 3D.3 historical baseline
 
+## Phase 3G lab recheck — 13 November 2026 (MYT)
+
+Extracted locked release served by isolated Nginx 1.26.3/PHP-FPM 8.4.27/MySQL 8.4.13; generated consent-backed patterned fixtures and realistic-length synthetic story/package/testimonial copy. Native lazy loading, reduced motion, fresh browser context per sample, cold then primed warm. Mobile: 375/390×844, DPR3, touch/mobile emulation, 4× CPU slowdown, 150ms latency, 200,000B/s download and 93,750B/s upload. Desktop 1440×1000/DPR1 unshaped. Five samples/profile/cache state, **30/30 completed initial loads**, no failed requests/console errors/overflow. Exact reusable runner: `tests/Browser/homepage-performance.cjs`; see Phase 3G commands in VALIDATION.md.
+
+| Width | Cold LCP median / max | Cold FCP median | Cold TTFB median | Max cold CLS | Cold bytes median / images | Warm LCP median |
+| --- | --- | --- | --- | --- | --- | --- |
+| 375 | 2.308 / 2.320s | 2.308s | 109.2ms | 0.02233 | 1,347,192 / 1,014,162 | 0.352s |
+| 390 | 2.324 / 2.416s | 2.296s | 99.3ms | 0.02071 | 1,376,289 / 1,043,304 | 0.372s |
+| 1440 | 0.832 / 0.956s | 0.832s | 114.3ms | 0.00041 | 426,647 / 93,584 | 0.192s |
+
+Cold JavaScript transfer medians: 81,317 / 81,057 / 81,344 bytes respectively (HTTP transfer, not uncompressed bundle). Warm total median 76,698 bytes and CLS 0 for every profile. Initial-load scope excludes a forced full-gallery scroll: no warm image bytes often means cached above-fold stock images, **not** a new caching policy for private derivatives. PublicMediaAccess/no-store/revocation, original image assets and responsive formats remain unchanged.
+
+These are **lab observations**, not physical devices, real-user 75th percentile LCP/INP/CLS, provider performance, or evidence that contrast changes improved LCP. Native event timing/field INP was not remeasured in this pass. The earlier mobile CLS 0.21248 outlier was not reproduced; its cause remains unproven, not declared fixed. Phase 3F's 2.508s individual LCP remains historical. Remeasure actual approved imagery/content on the selected host and real devices; establish field evidence only after a separately authorised launch. No production Lighthouse/Search Console/provider measurement occurred.
+
 **Current frontend evidence: Phase 3E.1.** The original 15.1MB/timeout homepage finding below is superseded by [HOMEPAGE_PERFORMANCE.md](HOMEPAGE_PERFORMANCE.md): 0.516MB desktop initial transfer (96.6% lower), 1.105MB full-scroll desktop transfer (92.7% lower), and completed constrained loads. Final cold LCP medians span 0.508–2.484s; individual outliers and external failures remain reported. This is lab remediation, not field or production verification. The original measurements below are preserved rather than rewritten.
 
 ## Method and limits

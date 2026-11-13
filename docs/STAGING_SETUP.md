@@ -1,5 +1,7 @@
 # Phase 3F staging setup and evidence plan
 
+**Phase 3G update (13 November 2026 MYT):** Hostinger Premium is selected but unpurchased; target DB/root/worker evidence remains missing. Reuse these isolated guards/runtime equivalents only. Phase 3G keeps the communications delivery fuse **false throughout**; do not apply the historical positive-path process enablement below to the 3G rehearsal. Transport acceptance is covered by existing test fakes/prior 3F evidence; 3G verifies negative controls, internal notifications and an empty false-fuse artifact worker. Current results, artifact provenance and limits: [VALIDATION.md](VALIDATION.md), [HOSTING_COMPATIBILITY.md](HOSTING_COMPATIBILITY.md), [RELEASE_PACKAGE.md](RELEASE_PACKAGE.md), [GO_LIVE_CHECKLIST.md](GO_LIVE_CHECKLIST.md).
+
 13 November 2026 (MYT). Base `32e11b6f77edb824617d50b356965f17b50c5aeb` contains PR #15, merged 12 November. Branch `feature/phase-3f-staging-verification`. No production/customer database, hosting, DNS, provider, live email or customer publication is authorised.
 
 ## Facts, assumptions and ordered audit
