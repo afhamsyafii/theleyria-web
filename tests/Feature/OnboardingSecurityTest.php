@@ -18,3 +18,13 @@ it('rejects malformed reset tokens before native verification without changing c
         ->assertUnprocessable()->assertJsonValidationErrors('token');
     expect($user->fresh()->password)->toBe($hash);
 });
+
+it('uses the same invalid reset feedback for known and unknown accounts without changing passwords', function () {
+    $user = User::factory()->create();
+    $hash = $user->password;
+    $payload = ['token' => str_repeat('x', 64), 'password' => 'Synthetic-Valid-Password123!', 'password_confirmation' => 'Synthetic-Valid-Password123!'];
+    $this->post('/reset-password', [...$payload, 'email' => $user->email])->assertSessionHasErrors('email');
+    $known = session('errors')->get('email');
+    $this->post('/reset-password', [...$payload, 'email' => 'unknown-reset-submission@example.test'])->assertSessionHasErrors('email');
+    expect(session('errors')->get('email'))->toBe($known)->and($user->fresh()->password)->toBe($hash);
+});
