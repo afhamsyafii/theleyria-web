@@ -1,0 +1,251 @@
+{
+  "date_myt": "2026-11-13",
+  "scope": "isolated loopback equivalents; Hostinger Premium unpurchased/unverified",
+  "base_commit": "36b9976cf582f8b97c7f29ecfdefea4ea6a654cb",
+  "artifact_commit": "3f59afced75093c225eec574d7befe31b1dc975a",
+  "artifact_sha256": "80da7fc8d3a2b55bec3e9c3b926e5f154a6661884c2dec134824eb148de2ebc3",
+  "byte_identical_builds": 2,
+  "production_packages": 77,
+  "artifact_files": 6591,
+  "php_tests": 385,
+  "php_assertions": 3514,
+  "staff_migration_checks": 35,
+  "independent_mysql_pairs": 22,
+  "restore": {
+    "tables": 59,
+    "foreign_keys": 103,
+    "private_files": 5,
+    "production_verified": false
+  },
+  "native_https_checks": 145,
+  "homepage_checks": 259,
+  "crew_checks": 399,
+  "responsive_observations": 280,
+  "false_fuse_journey_checks": 19,
+  "contrast_nodes_before_per_width": 5,
+  "contrast_nodes_after_per_width": 0,
+  "dom_geometry_comparisons": 6,
+  "pixel_comparisons": [
+    {
+      "page": "home",
+      "width": 375,
+      "region": "main",
+      "changed_pixels": 3069,
+      "outside_text_pixels": 0
+    },
+    {
+      "page": "home",
+      "width": 375,
+      "region": "header",
+      "changed_pixels": 0,
+      "outside_text_pixels": 0
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "region": "main",
+      "changed_pixels": 3322,
+      "outside_text_pixels": 0
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "region": "header",
+      "changed_pixels": 0,
+      "outside_text_pixels": 0
+    },
+    {
+      "page": "home",
+      "width": 1440,
+      "region": "main",
+      "changed_pixels": 3322,
+      "outside_text_pixels": 0
+    },
+    {
+      "page": "home",
+      "width": 1440,
+      "region": "header",
+      "changed_pixels": 0,
+      "outside_text_pixels": 0
+    },
+    {
+      "page": "about",
+      "width": 375,
+      "region": "main",
+      "changed_pixels": 0,
+      "outside_text_pixels": 0
+    },
+    {
+      "page": "about",
+      "width": 375,
+      "region": "header",
+      "changed_pixels": 0,
+      "outside_text_pixels": 0
+    },
+    {
+      "page": "about",
+      "width": 768,
+      "region": "main",
+      "changed_pixels": 0,
+      "outside_text_pixels": 0
+    },
+    {
+      "page": "about",
+      "width": 768,
+      "region": "header",
+      "changed_pixels": 0,
+      "outside_text_pixels": 0
+    },
+    {
+      "page": "about",
+      "width": 1440,
+      "region": "main",
+      "changed_pixels": 0,
+      "outside_text_pixels": 0
+    },
+    {
+      "page": "about",
+      "width": 1440,
+      "region": "header",
+      "changed_pixels": 0,
+      "outside_text_pixels": 0
+    }
+  ],
+  "preflight_counts": {
+    "cli": {
+      "pass": 28,
+      "unknown": 14
+    },
+    "web": {
+      "pass": 26,
+      "unknown": 16
+    },
+    "paired": {
+      "pass": 29,
+      "unknown": 13
+    }
+  },
+  "performance": {
+    "samples": 30,
+    "lab_only": true,
+    "profiles": [
+      {
+        "width": 375,
+        "cache": "cold",
+        "samples": 5,
+        "complete": true,
+        "lcp_median_ms": 2308,
+        "lcp_max_ms": 2320,
+        "max_cls": 0.02232654253049123,
+        "bytes_median": 1347192,
+        "image_bytes_median": 1014162,
+        "fcp_median_ms": 2308,
+        "ttfb_median_ms": 109.20000000018626
+      },
+      {
+        "width": 375,
+        "cache": "warm",
+        "samples": 5,
+        "complete": true,
+        "lcp_median_ms": 352,
+        "lcp_max_ms": 480,
+        "max_cls": 0,
+        "bytes_median": 76698,
+        "image_bytes_median": 0,
+        "fcp_median_ms": 352,
+        "ttfb_median_ms": 58
+      },
+      {
+        "width": 390,
+        "cache": "cold",
+        "samples": 5,
+        "complete": true,
+        "lcp_median_ms": 2324,
+        "lcp_max_ms": 2416,
+        "max_cls": 0.02071494350980436,
+        "bytes_median": 1376289,
+        "image_bytes_median": 1043304,
+        "fcp_median_ms": 2296,
+        "ttfb_median_ms": 99.30000000074506
+      },
+      {
+        "width": 390,
+        "cache": "warm",
+        "samples": 5,
+        "complete": true,
+        "lcp_median_ms": 372,
+        "lcp_max_ms": 536,
+        "max_cls": 0,
+        "bytes_median": 76698,
+        "image_bytes_median": 0,
+        "fcp_median_ms": 372,
+        "ttfb_median_ms": 50.5
+      },
+      {
+        "width": 1440,
+        "cache": "cold",
+        "samples": 5,
+        "complete": true,
+        "lcp_median_ms": 832,
+        "lcp_max_ms": 956,
+        "max_cls": 0.0004061234537760417,
+        "bytes_median": 426647,
+        "image_bytes_median": 93584,
+        "fcp_median_ms": 832,
+        "ttfb_median_ms": 114.29999999981374
+      },
+      {
+        "width": 1440,
+        "cache": "warm",
+        "samples": 5,
+        "complete": true,
+        "lcp_median_ms": 192,
+        "lcp_max_ms": 292,
+        "max_cls": 0,
+        "bytes_median": 76698,
+        "image_bytes_median": 0,
+        "fcp_median_ms": 192,
+        "ttfb_median_ms": 54.700000000186265
+      }
+    ]
+  },
+  "artifact_file_writes_by_checker": false,
+  "delivery_fuse_enabled": false,
+  "real_email_sent": false,
+  "deployment_performed": false,
+  "actual_host_verified": false,
+  "launch_decision": "NO_GO",
+  "report_digests": {
+    "full-tests-final.log": "7ffd01f39c613581232eb8d223298ea084badef3a4e39113e4d10d3b9c41d2b7",
+    "preflight-tests.log": "6f794bc7835e6035970b44acd698faa417642e4cd56d050ba5c5b139419e21a6",
+    "mysql-staff.log": "b05071d1563e52e5791077370d98ee6d03a1c1efd07c4e34825a6f4ea04c6b48",
+    "mysql-races.log": "ba46969795d91e48917baa5ec231c43f98f9f27d733f33f175105e3e19e8708a",
+    "mysql-restore.log": "201d91d539a1da4837da5255174fffdf5e3b0068d5dc4d4c86f911df8847111a",
+    "artifact-preflight-final.json": "8dfb7b4935766f618088b166a314170fb15c7f98173830f58cd664337664d579",
+    "combined-preflight.json": "35a29860d8a3ff0a263257d9d4ea2ca16b41ca98edd7d61bbf147b229ec43874",
+    "web-preflight.json": "2943af7d9c675f45097c2e32689eb7e9039e02810168f929bbce234676a10baa",
+    "artifact-operations.json": "b17ab3564a5f96b1d8a548a934abc5f4f01f7918e4b6cf3f1e6f5a419db17681",
+    "security-database.json": "f1c5445ec85f079ab09d4792db8653f315704a1b86414e436b39ef9de209d588",
+    "security-file.json": "642d5abed16e9f220c32bb5803f85125ed131c1d5af611ec71606c6e5611d139",
+    "homepage-verified/results.json": "6332ce82898e86b0fd851702a1b1626d884dbb60867b79e526eb6e12ba3e7ebc",
+    "crew/results.json": "5833eb1c50ac1c9a72ed564bc065faf3c6fbc03ad0bbd8f52f49fc6e1ddf29e0",
+    "customer-journey.json": "e8632cce82c66adcaf97116e44f6507fbf3493fedbb8fa10c5e173c5449f7069",
+    "controlled-contrast/before-results.json": "1b47d732d04cb588f3ecf64d41074c93fbe02b49e278b21baa68b600b79abcf3",
+    "controlled-contrast/after-results.json": "f525efa6b67e2efc5467920030f8f026a0af8904a3187355a6005fb279456b18",
+    "controlled-contrast/pixel-results.json": "de185913b520cfd4baf2f5adea28edee83e62f593bdcb5730c8ae579b832ef5e",
+    "performance-summary.json": "20ae48fd1ebc95f1f14a4c53ea2995f4408e011cb3c650dc09d83fd1c790a1c0",
+    "composer-audit.json": "e464a6f19a008d852b61fd0966a47b663d20d70ccfba0b30edd6483a787f15f5",
+    "npm-audit.json": "84ce0c4394f084e261e4db22580628622c02945c09256c1d225f6c3a30702e7b",
+    "syntax-final.json": "1d25155ec8335f7031fe0d23512dd4f7d50b5ce89718054a9ef2300cd02ef6a7",
+    "pint-verified.log": "cd1a94fc2cf6a965b86e1a4809d6c7fb9148b1ee374e1010ed2ac96ff4876ec2",
+    "cleanup.json": "b9d0d325b5b8843bd01b37016ad721f23e83c2f075a503598ab31cd9c7b2694a"
+  },
+  "cleanup": {
+    "secret_scan_passed": true,
+    "generated_private_roots_removed": 3,
+    "owned_schemas_dropped": 3,
+    "owned_mysql_container_removed": true,
+    "owned_web_processes_stopped": true,
+    "real_environment_changed": false
+  }
+}

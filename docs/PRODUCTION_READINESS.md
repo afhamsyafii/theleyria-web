@@ -1,5 +1,27 @@
 # Production readiness and launch gates
 
+## Current decision: Phase 3G — NO-GO, 13 November 2026 (MYT)
+
+**Application/release preparation is verified locally; actual hosting is not.** The owner selected **Hostinger Premium**, not purchased, and proposed `theleyria.com` or another available domain. No domain availability/ownership, account, actual PHP/DB/private storage/worker/backup/monitoring has been verified. [PR #17](https://github.com/afhamsyafii/theleyria/pull/17) is draft; no merge, provisioning, deployment, DNS change, live email or customer publication is authorised/performed.
+
+| Area | Verified application/isolated evidence | Remaining mandatory gate |
+| --- | --- | --- |
+| Host suitability | Current official Premium docs reviewed; SSH/Composer, PHP selector and cron documented | Written worker supervision/restart/`pcntl`, private-root/storage and DB-engine/version evidence **before purchase**; PHP web workers are not Laravel daemons |
+| Release / preflight | Final code artifact built twice with identical SHA-256, 77 no-dev Composer packages/6,591 inventoried files; no keys/env/customer data; private CLI/FPM checker, no writes; paired report 29 pass / 0 fail / 13 unknown | Actual public-only webroot or reviewed Hostinger public_html adaptation; runtime identities/cookies/proxy/HTTPS and external operational gates |
+| Regression / CI | **385 PHP tests / 3,514 assertions**, PHP 8.2/8.3/8.4 CI, production builds/Blade/Pint/syntax/audits | Review/owner approval of exact release; untested PHP 8.5 is not approved by a provider selector |
+| Database / recovery | MySQL 8.4.13: **35 staff migration checks**, **22 independent races**, 59 table digests/103 FKs/five private media files restored, wrong-key/tamper rejection | Isolated match of actual MySQL/MariaDB major/SQL mode/limits; real encrypted off-host backup/key/config/restore and approved retention/RPO/RTO |
+| Auth / media | **145 native production-middleware HTTPS checks**, DB/file sessions; **399 crew/staff/navigation browser checks / 210 responsive observations / eight axe scans** | Actual intended store/topology/permissions, protected setup handoffs/logs, durable private mount and capacity |
+| Public / business journey | **259 homepage checks / 70 responsive observations**, original contracts retained; 19 native false-fuse journey checks through enquiry/snapshot/internal notification/reminder/BookingManager | Owner authentic content/permissions/prices/contact/legal, physical-device/AT UAT |
+| Contrast / preservation | Five inherited contrast nodes → zero at 375/768/1440; scoped existing-token/opacity CSS; six exact DOM/geometry and 12 RGB comparisons outside measured text; About/header identical | Owner visual review, real-image overlays/alt and broader manual accessibility; not complete WCAG conformance |
+| Performance | 30/30 initial lab loads; cold mobile LCP medians **2.308 / 2.324s**, maximum CLS **0.02233**; no failures/overflow | Actual host/content/devices and later field metrics; earlier 0.21248 CLS spike not proven resolved |
+| Communications / operations | Delivery false throughout 3G, native/communications array mail, unapproved templates unavailable, private notifications, actual artifact scheduler/empty worker and duplicate races | Durable supervisor/restart, installed minute cron/leadership, operational alerts/rotation. No positive worker transport acceptance or real provider/inbox test claimed in 3G |
+
+No new confirmed P0/P1 application vulnerability was found in this stabilisation pass. The five confirmed P2 homepage contrast findings are corrected. Missing host/worker/private-root/DB/backup/key/monitoring evidence remains **release blocking**, not a fabricated confirmed vulnerability. New tooling defects found during rehearsal (absent-env diagnostic failure, alias/session-path validation gaps) were fixed with regression coverage; no existing application permissions/media policy was weakened.
+
+**Next order:** owner confirms plan suitability → account/domain decision → authorised read-only host preflight and isolated target-equivalent DB tests → coherent off-host restore/key recovery/operational supervision → authentic content/legal/device approvals → separate exact-release deployment decision. Native password mail is separate from the communications fuse: prelaunch configuration must discard both via array mail, with `COMMUNICATION_LIVE_DELIVERY=false` and `COMMUNICATION_TEST_TRANSPORT=false`. Historical 3F positive array-only simulations below are not a new 3G enablement.
+
+Use the [owner go/no-go checklist](GO_LIVE_CHECKLIST.md), [hosting evidence](HOSTING_COMPATIBILITY.md), [preflight](PRODUCTION_PREFLIGHT.md), [release process](RELEASE_PACKAGE.md), [deployment](DEPLOYMENT_RUNBOOK.md), [recovery](BACKUP_RESTORE_RUNBOOK.md) and current [validation](VALIDATION.md). Earlier sections are historical and do not override these unresolved gates.
+
 Phase 3D.3 and its Phase 3E.1/3E.2 homepage/navigation follow-ups prepare a reviewable application and evidence; **production launch is not approved or verified**. No production infrastructure/version, canonical domain, DNS, provider account, real content/permission/legal approval or actual backup system was supplied. Local MySQL 8.4.13 is a staging equivalent, not proof of the intended production engine. Do not merge/deploy/send/configure providers automatically.
 
 ## Consolidated launch checklist and order

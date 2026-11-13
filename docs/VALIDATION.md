@@ -1,5 +1,79 @@
 # Public website validation — 6 November 2026
 
+## Phase 3G — current hosting/release verification, 13 November 2026 (MYT)
+
+**NO-GO for actual production.** Owner: Hostinger Premium, **not purchased**; proposed `theleyria.com` or another available domain. No availability/ownership, real server, DB version, durable private volume, supervised workers, backup service or monitoring evidence. No external account/purchase/provisioning, DNS, deployment, SMTP, live customer data or public content changed. All customer/media/account mutations below are generated isolated fixtures. See the actionable [GO_LIVE_CHECKLIST](GO_LIVE_CHECKLIST.md).
+
+### Provenance and executed results
+
+Fresh branch `feature/phase-3g-hosting-preflight` from merged main `36b9976cf582f8b97c7f29ecfdefea4ea6a654cb` / PR #16 (merged 13 November, 02:16:46 UTC). GitHub exposed no independent submitted review records; owner instructed continuation from approved merged main. [Draft PR #17](https://github.com/afhamsyafii/theleyria/pull/17); do not merge automatically. Provider sources/date/digests: `docs/evidence/phase3g-provider-sources.json`; selected factual matrix: HOSTING_COMPATIBILITY.md.
+
+| Check | Result / scope |
+| --- | --- |
+| Baseline `composer test` | **373 passed / 3,485 assertions**, 91.43s |
+| Final `composer test` | **385 passed / 3,514 assertions**, 95.60s; 12 new meaningful preflight tests/29 assertions; existing tests unchanged |
+| PHP CI | **8.2, 8.3, 8.4 passed**, GitHub Actions run `43357769780` on commit `6936abb` (subsequent documentation-only push gets its own check status) |
+| Production assets/dependencies | `npm run build`, locked `npm ci --ignore-scripts`, Composer install --no-dev/check-platform-reqs, package discovery passed in clean builds |
+| Reproducibility / integrity | Two independent final builds of executable commit `3f59afced75093c225eec574d7befe31b1dc975a`: **SHA-256 `80da7fc8d3a2b55bec3e9c3b926e5f154a6661884c2dec134824eb148de2ebc3`** each; **6,591 inventoried files / 77 production packages**. Lockfiles unchanged; extracted per-file digests match; no-dev/env/SQLite/keys/media/hot/test payload checks pass. Existing-output and in-checkout-output builds refused without mutation. Later commits change excluded tests/docs/AGENTS only. |
+| PHP / Blade / formatting | `php artisan view:cache`, source + compiled Blade syntax: **493 PHP files, zero failures**; repository-wide Pint --test, JS syntax, Python compile and `git diff --check` passed |
+| Dependency audits | Composer locked: **zero advisories/abandoned**; npm: **zero vulnerabilities** at audit time, not a future vulnerability guarantee |
+| Artifact migration / operations | Extracted no-dev release explicitly migrates a second fresh owned schema; status/schedule:list/schedule:run and an empty dedicated worker exit zero. Final artifact private setup issuance file0600/parent0700 succeeds without token output; public-root issuance refused. No production or automatically triggered migration. |
+| Read-only preflight | Final artifact CLI metadata: **28 pass / 0 fail / 14 unknown**, exit2, no artifact file size/mtime/path changes and empty stderr. Private local FastCGI: FPM8.4.27 **26 pass / 0 fail / 16 unknown** (no DB opt-in, CLI timeout prerequisite unobserved). Paired CLI/private-FPM: **29 pass / 0 fail / 13 unknown**. Always NO_GO/launch_authorized=false. No public diagnostic route; no provider/send/cache/session write probes. |
+| MySQL upgrade | **8.4.13 / 35 checks**; populated pre-security fixtures preserve five native logins, hashes/roles/ownership/audits/readiness/indexes/lock. Unsafe staff down/re-up remains documented, not used as rollback. |
+| MySQL concurrency | **22 independent-process pairs** including five staff races/final Super Admin, bookings/capacity, CMS/media/outbox claims/scheduler duplicates and induced deadlock handling |
+| MySQL restoration | **59 table digests / 103 FKs / five private files**, encrypted archive/wrong-key/tamper checks, synthetic APP_KEY recovery, exact decimal/MYT/history/rollback checks passed. Real off-host backup not verified. |
+| Native HTTPS security | **145 passed (DB72 / file73)** using actual production CSRF/HSTS/Secure/HttpOnly/Lax; login/logout/roles/status/remember/session revocation/current password/private single-use setup/expiry/reissue/reset/no-referrer/audit checks. No reset screenshots/HAR/token output. |
+| Homepage CMS contracts | **259 checks / 70 responsive observations**, Chromium+Firefox, seven widths320/375/390/768/1024/1440/1920; empty/one/two/full/withdrawn, publication/privacy/shared-media/noJS/keyboard/package snapshot, two axe scans with zero violations; no JS errors/failures |
+| Crew/staff/admin navigation | **399 checks / 210 responsive observations**, Chromium+Firefox/seven widths/four roles, eight axe scans with zero violations; private preview/approval/publication/revocation/history, permission/JSON/menu/keyboard/account lifecycle contracts; no JS errors |
+| False-fuse customer journey | **19 checks**, actual portfolio/stories/service/package → selected package/contact → native CSRF enquiry → trusted historical snapshot → private internal notification/assignment → due+deduplicated reminder → BookingManager confirmation → unapproved template unavailable / zero broker failures / no accepted sends / guest denied private enquiry. No new transport acceptance claim. |
+| Contrast / visual | Five before → **zero contrast nodes** at375/768/1440. Six exact DOM/geometry +12 RGB region comparisons; Home main changes **3,069 / 3,322 / 3,322 text pixels**, **zero outside registered inline text rectangles**. About main/all headers pixel-identical. Homepage Blade/original assets and approved/E1/E2/navigation/CMS fixtures unchanged. |
+| Performance | **30/30 completed initial lab loads**, five cold+warm samples/profile375/390/1440, zero request/console/overflow failures. Mobile cold LCP median **2.308 / 2.324s**, maxima2.320/2.416; maxCLS **0.02233**. Desktop median0.832s. Exact profiles/bytes/FCP/TTFB and caveats: PERFORMANCE_REPORT.md. Not field/physical/target-host evidence. |
+
+The HTTP application ran from extracted artifacts under isolated Nginx1.26.3/FPM8.4.27; fixture preparation and existing browser-suite CLI children ran from the development checkout using its test dependencies and the same guarded disposable DB/media. Final artifact **CLI** migration/preflight/private setup/scheduler/worker were separately executed without dev dependencies. No claim that dev fixture factories are shipped in the release, that cron/Supervisor was installed, or that Hostinger was tested.
+
+First observations are retained: initial development-tree screenshot comparison had 3,886 unexpected About375 text pixels and was **rejected**; both freshly built/extracted committed artifacts then passed all non-target pixels. First Firefox run failed stock-image decoding because its new private profile lacked the supplied proxy CA; imported the managed proxy + generated isolated CA and reran the **unchanged** suite to completion. No disabled TLS/image assertion or baseline update. Artifact rehearsal exposed a new checker absent-env warning bug; corrected suppression handling and added a standalone no-.env/no-write executable regression before final builds. Source/app permissions, historical migrations, PublicMediaAccess and prior assertions were not weakened.
+
+### Reproduction and evidence
+
+Use the runtime/Docker skill's local-daemon and proxy/CA instructions, then the existing STAGING_SETUP.md generated loopback/private-root procedure. Never transplant fixture env into a customer account. MySQL helpers generate random `theleyria_audit_*` schemas on fixed localhost33067; guard requires CLI/local-testing, explicit opt-ins, owned marker/private root and array mail. Tools below contain no production credentials.
+
+```sh
+composer test
+npm run build
+php artisan view:cache
+vendor/bin/pint --test
+composer audit --locked
+npm audit
+git diff --check
+THELEYRIA_MYSQL_AUDIT=1 php tests/Staging/mysql-staff-security.php
+THELEYRIA_MYSQL_AUDIT=1 php tests/Staging/mysql-readiness.php
+THELEYRIA_MYSQL_AUDIT=1 php tests/Staging/mysql-backup-restore.php
+python3 tools/build-release.py --ref REVIEWED_COMMIT --output /private/new-build-a
+python3 tools/build-release.py --ref REVIEWED_COMMIT --output /private/new-build-b
+```
+
+For the guarded synthetic runtime only: seed `tests/Staging/seed-homepage-cms.php seed`; capture `hosting-preflight.cjs before` on a freshly built merged-main release with realistic full fixture copy, then `after` on the candidate at identical origin/profile/content and run `compare-hosting-contrast.py REPORT_DIR`. Output directories must be new; before captures refuse overwrite. Set `PHASE3G_REPORT_DIR` and existing generated Playwright/axe/URL vars. Use the existing `homepage-cms.cjs`, then `seed-homepage-cms.php full` and `hosting-journey.cjs` (19 false-fuse checks). Reset **only the owned fixture** with `seed-admin-crew.php reset/seed`, then `admin-crew.cjs`. Preserve Firefox CA trust and use a private concatenated CA bundle for Node HTTPS; never ignore certificate failures.
+
+For lab repeat: synthetic full+realistic fixture, `HOMEPAGE_SAMPLES=5 HOMEPAGE_WIDTHS=375,390,1440 HOMEPAGE_DPR=3 HOMEPAGE_HEIGHT=844 HOMEPAGE_MOBILE_EMULATION=true`, `HOMEPAGE_REPORT_DIR` outside Git, then `homepage-performance.cjs`. Record initial-load scope, cold/warm context, throttling and exact content. For native security restart only the owned FPM with production middleware/HTTPS/secure cookies/array mail/**false fuse**, run `phase3f-security.cjs` for DB then file sessions with PHASE3F_REPORT_DIR; do not screenshot reset pages. Final artifact CLI preflight syntax/procedure: PRODUCTION_PREFLIGHT.md. No positive fuse override occurred in 3G.
+
+Raw local logs/reports and labelled synthetic screenshots are in `/workspace/tooling/phase3g`; curated secret-free evidence/digests are in `docs/evidence/phase3g-*.json`. Private env/key/token/profile trees and owned schemas/containers are cleaned after capture; no secrets enter Git/reports. Release tarballs are local build artifacts, not production deployment/public downloads.
+
+### Unperformed / blocking evidence
+
+Actual hosting purchase/account/control panel/SSH, CLI/web identities/quotas/root aliases, actual DB equivalent/SQL mode/locking, persistent supervisor/restart/installed cron/leadership, real HTTPS/domain/canonical/proxy/CDN behaviour, off-host backup credentials/retention/restore/key escrow/RPO/RTO and monitoring alerts remain **unverified**. No SMTP/provider/inbox test, Google indexing/Search Console/DNS ownership, physical iPhone/Android/Safari or VoiceOver/NVDA UAT/complete WCAG certification/field CWV is claimed. Earlier mobile CLS0.21248 was not reproduced or causally fixed. Real photo rights/crew image/testimonials/packages/contact/business/legal/retention approval remains owner controlled. See the launch gate checklist and backup/deploy/email runbooks, not test counts, for release decisions.
+
+### Changed-file manifest
+
+Executable additions: `app/Support/ProductionPreflight.php`, `tools/production-preflight.php`, `tools/build-release.py`.
+
+Minimal presentation correction: `resources/css/app.css` (scoped text colour/opacity only).
+
+Regression/rehearsal additions: `tests/Unit/ProductionPreflightTest.php`, `tests/Browser/hosting-preflight.cjs`, `tests/Browser/compare-hosting-contrast.py`, `tests/Browser/hosting-journey.cjs`, `tests/Staging/hosting-journey.php`.
+
+Documentation/evidence: `AGENTS.md`, `docs/HOSTING_COMPATIBILITY.md`, `docs/PRODUCTION_PREFLIGHT.md`, `docs/RELEASE_PACKAGE.md`, `docs/GO_LIVE_CHECKLIST.md`, `docs/DEPLOYMENT_RUNBOOK.md`, `docs/BACKUP_RESTORE_RUNBOOK.md`, `docs/PRODUCTION_READINESS.md`, `docs/STAGING_SETUP.md`, `docs/ACCESSIBILITY_AUDIT.md`, `docs/PERFORMANCE_REPORT.md`, `docs/VALIDATION.md`, `docs/evidence/phase3g-provider-sources.json`, `docs/evidence/phase3g-verification.json`.
+
+Earlier validation sections below remain historical; their unresolved findings/counts must not be read as the current result or a production approval.
+
 - `composer test`: 43 passed, 122 assertions. Includes the original 25 tests plus page rendering/metadata/navigation, known/unknown services, valid enquiry persistence and consent, invalid submissions, spam honeypot, rate limiting, no public enquiry endpoint and no unconfigured email sending.
 - `npm run build`: passed. `php artisan view:cache` and `git diff --check`: passed.
 - Chromium: all eight public routes at 320, 375, 768, 1024, 1440 and 1920px (48 combinations) returned 200, had a single H1 and no horizontal overflow. No page JavaScript exceptions observed. Screenshots reviewed for About desktop and Contact mobile; interior hero and mobile button contrast corrected.
