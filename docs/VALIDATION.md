@@ -1052,3 +1052,120 @@ Manifest below is generated against the owner-approved base, including new files
 - `tests/Feature/StaffMigrationTest.php`
 - `tests/Staging/seed-admin-crew.php`
 - `tests/Support/staff-worker.php`
+
+# Phase 3F staging and operational verification — 13 November 2026
+
+Base: freshly fetched/reviewed main `32e11b6f77edb824617d50b356965f17b50c5aeb`, PR #15 confirmed merged 12 November. Branch `feature/phase-3f-staging-verification`. Complete documentation/route/auth/storage/queue/migration inventory and an ordered risk/evidence plan were recorded in STAGING_SETUP.md before code changes. Earlier phase reports remain historical; results below are newly executed isolated equivalents.
+
+**Application/staging work is ready for draft review. Production remains NO-GO** pending actual host/database major/topology, protected off-host restoration, operational services/monitoring and owner content/legal/rights/accessibility decisions. Local choices are explicitly distinguished from intended production facts. No actual customer/staff/crew content, real mail/provider, DNS, actual production migration/configuration, deployment, automatic merge or environment publication is involved.
+
+## Executed results
+
+| Check | Result / exact scope |
+| --- | --- |
+| Baseline | `composer test`: **370 passed / 3,464 assertions**, 93.40s |
+| Full final PHP | **373 passed / 3,485 assertions**, 93.47s; all prior auth/CMS/media/enquiry/booking/communication/permission/SQLite integrity tests retained; three new reproduced reset regressions |
+| Populated staff MySQL migration | **35 checks** on MySQL **8.4.13**, original user/hash/role/history/readiness/indexes/lock, **five original native account logins**, full security-state import and explicit unsafe down/re-up demonstration |
+| MySQL races | **22 independent-process pairs**, all passed: existing seventeen plus five staff (last ready owner, same version, actor demotion/deactivation, native one-time reset). Actual deadlock/retry retained |
+| Recovery | **59 tables / 103 FKs / five private media files**, all-table row SHA-256 and original/derivative hashes match after actual dump/import/file restoration; authenticated encrypted DB/media archive rejects wrong keys/tampering; synthetic APP_KEY restores encrypted snapshot and wrong APP_KEY fails; decimal/MYT/snapshot/FK rollback/index checks pass |
+| HTTPS/native auth | **145 checks**: database **72**, file **73**, real Nginx/FPM production middleware, native valid/missing/invalid CSRF, Secure/HttpOnly/Lax/HSTS, login/logout, current-password, role/status/self/public-ID boundaries, session/remember revocation, private native setup/reissue/expiry/single use/permission/invalid status, audit secret absence and Firefox no-referrer observation |
+| Legacy Chromium workflows | **487 page/viewport observations** across eight retained CMS/media/settings/communication suites, zero remaining functional/JS/ordinary-width overflow failures |
+| Crew/staff/navigation | **399 checks / 210 page/viewport observations**, Chromium + Firefox at all seven widths; private preview, approval/publication/replacement/reversion/revocation/removal, original denial, natural ratio and permission/menu/keyboard/persistence checks pass on MySQL |
+| Homepage CMS | **259 checks / 70 responsive observations**, two browsers × seven widths × five publication states; exact original/E1/E2/CMS contracts, pricing/enquiry snapshots, visibility/privacy, keyboard/no-JS and inherited contrast comparison pass |
+| Total responsive | **767 observations**; 320/375/390/768/1024/1440/1920 represented; suite-specific retained subsets are recorded in machine evidence rather than claiming every suite uses every width |
+| Customer acceptance | **16/16**: published work → package selection → actual CSRF enquiry/historical snapshot → internal notice → assignment/reminder dedup → real BookingManager confirmation → reviewed communication → native array-only worker → private history; keyboard/menu and 200% text reflow included |
+| Queue/scheduler | Actual database communications worker; **12 accepted simulated array records**, no broker jobs/failed jobs remain; default fuse negative control returns live_delivery_disabled. schedule:list confirms three registrations; real schedule:run executes dispatch. Duplicate reminders/claims and retention/failure states retain PHP/MySQL coverage; actual production supervisor/cron not installed/proven |
+| Build/static/advisories | Vite passes: CSS **96.96KB / gzip 17.38KB**, unchanged JS **70.52KB / gzip 24.80KB**; view:cache; **265 source PHP + 186 compiled Blade** syntax checks; all **26 browser JS** syntax checks and runtime Python AST; repository Pint test and diff check pass. Composer locked audit and npm audit report zero vulnerabilities |
+| Generator reproducibility | Final fresh generated environment, CA/server certificate chain and Nginx/FPM configuration smoke tests pass; only that smoke schema/private tree is immediately deleted |
+| Visual preservation | **Six exact DOM comparisons / twelve RGB pixel-identical main/header captures** for Home/blank About at 375/768/1440 against retained pre-change photographic references. Only loopback test-port origin normalised; no references regenerated. Homepage source, original/performance/navigation/CMS fixtures and lockfiles remain byte-identical to base |
+
+Machine reports: [PHASE3F_STAGING_QA.json](evidence/PHASE3F_STAGING_QA.json) and [PHASE3F_PERFORMANCE.json](evidence/PHASE3F_PERFORMANCE.json). Raw redacted logs/selected synthetic screenshots and compare outputs are retained outside Git at `/workspace/tooling/phase3f`; they are session artifacts, not an external evidence archive. No reset screenshots, HAR/traces, raw authentication HTML, keys, environment values, native URLs/tokens, private fixture database/media or browser profile are committed.
+
+### Runtime and safety method
+
+Local equivalent uses **Nginx 1.26.3 / real PHP-FPM 8.4.27 / MySQL 8.4.13 InnoDB**, a private media/session tree outside public/, database cache/queue and an explicitly trusted private CA/server chain. Packages were verified repository downloads extracted under the workspace; no external host/system service was installed. MySQL targets only newly generated owned audit schemas on fixed loopback 33067; fixture markers/paths/permissions/array-mail guards preserve prior SQLite restrictions. Native HTTPS account clients use production middleware and real cookies/CSRF; CLI-only synthetic state helpers stay behind their stricter owned local guard. Redis/S3/clusters/managed snapshots remain unselected/unverified.
+
+The **default/application delivery fuse stays off**, and its blocked state was verified. Existing DeliveryTransport was not changed or bypassed. Positive acceptance runs only in a separate temporary generated APP_ENV=local process with both mailers forced to array, explicit simulation on and a process-only positive fuse to traverse the existing contract. It has no provider credentials; local test mode refuses non-array transports. The worker is native queue:work on the dedicated communications queue. That process is stopped and false defaults restored before production-middleware security probes. No real email or inbox/provider acceptance is inferred. Restored real customer jobs are never processed.
+
+Eight legacy suite results: Stories **42**, Services/Packages **91**, Testimonials/FAQs **91**, Journal **56**, Portfolio **35**, Media **18**, Website Settings **84**, Communications **70**. All use generated accounts and synthetic private graphics/content. Existing shared-owner policy stays intact; new exclusive images are added for sole-owner withdrawal checks. Upload chooser/drop and media metadata/reference/private derivative checks exercise actual FPM upload processing. Seven customer/admin axe screens and eight crew/Users/matrix scans have zero reported violations on tested states; incomplete About/contrast/ARIA items remain manual review. The homepage separately reports its inherited violations below.
+
+### Confirmed corrections and diagnostic attempts
+
+- **P2 reset input:** array token reached password_verify and caused 500. A bounded string token rule returns validation errors without changing credentials.
+- **P2 reset privacy:** same-origin assets could receive a bearer-token referrer. Reset/request routes now use no-referrer, including validation responses. Native HTTPS/Firefox observes no outgoing reset-path referrer; URL/token values were absent from the 48 QA logs scanned before cleanup. Proxy/web-server failure/APM log redaction remains an operator responsibility.
+- **P2 reset enumeration:** native invalid submissions revealed known versus unknown email addresses through different broker messages. Unknown-account feedback now uses the same invalid-token response. A third focused regression and real HTTPS/CSRF checks reproduce/correct it without changing credentials; no constant-time claim is made.
+- **P2 enlarged text:** configured long business names overflowed interior footer grid min-content width at 320px/200%. A scoped `.public-page footer .grid > *` shrink/wrap rule fixes it; the complete customer journey is rerun **16/16**. Home styling is outside that selector.
+- Legacy browser harnesses used old Sign out/context-free quotation names and clicked the now-collapsed Media menu without opening its group. Selectors now follow the actual approved accessible labels/disclosure; application permissions were not weakened. Fixture handoff/unsafe-directory tests explicitly set modes rather than assuming the inherited private umask.
+- Early HTTPS diagnostics exposed a missing PEM newline and Firefox rejection of the initial self-signed local certificate arrangement. A private CA with a constrained server leaf resolves it; CA trust stays enabled, with no insecure/ignore-TLS workaround. The final generator is independently smoke-tested.
+- One lab series was interrupted to correct its hardcoded DPR1/height report label; its partial samples remain outside Git. The complete accepted series below records actual profile parameters. Early false-fuse communication blocking and enlarged-text failure remain documented; final counts refer to corrected complete runs, not selected fast samples or weakened tests.
+
+## Homepage contrast and mobile lab recheck
+
+Thirty completed observations: **five independent contexts × cold/fully primed warm × three widths**. Native lazy loading is retained. Desktop 1440×1000/DPR1 is unshaped; mobile 390/375×844/DPR3 uses mobile/touch emulation, requested 4× CPU, 200,000 bytes/s download and 150ms latency. Existing fixed photography plus generated patterned CMS derivatives and **labelled realistic-length synthetic titles/excerpts/package descriptions/reviews** are used. These are realistic copy lengths, not approved actual weddings or a representative production photo library. Load deadline 25s +1.5s observation; shared host and external assets remain uncontrolled. All 30 complete, zero failed requests/JS errors. H1 remains LCP.
+
+| Profile/cache | LCP median (range), ms | Max observed CLS | Median total bytes |
+| --- | --- | --- | ---: |
+| Desktop 1440 cold | **488 (460–608)** | 0.000406 | 437,592 |
+| Desktop 1440 warm | **168 (132–172)** | 0 | 76,698 |
+| Mobile 390 cold | **2,424 (2,404–2,508)** | **0.020715** | 1,387,620 |
+| Mobile 390 warm | **376 (320–548)** | 0 | 76,698 |
+| Mobile 375 cold | **2,452 (2,396–2,504)** | **0.022327** | 1,358,062 |
+| Mobile 375 warm | **360 (344–568)** | 0 | 76,698 |
+
+The prior **0.21248 CLS outlier was not reproduced**, and no causal fix is claimed. Repeated smaller shifts involve the existing hero text container. Some cold LCP samples still exceed 2.5s. DPR3 mobile initial image transfer is about **1.014–1.044MB**, a meaningful cost; unlike prior DPR1 figures, this series requests denser responsive photography. Do not infer a percentage performance improvement from different profiles/server/cache/content or call these field p75/CWV/INP passes. Actual photo quality/payload, hosting/compression/proxy/cache and physical devices need verification. Native no-store media policy remains; no untested caching/ACL relaxation or image recompression was introduced.
+
+Forced-visible populated homepage scans at 375/1440 retain **five known contrast nodes each** (4.4:1 dark captions and 4.11:1 grey-on-sand vs 4.5:1). There are no new signature matches, but these remain **open P2 accessibility findings**. Approved palette/layout/fonts/motion are unchanged. Automated scans and selected keyboard checks are partial evidence, not full WCAG conformance. Owner should approve minimal contrast remediation separately and retain the historical CLS/LCP gate until actual staging/devices/field evidence resolves it.
+
+## Release go/no-go and limitations
+
+Application regression/staging compatibility is **GO for draft review**. Production deployment is **NO-GO** until actual production engine/major/topology, HTTPS/canonical/proxy/CDN/headers, private durable mount/permissions, selected session/cache/broker, independently recoverable off-host backups/keys/RPO/RTO, worker supervision/cron/leader/monitoring, genuine crew/content/legal/pricing/contact/rights and responsible owner approvals are established. Physical iPhone/Android/Safari/assistive technology, field CWV/INP and actual provider/DNS/Search Console/inbox evidence are not available. Production can remain mail-disabled; no external send or service registration is required to claim this milestone complete.
+
+Security downgrade is a **stop condition**: MySQL down/re-up preserves users but discards inactive/setup/epoch evidence and reactivates defaults. Complete backup recovery retains disabled state. Use forward repair/maintenance and explicit recovery/state reconciliation; never an automatic migrate:rollback/older-auth deploy. Already-running requests/accepted provider calls and previously downloaded photographs cannot be recalled. The final runbooks specify these boundaries rather than treating rollback as universally reversible.
+
+Reproduce with [STAGING_SETUP.md](STAGING_SETUP.md); exact staff tests in [STAFF_SECURITY_STAGING.md](STAFF_SECURITY_STAGING.md); procedures in [BACKUP_RESTORE_RUNBOOK.md](BACKUP_RESTORE_RUNBOOK.md) and [DEPLOYMENT_RUNBOOK.md](DEPLOYMENT_RUNBOOK.md); consolidated launch checklist in [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md#phase-3f-release-decision--13-november-2026). All generated secrets/accounts/schemas/private media/session/handoff/browser-profile resources are removed after evidence collection; only owned staging processes/container are stopped. Existing application data/photography/configuration remain untouched.
+
+## Phase 3F complete changed-file manifest
+
+Generated against reviewed main `32e11b6`, including new files. Homepage source/immutable fixtures/assets and dependency locks are absent because they are unchanged.
+
+- `AGENTS.md`
+- `app/Http/Controllers/Auth/NewPasswordController.php`
+- `app/Support/SecurityHeaders.php`
+- `config/session.php`
+- `docs/ACCESSIBILITY_AUDIT.md`
+- `docs/BACKUP_RESTORE_RUNBOOK.md`
+- `docs/DEPLOYMENT_RUNBOOK.md`
+- `docs/FEATURE_ROADMAP.md`
+- `docs/PRODUCTION_READINESS.md`
+- `docs/SECURITY_AUDIT.md`
+- `docs/STAFF_SECURITY_STAGING.md`
+- `docs/STAGING_SETUP.md`
+- `docs/VALIDATION.md`
+- `docs/evidence/PHASE3F_PERFORMANCE.json`
+- `docs/evidence/PHASE3F_STAGING_QA.json`
+- `resources/css/app.css`
+- `tests/Browser/communications.cjs`
+- `tests/Browser/homepage-performance.cjs`
+- `tests/Browser/journal-cms.cjs`
+- `tests/Browser/media-foundation.cjs`
+- `tests/Browser/phase3f-security.cjs`
+- `tests/Browser/phase3f-visual.cjs`
+- `tests/Browser/portfolio-cms.cjs`
+- `tests/Browser/readiness-journeys.cjs`
+- `tests/Browser/services-packages.cjs`
+- `tests/Browser/site-settings-content.cjs`
+- `tests/Browser/testimonials-faqs.cjs`
+- `tests/Browser/wedding-stories.cjs`
+- `tests/Feature/OnboardingSecurityTest.php`
+- `tests/Staging/mysql-backup-restore.php`
+- `tests/Staging/mysql-readiness.php`
+- `tests/Staging/mysql-restore-fixture.php`
+- `tests/Staging/mysql-staff-security.php`
+- `tests/Staging/phase3f-operations.php`
+- `tests/Staging/phase3f-runtime.py`
+- `tests/Staging/phase3f-staff.php`
+- `tests/Staging/seed-admin-crew.php`
+- `tests/Staging/seed-browser.php`
+- `tests/Staging/seed-homepage-cms.php`
+- `tests/Support/mysql-prior-login.php`
+- `tests/Support/phase3f-guard.php`
