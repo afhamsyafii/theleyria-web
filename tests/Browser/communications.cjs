@@ -2,14 +2,14 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const {execFileSync}=require('child_process');
 (async()=>{
-const base=process.env.SITE_TEST_URL;if(!base||!process.env.SITE_TEST_PASSWORD||process.env.COMMUNICATION_TEST_TRANSPORT!=='true'||process.env.MAIL_MAILER!=='array'||!['/communications-qa/','/readiness-qa/'].some(part=>process.env.DB_DATABASE?.includes(part)))throw Error('An isolated communications QA database and array mail transport are required');
+const base=process.env.SITE_TEST_URL;if(!base||!process.env.SITE_TEST_PASSWORD||process.env.COMMUNICATION_TEST_TRANSPORT!=='true'||process.env.MAIL_MAILER!=='array'||!['/communications-qa/','/readiness-qa/'].some(part=>process.env.DB_DATABASE?.includes(part))&&!(process.env.PHASE3F_QA==='1'&&process.env.DB_CONNECTION==='mysql'&&process.env.DB_HOST==='127.0.0.1'&&process.env.DB_PORT==='33067'&&/^theleyria_audit_[a-f0-9]{12}$/.test(process.env.DB_DATABASE||'')))throw Error('An isolated communications QA database and array mail transport are required');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
 try{
  const context=await browser.newContext();const page=await context.newPage(),guest=await browser.newPage();const failures=[],errors=[];for(const p of[page,guest])p.on('pageerror',e=>errors.push(e.message));const check=(v,m)=>{if(!v)failures.push(m);};
  const command=(...args)=>execFileSync('php',['artisan',...args],{cwd:process.cwd(),env:process.env,encoding:'utf8'});
  const worker=()=>command('queue:work','database','--queue=communications','--stop-when-empty','--tries=1','--timeout=30');
  async function login(role){await page.goto(base+'/login');await page.getByLabel('Email',{exact:true}).fill(role+'@example.test');await page.getByLabel('Password',{exact:true}).fill(process.env.SITE_TEST_PASSWORD);await page.getByRole('button',{name:'Log in'}).click();await page.getByRole('heading',{name:'Studio overview'}).waitFor();}
- async function logout(){await page.getByRole('button',{name:'Sign out',exact:true}).click();}
+ async function logout(){await page.getByRole('button',{name:'Log out',exact:true}).click();}
  async function draft(id){await page.goto(base+'/admin/communications/templates/'+id);await page.getByRole('button',{name:'Save template draft'}).click();await page.locator('.admin-notice').filter({hasText:'Template draft saved.'}).waitFor();}
  async function approve(id){await page.goto(base+'/admin/communications/templates/'+id);const revision=page.locator('article.admin-card').first();await revision.getByRole('checkbox').check();await revision.getByRole('button',{name:/Approve and activate revision/}).click();await page.locator('.admin-notice').filter({hasText:'Template approved and activated.'}).waitFor();}
  async function preview(enquiry,key){await page.goto(base+'/admin/communications/enquiries/'+enquiry+'/compose');await page.getByLabel('Approved customer template').selectOption(key);await page.getByRole('button',{name:'Create message preview'}).click();}

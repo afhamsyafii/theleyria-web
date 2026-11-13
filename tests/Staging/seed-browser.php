@@ -20,7 +20,8 @@ use Illuminate\Support\Facades\DB;
 require __DIR__.'/../../vendor/autoload.php';
 $app = require __DIR__.'/../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
-if (getenv('THELEYRIA_QA') !== '1' || app()->isProduction() || config('database.default') !== 'sqlite' || ! str_contains(config('database.connections.sqlite.database'), '/readiness-qa/')) {
+require_once __DIR__.'/../Support/phase3f-guard.php';
+if (! phase3fEnvironment() && (getenv('THELEYRIA_QA') !== '1' || app()->isProduction() || config('database.default') !== 'sqlite' || ! str_contains(config('database.connections.sqlite.database'), '/readiness-qa/'))) {
     throw new RuntimeException('Isolated readiness QA only');
 }
 if (strlen((string) getenv('SITE_TEST_PASSWORD')) < 12) {

@@ -16,7 +16,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
             await page.getByRole('button',{name:'Log in'}).click();
             await page.getByRole('heading',{name:'Studio overview'}).waitFor();
         }
-        async function logout() { await page.getByRole('button',{name:'Sign out',exact:true}).click(); }
+        async function logout() { await page.getByRole('button',{name:'Log out',exact:true}).click(); }
         async function save(kind) {
             await page.getByRole('button',{name:'Save ' + kind,exact:true}).click();
             await page.locator('.admin-notice').filter({hasText:'Content saved.'}).waitFor();

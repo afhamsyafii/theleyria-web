@@ -23,7 +23,7 @@ if(await page.locator('.portfolio-builder li p').first().innerText()===originalF
 await page.locator('.portfolio-builder li').first().getByRole('button',{name:/Move .* down/}).click();await save();
 await page.goto(base+'/admin/portfolio/'+id+'/preview');if(!await page.getByRole('status').filter({hasText:'Private preview'}).count())failures.push('Preview missing');
 if((await guest.goto(base+'/portfolio/qa-celebration')).status()!==404)failures.push('Draft public');
-await page.goto(editUrl);await page.getByRole('button',{name:'Sign out',exact:true}).click();await login('admin');
+await page.goto(editUrl);await page.getByRole('button',{name:'Log out',exact:true}).click();await login('admin');
 await page.goto(base+'/admin/portfolio-categories');
 const categoryForm=page.locator('section.admin-card').last().locator('form.admin-form');
 await categoryForm.getByLabel('Category name').fill('QA Additional Category');

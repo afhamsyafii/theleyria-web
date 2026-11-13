@@ -14,9 +14,10 @@ use Illuminate\Support\Facades\Artisan;
 require __DIR__.'/../../vendor/autoload.php';
 $app = require __DIR__.'/../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
+require_once __DIR__.'/../Support/phase3f-guard.php';
 $database = config('database.connections.sqlite.database');
-$root = dirname($database);
-if (getenv('THELEYRIA_QA') !== '1' || ! app()->environment('local', 'testing') || config('database.default') !== 'sqlite' || basename($root) !== 'admin-crew' || basename($database) !== 'admin-crew.sqlite' || config('filesystems.disks.media.root') !== $root.'/media' || config('mail.default') !== 'array' || config('communications.live_delivery')) {
+$root = phase3fEnvironment() ? getenv('PHASE3F_ROOT') : dirname($database);
+if (! phase3fEnvironment() && (getenv('THELEYRIA_QA') !== '1' || ! app()->environment('local', 'testing') || config('database.default') !== 'sqlite' || basename($root) !== 'admin-crew' || basename($database) !== 'admin-crew.sqlite' || config('filesystems.disks.media.root') !== $root.'/media' || config('mail.default') !== 'array' || config('communications.live_delivery'))) {
     throw new RuntimeException('Isolated admin/crew environment required');
 }
 $mode = $argv[1] ?? '';

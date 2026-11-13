@@ -397,3 +397,6 @@ a[aria-disabled="true"]:focus-visible { outline:2px solid currentColor; outline-
 
 /* About crew photographs retain their natural ratio within the existing section. */
 .public-page .crew-lineup { aspect-ratio:auto; height:auto; object-fit:contain; }
+
+/* Interior footer columns must shrink around approved long copy at enlarged text sizes. */
+.public-page footer .grid > * { min-width:0; overflow-wrap:anywhere; }

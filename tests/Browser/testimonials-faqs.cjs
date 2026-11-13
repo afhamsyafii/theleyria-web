@@ -9,7 +9,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
         for(const p of [page,guest])p.on('pageerror',e=>errors.push(e.message));
         const check=(value,message)=>{if(!value)failures.push(message);};
         async function login(role){await page.goto(base+'/login');await page.getByLabel('Email').fill(role+'@example.test');await page.getByLabel('Password',{exact:true}).fill(process.env.COMMUNITY_TEST_PASSWORD);await page.getByRole('button',{name:'Log in'}).click();await page.getByRole('heading',{name:'Studio overview'}).waitFor();}
-        async function logout(){await page.getByRole('button',{name:'Sign out',exact:true}).click();}
+        async function logout(){await page.getByRole('button',{name:'Log out',exact:true}).click();}
         async function save(kind){await page.getByRole('button',{name:kind==='faqs'?'Save FAQ':'Save testimonial',exact:true}).click();await page.locator('.admin-notice').filter({hasText:kind==='faqs'?'FAQ saved.':'Testimonial saved.'}).waitFor();}
         async function approve(url,kind){await page.goto(url);await page.getByLabel('Publication status',{exact:true}).selectOption('published');await page.getByRole('checkbox',{name:/I approve this/}).check();await save(kind);}
         async function pick(button,index=0){await page.getByRole('button',{name:button,exact:true}).click();const picker=page.locator('#testimonial-media-picker');await picker.locator('.picker-grid input').first().waitFor();await picker.locator('.picker-grid input').nth(index).check();await picker.getByRole('button',{name:'Use selected images'}).click();await picker.waitFor({state:'hidden'});}
