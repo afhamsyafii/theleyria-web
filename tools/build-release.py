@@ -42,7 +42,7 @@ def build():
             if path.parts[0] in allowed or member.name in files:
                 source.extract(member, stage, filter='data')
     # Never import the invoking shell's application or frontend secrets into the build.
-    prefixes = ('APP_', 'DB_', 'DATABASE_', 'MAIL_', 'COMMUNICATION_', 'SESSION_', 'CACHE_', 'QUEUE_', 'REDIS_', 'AWS_', 'VITE_', 'MEDIA_', 'LOG_', 'SENTRY_', 'BUGSNAG_', 'BROADCAST_')
+    prefixes = ('APP_', 'DB_', 'DATABASE_', 'MAIL_', 'COMMUNICATION_', 'SESSION_', 'CACHE_', 'QUEUE_', 'REDIS_', 'AWS_', 'VITE_', 'MEDIA_', 'LOG_', 'SENTRY_', 'BUGSNAG_', 'BROADCAST_', 'LARAVEL_', 'VIEW_', 'FILESYSTEM_')
     env = {k: v for k, v in os.environ.items() if not k.startswith(prefixes)}
     env.update(APP_ENV='production', APP_DEBUG='false', APP_KEY='', APP_URL='https://example.invalid', DB_CONNECTION='sqlite', DB_DATABASE=':memory:', MAIL_MAILER='array', COMMUNICATION_LIVE_DELIVERY='false', COMMUNICATION_TEST_TRANSPORT='false', CACHE_STORE='array', SESSION_DRIVER='array', LOG_CHANNEL='stderr', SOURCE_DATE_EPOCH=str(epoch))
     log = output / 'build.log'

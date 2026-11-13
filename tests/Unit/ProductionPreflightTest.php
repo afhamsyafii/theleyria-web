@@ -88,6 +88,22 @@ it('refuses a project document root and public media storage', function () {
         ->and(($this->status)($report, 'media_outside_web_root'))->toBe('fail');
 });
 
+it('rejects a public alias to private application configuration', function () {
+    file_put_contents($this->root.'/.env', 'SENTINEL_SECRET_NEVER_REPORT');
+    symlink($this->root.'/.env', $this->root.'/public/exposed');
+    $report = ($this->inspect)($this->config);
+    expect(($this->status)($report, 'public_application_alias'))->toBe('fail')
+        ->and(json_encode($report))->not->toContain('SENTINEL_SECRET_NEVER_REPORT');
+});
+
+it('requires a private file session path when that driver is selected', function () {
+    $this->config['session']['driver'] = 'file';
+    $this->config['session']['files'] = $this->root.'/public';
+    expect(($this->status)(($this->inspect)($this->config), 'file_session_path'))->toBe('fail');
+    $this->config['session']['files'] = $this->root.'/private';
+    expect(($this->status)(($this->inspect)($this->config), 'file_session_path'))->toBe('pass');
+});
+
 it('collects through the standalone executable with external configuration and no environment file', function () {
     $source = dirname(__DIR__, 2);
     // Minimal disposable boot skeleton, deliberately no .env, providers or runtime caches.

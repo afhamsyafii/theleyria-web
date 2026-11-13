@@ -26,7 +26,7 @@ class ProductionPreflight
         $this->add('php_extensions', ! in_array(false, $extensions, true) ? 'pass' : 'fail', 'required_web_runtime_extensions');
         $gd = extension_loaded('gd') ? gd_info() : [];
         $this->add('image_formats', ! empty($gd['JPEG Support']) && ! empty($gd['PNG Support']) && ! empty($gd['WebP Support']) ? 'pass' : 'fail', 'jpeg_png_webp');
-        $this->add('worker_pcntl', extension_loaded('pcntl') && function_exists('pcntl_signal') ? 'pass' : ($sapi === 'cli' ? 'fail' : 'unknown'), 'cli_worker_timeout_prerequisite');
+        $this->add('worker_pcntl', extension_loaded('pcntl') && function_exists('pcntl_signal') && function_exists('pcntl_alarm') && function_exists('pcntl_async_signals') ? 'pass' : ($sapi === 'cli' ? 'fail' : 'unknown'), 'cli_worker_timeout_prerequisite');
         $limits = [];
         foreach (['memory_limit', 'post_max_size', 'upload_max_filesize'] as $name) {
             $limits[$name] = self::bytes((string) ini_get($name));
@@ -51,11 +51,14 @@ class ProductionPreflight
         $this->add('application_source_outside_web_root', $boundary && $appRoot && ! self::inside($appRoot.'/app', $boundary) && ! self::inside($appRoot.'/vendor', $boundary) && ! self::inside($appRoot.'/.env', $boundary) ? 'pass' : 'fail', 'private_application_directories');
         $this->add('media_permissions', $mediaPath && is_readable($mediaPath) && is_writable($mediaPath) && (fileperms($mediaPath) & 0007) === 0 ? 'pass' : 'fail', 'stat_access_checks_only_no_write_probe_or_persistence_claim');
         $this->add('public_media_alias', $boundary && $mediaPath && ! $this->hasAlias($boundary, $mediaPath) ? 'pass' : 'fail', 'filesystem_symlinks_only_external_aliases_unverified');
+        $this->add('public_application_alias', $boundary && $appRoot && ! $this->hasAlias($boundary, $appRoot) ? 'pass' : 'fail', 'release_requires_public_files_not_links_to_private_application');
         $this->add('runtime_directories', is_writable($this->root.'/storage/framework') && is_writable($this->root.'/bootstrap/cache') ? 'pass' : 'fail', 'current_sapi_identity_only_no_write_probe');
         $this->add('development_hot_file_absent', ! file_exists($this->root.'/public/hot') && ! is_link($this->root.'/public/hot') ? 'pass' : 'fail', 'never_remove_automatically');
         $assets = $this->assets($public ?: $this->root.'/public');
         $this->add('compiled_assets', $assets ? 'pass' : 'fail', 'manifest_and_referenced_files_within_build_root');
         $session = $this->get('session.driver');
+        $sessionPath = is_string($this->get('session.files')) ? realpath($this->get('session.files')) : false;
+        $this->add('file_session_path', $session !== 'file' ? 'unknown' : ($sessionPath && $boundary && ! self::inside($sessionPath, $boundary) && is_readable($sessionPath) && is_writable($sessionPath) && (fileperms($sessionPath) & 0007) === 0 ? 'pass' : 'fail'), $session !== 'file' ? 'file_driver_not_selected' : 'private_path_access_only_durability_and_revocation_require_tests');
         $cache = $this->get('cache.default');
         $queueName = $this->get('communications.queue_connection');
         $queue = is_string($queueName) ? $this->get('queue.connections.'.$queueName.'.driver') : null;
