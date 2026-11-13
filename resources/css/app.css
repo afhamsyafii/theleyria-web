@@ -400,3 +400,13 @@ a[aria-disabled="true"]:focus-visible { outline:2px solid currentColor; outline-
 
 /* Interior footer columns must shrink around approved long copy at enlarged text sizes. */
 .public-page footer .grid > * { min-width:0; overflow-wrap:anywhere; }
+
+/* Phase 3G: correct measured homepage text contrast without changing its palette,
+   markup, geometry or motion. Reuse the existing warm muted text token on sand;
+   raise only featured-story small-print opacity over the existing dark surface. */
+body:not(.public-page):not(.studio-admin) main > section.bg-sand > div > div[data-aos] > p.text-gray-500 {
+  color: var(--muted-foreground);
+}
+body:not(.public-page):not(.studio-admin) main > section.bg-\[\#1f1f1f\] .text-white\/45 {
+  color: rgb(255 255 255 / 47%);
+}
