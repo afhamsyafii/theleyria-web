@@ -1,0 +1,1326 @@
+{
+  "dateMyt": "2026-11-13",
+  "baseCommit": "32e11b6f77edb824617d50b356965f17b50c5aeb",
+  "scope": "Disposable local staging equivalence only; production host/major/topology unknown",
+  "runtime": {
+    "phpCliFpm": "8.4.27",
+    "nginx": "1.26.3",
+    "mysql": "8.4.13",
+    "sessions": [
+      "database",
+      "file"
+    ],
+    "cache": "database",
+    "queue": "database/communications",
+    "media": "private local directory outside public root",
+    "tls": "Ephemeral private CA/server chain trusted explicitly; no verification bypass"
+  },
+  "php": {
+    "baselineTests": 370,
+    "baselineAssertions": 3464,
+    "finalTests": 373,
+    "finalAssertions": 3485
+  },
+  "syntax": {
+    "sourcePhp": 265,
+    "compiledBlade": 186,
+    "browserJs": 26,
+    "pythonAst": true,
+    "passed": true
+  },
+  "mysqlMigration": {
+    "mysql_version": "8.4.13",
+    "checks": {
+      "original_user_columns_0": true,
+      "password_available_0": true,
+      "existing_account_ready_0": true,
+      "staff_history_backfill_0": true,
+      "original_user_columns_1": true,
+      "password_available_1": true,
+      "existing_account_ready_1": true,
+      "staff_history_backfill_1": true,
+      "original_user_columns_2": true,
+      "password_available_2": true,
+      "existing_account_ready_2": true,
+      "staff_history_backfill_2": true,
+      "original_user_columns_3": true,
+      "password_available_3": true,
+      "existing_account_ready_3": true,
+      "staff_history_backfill_3": true,
+      "original_user_columns_4": true,
+      "password_available_4": true,
+      "existing_account_ready_4": true,
+      "staff_history_backfill_4": true,
+      "author_reviewer_revision_preserved": true,
+      "audit_actor_preserved": true,
+      "security_lock_exists": true,
+      "security_indexes_present": true,
+      "prior_account_native_login_1": true,
+      "prior_account_native_login_2": true,
+      "prior_account_native_login_3": true,
+      "prior_account_native_login_4": true,
+      "prior_account_native_login_5": true,
+      "restored_inactive_epoch_password_role_state": true,
+      "down_preserves_all_prior_user_columns": true,
+      "down_preserves_author_history": true,
+      "down_removes_security_fields": true,
+      "downgrade_reupgrade_loses_disabled_status_RELEASE_BLOCK": true,
+      "complete_backup_retains_revocation_recovery_state": true
+    },
+    "passed": true,
+    "safe_downgrade": false,
+    "production_verified": false
+  },
+  "mysqlRaces": [
+    {
+      "module": "booking",
+      "case": "2027-06-12",
+      "outcomes": [
+        "conflict",
+        "saved"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "booking",
+      "case": "2027-07-01",
+      "outcomes": [
+        "conflict",
+        "saved"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "portfolio",
+      "case": "",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "story",
+      "case": "",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "offering",
+      "case": "service",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "offering",
+      "case": "package",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "community",
+      "case": "testimonials",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "community",
+      "case": "faqs",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "journal",
+      "case": "",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "site-content",
+      "case": "settings",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "site-content",
+      "case": "page",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "site-content",
+      "case": "legal",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "communication",
+      "case": "claim",
+      "outcomes": [
+        "processed",
+        "skipped"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "communication",
+      "case": "confirm",
+      "outcomes": [
+        "saved",
+        "saved"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "communication",
+      "case": "remind",
+      "outcomes": [
+        "0",
+        "1"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "communication",
+      "case": "transition",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "mysql-deadlock",
+      "case": "",
+      "outcomes": [
+        "saved",
+        "saved"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "staff",
+      "case": "last-owner",
+      "outcomes": [
+        "protected",
+        "saved"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "staff",
+      "case": "same-version",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "staff",
+      "case": "actor-revocation",
+      "outcomes": [
+        "denied",
+        "saved"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "staff",
+      "case": "status-revocation",
+      "outcomes": [
+        "denied",
+        "saved"
+      ],
+      "status": "passed"
+    },
+    {
+      "module": "staff",
+      "case": "reset-token",
+      "outcomes": [
+        "saved",
+        "stale"
+      ],
+      "status": "passed"
+    },
+    {
+      "mysql_version": "8.4.13",
+      "independent_process_cases": 22,
+      "passed": true,
+      "production_version_match": "unknown"
+    }
+  ],
+  "restore": {
+    "mysql_version": "8.4.13",
+    "populated_upgrade_preserved": true,
+    "database_tables": 59,
+    "foreign_keys": 103,
+    "database_restore": true,
+    "encrypted_database_media_archive": true,
+    "wrong_archive_key_and_tampering_rejected": true,
+    "all_table_sha256_matches": true,
+    "prior_cms_revision_restored": true,
+    "private_media_files_restored": 5,
+    "media_sha256_matches": true,
+    "synthetic_key_restore": true,
+    "wrong_key_rejected": true,
+    "decimal_roundtrip": true,
+    "utc_myt_roundtrip": true,
+    "snapshot_history": true,
+    "transaction_fk_rollback": true,
+    "booking_unique_indexes": true,
+    "latest_migration_down_preserved_prior_data": true,
+    "production_backup_verified": false
+  },
+  "securityDrivers": {
+    "database": {
+      "driver": "database",
+      "https": true,
+      "csrf": "native production middleware",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Guarded fixture seed",
+          "passed": true
+        },
+        {
+          "name": "Production HTTPS HSTS applied",
+          "passed": true
+        },
+        {
+          "name": "Missing CSRF rejected",
+          "passed": true
+        },
+        {
+          "name": "Invalid CSRF rejected",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Owner native login",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Target native remember login",
+          "passed": true
+        },
+        {
+          "name": "Secure HttpOnly SameSite session cookie",
+          "passed": true
+        },
+        {
+          "name": "Native remember cookie exists",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Actual database session persisted",
+          "passed": true
+        },
+        {
+          "name": "Native remember recovery before revocation",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Wrong operator password cannot change role",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Role updated through protected HTTP form",
+          "passed": true
+        },
+        {
+          "name": "Role update revokes existing session",
+          "passed": true
+        },
+        {
+          "name": "Old remember cookie rejected after role update",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "New role can freshly authenticate",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Deactivation revokes session",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Inactive native login rejected",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Reactivation requires fresh login",
+          "passed": true
+        },
+        {
+          "name": "Admin cannot manage staff",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Ordinary account has no admin redirect",
+          "passed": true
+        },
+        {
+          "name": "Ordinary cross-ID JSON denied",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Self lockout blocked",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Invalid reset feedback does not reveal account existence",
+          "passed": true
+        },
+        {
+          "name": "Private setup file issued without email",
+          "passed": true
+        },
+        {
+          "name": "Setup file owner-only",
+          "passed": true
+        },
+        {
+          "name": "Setup overwrite refused",
+          "passed": true
+        },
+        {
+          "name": "Replacement setup token issued",
+          "passed": true
+        },
+        {
+          "name": "Reset page private headers",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Previous token invalidated",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native one-time setup succeeds",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Used token cannot reset again",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Recipient chosen password authenticates",
+          "passed": true
+        },
+        {
+          "name": "Ready account recovery file issued",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture expire",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Expired token rejected",
+          "passed": true
+        },
+        {
+          "name": "Inactive setup issuance refused",
+          "passed": true
+        },
+        {
+          "name": "Public-root setup file refused",
+          "passed": true
+        },
+        {
+          "name": "Broad directory permissions refused",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture audit",
+          "passed": true
+        },
+        {
+          "name": "Audit contains no passwords or setup URLs/tokens",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Native logout invalidates owner session",
+          "passed": true
+        }
+      ]
+    },
+    "file": {
+      "driver": "file",
+      "https": true,
+      "csrf": "native production middleware",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Guarded fixture seed",
+          "passed": true
+        },
+        {
+          "name": "Production HTTPS HSTS applied",
+          "passed": true
+        },
+        {
+          "name": "Missing CSRF rejected",
+          "passed": true
+        },
+        {
+          "name": "Invalid CSRF rejected",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Owner native login",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Target native remember login",
+          "passed": true
+        },
+        {
+          "name": "Secure HttpOnly SameSite session cookie",
+          "passed": true
+        },
+        {
+          "name": "Native remember cookie exists",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Actual file session persisted",
+          "passed": true
+        },
+        {
+          "name": "Native remember recovery before revocation",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Wrong operator password cannot change role",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Role updated through protected HTTP form",
+          "passed": true
+        },
+        {
+          "name": "Role update revokes existing session",
+          "passed": true
+        },
+        {
+          "name": "Old remember cookie rejected after role update",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "New role can freshly authenticate",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Deactivation revokes session",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Inactive native login rejected",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Reactivation requires fresh login",
+          "passed": true
+        },
+        {
+          "name": "Admin cannot manage staff",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Ordinary account has no admin redirect",
+          "passed": true
+        },
+        {
+          "name": "Ordinary cross-ID JSON denied",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Self lockout blocked",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Invalid reset feedback does not reveal account existence",
+          "passed": true
+        },
+        {
+          "name": "Private setup file issued without email",
+          "passed": true
+        },
+        {
+          "name": "Setup file owner-only",
+          "passed": true
+        },
+        {
+          "name": "Setup overwrite refused",
+          "passed": true
+        },
+        {
+          "name": "Replacement setup token issued",
+          "passed": true
+        },
+        {
+          "name": "Reset page private headers",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Previous token invalidated",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture status",
+          "passed": true
+        },
+        {
+          "name": "Native one-time setup succeeds",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Used token cannot reset again",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Recipient chosen password authenticates",
+          "passed": true
+        },
+        {
+          "name": "Ready account recovery file issued",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture expire",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Expired token rejected",
+          "passed": true
+        },
+        {
+          "name": "Inactive setup issuance refused",
+          "passed": true
+        },
+        {
+          "name": "Public-root setup file refused",
+          "passed": true
+        },
+        {
+          "name": "Broad directory permissions refused",
+          "passed": true
+        },
+        {
+          "name": "Guarded fixture audit",
+          "passed": true
+        },
+        {
+          "name": "Audit contains no passwords or setup URLs/tokens",
+          "passed": true
+        },
+        {
+          "name": "Native CSRF token available",
+          "passed": true
+        },
+        {
+          "name": "Native logout invalidates owner session",
+          "passed": true
+        },
+        {
+          "name": "Browser does not forward reset token in referrers",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "operations": {
+    "passed": true,
+    "checks": {
+      "default_staging_fuse_blocks_delivery": true,
+      "actual_worker_accepted_simulated_records": true,
+      "accepted_records_are_array_only": true,
+      "no_queued_work_remains": true,
+      "no_failed_broker_jobs": true,
+      "private_media_outside_document_root": true
+    },
+    "accepted_simulations": 12,
+    "production_operations_verified": false
+  },
+  "browser": {
+    "legacySuites": [
+      {
+        "suite": "wedding-stories",
+        "viewportChecks": 42,
+        "failures": [],
+        "jsErrors": []
+      },
+      {
+        "suite": "services-packages",
+        "viewportChecks": 91,
+        "failures": [],
+        "jsErrors": []
+      },
+      {
+        "suite": "testimonials-faqs",
+        "viewportChecks": 91,
+        "failures": [],
+        "jsErrors": []
+      },
+      {
+        "suite": "journal-cms",
+        "viewportChecks": 56,
+        "failures": [],
+        "jsErrors": []
+      },
+      {
+        "suite": "portfolio-cms",
+        "viewportChecks": 35,
+        "failures": [],
+        "jsErrors": []
+      },
+      {
+        "suite": "media-foundation",
+        "viewportChecks": 18,
+        "failures": [],
+        "jsErrors": []
+      },
+      {
+        "suite": "site-settings-content",
+        "viewportChecks": 84,
+        "failures": [],
+        "jsErrors": []
+      },
+      {
+        "suite": "communications",
+        "viewportChecks": 70,
+        "failures": [],
+        "jsErrors": [],
+        "arrayOnly": true,
+        "realEmailSent": false
+      }
+    ],
+    "legacyResponsiveTotal": 487,
+    "customerJourney": {
+      "checks": 16,
+      "passed": 16,
+      "failures": [],
+      "adminAxe": [
+        {
+          "route": "/admin/enquiries/6",
+          "issues": []
+        },
+        {
+          "route": "/admin/communications/notifications",
+          "issues": []
+        },
+        {
+          "route": "/admin/communications/templates/1",
+          "issues": []
+        },
+        {
+          "route": "/admin/communications/settings",
+          "issues": []
+        },
+        {
+          "route": "/admin/stories/1/edit",
+          "issues": []
+        },
+        {
+          "route": "/admin/journal/1/edit",
+          "issues": []
+        },
+        {
+          "route": "/admin/catalog/package/2/edit",
+          "issues": []
+        }
+      ],
+      "arrayOnly": true
+    },
+    "crew": {
+      "checks": 399,
+      "responsive": 210,
+      "accessibility": [
+        {
+          "name": "crew-about-375",
+          "violations": [],
+          "incomplete": [
+            "aria-valid-attr-value",
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "crew-about-1440",
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "/admin/users-375",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "name": "/admin/users/create-375",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "name": "/admin/users/permissions-375",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "name": "/admin/users-1440",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "name": "/admin/users/create-1440",
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "name": "/admin/users/permissions-1440",
+          "violations": [],
+          "incomplete": []
+        }
+      ],
+      "errors": []
+    },
+    "homepage": {
+      "checks": 259,
+      "responsive": 70,
+      "accessibility": [
+        {
+          "width": 375,
+          "newFindings": [],
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": [
+                {
+                  "target": [
+                    ".text-\\[9px\\]"
+                  ],
+                  "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.4 (foreground color: #848484, background color: #1f1f1f, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": [
+                    ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+                  ],
+                  "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": [
+                    ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+                  ],
+                  "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": [
+                    ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+                  ],
+                  "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": [
+                    ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+                  ],
+                  "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "incomplete": [
+            "aria-valid-attr-value",
+            "color-contrast"
+          ]
+        },
+        {
+          "width": 1440,
+          "newFindings": [],
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": [
+                {
+                  "target": [
+                    ".text-\\[9px\\]"
+                  ],
+                  "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.4 (foreground color: #848484, background color: #1f1f1f, font size: 7.4pt (9.92px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": [
+                    ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+                  ],
+                  "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": [
+                    ".bg-sand:nth-child(7) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+                  ],
+                  "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 11.7pt (15.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": [
+                    ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+                  ],
+                  "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": [
+                    ".bg-sand:nth-child(10) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+                  ],
+                  "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6b7280, background color: #f1ece4, font size: 11.7pt (15.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "incomplete": [
+            "aria-valid-attr-value",
+            "color-contrast"
+          ]
+        }
+      ],
+      "errors": [],
+      "failures": []
+    },
+    "responsiveTotal": 767
+  },
+  "visual": [
+    {
+      "page": "home",
+      "width": 375,
+      "domIdentical": true,
+      "pixels": [
+        {
+          "region": "main",
+          "identical": true,
+          "size": [
+            375,
+            7581
+          ]
+        },
+        {
+          "region": "header",
+          "identical": true,
+          "size": [
+            375,
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "domIdentical": true,
+      "pixels": [
+        {
+          "region": "main",
+          "identical": true,
+          "size": [
+            768,
+            7220
+          ]
+        },
+        {
+          "region": "header",
+          "identical": true,
+          "size": [
+            768,
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "page": "home",
+      "width": 1440,
+      "domIdentical": true,
+      "pixels": [
+        {
+          "region": "main",
+          "identical": true,
+          "size": [
+            1440,
+            6403
+          ]
+        },
+        {
+          "region": "header",
+          "identical": true,
+          "size": [
+            1440,
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "page": "about",
+      "width": 375,
+      "domIdentical": true,
+      "pixels": [
+        {
+          "region": "main",
+          "identical": true,
+          "size": [
+            375,
+            3014
+          ]
+        },
+        {
+          "region": "header",
+          "identical": true,
+          "size": [
+            375,
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "page": "about",
+      "width": 768,
+      "domIdentical": true,
+      "pixels": [
+        {
+          "region": "main",
+          "identical": true,
+          "size": [
+            768,
+            2434
+          ]
+        },
+        {
+          "region": "header",
+          "identical": true,
+          "size": [
+            768,
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "page": "about",
+      "width": 1440,
+      "domIdentical": true,
+      "pixels": [
+        {
+          "region": "main",
+          "identical": true,
+          "size": [
+            1440,
+            2824
+          ]
+        },
+        {
+          "region": "header",
+          "identical": true,
+          "size": [
+            1440,
+            81
+          ]
+        }
+      ]
+    }
+  ],
+  "protectedSourceSha256": {
+    "resources/views/frontend/home.blade.php": "964833c83bcce6bd7685098b52025612c5c361bd58ce926fd951b94e298a89d3",
+    "tests/Fixtures/homepage-approved.json": "04138e5130ccf6f9005341d6eb671801911193725b08c39692cf92864d244b33",
+    "tests/Fixtures/homepage-performance-changes.json": "f2ed0fc766d22e7793a8146e55f1b0e8c3b1d8aeeb7b20c5c94a79fc73ab4c89",
+    "tests/Fixtures/homepage-navigation-changes.json": "dfcd534387c646725a5050382f493a0b29afb750236d0b034f9b61aa0398a1b2",
+    "tests/Fixtures/homepage-cms-changes.json": "9f800d655bbdf510e0141110c3df6f2f60e4f6e7883f5c3a5fd4fb60f63285a5",
+    "composer.lock": "819570c7a18a87b691250292bdf8898b3eb346483ad167699d9dec8bebfe7cf0",
+    "package-lock.json": "fb067f567d9b5394d442409934fc37e131b4449353c00ce1373d3740ec73233a"
+  },
+  "secretScan": {
+    "logFilesScanned": 48,
+    "setupUrlTokenMatches": 0,
+    "generatedCredentialMatches": 0,
+    "passed": true
+  },
+  "limits": [
+    "No production database/host/provider/backup validation",
+    "No Redis/S3/cluster/session replication check",
+    "No installed production supervisor/cron/monitoring proof",
+    "No live email/DNS/Search Console/actual content publication",
+    "No physical/assistive-device/WCAG conformance/field CWV pass",
+    "Inherited five contrast nodes per homepage scan and isolated LCP over 2.5s remain owner review gates"
+  ],
+  "runtimeGeneratorSmoke": {
+    "freshGenerator": true,
+    "nginxConfig": true,
+    "fpmConfig": true,
+    "passed": true
+  }
+}

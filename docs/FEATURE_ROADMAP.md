@@ -145,3 +145,12 @@ Implemented on `feature/admin-users-navigation-crew-image` from fetched main `18
 - C: eight real-route, Gate-filtered expandable navigation groups with keyboard/aria/current-page handling and per-user tab persistence; existing admin visual language and mobile layout retained.
 
 Verification, complete file manifest and limitations are in VALIDATION.md. User/role security rollout and recovery are in USER_MANAGEMENT.md; menu hierarchy/extension rules in ADMIN_NAVIGATION.md. Authentic crew publication, production migration/session/major-engine staging checks, physical/assistive-device review, existing homepage contrast/CLS investigation and owner launch gates remain separate. No production deployment, automatic merge, live email, external configuration or environment publication is authorised or performed.
+
+
+## Phase 3F — Production-equivalent staging and operational verification
+
+Based on freshly reviewed main `32e11b6` after PR #15 merge. Implemented guarded populated staff migration/35 checks and five native preserved logins on MySQL 8.4.13, 22 independent-process MySQL race pairs, authenticated encrypted DB/media/key recovery, actual workspace-local Nginx/FPM workflows and HTTPS database/file-session/onboarding verification. Default live delivery stays disabled; temporary array-only fixture processes test the existing positive delivery gate without changing its contract or contacting providers.
+
+Full PHP/build/static/advisory/Pint/Git checks, existing CMS/customer/booking/communication journeys, 767 responsive browser observations, exact homepage/blank About comparisons and 30 realistic-length synthetic-content lab observations are recorded. Reproduced P2 reset-token/referrer and enlarged-text interior-footer defects are corrected without redesign. Four operational documents plus updated launch/no-go and validation reports provide reproducible setup, backup/key restoration, migration/supervision/scheduler/logging/monitoring/incident/rollback procedures.
+
+Actual host/major/topology, off-host backup/RPO/RTO, supervision/cron/alerts, authentic content/crew/legal/rights, inherited contrast/field performance, physical/assistive devices and separately authorised DNS/provider/search/deployment remain owner/environment requirements. GO for review; production deployment remains NO-GO. No actual customer mutation, production migration/configuration, real email, external registration, merge/deploy or environment publication occurs here.

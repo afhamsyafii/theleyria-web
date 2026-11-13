@@ -53,27 +53,74 @@ try {
     $dockerEnv = ['DOCKER_HOST' => false, 'DOCKER_CONTEXT' => false, 'DOCKER_TLS' => false, 'DOCKER_TLS_VERIFY' => false, 'DOCKER_CERT_PATH' => false];
     $dump = new Process([...$docker, 'mysqldump', '--single-transaction', '--routines', '--triggers', '--hex-blob', '--set-gtid-purged=OFF', '--no-tablespaces', $db], $root, $dockerEnv);
     $dump->setTimeout(120)->mustRun();
-    file_put_contents($dir.'/database.sql', $dump->getOutput());
-    chmod($dir.'/database.sql', 0600);
+    // Separate synthetic archive key; never the application's encryption key.
+    $archiveKey = random_bytes(32);
+    file_put_contents($dir.'/archive-key', $archiveKey);
+    chmod($dir.'/archive-key', 0600);
+    $seal = function (string $plain) use ($archiveKey): string {
+        $nonce = random_bytes(12);
+        $cipher = openssl_encrypt($plain, 'aes-256-gcm', $archiveKey, OPENSSL_RAW_DATA, $nonce, $tag);
+        if ($cipher === false) {
+            throw new RuntimeException('Archive encryption failed');
+        }
+
+        return $nonce.$tag.$cipher;
+    };
+    $open = function (string $sealed, string $key): string|false {
+        return openssl_decrypt(substr($sealed, 28), 'aes-256-gcm', $key, OPENSSL_RAW_DATA, substr($sealed, 0, 12), substr($sealed, 12, 16));
+    };
+    $sealedDump = $seal($dump->getOutput());
+    file_put_contents($dir.'/database.sql.enc', $sealedDump);
+    chmod($dir.'/database.sql.enc', 0600);
+    if ($open($sealedDump, random_bytes(32)) !== false) {
+        throw new RuntimeException('Wrong archive key accepted');
+    }
+    $tampered = $sealedDump;
+    $tampered[28] = chr(ord($tampered[28]) ^ 1);
+    if ($open($tampered, $archiveKey) !== false) {
+        throw new RuntimeException('Tampered archive accepted');
+    }
     file_put_contents($dir.'/fixture-key', $key);
     chmod($dir.'/fixture-key', 0600);
     $filesystem = new Filesystem;
     $filesystem->copyDirectory($dir.'/files', $dir.'/backup-media');
-    $filesystem->deleteDirectory($dir.'/files');
-    $filesystem->copyDirectory($dir.'/backup-media', $dir.'/files');
     $manifest = [];
     foreach ($filesystem->allFiles($dir.'/backup-media') as $f) {
+        $manifest[$f->getRelativePathname()] = hash_file('sha256', $f->getPathname());
+        file_put_contents($f->getPathname(), $seal(file_get_contents($f->getPathname())));
+        chmod($f->getPathname(), 0600);
+    }
+    $filesystem->deleteDirectory($dir.'/files');
+    $filesystem->copyDirectory($dir.'/backup-media', $dir.'/files');
+    foreach ($filesystem->allFiles($dir.'/files') as $f) {
+        $plain = $open(file_get_contents($f->getPathname()), file_get_contents($dir.'/archive-key'));
+        if ($plain === false) {
+            throw new RuntimeException('Media archive authentication failed');
+        }
+        file_put_contents($f->getPathname(), $plain);
+        chmod($f->getPathname(), 0600);
+    }
+    foreach ($filesystem->allFiles($dir.'/backup-media') as $f) {
         $rel = $f->getRelativePathname();
-        $hash = hash_file('sha256', $f->getPathname());
+        $hash = $manifest[$rel];
         if ($hash !== hash_file('sha256', $dir.'/files/'.$rel)) {
             throw new RuntimeException('Private media restore checksum mismatch');
         }$manifest[$rel] = $hash;
     }
     $import = new Process(['docker', '--host=unix:///var/run/docker.sock', 'exec', '-i', 'theleyria-readiness-mysql', 'mysql', $restore], $root, $dockerEnv);
-    $import->setInput(file_get_contents($dir.'/database.sql'));
+    $plainDump = $open(file_get_contents($dir.'/database.sql.enc'), file_get_contents($dir.'/archive-key'));
+    if ($plainDump === false) {
+        throw new RuntimeException('Database archive authentication failed');
+    }
+    $import->setInput($plainDump);
     $import->setTimeout(120)->mustRun();
     $restoredEnv = [...$env, 'THELEYRIA_MYSQL_DATABASE' => $restore, 'DB_DATABASE' => $restore, 'APP_KEY' => file_get_contents($dir.'/fixture-key')];
     $restored = json_decode($run([$root.'/tests/Staging/mysql-restore-fixture.php', $path, 'verify'], $restoredEnv), true, 512, JSON_THROW_ON_ERROR);
+    $wrongEnv = [...$restoredEnv, 'APP_KEY' => 'base64:'.base64_encode(random_bytes(32))];
+    $wrongKey = json_decode($run([$root.'/tests/Staging/mysql-restore-fixture.php', $path, 'wrong-key'], $wrongEnv), true, 512, JSON_THROW_ON_ERROR);
+    if (($wrongKey['wrong_key_rejected'] ?? false) !== true) {
+        throw new RuntimeException('Wrong-key recovery guard failed');
+    }
     if ($original !== $restored) {
         throw new RuntimeException('Database restore mismatch');
     }
@@ -110,7 +157,7 @@ try {
             throw new RuntimeException('Communication down migration changed prior rows');
         }
     }
-    echo json_encode(['mysql_version' => $pdo->query('SELECT VERSION()')->fetchColumn(), 'populated_upgrade_preserved' => true, 'database_tables' => count($original['table_counts']), 'foreign_keys' => $fk, 'database_restore' => true, 'all_table_sha256_matches' => true, 'prior_cms_revision_restored' => true, 'private_media_files_restored' => count($manifest), 'media_sha256_matches' => true, 'synthetic_key_restore' => true, 'decimal_roundtrip' => true, 'utc_myt_roundtrip' => true, 'snapshot_history' => true, 'transaction_fk_rollback' => true, 'booking_unique_indexes' => true, 'latest_migration_down_preserved_prior_data' => true, 'production_backup_verified' => false])."\n";
+    echo json_encode(['mysql_version' => $pdo->query('SELECT VERSION()')->fetchColumn(), 'populated_upgrade_preserved' => true, 'database_tables' => count($original['table_counts']), 'foreign_keys' => $fk, 'database_restore' => true, 'encrypted_database_media_archive' => true, 'wrong_archive_key_and_tampering_rejected' => true, 'all_table_sha256_matches' => true, 'prior_cms_revision_restored' => true, 'private_media_files_restored' => count($manifest), 'media_sha256_matches' => true, 'synthetic_key_restore' => true, 'wrong_key_rejected' => true, 'decimal_roundtrip' => true, 'utc_myt_roundtrip' => true, 'snapshot_history' => true, 'transaction_fk_rollback' => true, 'booking_unique_indexes' => true, 'latest_migration_down_preserved_prior_data' => true, 'production_backup_verified' => false])."\n";
 } finally {
     if ($createdSource) {
         $pdo->exec("DROP DATABASE IF EXISTS `$db`");

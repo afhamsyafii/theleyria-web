@@ -14,6 +14,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         }
         await login(process.env.MEDIA_TEST_EDITOR || 'editor@example.test');
         const baseline = (await (await page.request.get(base+'/admin/media', {headers:{Accept:'application/json'}})).json()).pagination.total;
+        await page.locator('[data-nav-group="website"] summary').click();
         await page.getByRole('link',{name:'Media library',exact:true}).click();
         await page.getByLabel('Drop photographs here or choose files').setInputFiles(process.env.MEDIA_TEST_IMAGE);
         const transfer = await page.evaluateHandle(() => {
@@ -67,7 +68,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
             await page.setViewportSize({width:1440,height:1000});await page.goto(base+'/admin/media');await page.screenshot({path:process.env.MEDIA_SCREENSHOT_DIR+'/library-desktop.png',fullPage:true});
             await page.setViewportSize({width:375,height:850});await page.goto(mediaLink);await page.screenshot({path:process.env.MEDIA_SCREENSHOT_DIR+'/metadata-mobile.png',fullPage:true});
         }
-        await page.getByRole('button',{name:'Sign out',exact:true}).click();
+        await page.getByRole('button',{name:'Log out',exact:true}).click();
         await login(process.env.MEDIA_TEST_ADMIN || 'admin@example.test');
         await page.goto(base+'/admin/media'); await page.getByRole('checkbox',{name:'Select QA ceremony'}).check();
         page.once('dialog',dialog=>dialog.accept());

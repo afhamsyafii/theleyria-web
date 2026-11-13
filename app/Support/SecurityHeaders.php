@@ -11,7 +11,7 @@ class SecurityHeaders
     {
         $h = $response->headers;
         $h->set('X-Content-Type-Options', 'nosniff');
-        $h->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        $h->set('Referrer-Policy', $request->is('forgot-password', 'reset-password', 'reset-password/*') ? 'no-referrer' : 'strict-origin-when-cross-origin');
         $h->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
         // Preserve stricter image/email policies. Do not break Alpine's existing inline/eval usage.
         if (! $h->has('Content-Security-Policy')) {

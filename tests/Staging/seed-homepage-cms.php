@@ -22,12 +22,13 @@ use Illuminate\Http\UploadedFile;
 require __DIR__.'/../../vendor/autoload.php';
 $app = require __DIR__.'/../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
+require_once __DIR__.'/../Support/phase3f-guard.php';
 $database = config('database.connections.sqlite.database');
-$root = dirname($database);
-if (getenv('THELEYRIA_QA') !== '1' || ! app()->environment('local', 'testing') || config('database.default') !== 'sqlite'
+$root = phase3fEnvironment() ? getenv('PHASE3F_ROOT') : dirname($database);
+if (! phase3fEnvironment() && (getenv('THELEYRIA_QA') !== '1' || ! app()->environment('local', 'testing') || config('database.default') !== 'sqlite'
     || basename($root) !== 'homepage-cms' || basename($database) !== 'homepage-cms.sqlite'
     || config('filesystems.disks.media.root') !== $root.'/media' || config('mail.default') !== 'array'
-    || config('communications.live_delivery')) {
+    || config('communications.live_delivery'))) {
     throw new RuntimeException('Explicit disposable homepage CMS database/media and disabled live mail required');
 }
 $mode = $argv[1] ?? '';
@@ -87,6 +88,18 @@ if ($mode === 'seed') {
     Testimonial::query()->update(['consent_status' => 'withdrawn']);
     Testimonial::where('display_order', '<', $count)->update(['consent_status' => 'granted']);
     Offering::where('slug', 'home-package-0')->update(['price_mode' => $mode === 'hidden-price' ? 'hidden' : 'exact']);
+} elseif ($mode === 'realistic') {
+    // Labelled synthetic, realistic-length public copy; no real client identities or promises.
+    foreach (WeddingStory::where('slug', 'like', 'home-story-%')->get() as $row) {
+        $row->update(['title' => 'Synthetic staging story '.$row->id.': a quiet celebration with the people who matter', 'excerpt' => 'Synthetic editorial copy for staging only. '.str_repeat('Unposed moments and the spaces between them give this fictional celebration its rhythm. ', 3)]);
+    }
+    foreach (PortfolioCollection::where('slug', 'like', 'home-collection-%')->get() as $row) {
+        $row->update(['title' => 'Synthetic staging collection '.$row->id.': a garden celebration and an evening reception', 'description' => 'Synthetic staging description only. '.str_repeat('A sequence of candid moments, thoughtful details and shared celebrations. ', 3)]);
+    }
+    foreach (Offering::where('slug', 'like', 'home-package-%')->get() as $row) {
+        $row->update(['name' => 'Synthetic staging photography and film collection '.$row->id, 'excerpt' => 'Synthetic package text for layout verification only. '.str_repeat('Details would be confirmed in an owner-approved written proposal. ', 3)]);
+    }
+    Testimonial::query()->update(['review' => 'Synthetic consent fixture, never a real client review. '.str_repeat('This fictional account describes time spent with family and friends, quiet observations and a celebration remembered through photographs. ', 6)]);
 } elseif ($mode === 'journey-count') {
     $result['count'] = Enquiry::where('full_name', 'Synthetic Homepage CMS Journey')->count();
 } elseif ($mode === 'journey-check') {

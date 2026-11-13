@@ -1,0 +1,1649 @@
+{
+  "dateMyt": "2026-11-13",
+  "method": "5 independent browser context(s) per viewport, each cold followed by a fully primed warm-cache navigation; 1440px unshaped, others 4x CPU/200000 bytes per second/150ms; desktop DPR1/1000px; mobile DPR3/844px, mobile emulation true; 25s load deadline +1.5s; totalBytes counts completed requests, observedBytesIncludingPartial includes received pending payloads; initial-load; lab only",
+  "sourceContent": "Labelled realistic-length synthetic CMS records and generated patterned images, existing fixed stock imagery; no client library. Native lazy loading; real FPM/Nginx/MySQL local staging.",
+  "summary": [
+    {
+      "width": 1440,
+      "cache": "cold",
+      "samples": 5,
+      "lcpMedianMs": 488,
+      "lcpRangeMs": [
+        460,
+        608
+      ],
+      "maxCls": 0.0004061234537760417,
+      "fcpMedianMs": 488,
+      "ttfbMedianMs": 98,
+      "transferMedianBytes": 437592,
+      "imageMedianBytes": 93609
+    },
+    {
+      "width": 1440,
+      "cache": "warm",
+      "samples": 5,
+      "lcpMedianMs": 168,
+      "lcpRangeMs": [
+        132,
+        172
+      ],
+      "maxCls": 0,
+      "fcpMedianMs": 168,
+      "ttfbMedianMs": 43.89999999990687,
+      "transferMedianBytes": 76698,
+      "imageMedianBytes": 0
+    },
+    {
+      "width": 390,
+      "cache": "cold",
+      "samples": 5,
+      "lcpMedianMs": 2424,
+      "lcpRangeMs": [
+        2404,
+        2508
+      ],
+      "maxCls": 0.02071494350980436,
+      "fcpMedianMs": 2420,
+      "ttfbMedianMs": 85.1999999997206,
+      "transferMedianBytes": 1387620,
+      "imageMedianBytes": 1043622
+    },
+    {
+      "width": 390,
+      "cache": "warm",
+      "samples": 5,
+      "lcpMedianMs": 376,
+      "lcpRangeMs": [
+        320,
+        548
+      ],
+      "maxCls": 0,
+      "fcpMedianMs": 332,
+      "ttfbMedianMs": 51.200000000186265,
+      "transferMedianBytes": 76698,
+      "imageMedianBytes": 0
+    },
+    {
+      "width": 375,
+      "cache": "cold",
+      "samples": 5,
+      "lcpMedianMs": 2452,
+      "lcpRangeMs": [
+        2396,
+        2504
+      ],
+      "maxCls": 0.02232654253049123,
+      "fcpMedianMs": 2352,
+      "ttfbMedianMs": 107.5,
+      "transferMedianBytes": 1358062,
+      "imageMedianBytes": 1014081
+    },
+    {
+      "width": 375,
+      "cache": "warm",
+      "samples": 5,
+      "lcpMedianMs": 360,
+      "lcpRangeMs": [
+        344,
+        568
+      ],
+      "maxCls": 0,
+      "fcpMedianMs": 344,
+      "ttfbMedianMs": 55.89999999990687,
+      "transferMedianBytes": 76698,
+      "imageMedianBytes": 0
+    }
+  ],
+  "samples": [
+    {
+      "width": 1440,
+      "sample": 1,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 608,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.0004061234537760417,
+      "shifts": [
+        {
+          "time": 719.5,
+          "value": 0.0004061234537760417,
+          "sources": [
+            {
+              "text": "\n                        The moments between ",
+              "previous": {
+                "x": 48,
+                "y": 470.75,
+                "width": 768,
+                "height": 92,
+                "top": 470.75,
+                "right": 816,
+                "bottom": 562.75,
+                "left": 48
+              },
+              "current": {
+                "x": 48,
+                "y": 466.75,
+                "width": 768,
+                "height": 92,
+                "top": 466.75,
+                "right": 816,
+                "bottom": 558.75,
+                "left": 48
+              }
+            },
+            {
+              "text": " you planned.\n                    ",
+              "previous": {
+                "x": 48,
+                "y": 546.75,
+                "width": 768,
+                "height": 92,
+                "top": 546.75,
+                "right": 816,
+                "bottom": 638.75,
+                "left": 48
+              },
+              "current": {
+                "x": 48,
+                "y": 542.75,
+                "width": 768,
+                "height": 92,
+                "top": 542.75,
+                "right": 816,
+                "bottom": 634.75,
+                "left": 48
+              }
+            },
+            {
+              "tag": "A",
+              "class": "link-underline text-[10px] tracking-[0.2em] uppercase text-ivory-70 hover:text-ivory transition-colors",
+              "text": "\n                        Enquire on Whatsapp\n                    ",
+              "previous": {
+                "x": 1238,
+                "y": 889,
+                "width": 154,
+                "height": 15,
+                "top": 889,
+                "right": 1392,
+                "bottom": 904,
+                "left": 1238
+              },
+              "current": {
+                "x": 1244.265625,
+                "y": 889,
+                "width": 147.734375,
+                "height": 15,
+                "top": 889,
+                "right": 1392,
+                "bottom": 904,
+                "left": 1244.265625
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 608,
+      "ttfbMs": 105.79999999981374,
+      "loadMs": 698.9000000003725,
+      "overflow": false,
+      "totalBytes": 451956,
+      "observedBytesIncludingPartial": 451956,
+      "imageBytes": 108121,
+      "imageObservedBytesIncludingPartial": 108121,
+      "imageRequests": 3,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 1440,
+      "sample": 1,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 168,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 168,
+      "ttfbMs": 41.89999999990687,
+      "loadMs": 125.20000000018626,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 1440,
+      "sample": 2,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 460,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.000288669750072338,
+      "shifts": [
+        {
+          "time": 686.6999999997206,
+          "value": 6.979935257523149e-06,
+          "sources": [
+            {
+              "tag": "A",
+              "class": "link-underline text-[10px] tracking-[0.2em] uppercase text-ivory-70 hover:text-ivory transition-colors",
+              "text": "\n                        Enquire on Whatsapp\n                    ",
+              "previous": {
+                "x": 1238,
+                "y": 889,
+                "width": 154,
+                "height": 15,
+                "top": 889,
+                "right": 1392,
+                "bottom": 904,
+                "left": 1238
+              },
+              "current": {
+                "x": 1244.265625,
+                "y": 889,
+                "width": 147.734375,
+                "height": 15,
+                "top": 889,
+                "right": 1392,
+                "bottom": 904,
+                "left": 1244.265625
+              }
+            }
+          ]
+        },
+        {
+          "time": 750.1999999997206,
+          "value": 0.0002816898148148148,
+          "sources": [
+            {
+              "text": "\n                        The moments between ",
+              "previous": {
+                "x": 48,
+                "y": 470.75,
+                "width": 768,
+                "height": 92,
+                "top": 470.75,
+                "right": 816,
+                "bottom": 562.75,
+                "left": 48
+              },
+              "current": {
+                "x": 48,
+                "y": 466.75,
+                "width": 768,
+                "height": 92,
+                "top": 466.75,
+                "right": 816,
+                "bottom": 558.75,
+                "left": 48
+              }
+            },
+            {
+              "text": " you planned.\n                    ",
+              "previous": {
+                "x": 48,
+                "y": 546.75,
+                "width": 768,
+                "height": 92,
+                "top": 546.75,
+                "right": 816,
+                "bottom": 638.75,
+                "left": 48
+              },
+              "current": {
+                "x": 48,
+                "y": 542.75,
+                "width": 768,
+                "height": 92,
+                "top": 542.75,
+                "right": 816,
+                "bottom": 634.75,
+                "left": 48
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 460,
+      "ttfbMs": 98,
+      "loadMs": 735.5,
+      "overflow": false,
+      "totalBytes": 437592,
+      "observedBytesIncludingPartial": 437592,
+      "imageBytes": 93584,
+      "imageObservedBytesIncludingPartial": 93584,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 1440,
+      "sample": 2,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 132,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 132,
+      "ttfbMs": 43.89999999990687,
+      "loadMs": 97.20000000018626,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 1440,
+      "sample": 3,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 476,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.000288669750072338,
+      "shifts": [
+        {
+          "time": 712.6999999997206,
+          "value": 0.0002816898148148148,
+          "sources": [
+            {
+              "text": "\n                        The moments between ",
+              "previous": {
+                "x": 48,
+                "y": 470.75,
+                "width": 768,
+                "height": 92,
+                "top": 470.75,
+                "right": 816,
+                "bottom": 562.75,
+                "left": 48
+              },
+              "current": {
+                "x": 48,
+                "y": 466.75,
+                "width": 768,
+                "height": 92,
+                "top": 466.75,
+                "right": 816,
+                "bottom": 558.75,
+                "left": 48
+              }
+            },
+            {
+              "text": " you planned.\n                    ",
+              "previous": {
+                "x": 48,
+                "y": 546.75,
+                "width": 768,
+                "height": 92,
+                "top": 546.75,
+                "right": 816,
+                "bottom": 638.75,
+                "left": 48
+              },
+              "current": {
+                "x": 48,
+                "y": 542.75,
+                "width": 768,
+                "height": 92,
+                "top": 542.75,
+                "right": 816,
+                "bottom": 634.75,
+                "left": 48
+              }
+            }
+          ]
+        },
+        {
+          "time": 749.5999999996275,
+          "value": 6.979935257523149e-06,
+          "sources": [
+            {
+              "tag": "A",
+              "class": "link-underline text-[10px] tracking-[0.2em] uppercase text-ivory-70 hover:text-ivory transition-colors",
+              "text": "\n                        Enquire on Whatsapp\n                    ",
+              "previous": {
+                "x": 1238,
+                "y": 889,
+                "width": 154,
+                "height": 15,
+                "top": 889,
+                "right": 1392,
+                "bottom": 904,
+                "left": 1238
+              },
+              "current": {
+                "x": 1244.265625,
+                "y": 889,
+                "width": 147.734375,
+                "height": 15,
+                "top": 889,
+                "right": 1392,
+                "bottom": 904,
+                "left": 1244.265625
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 476,
+      "ttfbMs": 89.60000000009313,
+      "loadMs": 730.5,
+      "overflow": false,
+      "totalBytes": 452073,
+      "observedBytesIncludingPartial": 452073,
+      "imageBytes": 108136,
+      "imageObservedBytesIncludingPartial": 108136,
+      "imageRequests": 3,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 1440,
+      "sample": 3,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 172,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 172,
+      "ttfbMs": 53.799999999813735,
+      "loadMs": 131.59999999962747,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 1440,
+      "sample": 4,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 564,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.000288669750072338,
+      "shifts": [
+        {
+          "time": 644.7999999998137,
+          "value": 6.979935257523149e-06,
+          "sources": [
+            {
+              "tag": "A",
+              "class": "link-underline text-[10px] tracking-[0.2em] uppercase text-ivory-70 hover:text-ivory transition-colors",
+              "text": "\n                        Enquire on Whatsapp\n                    ",
+              "previous": {
+                "x": 1238,
+                "y": 889,
+                "width": 154,
+                "height": 15,
+                "top": 889,
+                "right": 1392,
+                "bottom": 904,
+                "left": 1238
+              },
+              "current": {
+                "x": 1244.265625,
+                "y": 889,
+                "width": 147.734375,
+                "height": 15,
+                "top": 889,
+                "right": 1392,
+                "bottom": 904,
+                "left": 1244.265625
+              }
+            }
+          ]
+        },
+        {
+          "time": 760.1999999997206,
+          "value": 0.0002816898148148148,
+          "sources": [
+            {
+              "text": "\n                        The moments between ",
+              "previous": {
+                "x": 48,
+                "y": 470.75,
+                "width": 768,
+                "height": 92,
+                "top": 470.75,
+                "right": 816,
+                "bottom": 562.75,
+                "left": 48
+              },
+              "current": {
+                "x": 48,
+                "y": 466.75,
+                "width": 768,
+                "height": 92,
+                "top": 466.75,
+                "right": 816,
+                "bottom": 558.75,
+                "left": 48
+              }
+            },
+            {
+              "text": " you planned.\n                    ",
+              "previous": {
+                "x": 48,
+                "y": 546.75,
+                "width": 768,
+                "height": 92,
+                "top": 546.75,
+                "right": 816,
+                "bottom": 638.75,
+                "left": 48
+              },
+              "current": {
+                "x": 48,
+                "y": 542.75,
+                "width": 768,
+                "height": 92,
+                "top": 542.75,
+                "right": 816,
+                "bottom": 634.75,
+                "left": 48
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 564,
+      "ttfbMs": 125.3000000002794,
+      "loadMs": 746.6000000000931,
+      "overflow": false,
+      "totalBytes": 437574,
+      "observedBytesIncludingPartial": 437574,
+      "imageBytes": 93609,
+      "imageObservedBytesIncludingPartial": 93609,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 1440,
+      "sample": 4,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 172,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 172,
+      "ttfbMs": 40.8000000002794,
+      "loadMs": 133.89999999990687,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 1440,
+      "sample": 5,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 488,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.000288669750072338,
+      "shifts": [
+        {
+          "time": 671.1000000000931,
+          "value": 0.0002816898148148148,
+          "sources": [
+            {
+              "text": "\n                        The moments between ",
+              "previous": {
+                "x": 48,
+                "y": 470.75,
+                "width": 768,
+                "height": 92,
+                "top": 470.75,
+                "right": 816,
+                "bottom": 562.75,
+                "left": 48
+              },
+              "current": {
+                "x": 48,
+                "y": 466.75,
+                "width": 768,
+                "height": 92,
+                "top": 466.75,
+                "right": 816,
+                "bottom": 558.75,
+                "left": 48
+              }
+            },
+            {
+              "text": " you planned.\n                    ",
+              "previous": {
+                "x": 48,
+                "y": 546.75,
+                "width": 768,
+                "height": 92,
+                "top": 546.75,
+                "right": 816,
+                "bottom": 638.75,
+                "left": 48
+              },
+              "current": {
+                "x": 48,
+                "y": 542.75,
+                "width": 768,
+                "height": 92,
+                "top": 542.75,
+                "right": 816,
+                "bottom": 634.75,
+                "left": 48
+              }
+            }
+          ]
+        },
+        {
+          "time": 701.3000000002794,
+          "value": 6.979935257523149e-06,
+          "sources": [
+            {
+              "tag": "A",
+              "class": "link-underline text-[10px] tracking-[0.2em] uppercase text-ivory-70 hover:text-ivory transition-colors",
+              "text": "\n                        Enquire on Whatsapp\n                    ",
+              "previous": {
+                "x": 1238,
+                "y": 889,
+                "width": 154,
+                "height": 15,
+                "top": 889,
+                "right": 1392,
+                "bottom": 904,
+                "left": 1238
+              },
+              "current": {
+                "x": 1244.265625,
+                "y": 889,
+                "width": 147.734375,
+                "height": 15,
+                "top": 889,
+                "right": 1392,
+                "bottom": 904,
+                "left": 1244.265625
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 488,
+      "ttfbMs": 87.6999999997206,
+      "loadMs": 689.3000000002794,
+      "overflow": false,
+      "totalBytes": 437560,
+      "observedBytesIncludingPartial": 437560,
+      "imageBytes": 93584,
+      "imageObservedBytesIncludingPartial": 93584,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 1440,
+      "sample": 5,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 140,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 140,
+      "ttfbMs": 47.1999999997206,
+      "loadMs": 115.29999999981374,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "sample": 1,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 2456,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.02071494350980436,
+      "shifts": [
+        {
+          "time": 3362,
+          "value": 0.02071494350980436,
+          "sources": [
+            {
+              "tag": "DIV",
+              "class": "relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24",
+              "text": "\n                \n                    \n                        Wedding Photography \u00b7 Kluang, Johor & Beyond\n            ",
+              "previous": {
+                "x": 0,
+                "y": 317.21875,
+                "width": 390,
+                "height": 526.78125,
+                "top": 317.21875,
+                "right": 390,
+                "bottom": 844,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 345.21875,
+                "width": 390,
+                "height": 498.78125,
+                "top": 345.21875,
+                "right": 390,
+                "bottom": 844,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 2456,
+      "ttfbMs": 85.1999999997206,
+      "loadMs": 7160.199999999721,
+      "overflow": false,
+      "totalBytes": 1387734,
+      "observedBytesIncludingPartial": 1387734,
+      "imageBytes": 1043639,
+      "imageObservedBytesIncludingPartial": 1043639,
+      "imageRequests": 4,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "sample": 1,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 548,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 548,
+      "ttfbMs": 44,
+      "loadMs": 640.2000000001863,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "sample": 2,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 2424,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.02071494350980436,
+      "shifts": [
+        {
+          "time": 3330.2999999998137,
+          "value": 0.02071494350980436,
+          "sources": [
+            {
+              "tag": "DIV",
+              "class": "relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24",
+              "text": "\n                \n                    \n                        Wedding Photography \u00b7 Kluang, Johor & Beyond\n            ",
+              "previous": {
+                "x": 0,
+                "y": 317.21875,
+                "width": 390,
+                "height": 526.78125,
+                "top": 317.21875,
+                "right": 390,
+                "bottom": 844,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 345.21875,
+                "width": 390,
+                "height": 498.78125,
+                "top": 345.21875,
+                "right": 390,
+                "bottom": 844,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 2424,
+      "ttfbMs": 69.5,
+      "loadMs": 7157.5,
+      "overflow": false,
+      "totalBytes": 1387732,
+      "observedBytesIncludingPartial": 1387732,
+      "imageBytes": 1043620,
+      "imageObservedBytesIncludingPartial": 1043620,
+      "imageRequests": 4,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "sample": 2,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 400,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 332,
+      "ttfbMs": 51.200000000186265,
+      "loadMs": 627.8000000002794,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 3,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "sample": 3,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 2508,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.02071494350980436,
+      "shifts": [
+        {
+          "time": 3221.600000000093,
+          "value": 0.02071494350980436,
+          "sources": [
+            {
+              "tag": "DIV",
+              "class": "relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24",
+              "text": "\n                \n                    \n                        Wedding Photography \u00b7 Kluang, Johor & Beyond\n            ",
+              "previous": {
+                "x": 0,
+                "y": 317.21875,
+                "width": 390,
+                "height": 526.78125,
+                "top": 317.21875,
+                "right": 390,
+                "bottom": 844,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 345.21875,
+                "width": 390,
+                "height": 498.78125,
+                "top": 345.21875,
+                "right": 390,
+                "bottom": 844,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 2352,
+      "ttfbMs": 121.5,
+      "loadMs": 7160.199999999721,
+      "overflow": false,
+      "totalBytes": 1387504,
+      "observedBytesIncludingPartial": 1387504,
+      "imageBytes": 1043622,
+      "imageObservedBytesIncludingPartial": 1043622,
+      "imageRequests": 4,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "sample": 3,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 376,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 320,
+      "ttfbMs": 52.39999999990687,
+      "loadMs": 588.2999999998137,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 3,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "sample": 4,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 2420,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.02071494350980436,
+      "shifts": [
+        {
+          "time": 3340.1999999997206,
+          "value": 0.02071494350980436,
+          "sources": [
+            {
+              "tag": "DIV",
+              "class": "relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24",
+              "text": "\n                \n                    \n                        Wedding Photography \u00b7 Kluang, Johor & Beyond\n            ",
+              "previous": {
+                "x": 0,
+                "y": 317.21875,
+                "width": 390,
+                "height": 526.78125,
+                "top": 317.21875,
+                "right": 390,
+                "bottom": 844,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 345.21875,
+                "width": 390,
+                "height": 498.78125,
+                "top": 345.21875,
+                "right": 390,
+                "bottom": 844,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 2420,
+      "ttfbMs": 98.5,
+      "loadMs": 7161.899999999907,
+      "overflow": false,
+      "totalBytes": 1387620,
+      "observedBytesIncludingPartial": 1387620,
+      "imageBytes": 1043653,
+      "imageObservedBytesIncludingPartial": 1043653,
+      "imageRequests": 4,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "sample": 4,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 320,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 320,
+      "ttfbMs": 49.10000000009313,
+      "loadMs": 596.3999999999069,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "sample": 5,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 2404,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.02071494350980436,
+      "shifts": [
+        {
+          "time": 3322.600000000093,
+          "value": 0.02071494350980436,
+          "sources": [
+            {
+              "tag": "DIV",
+              "class": "relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24",
+              "text": "\n                \n                    \n                        Wedding Photography \u00b7 Kluang, Johor & Beyond\n            ",
+              "previous": {
+                "x": 0,
+                "y": 317.21875,
+                "width": 390,
+                "height": 526.78125,
+                "top": 317.21875,
+                "right": 390,
+                "bottom": 844,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 345.21875,
+                "width": 390,
+                "height": 498.78125,
+                "top": 345.21875,
+                "right": 390,
+                "bottom": 844,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 2404,
+      "ttfbMs": 76.8000000002794,
+      "loadMs": 7159.600000000093,
+      "overflow": false,
+      "totalBytes": 1387259,
+      "observedBytesIncludingPartial": 1387259,
+      "imageBytes": 1043312,
+      "imageObservedBytesIncludingPartial": 1043312,
+      "imageRequests": 4,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 390,
+      "sample": 5,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 348,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 348,
+      "ttfbMs": 62.1999999997206,
+      "loadMs": 587.3000000002794,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 375,
+      "sample": 1,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 2504,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.02232654253049123,
+      "shifts": [
+        {
+          "time": 3228.5,
+          "value": 0.02232654253049123,
+          "sources": [
+            {
+              "tag": "DIV",
+              "class": "relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24",
+              "text": "\n                \n                    \n                        Wedding Photography \u00b7 Kluang, Johor & Beyond\n            ",
+              "previous": {
+                "x": 0,
+                "y": 275.625,
+                "width": 375,
+                "height": 568.375,
+                "top": 275.625,
+                "right": 375,
+                "bottom": 844,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 303.625,
+                "width": 375,
+                "height": 540.375,
+                "top": 303.625,
+                "right": 375,
+                "bottom": 844,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 2348,
+      "ttfbMs": 107.5,
+      "loadMs": 7022.699999999721,
+      "overflow": false,
+      "totalBytes": 1358062,
+      "observedBytesIncludingPartial": 1358062,
+      "imageBytes": 1014131,
+      "imageObservedBytesIncludingPartial": 1014131,
+      "imageRequests": 4,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 375,
+      "sample": 1,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 344,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 344,
+      "ttfbMs": 62.799999999813735,
+      "loadMs": 628.1999999997206,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 375,
+      "sample": 2,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 2396,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.02232654253049123,
+      "shifts": [
+        {
+          "time": 3362.899999999907,
+          "value": 0.02232654253049123,
+          "sources": [
+            {
+              "tag": "DIV",
+              "class": "relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24",
+              "text": "\n                \n                    \n                        Wedding Photography \u00b7 Kluang, Johor & Beyond\n            ",
+              "previous": {
+                "x": 0,
+                "y": 275.625,
+                "width": 375,
+                "height": 568.375,
+                "top": 275.625,
+                "right": 375,
+                "bottom": 844,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 303.625,
+                "width": 375,
+                "height": 540.375,
+                "top": 303.625,
+                "right": 375,
+                "bottom": 844,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 2396,
+      "ttfbMs": 154,
+      "loadMs": 7017.300000000279,
+      "overflow": false,
+      "totalBytes": 1358329,
+      "observedBytesIncludingPartial": 1358329,
+      "imageBytes": 1014473,
+      "imageObservedBytesIncludingPartial": 1014473,
+      "imageRequests": 4,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 375,
+      "sample": 2,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 352,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 296,
+      "ttfbMs": 55.89999999990687,
+      "loadMs": 572.8999999999069,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 375,
+      "sample": 3,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 2424,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.02232654253049123,
+      "shifts": [
+        {
+          "time": 3389.100000000093,
+          "value": 0.02232654253049123,
+          "sources": [
+            {
+              "tag": "DIV",
+              "class": "relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24",
+              "text": "\n                \n                    \n                        Wedding Photography \u00b7 Kluang, Johor & Beyond\n            ",
+              "previous": {
+                "x": 0,
+                "y": 275.625,
+                "width": 375,
+                "height": 568.375,
+                "top": 275.625,
+                "right": 375,
+                "bottom": 844,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 303.625,
+                "width": 375,
+                "height": 540.375,
+                "top": 303.625,
+                "right": 375,
+                "bottom": 844,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 2424,
+      "ttfbMs": 114.1999999997206,
+      "loadMs": 7016.600000000093,
+      "overflow": false,
+      "totalBytes": 1358028,
+      "observedBytesIncludingPartial": 1358028,
+      "imageBytes": 1014076,
+      "imageObservedBytesIncludingPartial": 1014076,
+      "imageRequests": 4,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 375,
+      "sample": 3,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 360,
+      "lcpElement": {
+        "tag": "P",
+        "class": "fade-up fade-up-2 mt-7 max-w-xl text-sm font-[300] leading-7 text-ivory-70 sm:mt-8 sm:text-[0.975rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 324,
+      "ttfbMs": 52.89999999990687,
+      "loadMs": 623.2000000001863,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 3,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 375,
+      "sample": 4,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 2480,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.02232654253049123,
+      "shifts": [
+        {
+          "time": 3237.7999999998137,
+          "value": 0.02232654253049123,
+          "sources": [
+            {
+              "tag": "DIV",
+              "class": "relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24",
+              "text": "\n                \n                    \n                        Wedding Photography \u00b7 Kluang, Johor & Beyond\n            ",
+              "previous": {
+                "x": 0,
+                "y": 275.625,
+                "width": 375,
+                "height": 568.375,
+                "top": 275.625,
+                "right": 375,
+                "bottom": 844,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 303.625,
+                "width": 375,
+                "height": 540.375,
+                "top": 303.625,
+                "right": 375,
+                "bottom": 844,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 2352,
+      "ttfbMs": 105,
+      "loadMs": 7017.399999999907,
+      "overflow": false,
+      "totalBytes": 1358043,
+      "observedBytesIncludingPartial": 1358043,
+      "imageBytes": 1014081,
+      "imageObservedBytesIncludingPartial": 1014081,
+      "imageRequests": 4,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 375,
+      "sample": 4,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 568,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 568,
+      "ttfbMs": 44,
+      "loadMs": 652.2999999998137,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 375,
+      "sample": 5,
+      "cache": "cold",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 2452,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0.02232654253049123,
+      "shifts": [
+        {
+          "time": 3231.2999999998137,
+          "value": 0.02232654253049123,
+          "sources": [
+            {
+              "tag": "DIV",
+              "class": "relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24",
+              "text": "\n                \n                    \n                        Wedding Photography \u00b7 Kluang, Johor & Beyond\n            ",
+              "previous": {
+                "x": 0,
+                "y": 275.625,
+                "width": 375,
+                "height": 568.375,
+                "top": 275.625,
+                "right": 375,
+                "bottom": 844,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 303.625,
+                "width": 375,
+                "height": 540.375,
+                "top": 303.625,
+                "right": 375,
+                "bottom": 844,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcpMs": 2352,
+      "ttfbMs": 100,
+      "loadMs": 7012.199999999721,
+      "overflow": false,
+      "totalBytes": 1359157,
+      "observedBytesIncludingPartial": 1359157,
+      "imageBytes": 1014081,
+      "imageObservedBytesIncludingPartial": 1014081,
+      "imageRequests": 4,
+      "failedRequests": [],
+      "consoleErrors": []
+    },
+    {
+      "width": 375,
+      "sample": 5,
+      "cache": "warm",
+      "complete": true,
+      "timeout": null,
+      "scope": "initial-load",
+      "lcpMs": 368,
+      "lcpElement": {
+        "tag": "H1",
+        "class": "fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]",
+        "url": ""
+      },
+      "cls": 0,
+      "shifts": [],
+      "fcpMs": 368,
+      "ttfbMs": 64.90000000037253,
+      "loadMs": 607.6000000000931,
+      "overflow": false,
+      "totalBytes": 76698,
+      "observedBytesIncludingPartial": 76698,
+      "imageBytes": 0,
+      "imageObservedBytesIncludingPartial": 0,
+      "imageRequests": 2,
+      "failedRequests": [],
+      "consoleErrors": []
+    }
+  ],
+  "limits": [
+    "Lab measurements, no field p75/INP claim",
+    "Previous 0.21248 CLS outlier not reproduced, not proven fixed",
+    "Mobile DPR3 initial transfer includes approximately 1MB images; actual wedding library/proxy/device conditions unverified",
+    "One diagnostic series interrupted to correct a hardcoded profile metadata label; retained outside Git"
+  ]
+}

@@ -12,11 +12,12 @@ use App\Models\User;
 use App\Services\PagePublishing;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\DB;
 
 if (PHP_SAPI !== 'cli' || getenv('THELEYRIA_MYSQL_AUDIT') !== '1'
     || ! preg_match('/^theleyria_audit_[a-f0-9]{12}$/D', getenv('THELEYRIA_MYSQL_DATABASE') ?: '')
-    || ! in_array($argv[2] ?? '', ['prior', 'seed', 'verify'], true)) {
+    || ! in_array($argv[2] ?? '', ['prior', 'seed', 'verify', 'wrong-key'], true)) {
     throw new RuntimeException('Disposable MySQL restore fixture opt-in required');
 }
 
@@ -24,6 +25,15 @@ require __DIR__.'/../../vendor/autoload.php';
 $app = require __DIR__.'/../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 require __DIR__.'/../Support/mysql-audit-connection.php';
+if ($argv[2] === 'wrong-key') {
+    try {
+        CommunicationDelivery::firstOrFail()->payload;
+    } catch (DecryptException) {
+        echo json_encode(['wrong_key_rejected' => true]);
+        exit;
+    }
+    throw new RuntimeException('Wrong key was accepted');
+}
 if ($argv[2] === 'prior') {
     auth()->setUser(User::first());
     $page = ContentPage::where('key', 'home')->sole();
