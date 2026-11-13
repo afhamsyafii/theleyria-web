@@ -8,6 +8,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     if (!base || !output) throw Error('Set PUBLIC_TEST_URL and HOMEPAGE_REPORT_DIR');
     const sampleCount=Number(process.env.HOMEPAGE_SAMPLES||3);
     if(!Number.isInteger(sampleCount)||sampleCount<1)throw Error('Positive integer HOMEPAGE_SAMPLES required');
+    if(![1,2,3].includes(Number(process.env.HOMEPAGE_DPR||1))||!Number.isInteger(Number(process.env.HOMEPAGE_HEIGHT||1000))||Number(process.env.HOMEPAGE_HEIGHT||1000)<400||Number(process.env.HOMEPAGE_HEIGHT||1000)>1200)throw Error('Invalid optional device profile');
     const widths=process.env.HOMEPAGE_WIDTHS?process.env.HOMEPAGE_WIDTHS.split(',').map(Number):[1440,768,390,375,320];
     if(!widths.length||widths.some(w=>!Number.isInteger(w)||w<320||w>1920))throw Error('Invalid HOMEPAGE_WIDTHS');
     fs.mkdirSync(output, {recursive: true});
@@ -16,7 +17,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     try {
         for (const width of widths) {
             for (let sample = 1; sample <= sampleCount; sample++) {
-                const context = await browser.newContext({viewport: {width, height: 1000}, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block'});
+                const context = await browser.newContext({viewport: {width, height: width < 768 ? Number(process.env.HOMEPAGE_HEIGHT || 1000) : 1000}, deviceScaleFactor: width < 768 ? Number(process.env.HOMEPAGE_DPR || 1) : 1, isMobile: width < 768 && process.env.HOMEPAGE_MOBILE_EMULATION === 'true', hasTouch: width < 768 && process.env.HOMEPAGE_MOBILE_EMULATION === 'true', reducedMotion: 'reduce', serviceWorkers: 'block'});
                 const page = await context.newPage();
                 const cdp = await context.newCDPSession(page);
                 await cdp.send('Network.enable');
@@ -91,7 +92,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
                     const observed = list => list.reduce((n,r)=>n+(r.finished?r.bytes:r.receivedBytes),0);
                     const row = {width, sample, cache, complete, timeout, scope:process.env.HOMEPAGE_SCROLL==='1'?'full-scroll':'initial-load', ...metrics, totalBytes: waterfall.reduce((n,r) => n+r.bytes, 0), observedBytesIncludingPartial:observed(waterfall), imageBytes: images.reduce((n,r) => n+r.bytes, 0), imageObservedBytesIncludingPartial:observed(images), imageRequests: images.length, failedRequests: waterfall.filter(r => r.failed || r.status >= 400), consoleErrors: errors, waterfall};
                     results.push(row);
-                    fs.writeFileSync(output+'/samples.json', JSON.stringify({method: sampleCount+' independent browser context(s) per viewport, each cold followed by a fully primed warm-cache navigation; 1440px unshaped, others 4x CPU/200000 bytes per second/150ms; DPR1/1000px height, 25s load deadline +1.5s; totalBytes counts completed requests, observedBytesIncludingPartial includes received pending payloads; '+(process.env.HOMEPAGE_SCROLL==='1'?'full-scroll transfer, not initial-load LCP':'initial-load')+'; lab only', results}, null, 2));
+                    fs.writeFileSync(output+'/samples.json', JSON.stringify({method: sampleCount+' independent browser context(s) per viewport, each cold followed by a fully primed warm-cache navigation; 1440px unshaped, others 4x CPU/200000 bytes per second/150ms; desktop DPR1/1000px; mobile DPR'+(process.env.HOMEPAGE_DPR||'1')+'/'+(process.env.HOMEPAGE_HEIGHT||'1000')+'px, mobile emulation '+(process.env.HOMEPAGE_MOBILE_EMULATION==='true')+'; 25s load deadline +1.5s; totalBytes counts completed requests, observedBytesIncludingPartial includes received pending payloads; '+(process.env.HOMEPAGE_SCROLL==='1'?'full-scroll transfer, not initial-load LCP':'initial-load')+'; lab only', results}, null, 2));
                     console.log(JSON.stringify({width, sample, cache, complete, totalBytes: row.totalBytes, imageBytes: row.imageBytes, lcpMs: row.lcpMs, cls: row.cls}));
                     cdp.off('Network.requestWillBeSent', start); cdp.off('Network.responseReceived', response); cdp.off('Network.dataReceived', data); cdp.off('Network.loadingFinished', done); cdp.off('Network.loadingFailed', failed); page.off('pageerror', error);
                     page.off('console',consoleError);

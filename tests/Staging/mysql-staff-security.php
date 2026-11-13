@@ -22,7 +22,7 @@ $check = function (bool $ok, string $name) use (&$checks) {
         throw new RuntimeException('Staff MySQL verification failed: '.$name);
     }
 };
-$env = ['APP_ENV' => 'testing', 'DB_CONNECTION' => 'mysql', 'DB_HOST' => '127.0.0.1', 'DB_PORT' => '33067', 'DB_DATABASE' => $schemas[0], 'DB_USERNAME' => 'root', 'DB_PASSWORD' => '', 'DB_URL' => '', 'MAIL_MAILER' => 'array', 'COMMUNICATION_LIVE_DELIVERY' => 'false', 'APP_CONFIG_CACHE' => $directory.'/config.php'];
+$env = ['APP_ENV' => 'testing', 'THELEYRIA_MYSQL_AUDIT' => '1', 'THELEYRIA_MYSQL_DATABASE' => $schemas[0], 'DB_CONNECTION' => 'mysql', 'DB_HOST' => '127.0.0.1', 'DB_PORT' => '33067', 'DB_DATABASE' => $schemas[0], 'DB_USERNAME' => 'root', 'DB_PASSWORD' => '', 'DB_URL' => '', 'MAIL_MAILER' => 'array', 'COMMUNICATION_LIVE_DELIVERY' => 'false', 'APP_CONFIG_CACHE' => $directory.'/config.php'];
 $run = function (array $args) use ($root, $env) {
     $p = new Process([PHP_BINARY, ...$args], $root, $env);
     $p->setTimeout(120)->mustRun();
@@ -65,6 +65,10 @@ try {
     $check((int) $db->query('SELECT count(*) FROM staff_security_locks WHERE id=1')->fetchColumn() === 1, 'security_lock_exists');
     $indexes = $db->query('SHOW INDEX FROM users')->fetchAll(PDO::FETCH_ASSOC);
     $check(count(array_filter($indexes, fn ($r) => in_array($r['Column_name'], ['is_active', 'was_staff'], true))) === 2, 'security_indexes_present');
+    foreach (range(1, 5) as $id) {
+        $native = json_decode($run([$root.'/tests/Support/mysql-prior-login.php', $directory.'/qa.sqlite', (string) $id]), true, 512, JSON_THROW_ON_ERROR);
+        $check(($native['native_login'] ?? false) === true, 'prior_account_native_login_'.$id);
+    }
     $db->exec('UPDATE users SET is_active=0, auth_version=7, staff_version=4 WHERE id=3');
     $state = $db->query('SELECT * FROM users ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
     $dump = new Process(['docker', '--host=unix:///var/run/docker.sock', 'exec', 'theleyria-readiness-mysql', 'mysqldump', '--single-transaction', '--hex-blob', '--set-gtid-purged=OFF', '--no-tablespaces', $schemas[0]], $root, $dockerEnv);

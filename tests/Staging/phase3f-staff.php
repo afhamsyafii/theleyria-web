@@ -14,10 +14,11 @@ if (! phase3fEnvironment()) {
 }
 $mode = $argv[1] ?? '';
 $allowed = ['security-owner', 'security-backup', 'session', 'setup', 'inactive', 'public-isolation'];
+$emailFor = fn (string $name): string => $name.(in_array($name, ['security-owner', 'security-backup'], true) ? '-'.config('session.driver') : '').'@example.test';
 $result = ['synthetic_only' => true, 'mode' => $mode];
 if ($mode === 'seed') {
     foreach ($allowed as $name) {
-        $user = User::firstOrNew(['email' => $name.'@example.test']);
+        $user = User::firstOrNew(['email' => $emailFor($name)]);
         $user->forceFill(['name' => 'Synthetic '.$name, 'password' => getenv('QA_PASSWORD'), 'admin_role' => match ($name) {
             'security-owner', 'security-backup' => 'super-admin', 'public-isolation' => null, default => 'editor'
         }, 'is_active' => $name !== 'inactive', 'password_setup_required' => $name === 'setup'])->save();
@@ -26,7 +27,7 @@ if ($mode === 'seed') {
     if (! in_array($argv[2] ?? '', $allowed, true)) {
         throw new RuntimeException('Synthetic account expected');
     }
-    $u = User::where('email', $argv[2].'@example.test')->sole();
+    $u = User::where('email', $emailFor($argv[2]))->sole();
     $result['account'] = $u->only('id', 'admin_role', 'is_active', 'password_setup_required', 'staff_version', 'auth_version');
     $result['database_sessions'] = DB::table('sessions')->where('user_id', $u->id)->count();
     $result['file_sessions'] = count(glob(config('session.files').'/*') ?: []);

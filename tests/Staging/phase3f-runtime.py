@@ -32,8 +32,12 @@ environment.chmod(0o600)
 # Never inherit a remote Docker endpoint or production DB. SQL namespace is internally generated.
 code = '$p=new PDO("mysql:host=127.0.0.1;port=33067", "root", "");$p->exec("CREATE DATABASE `' + schema + '` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");'
 subprocess.run(['/workspace/tooling/bin/php', '-r', code], cwd=repo, check=True, capture_output=True)
-subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', str(root/'tls.key'), '-out', str(root/'tls.crt'), '-days', '2', '-subj', '/CN=TheLeyria isolated staging', '-addext', 'subjectAltName=IP:127.0.0.1,DNS:localhost'], check=True, capture_output=True)
-(root/'tls.key').chmod(0o600)
+subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', str(root/'tls-ca.key'), '-out', str(root/'tls-ca.crt'), '-days', '2', '-subj', '/CN=TheLeyria isolated staging CA', '-addext', 'basicConstraints=critical,CA:TRUE', '-addext', 'keyUsage=critical,keyCertSign,cRLSign'], check=True, capture_output=True)
+subprocess.run(['openssl', 'req', '-new', '-newkey', 'rsa:2048', '-nodes', '-keyout', str(root/'tls.key'), '-out', str(root/'tls.csr'), '-subj', '/CN=localhost'], check=True, capture_output=True)
+(root/'tls.ext').write_text('basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\nsubjectAltName=IP:127.0.0.1,DNS:localhost\n')
+subprocess.run(['openssl', 'x509', '-req', '-in', str(root/'tls.csr'), '-CA', str(root/'tls-ca.crt'), '-CAkey', str(root/'tls-ca.key'), '-CAcreateserial', '-out', str(root/'tls.crt'), '-days', '2', '-extfile', str(root/'tls.ext')], check=True, capture_output=True)
+for key in ['tls.key', 'tls-ca.key']:
+    (root/key).chmod(0o600)
 (root/'fpm.conf').write_text(f'''[global]
 pid = {root}/fpm.pid
 error_log = {root}/fpm-error.log
