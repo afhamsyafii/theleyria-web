@@ -10,7 +10,10 @@ if (PHP_SAPI !== 'cli' && getenv('THELEYRIA_PRIVATE_PREFLIGHT') !== '1') {
     exit;
 }
 // Suppress secret-bearing PHP/config warnings as well as exception diagnostics.
-set_error_handler(static function () {
+set_error_handler(static function (int $severity) {
+    if (! (error_reporting() & $severity)) {
+        return false; // Preserve intentional suppression, including Dotenv's absent-file probe.
+    }
     throw new RuntimeException('Preflight inspection failed');
 });
 try {
