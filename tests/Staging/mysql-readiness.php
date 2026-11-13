@@ -11,17 +11,17 @@ if (getenv('THELEYRIA_MYSQL_AUDIT') !== '1') {
 $root = dirname(__DIR__, 2);
 $admin = new PDO('mysql:host=127.0.0.1;port=33067;charset=utf8mb4', 'root', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $results = [];
-$cases = [['booking', '2027-06-12'], ['booking', '2027-07-01'], ['portfolio', ''], ['story', ''], ['offering', 'service'], ['offering', 'package'], ['community', 'testimonials'], ['community', 'faqs'], ['journal', ''], ['site-content', 'settings'], ['site-content', 'page'], ['site-content', 'legal'], ['communication', 'claim'], ['communication', 'confirm'], ['communication', 'remind'], ['communication', 'transition'], ['mysql-deadlock', '']];
+$cases = [['booking', '2027-06-12'], ['booking', '2027-07-01'], ['portfolio', ''], ['story', ''], ['offering', 'service'], ['offering', 'package'], ['community', 'testimonials'], ['community', 'faqs'], ['journal', ''], ['site-content', 'settings'], ['site-content', 'page'], ['site-content', 'legal'], ['communication', 'claim'], ['communication', 'confirm'], ['communication', 'remind'], ['communication', 'transition'], ['mysql-deadlock', ''], ['staff', 'last-owner'], ['staff', 'same-version'], ['staff', 'actor-revocation'], ['staff', 'status-revocation'], ['staff', 'reset-token']];
 foreach ($cases as [$module,$kind]) {
     $database = 'theleyria_audit_'.bin2hex(random_bytes(6));
-    $dir = sys_get_temp_dir().'/'.$database;
+    $dir = sys_get_temp_dir().'/'.($module === 'staff' ? 'theleyria-staff-race-'.bin2hex(random_bytes(6)) : $database);
     mkdir($dir, 0700);
-    $path = $dir.'/qa.sqlite';
+    $path = $dir.($module === 'staff' ? '/isolated.sqlite' : '/qa.sqlite');
     touch($path);
     $barrier = $dir.'/go';
     $marker = $dir.'/provider';
     $workers = [];
-    $env = ['THELEYRIA_MYSQL_AUDIT' => '1', 'THELEYRIA_MYSQL_DATABASE' => $database, 'DB_CONNECTION' => 'mysql', 'DB_HOST' => '127.0.0.1', 'DB_PORT' => '33067', 'DB_DATABASE' => $database, 'DB_USERNAME' => 'root', 'DB_PASSWORD' => '', 'APP_ENV' => 'testing', 'MAIL_MAILER' => 'array'];
+    $env = ['THELEYRIA_MYSQL_AUDIT' => '1', 'THELEYRIA_MYSQL_DATABASE' => $database, 'DB_CONNECTION' => 'mysql', 'DB_HOST' => '127.0.0.1', 'DB_PORT' => '33067', 'DB_DATABASE' => $database, 'DB_USERNAME' => 'root', 'DB_PASSWORD' => '', 'APP_ENV' => 'testing', 'MAIL_MAILER' => 'array', 'DB_URL' => '', 'APP_CONFIG_CACHE' => $dir.'/config.php'];
     $run = function (array $args) use ($root, $env) {
         $p = new Process([PHP_BINARY, ...$args], $root, $env);
         $p->setTimeout(120);
@@ -63,10 +63,27 @@ foreach ($cases as [$module,$kind]) {
         if ($module === 'mysql-deadlock') {
             $expected = ['saved', 'saved'];
         }
+        if ($module === 'staff') {
+            $expected = $kind === 'last-owner' ? ['protected', 'saved'] : ['saved', 'stale'];
+            if (in_array($kind, ['actor-revocation', 'status-revocation'], true)) {
+                $expected = in_array('denied', $out, true) ? ['denied', 'saved'] : ['saved', 'saved'];
+            }
+        }
         if ($out !== $expected) {
             throw new RuntimeException('Unexpected outcomes '.json_encode($out));
         }
         $db = new PDO("mysql:host=127.0.0.1;port=33067;dbname=$database;charset=utf8mb4", 'root', '');
+        if ($module === 'staff') {
+            if ((int) $db->query("SELECT count(*) FROM users WHERE admin_role='super-admin' AND is_active=1 AND password_setup_required=0")->fetchColumn() < 1) {
+                throw new RuntimeException('No ready owner remains');
+            }
+            if ($kind === 'reset-token' && (int) $db->query('SELECT count(*) FROM password_reset_tokens')->fetchColumn() !== 0) {
+                throw new RuntimeException('Reset token not consumed');
+            }
+            if (in_array($kind, ['actor-revocation', 'status-revocation'], true) && $db->query('SELECT admin_role FROM users WHERE id=3')->fetchColumn() !== (in_array('denied', $out, true) ? 'editor' : 'admin')) {
+                throw new RuntimeException('Revoked actor mutation invariant');
+            }
+        }
         if ($module === 'booking' && (int) $db->query("SELECT count(*) FROM calendar_entries WHERE status='confirmed'")->fetchColumn() !== 1) {
             throw new RuntimeException('Capacity/date invariant');
         }
