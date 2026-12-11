@@ -1,10 +1,354 @@
 {
     "version": 1,
-    "categories": [],
+    "categories": [
+        {
+            "domain": "services",
+            "slug": "wedding-photography",
+            "label": "Wedding Photography",
+            "order": 10
+        },
+        {
+            "domain": "packages",
+            "slug": "wedding-photography",
+            "label": "Wedding Photography",
+            "order": 10
+        },
+        {
+            "domain": "services",
+            "slug": "wedding-videography",
+            "label": "Wedding Videography",
+            "order": 20
+        },
+        {
+            "domain": "packages",
+            "slug": "wedding-videography",
+            "label": "Wedding Videography",
+            "order": 20
+        },
+        {
+            "domain": "services",
+            "slug": "engagement-photography",
+            "label": "Engagement Photography",
+            "order": 30
+        },
+        {
+            "domain": "packages",
+            "slug": "engagement-photography",
+            "label": "Engagement Photography",
+            "order": 30
+        },
+        {
+            "domain": "services",
+            "slug": "engagement-videography",
+            "label": "Engagement Videography",
+            "order": 40
+        },
+        {
+            "domain": "packages",
+            "slug": "engagement-videography",
+            "label": "Engagement Videography",
+            "order": 40
+        }
+    ],
     "media": [],
     "aliases": [],
     "externalLinks": [],
-    "entries": [],
+    "entries": [
+        {
+            "id": "wedding-photography",
+            "slug": "wedding-photography",
+            "title": "Wedding Photography",
+            "serviceType": "wedding-photography",
+            "order": 10,
+            "collection": "services",
+            "approval": "public",
+            "category": "wedding-photography",
+            "excerpt": "Wedding photography for one event or two events."
+        },
+        {
+            "id": "wedding-videography",
+            "slug": "wedding-videography",
+            "title": "Wedding Videography",
+            "serviceType": "wedding-videography",
+            "order": 20,
+            "collection": "services",
+            "approval": "public",
+            "category": "wedding-videography",
+            "excerpt": "Wedding videography for one event or two events."
+        },
+        {
+            "id": "engagement-photography",
+            "slug": "engagement-photography",
+            "title": "Engagement Photography",
+            "serviceType": "engagement-photography",
+            "order": 30,
+            "collection": "services",
+            "approval": "public",
+            "category": "engagement-photography",
+            "excerpt": "Photography for engagement celebrations."
+        },
+        {
+            "id": "engagement-videography",
+            "slug": "engagement-videography",
+            "title": "Engagement Videography",
+            "serviceType": "engagement-videography",
+            "order": 40,
+            "collection": "services",
+            "approval": "public",
+            "category": "engagement-videography",
+            "excerpt": "Videography for engagement celebrations."
+        },
+        {
+            "id": "package-wedding-photography-one-event-basic",
+            "slug": "wedding-photography-one-event-basic",
+            "title": "Wedding Photography · One Event · Basic",
+            "service": "wedding-photography",
+            "eventCoverage": "one-event",
+            "order": 10,
+            "tier": "basic",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-photography",
+            "excerpt": "Wedding Photography for Akad Nikah or Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "1100.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-wedding-photography-one-event-premium",
+            "slug": "wedding-photography-one-event-premium",
+            "title": "Wedding Photography · One Event · Premium",
+            "service": "wedding-photography",
+            "eventCoverage": "one-event",
+            "order": 20,
+            "tier": "premium",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-photography",
+            "excerpt": "Wedding Photography for Akad Nikah or Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "1300.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-wedding-photography-one-event-exclusive",
+            "slug": "wedding-photography-one-event-exclusive",
+            "title": "Wedding Photography · One Event · Exclusive",
+            "service": "wedding-photography",
+            "eventCoverage": "one-event",
+            "order": 30,
+            "tier": "exclusive",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-photography",
+            "excerpt": "Wedding Photography for Akad Nikah or Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "2000.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-wedding-photography-two-events-basic",
+            "slug": "wedding-photography-two-events-basic",
+            "title": "Wedding Photography · Two Events · Basic",
+            "service": "wedding-photography",
+            "eventCoverage": "two-events",
+            "order": 40,
+            "tier": "basic",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-photography",
+            "excerpt": "Wedding Photography for Akad Nikah and Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "1500.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-wedding-photography-two-events-premium",
+            "slug": "wedding-photography-two-events-premium",
+            "title": "Wedding Photography · Two Events · Premium",
+            "service": "wedding-photography",
+            "eventCoverage": "two-events",
+            "order": 50,
+            "tier": "premium",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-photography",
+            "excerpt": "Wedding Photography for Akad Nikah and Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "1700.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-wedding-photography-two-events-exclusive",
+            "slug": "wedding-photography-two-events-exclusive",
+            "title": "Wedding Photography · Two Events · Exclusive",
+            "service": "wedding-photography",
+            "eventCoverage": "two-events",
+            "order": 60,
+            "tier": "exclusive",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-photography",
+            "excerpt": "Wedding Photography for Akad Nikah and Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "2500.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-wedding-videography-one-event-basic",
+            "slug": "wedding-videography-one-event-basic",
+            "title": "Wedding Videography · One Event · Basic",
+            "service": "wedding-videography",
+            "eventCoverage": "one-event",
+            "order": 70,
+            "tier": "basic",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-videography",
+            "excerpt": "Wedding Videography for Akad Nikah or Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "1400.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-wedding-videography-one-event-premium",
+            "slug": "wedding-videography-one-event-premium",
+            "title": "Wedding Videography · One Event · Premium",
+            "service": "wedding-videography",
+            "eventCoverage": "one-event",
+            "order": 80,
+            "tier": "premium",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-videography",
+            "excerpt": "Wedding Videography for Akad Nikah or Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "1600.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-wedding-videography-one-event-exclusive",
+            "slug": "wedding-videography-one-event-exclusive",
+            "title": "Wedding Videography · One Event · Exclusive",
+            "service": "wedding-videography",
+            "eventCoverage": "one-event",
+            "order": 90,
+            "tier": "exclusive",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-videography",
+            "excerpt": "Wedding Videography for Akad Nikah or Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "2300.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-wedding-videography-two-events-basic",
+            "slug": "wedding-videography-two-events-basic",
+            "title": "Wedding Videography · Two Events · Basic",
+            "service": "wedding-videography",
+            "eventCoverage": "two-events",
+            "order": 100,
+            "tier": "basic",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-videography",
+            "excerpt": "Wedding Videography for Akad Nikah and Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "2000.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-wedding-videography-two-events-premium",
+            "slug": "wedding-videography-two-events-premium",
+            "title": "Wedding Videography · Two Events · Premium",
+            "service": "wedding-videography",
+            "eventCoverage": "two-events",
+            "order": 110,
+            "tier": "premium",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-videography",
+            "excerpt": "Wedding Videography for Akad Nikah and Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "2200.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-wedding-videography-two-events-exclusive",
+            "slug": "wedding-videography-two-events-exclusive",
+            "title": "Wedding Videography · Two Events · Exclusive",
+            "service": "wedding-videography",
+            "eventCoverage": "two-events",
+            "order": 120,
+            "tier": "exclusive",
+            "collection": "packages",
+            "approval": "public",
+            "category": "wedding-videography",
+            "excerpt": "Wedding Videography for Akad Nikah and Reception.",
+            "price": {
+                "currency": "MYR",
+                "amount": "2700.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-engagement-photography",
+            "slug": "engagement-photography",
+            "title": "Engagement Photography",
+            "service": "engagement-photography",
+            "eventCoverage": "engagement",
+            "order": 130,
+            "collection": "packages",
+            "approval": "public",
+            "category": "engagement-photography",
+            "excerpt": "Photography for engagement celebrations.",
+            "price": {
+                "currency": "MYR",
+                "amount": "800.00",
+                "mode": "starting"
+            }
+        },
+        {
+            "id": "package-engagement-videography",
+            "slug": "engagement-videography",
+            "title": "Engagement Videography",
+            "service": "engagement-videography",
+            "eventCoverage": "engagement",
+            "order": 140,
+            "collection": "packages",
+            "approval": "public",
+            "category": "engagement-videography",
+            "excerpt": "Videography for engagement celebrations.",
+            "price": {
+                "currency": "MYR",
+                "amount": "1200.00",
+                "mode": "starting"
+            }
+        }
+    ],
     "faqs": [],
     "policies": [],
     "testimonials": []

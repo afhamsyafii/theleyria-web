@@ -2,6 +2,7 @@
 import {
     entriesFor,
     entryHref,
+    eventLabel,
     priceLabel,
     type PublicEntry,
 } from "../utils/public-content";
@@ -13,17 +14,10 @@ const { item, subheading: Heading = "h3" } = Astro.props;
 const service =
     item.service &&
     entriesFor("services").find((entry) => entry.slug === item.service);
-const eventLabel = item.eventCoverage
-    ? {
-          "one-event": "One event · Akad Nikah or Reception",
-          "two-events": "Two events · Akad Nikah and Reception",
-          engagement: "Engagement",
-      }[item.eventCoverage]
-    : undefined;
 const labelledPrice = priceLabel(item.price, item.quotation);
 const details = [
     ["Tier", item.tier && item.tier[0].toUpperCase() + item.tier.slice(1)],
-    ["Event", eventLabel],
+    ["Event", item.eventCoverage && eventLabel[item.eventCoverage]],
     ["Coverage", item.coverage],
     ["Photographers", item.photographers],
     ["Cinematographers", item.cinematographers],

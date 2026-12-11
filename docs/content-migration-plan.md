@@ -38,3 +38,7 @@ Static fallback prose is a reviewed extraction of legacy template configuration.
 ## Phase 03A approved import contract
 
 The versioned catalogue validates records, required and optional relationships, dates, explicit publication approval and approved raster references. Phase 02's literal category objects become references to one definition per domain. The actual Phase 02 ordinary catalogue was empty, so no real entries were converted. Only the synthetic examples were mapped to the new shape. [Architecture](phase-03a-content-architecture.md) · [Migration framework](phase-03a-migration-framework.md) · [Owner guide](content-maintenance-guide.md)
+
+## Phase 03B approved batch
+
+Promoted the owner-confirmed service categories, package IDs, amounts, MYR starting mode and event scopes. Public records use short factual excerpts. Full descriptions and draft FAQ wording stay outside the site until explicitly approved. Media, articles, testimonials, legal revisions and contact settings can be supplied in subsequent owner-reviewed batches. [Intake register](phase-03b-content-migration.md) · [Catalogue verification](phase-03b-catalogue-verification.md)

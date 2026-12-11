@@ -10,6 +10,9 @@ import {
     categoriesFor,
     entriesFor,
     entryHref,
+    eventLabel,
+    packagesFor,
+    quoteRequirements,
     type Collection,
 } from "../utils/public-content";
 
@@ -54,6 +57,22 @@ const empty = {
         label: "Browse all articles",
     },
 }[kind];
+const comparisons =
+    kind === "packages"
+        ? entriesFor("services").flatMap((service) => {
+              const packages = packagesFor(service.slug);
+              return (
+                  ["one-event", "two-events", "engagement"] as const
+              ).flatMap((coverage) => {
+                  const entries = packages.filter(
+                      (item) => item.eventCoverage === coverage,
+                  );
+                  return entries.length > 1
+                      ? [{ title: service.title, coverage, entries }]
+                      : [];
+              });
+          })
+        : [];
 const all = {
     portfolio: "All collections",
     stories: "All stories",
@@ -164,21 +183,36 @@ const all = {
             )}
         </div>
 
-        {kind === "packages" && items.length >= 2 && (
+        {kind === "packages" && items.length > 0 && (
+            <p class="editorial-copy mt-12">{quoteRequirements}</p>
+        )}
+        {comparisons.length > 0 && (
             <section class="mt-20" aria-labelledby="comparison-title">
                 <h2 id="comparison-title" class="editorial-heading mb-12">
                     Room for what matters.
                 </h2>
-                <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-                    {items.slice(0, 3).map((item) => (
-                        <article class="border-t border-border pt-8">
-                            <h3 class="text-3xl">
-                                <a href={entryHref(item)}>{item.title}</a>
-                            </h3>
-                            <OfferingFacts {item} subheading="h4" />
-                        </article>
-                    ))}
-                </div>
+                {comparisons.map(({ title, coverage, entries }) => (
+                    <div class="mb-12">
+                        <h3 class="text-3xl">
+                            {title} · {eventLabel[coverage]}
+                        </h3>
+                        <div class="mt-6 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+                            {entries.map((item) => (
+                                <article class="border-t border-border pt-8">
+                                    <h4 class="text-2xl">
+                                        <a
+                                            class="link-underline"
+                                            href={entryHref(item)}
+                                        >
+                                            {item.title}
+                                        </a>
+                                    </h4>
+                                    <OfferingFacts {item} subheading="h4" />
+                                </article>
+                            ))}
+                        </div>
+                    </div>
+                ))}
             </section>
         )}
         {kind === "packages" && (

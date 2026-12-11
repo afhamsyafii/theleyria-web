@@ -31,3 +31,7 @@
 | Media revocation | The approved media manifest enforces current use and raster preparation. Verify affected build outputs and cache invalidation after a separately authorized deployment. |
 | SEO and routing | Canonical and alias values can be prepared in validated inputs. Indexing, redirects, canonical delivery and Cloudflare deployment remain gated. |
 | Dependency advisories | Known moderate Astro SVG build dependency chain remains reviewable; validated media only permits static raster assets. Laravel dependency auditing remains enabled and runs separately. |
+
+## Phase 03B status
+
+The approved starting-price batch is integrated. Keep longer consultation copy and unverified tier benefits out of public build inputs pending owner review. No rights-cleared photography was supplied, so production photography readiness remains open. Verified recipient and privacy wording are required before enabling the customer handoff. Legacy dependency audits and the outstanding Astro advisories remain release risks. [Missing inputs and approval register](phase-03b-owner-review.md)
