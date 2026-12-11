@@ -11,8 +11,10 @@
 
 ## FAQ drafts for review
 
-**What is the difference between one-event and two-event wedding packages?**  
+**What is the difference between one-event and two-event wedding packages?**
+
 A one-event package covers either Akad Nikah or Reception. A two-event package covers both Akad Nikah and Reception.
 
-**Are the advertised package prices final?**  
+**Are the advertised package prices final?**
+
 The website displays starting prices in MYR. Final quotations are subject to confirmed event requirements.
