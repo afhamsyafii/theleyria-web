@@ -94,3 +94,10 @@
 - Phase 3G explicitly permits only the measured homepage text-contrast CSS corrections documented in ACCESSIBILITY_AUDIT.md. Keep original approved/E1/E2/navigation/CMS fixtures immutable; the new hosting-preflight comparison checks exact DOM/geometry and only registered inline text-pixel differences. No homepage redesign or baseline regeneration.
 - ProductionPreflight is operator-only read-only metadata inspection outside public/, with allowlisted secret-free output, no kernel/provider boot/writes and no automatic GO decision. Never expose it as a public diagnostic endpoint. Release packaging uses committed Git content/locked no-dev dependencies/assets, no environment/key/data/migrations/cutover. See HOSTING_COMPATIBILITY.md, PRODUCTION_PREFLIGHT.md, RELEASE_PACKAGE.md and GO_LIVE_CHECKLIST.md. Hostinger Premium is unpurchased/unverified; no provider/domain/deployment/email authorisation is implied.
 - Phase 3G rehearsals retain false communications delivery throughout, native/communications array mail, generated loopback MySQL namespaces/private roots and the existing guard. Positive transport is covered by isolated test fakes/prior Phase 3F evidence, not a claim of a new live or enabled staging transport. Never send tokens to logs or reports, publish fixtures or weaken previous tests.
+
+## Static migration governance
+
+- Develop the static site only in `afhamsyafii/theleyria-web`. Verify the origin and current remote main before branching. The original `afhamsyafii/theleyria` is out of scope.
+- Follow the owner-approved phase scope in [the static roadmap](docs/implementation-roadmap.md). Use a dedicated branch, document evidence and limitations, create a draft PR, and await explicit approval before continuing. Production infrastructure and paid services require separate owner approval.
+- Preserve the existing public design and URL behaviour against [the Phase 00 baseline](docs/design-baseline.md). The Laravel application is the current reference.
+- Build from the [public content allowlist](docs/content-migration-plan.md). Keep private database records, credentials, originals and fixtures out of the static site and its build inputs.

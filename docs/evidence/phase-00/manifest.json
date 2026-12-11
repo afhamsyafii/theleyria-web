@@ -1,0 +1,881 @@
+[
+  {
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "home-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "cdnjs.cloudflare.com",
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/about",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "about-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/experience",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "experience-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/portfolio",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "portfolio-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/portfolio/qa-linked-collection",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "portfolio--qa-linked-collection-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/stories",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "stories-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/stories/navigation-story",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "stories--navigation-story-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/services",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "services-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/services/navigation-service",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "services--navigation-service-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/packages",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "packages-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/packages/navigation-package",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "packages--navigation-package-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/journal",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "journal-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/journal/navigation-article",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "journal--navigation-article-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/faq",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "faq-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/contact",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "contact-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/privacy-policy",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "privacy-policy-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/terms-and-conditions",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "terms-and-conditions-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/cookie-policy",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "cookie-policy-desktop.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/phase-00-missing",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "file": "404-desktop.jpg",
+    "status": 404,
+    "horizontalOverflow": false,
+    "failedHosts": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "home-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "cdnjs.cloudflare.com",
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/about",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "about-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/experience",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "experience-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/portfolio",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "portfolio-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/portfolio/qa-linked-collection",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "portfolio--qa-linked-collection-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/stories",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "stories-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/stories/navigation-story",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "stories--navigation-story-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/services",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "services-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/services/navigation-service",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "services--navigation-service-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/packages",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "packages-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/packages/navigation-package",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "packages--navigation-package-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/journal",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "journal-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/journal/navigation-article",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "journal--navigation-article-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/faq",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "faq-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/contact",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "contact-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/privacy-policy",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "privacy-policy-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/terms-and-conditions",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "terms-and-conditions-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/cookie-policy",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "cookie-policy-tablet.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/phase-00-missing",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "file": "404-tablet.jpg",
+    "status": 404,
+    "horizontalOverflow": false,
+    "failedHosts": [],
+    "pageErrors": []
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "home-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "cdnjs.cloudflare.com",
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/about",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "about-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/experience",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "experience-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/portfolio",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "portfolio-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/portfolio/qa-linked-collection",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "portfolio--qa-linked-collection-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/stories",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "stories-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/stories/navigation-story",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "stories--navigation-story-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/services",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "services-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/services/navigation-service",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "services--navigation-service-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/packages",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "packages-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/packages/navigation-package",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "packages--navigation-package-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/journal",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "journal-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/journal/navigation-article",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "journal--navigation-article-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/faq",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "faq-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/contact",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "contact-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "images.unsplash.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/privacy-policy",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "privacy-policy-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/terms-and-conditions",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "terms-and-conditions-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/cookie-policy",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "cookie-policy-mobile.jpg",
+    "status": 200,
+    "horizontalOverflow": false,
+    "failedHosts": [
+      "fonts.googleapis.com",
+      "unpkg.com"
+    ],
+    "pageErrors": []
+  },
+  {
+    "route": "/phase-00-missing",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "file": "404-mobile.jpg",
+    "status": 404,
+    "horizontalOverflow": false,
+    "failedHosts": [],
+    "pageErrors": []
+  }
+]
