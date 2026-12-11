@@ -60,7 +60,7 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 ## TheLeyria public website development
 
-See [project overview](docs/PROJECT_OVERVIEW.md), [design system](docs/DESIGN_SYSTEM.md) and [feature roadmap](docs/FEATURE_ROADMAP.md). The homepage remains the approved visual foundation. Public interiors were introduced in Phase 2; the phase sections below describe the completed content CMS modules. Real approved content, broader settings/notifications and release verification remain owner work.
+See [project overview](docs/legacy-project-overview.md), [design system](docs/DESIGN_SYSTEM.md) and [feature roadmap](docs/FEATURE_ROADMAP.md). The homepage remains the approved visual foundation. Public interiors were introduced in Phase 2; the phase sections below describe the completed content CMS modules. Real approved content, broader settings/notifications and release verification remain owner work.
 
 For local development use PHP 8.2+ (the locked dependencies are validated on 8.4), Composer, Node 22.12+ or a compatible newer release, and SQLite or MySQL. Install with `composer install` and `npm ci`, copy `.env.example` to `.env` only if absent, configure the database, generate a key only for a new environment, and run `php artisan migrate`. Use `npm run build`, `composer test`, then `php artisan serve` and optionally `npm run dev`. Managed cloud runtime specifics are in [deployment notes](docs/DEPLOYMENT.md).
 
