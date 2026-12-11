@@ -1,0 +1,16 @@
+---
+import { desktopNavigation } from "../utils/navigation";
+import NavigationLink from "./NavigationLink.astro";
+
+interface Props {
+    side: keyof typeof desktopNavigation;
+}
+
+const { side } = Astro.props;
+---
+
+<div class="desktop-navigation">
+    {desktopNavigation[side].map((item) => (
+        <NavigationLink item={item} label={item.desktopLabel} />
+    ))}
+</div>

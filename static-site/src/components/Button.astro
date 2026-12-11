@@ -1,0 +1,17 @@
+---
+type Props =
+    | { href: string; type?: never }
+    | { href?: never; type?: "button" | "submit" | "reset" };
+
+const { href, type = "button" } = Astro.props;
+---
+
+{href ? (
+    <a class="editorial-button" href={href}>
+        <slot />
+    </a>
+) : (
+    <button class="editorial-button" {type}>
+        <slot />
+    </button>
+)}

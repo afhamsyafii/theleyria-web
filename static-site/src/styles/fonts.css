@@ -1,0 +1,26 @@
+@font-face {
+    font-family: "Jost Variable";
+    src: url("@fontsource-variable/jost/files/jost-latin-wght-normal.woff2")
+        format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cormorant Garamond Variable";
+    src: url("@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2")
+        format("woff2");
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cormorant Garamond Variable";
+    src: url("@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2")
+        format("woff2");
+    font-weight: 300 700;
+    font-style: italic;
+    font-display: swap;
+}

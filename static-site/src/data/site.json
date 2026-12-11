@@ -1,0 +1,66 @@
+{
+    "name": "TheLeyria",
+    "tagline": "Wedding photography & cinematic films.",
+    "location": "Kluang, Johor",
+    "serviceAreas": "Malaysia & Singapore",
+    "canonicalOrigin": null,
+    "navigation": [
+        {
+            "path": "/",
+            "label": "Homepage",
+            "desktopSide": "left",
+            "enabled": true
+        },
+        {
+            "path": "/about",
+            "label": "About",
+            "desktopSide": "left",
+            "footerOrder": 1
+        },
+        {
+            "path": "/services",
+            "label": "Services",
+            "desktopSide": "left",
+            "footerOrder": 4
+        },
+        {
+            "path": "/stories",
+            "label": "Stories",
+            "desktopLabel": "Story",
+            "footerLabel": "Wedding Stories",
+            "desktopSide": "right",
+            "footerOrder": 3
+        },
+        {
+            "path": "/portfolio",
+            "label": "Portfolio",
+            "desktopSide": "right",
+            "footerOrder": 2
+        },
+        {
+            "path": "/contact",
+            "label": "Contact",
+            "desktopSide": "right",
+            "footerOrder": 9
+        },
+        {
+            "path": "/packages",
+            "label": "Packages",
+            "mobileOrder": 1,
+            "footerOrder": 5
+        },
+        {
+            "path": "/experience",
+            "label": "Experience",
+            "mobileOrder": 2,
+            "footerOrder": 6
+        },
+        { "path": "/faq", "label": "FAQ", "mobileOrder": 3, "footerOrder": 8 },
+        {
+            "path": "/journal",
+            "label": "Journal",
+            "mobileOrder": 4,
+            "footerOrder": 7
+        }
+    ]
+}

@@ -1,0 +1,35 @@
+name: Static foundation
+
+on:
+  pull_request:
+    paths:
+      - 'static-site/**'
+      - '.github/workflows/static-foundation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'static-site/**'
+      - '.github/workflows/static-foundation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: static-site
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: static-site/.nvmrc
+          cache: npm
+          cache-dependency-path: static-site/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

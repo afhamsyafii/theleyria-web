@@ -1,0 +1,15 @@
+---
+import logo from "../assets/logo-dark.png";
+import site from "../data/site.json";
+import ResponsiveImage from "./ResponsiveImage.astro";
+---
+
+<a href="/" class="brand-link" aria-label={site.name}>
+    <ResponsiveImage
+        src={logo}
+        alt=""
+        widths={[32, 64, 96]}
+        sizes="32px"
+        priority
+    />
+</a>

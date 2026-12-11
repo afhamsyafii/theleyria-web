@@ -1,3 +1,7 @@
+## Static site development
+
+The independent Astro foundation lives in `static-site/`. Use Node 24 and run `npm ci` and `npm run dev` in that directory. See [static development instructions](docs/static-foundation.md) and the [design comparison](docs/static-design-tokens.md). The Laravel application below remains the public-site reference.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

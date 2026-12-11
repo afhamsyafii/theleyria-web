@@ -1,0 +1,17 @@
+---
+interface Props {
+    id?: string;
+    labelledBy?: string;
+    class?: string;
+}
+
+const { id, labelledBy, class: className } = Astro.props;
+---
+
+<section
+    {id}
+    aria-labelledby={labelledBy}
+    class:list={["editorial-wrap", "section-space", className]}
+>
+    <slot />
+</section>

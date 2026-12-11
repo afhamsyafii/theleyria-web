@@ -1,0 +1,39 @@
+---
+import site from "../data/site.json";
+
+interface Props {
+    title: string;
+    description: string;
+    canonicalOrigin?: string;
+    socialImage?: string;
+    noindex?: boolean;
+}
+
+const {
+    title,
+    description,
+    canonicalOrigin,
+    socialImage,
+    noindex = true,
+} = Astro.props;
+const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
+const canonical =
+    canonicalOrigin && new URL(Astro.url.pathname, canonicalOrigin).href;
+const image =
+    socialImage &&
+    canonicalOrigin &&
+    new URL(socialImage, canonicalOrigin).href;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+{canonical && <link rel="canonical" href={canonical} />}
+{canonical && <meta property="og:url" content={canonical} />}
+{image && <meta property="og:image" content={image} />}
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="icon" href="/favicon.png" type="image/png" />

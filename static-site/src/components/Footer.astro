@@ -1,0 +1,34 @@
+---
+import site from "../data/site.json";
+import { footerNavigation } from "../utils/navigation";
+import NavigationLink from "./NavigationLink.astro";
+---
+
+<footer class="site-footer">
+    <div class="editorial-wrap section-space">
+        <div class="footer-grid">
+            <div>
+                <p class="footer-brand" aria-label={site.name}>
+                    The <em>Leyria</em>
+                </p>
+                <p class="footer-description">
+                    {site.tagline}
+                    <br />
+                    {site.location} · {site.serviceAreas}
+                </p>
+            </div>
+            <nav aria-label="Footer" class="footer-navigation">
+                {footerNavigation.map((item) => (
+                    <NavigationLink
+                        item={item}
+                        label={item.footerLabel}
+                        class="link-underline"
+                    />
+                ))}
+            </nav>
+        </div>
+        <p class="footer-legal">
+            © {new Date().getUTCFullYear()} {site.name}
+        </p>
+    </div>
+</footer>

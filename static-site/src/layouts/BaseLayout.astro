@@ -1,0 +1,31 @@
+---
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import PageMetadata from "../components/PageMetadata.astro";
+import SkipLink from "../components/SkipLink.astro";
+import site from "../data/site.json";
+
+interface Props {
+    title: string;
+    description: string;
+}
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <PageMetadata
+            {...Astro.props}
+            canonicalOrigin={site.canonicalOrigin ?? undefined}
+        />
+    </head>
+    <body>
+        <SkipLink />
+        <Header />
+        <main id="main-content" tabindex="-1">
+            <slot />
+        </main>
+        <Footer />
+    </body>
+</html>

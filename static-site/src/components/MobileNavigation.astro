@@ -1,0 +1,30 @@
+---
+import { mobileNavigation } from "../utils/navigation";
+import BrandLink from "./BrandLink.astro";
+import NavigationLink from "./NavigationLink.astro";
+---
+
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Main menu">
+    <div class="mobile-menu-heading">
+        <BrandLink />
+        <form method="dialog">
+            <button class="menu-button" type="submit" autofocus>
+                <span class="sr-only">Close menu</span>
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    aria-hidden="true"
+                >
+                    <path d="m6 18 12-12M6 6l12 12" stroke-linecap="round" />
+                </svg>
+            </button>
+        </form>
+    </div>
+    <nav aria-label="Mobile">
+        {mobileNavigation.map((item) => (
+            <NavigationLink item={item} />
+        ))}
+    </nav>
+</dialog>
