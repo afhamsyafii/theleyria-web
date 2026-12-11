@@ -7,6 +7,7 @@ The approved starting commit is `5326202a8a40c3a3c5921d7516283537cab95fab`. It i
 | Locked install and content validation | Passed. The ordinary catalogue still contains four approved services and fourteen approved packages. |
 | Astro and strict TypeScript, lint and formatting | Passed. |
 | Ordinary and isolated fixture builds | Passed. The ordinary artifact contains 29 HTML documents, including the branded 404. |
+| Clean committed build | Exported only the committed static directory, installed the lockfile and built all 29 documents in 2.56 s. The resulting directory matched the main local build byte for byte. |
 | Node and Playwright | 52 Node and 74 Playwright tests passed, zero failed. |
 | Indexing and metadata | Development, preview and fixture outputs remain non-indexable. An isolated candidate emitted 24 matching canonicals and sitemap URLs. A production build without approval fails. |
 | Routes and content | Every ordinary document was checked for unique titles and descriptions, valid internal links and fragment destinations. No fixture content or test recipient in the ordinary output. |

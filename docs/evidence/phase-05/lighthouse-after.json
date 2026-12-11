@@ -1,0 +1,302 @@
+[
+  {
+    "label": "home",
+    "form": "mobile",
+    "performance": 92,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1057.1587905573542,
+    "cls": 0.03094212709038001,
+    "tbt": 358.9206047213229,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "home",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 301.2507,
+    "cls": 0.003272922951020763,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "about",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1138.1694,
+    "cls": 0,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "about",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 305.1717,
+    "cls": 0.0004428315908007651,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "services",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1131.8469,
+    "cls": 0.02732301041890887,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "services",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 322.9969,
+    "cls": 0.004969225654162275,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "service",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 903.3879999999999,
+    "cls": 0.02671686582105408,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "service",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 242.8711,
+    "cls": 0.03672907880882222,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "packages",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1354.1617,
+    "cls": 0,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "packages",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 366.6152000000001,
+    "cls": 0.00535269948729818,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "package",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 902.3879999999999,
+    "cls": 0.0419720814502466,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "package",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 243.81849999999997,
+    "cls": 0.001361339056516433,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "portfolio",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1128.95,
+    "cls": 0,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "portfolio",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 324.2098,
+    "cls": 0.0003740578878362362,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "contact",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1354.7523,
+    "cls": 0.01815298642818701,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "contact",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 362.7679,
+    "cls": 0.0004851896017051361,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "gallery",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1203.7138,
+    "cls": 0.0002411985201094069,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "gallery",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 325.7436,
+    "cls": 0.0007795483278581667,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "article",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1206.131,
+    "cls": 0.0002131780669264182,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "article",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 323.8655,
+    "cls": 0.000688739467131541,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  }
+]

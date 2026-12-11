@@ -12,3 +12,5 @@ Chromium computed styles were sampled from rendered controls, converted to sRGB 
 | Light and dark focus-ring separation | Single gold ring | 18.02:1 |
 
 The dark ring was verified against ivory and sand. The contrasting inner ring remains visible against ink. On photography, the paired edges retain contrast with each other. Sample screenshots identify visual changes and fixture-only states. [Before](evidence/phase-05/contact-focus-before.jpg) · [After](evidence/phase-05/contact-focus-after.jpg)
+
+[Photographic hero](evidence/phase-05/home-hero-focus.jpg) · [Mobile menu](evidence/phase-05/mobile-menu-focus.jpg) · [Fixture gallery](evidence/phase-05/fixture-gallery-focus.jpg) · [Fixture FAQ](evidence/phase-05/fixture-faq-focus.jpg)
