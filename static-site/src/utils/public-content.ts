@@ -117,3 +117,12 @@ export const priceLabel = (price?: DisplayPrice, quotation = false) => {
         return `${price.mode === "starting" ? "From " : ""}${price.currency} ${price.amount.replace(/\B(?=(\d{3})+\.)/g, ",")}`;
     return quotation ? "By quotation" : undefined;
 };
+
+export const enquiryPrice = (
+    item: Pick<PublicEntry, "price" | "quotation">,
+) => {
+    const label = priceLabel(item.price, item.quotation);
+    return label
+        ? { label, mode: item.price?.mode ?? ("quotation" as const) }
+        : undefined;
+};

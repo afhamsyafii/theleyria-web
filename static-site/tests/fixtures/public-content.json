@@ -468,6 +468,35 @@
             "service": "phase-02-fixture-services",
             "tier": "premium",
             "eventCoverage": "one-event"
+        },
+        {
+            "collection": "packages",
+            "slug": "phase-05-fixture-exact",
+            "title": "Phase 05 Fixture Exact",
+            "excerpt": "Synthetic material for isolated template testing.",
+            "id": "phase-05-fixture-exact",
+            "approval": "fixture",
+            "order": 7,
+            "service": "phase-02-fixture-services",
+            "tier": "exclusive",
+            "eventCoverage": "one-event",
+            "price": {
+                "currency": "SGD",
+                "amount": "375.00",
+                "mode": "exact"
+            }
+        },
+        {
+            "collection": "packages",
+            "slug": "phase-05-fixture-unpriced",
+            "title": "Phase 05 Fixture Unpriced",
+            "excerpt": "Synthetic material for isolated template testing.",
+            "id": "phase-05-fixture-unpriced",
+            "approval": "fixture",
+            "order": 8,
+            "service": "phase-02-fixture-services",
+            "tier": "basic",
+            "eventCoverage": "two-events"
         }
     ],
     "testimonials": [

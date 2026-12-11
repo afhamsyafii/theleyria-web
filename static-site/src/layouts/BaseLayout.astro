@@ -5,23 +5,26 @@ import Header from "../components/Header.astro";
 import PageMetadata from "../components/PageMetadata.astro";
 import SkipLink from "../components/SkipLink.astro";
 import { site } from "../utils/site";
+import type { PublicEntry } from "../utils/public-content";
 
 interface Props {
     title: string;
     description?: string;
     home?: boolean;
+    item?: PublicEntry;
 }
 const {
     home = false,
     description = site.defaultSeo.description,
     title,
+    item,
 } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
     <head>
-        <PageMetadata {description} {title} fullTitle={home} />
+        <PageMetadata {description} {title} {item} />
     </head>
     <body>
         <SkipLink />

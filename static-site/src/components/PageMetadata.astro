@@ -1,42 +1,68 @@
 ---
+import { getImage } from "astro:assets";
 import { site } from "../utils/site";
+import {
+    canonicalFor,
+    formattedTitle,
+    jsonLdText,
+    structuredData,
+} from "../utils/seo";
+import { approvedPhoto } from "../utils/public-photo";
+import type { PublicEntry } from "../utils/public-content";
 
 interface Props {
     title: string;
     description: string;
-    canonicalOrigin?: string;
-    socialImage?: string;
-    noindex?: boolean;
-    fullTitle?: boolean;
+    item?: PublicEntry;
 }
 
-const {
-    title,
-    description,
-    canonicalOrigin,
-    socialImage,
-    noindex = true,
-    fullTitle: useFullTitle = false,
-} = Astro.props;
-const fullTitle =
-    useFullTitle || title === site.name ? title : `${title} | ${site.name}`;
-const canonical =
-    canonicalOrigin && new URL(Astro.url.pathname, canonicalOrigin).href;
-const image =
-    socialImage &&
-    canonicalOrigin &&
-    new URL(socialImage, canonicalOrigin).href;
+const { title, description, item } = Astro.props;
+const path = Astro.url.pathname;
+const documentTitle = formattedTitle(title);
+const canonical = canonicalFor(path);
+const source =
+    canonical && item?.cover ? approvedPhoto(item.cover.asset) : undefined;
+const card = source
+    ? await getImage({
+          src: source,
+          width: Math.min(source.width, 1200),
+          format: "jpeg",
+      })
+    : undefined;
+const image = card && canonical ? new URL(card.src, canonical).href : undefined;
+const publication = item?.collection === "journal" ? item.published : undefined;
+const records = structuredData(path, item, image);
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{fullTitle}</title>
+<title>{documentTitle}</title>
 <meta name="description" content={description} />
-<meta property="og:title" content={fullTitle} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={documentTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:type" content="website" />
-{canonical && <link rel="canonical" href={canonical} />}
-{canonical && <meta property="og:url" content={canonical} />}
-{image && <meta property="og:image" content={image} />}
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:type" content={publication ? "article" : "website"} />
+<meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+{canonical ? (
+    <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+    </>
+) : (
+    <meta name="robots" content="noindex, nofollow" />
+)}
+{image && (
+    <>
+        <meta property="og:image" content={image} />
+        <meta property="og:image:alt" content={item?.cover?.alt} />
+        <meta name="twitter:image" content={image} />
+        <meta name="twitter:image:alt" content={item?.cover?.alt} />
+    </>
+)}
+{publication && (
+    <meta property="article:published_time" content={publication} />
+)}
+{records.length > 0 && (
+    <script type="application/ld+json" set:html={jsonLdText(records)} />
+)}
 <link rel="icon" href="/favicon.png" type="image/png" />

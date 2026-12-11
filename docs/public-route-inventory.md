@@ -63,3 +63,7 @@ The ordinary build now generates 28 public routes and the branded 404, for 29 HT
 ## Phase 04 route behaviour
 
 The 29 ordinary HTML documents retain their paths. `/contact?service=<public-slug>` and `/contact?package=<public-slug>` provide validated context. Category query state works on collection listings and FAQ. `/journal?search=<terms>` and `/faq?q=<terms>` search approved listing data locally. Portfolio and story details enhance gallery photos when eligible records exist. Former URL mappings and pagination aliases still require verification.
+
+## Phase 05 SEO eligibility
+
+Ordinary and fixture builds return non-indexable HTML and disallow-all robots.txt. The isolated indexing candidate produces 24 canonical URLs from the approved catalogue and eligible core pages, excluding empty destination listings, query variants and the branded 404. No former slugs have been verified for redirects. [Legacy URL migration register](phase-05-seo-architecture.md#legacy-url-migration-register)

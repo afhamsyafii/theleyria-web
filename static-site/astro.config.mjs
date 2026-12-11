@@ -4,10 +4,24 @@ import {
     validateContentFiles,
 } from "./src/content-model/files.ts";
 import process from "node:process";
+import { readFileSync } from "node:fs";
+import { validateSettings } from "./src/content-model/settings.ts";
+import { indexingMode } from "./src/utils/indexing.ts";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 const fixtures = process.env.THELEYRIA_FIXTURE_BUILD === "1";
+
+const siteSettings = validateSettings(
+    JSON.parse(
+        readFileSync(new URL("./src/data/site.json", import.meta.url), "utf8"),
+    ),
+);
+const indexing = indexingMode(
+    process.env.THELEYRIA_INDEXING,
+    fixtures,
+    siteSettings,
+);
 
 const inputs = projectInputs(
     fileURLToPath(new URL(".", import.meta.url)),
@@ -33,8 +47,23 @@ export default defineConfig({
         ? "./node_modules/.astro-fixtures/"
         : "./node_modules/.astro/",
     trailingSlash: "never",
+    security: {
+        csp: {
+            directives: [
+                "default-src 'none'",
+                "base-uri 'none'",
+                "img-src 'self'",
+                "font-src 'self'",
+                "connect-src 'self'",
+                "form-action 'self'",
+            ],
+        },
+    },
     vite: {
         plugins: [tailwindcss()],
-        define: { __THELEYRIA_FIXTURE_BUILD__: JSON.stringify(fixtures) },
+        define: {
+            __THELEYRIA_FIXTURE_BUILD__: JSON.stringify(fixtures),
+            __THELEYRIA_INDEXING_MODE__: JSON.stringify(indexing),
+        },
     },
 });

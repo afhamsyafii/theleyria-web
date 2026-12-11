@@ -39,3 +39,7 @@ The approved starting-price batch is integrated. Keep longer consultation copy a
 ## Phase 04 status
 
 WhatsApp handoff is gated on a verified business number and approved privacy notice. The ordinary build supports local review and the isolated fixture verifies encoded handoff with no network send. WhatsApp receives the message payload when the customer chooses to continue, so legal review and a separately authorized device check remain release gates. Photography rights, commercial copy, contact and business settings, verified historical URLs, and the existing Astro and Laravel audit findings remain open. [Owner review](phase-04-owner-review.md)
+
+## Phase 05 status
+
+The ordinary preview is non-indexable and live WhatsApp is disabled. The isolated release build verifies canonical and sitemap eligibility. Source-level CSP and local supplemental headers passed policy checks. Actual domain and response behaviour remain a hosting gate. Existing moderate SVG advisories require release review. Approved contact information, privacy wording, legally effective revisions, real media and verified historical aliases remain pending. [Owner actions and gates](phase-05-owner-review.md)

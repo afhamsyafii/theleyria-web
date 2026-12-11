@@ -62,7 +62,7 @@ const catalogueCases = [
     [
         "duplicate route",
         (d) => d.entries.push({ ...d.entries[0], id: "distinct-id" }),
-        /entries\.7\.slug: duplicate/,
+        /entries\.9\.slug: duplicate/,
     ],
     [
         "duplicate entity ID across domains",
@@ -437,7 +437,7 @@ test("ordinary and fixture inputs validate without writing to the repository", a
             populated.policies,
             populated.generatedPublicRoutes,
         ],
-        [7, 3, 20],
+        [9, 3, 22],
     );
 });
 
@@ -542,7 +542,7 @@ test("build preflight rejects an accidental passthrough export or unlisted appro
     await writeFile(join(publicDir, "private-export.json"), "{}");
     await assert.rejects(
         validateContentFiles({ ...files, publicDir }),
-        /reviewed favicon, robots and font licence/,
+        /reviewed favicon and font licence/,
     );
     await writeFile(
         join(files.assets, "approved", "unlisted.webp"),
@@ -609,5 +609,85 @@ test("WhatsApp handoff settings require explicit approval, privacy text and an i
             contact: { approval: "public", whatsapp: "+12025550123" },
         }).contact.whatsappHandoff,
         undefined,
+    );
+});
+
+test("production indexing requires owner approval, a verified origin and ordinary content", async () => {
+    const { indexingMode } = await import("../src/utils/indexing.ts");
+    const settings = JSON.parse(
+        await readFile(join(root, "src/data/site.json"), "utf8"),
+    );
+    assert.equal(indexingMode(undefined, false, settings), "preview");
+    assert.equal(indexingMode(undefined, true, settings), "fixture");
+    assert.throws(() => indexingMode("true", false, settings), /Unrecognised/);
+    assert.throws(
+        () => indexingMode("production", false, settings),
+        /requires a verified HTTPS canonical origin/,
+    );
+    const canonicalOrigin = "https://release-candidate.example.com";
+    assert.throws(
+        () =>
+            indexingMode("production", false, { ...settings, canonicalOrigin }),
+        /owner approval/,
+    );
+    assert.throws(
+        () =>
+            validateSettings({
+                ...settings,
+                indexingApproval: "owner-approved",
+            }),
+        /canonical origin/,
+    );
+    assert.throws(
+        () =>
+            validateSettings({
+                ...settings,
+                canonicalOrigin: "http://127.0.0.1:4321",
+            }),
+        /canonicalOrigin/,
+    );
+    const approved = validateSettings({
+        ...settings,
+        canonicalOrigin,
+        indexingApproval: "owner-approved",
+    });
+    assert.throws(
+        () => indexingMode("production", true, approved),
+        /Fixture builds cannot/,
+    );
+    assert.equal(indexingMode(undefined, false, approved), "preview");
+    assert.equal(indexingMode("production", false, approved), "production");
+});
+
+test("enquiry messages distinguish all public pricing modes without leaking a hidden value", async () => {
+    const { enquiryMessage } = await import("../src/utils/enquiry.ts");
+    const draft = {
+        name: "Fixture",
+        date: "",
+        location: "Fixture venue",
+        notes: "",
+    };
+    const packageInfo = {
+        slug: "fixture",
+        title: "Fixture",
+        service: "fixture",
+        coverage: "one-event",
+    };
+    for (const [price, match] of [
+        [
+            { label: "From MYR 1,100.00", mode: "starting" },
+            /Starting price: MYR 1,100.00/,
+        ],
+        [{ label: "SGD 375.00", mode: "exact" }, /Price: SGD 375.00/],
+        [{ label: "By quotation", mode: "quotation" }, /Price: By quotation/],
+    ]) {
+        assert.match(
+            enquiryMessage({ ...draft, package: { ...packageInfo, price } }),
+            match,
+        );
+    }
+    assert.doesNotMatch(
+        enquiryMessage({ ...draft, package: packageInfo }),
+        /price:/i,
     );
 });

@@ -11,6 +11,7 @@ import ContentCard from "./ContentCard.astro";
 import FaqList from "./FaqList.astro";
 import Testimonials from "./Testimonials.astro";
 import ContactCTA from "./ContactCTA.astro";
+import { detailMetadata } from "../utils/seo";
 import {
     content,
     entriesFor,
@@ -31,6 +32,7 @@ interface Props {
 }
 const { item } = Astro.props;
 const kind = item.collection;
+const metadata = detailMetadata(item);
 const offering = kind === "services" || kind === "packages";
 const label = labels[kind];
 const siblings = entriesFor(kind);
@@ -64,10 +66,7 @@ const enquiryQuery = new URLSearchParams({
 });
 ---
 
-<BaseLayout
-    title={item.seo?.title ?? item.title}
-    description={item.seo?.description ?? item.excerpt}
->
+<BaseLayout {...metadata} {item}>
     <PageHero
         title={item.title}
         intro={item.excerpt}

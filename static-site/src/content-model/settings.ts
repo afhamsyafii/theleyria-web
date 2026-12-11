@@ -27,6 +27,7 @@ const settings = z.strictObject({
             (value) => isPublicHttps(value) && value === new URL(value).origin,
         )
         .nullable(),
+    indexingApproval: z.literal("owner-approved").optional(),
     defaultSeo: z.strictObject({
         title: text.max(160),
         description: text.max(320),
@@ -74,6 +75,11 @@ export function validateSettings(
     if (result.data.contact?.whatsappHandoff && !result.data.contact.whatsapp) {
         throw new Error(
             `${filename}: contact.whatsappHandoff requires a verified recipient`,
+        );
+    }
+    if (result.data.indexingApproval && !result.data.canonicalOrigin) {
+        throw new Error(
+            `${filename}: indexingApproval requires a canonical origin`,
         );
     }
     return result.data;

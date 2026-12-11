@@ -1,7 +1,7 @@
 ---
 import {
     entriesFor,
-    priceLabel,
+    enquiryPrice,
     quoteRequirements,
 } from "../utils/public-content";
 import {
@@ -29,10 +29,7 @@ const catalogue: EnquiryCatalogue = {
                       service: item.service,
                       coverage: item.eventCoverage,
                       tier: item.tier,
-                      price:
-                          item.price?.mode === "starting"
-                              ? priceLabel(item.price)?.replace(/^From /, "")
-                              : undefined,
+                      price: enquiryPrice(item),
                   },
               ]
             : [],
@@ -84,7 +81,10 @@ const handoff =
         hidden
     ></p>
     <form aria-describedby="enquiry-status" novalidate autocomplete="off">
-        <fieldset disabled class="grid min-w-0 gap-6 sm:grid-cols-2">
+        <fieldset
+            disabled
+            class="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2"
+        >
             <legend class="sr-only">Prepare your enquiry</legend>
             <label class="sm:col-span-2">
                 Your name
@@ -207,6 +207,15 @@ const handoff =
                 </button>
             </>
         )}
+        <button data-copy class="editorial-button mt-6" type="button">
+            Copy message
+        </button>
+        <p
+            data-copy-status
+            role="status"
+            class="editorial-copy mt-4"
+            hidden
+        ></p>
         <button data-edit class="editorial-button mt-6" type="button">
             Edit enquiry
         </button>

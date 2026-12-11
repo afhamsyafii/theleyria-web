@@ -8,7 +8,7 @@ export interface EnquiryCatalogue {
         service: string;
         coverage: Coverage;
         tier?: string;
-        price?: string;
+        price?: { label: string; mode: "starting" | "exact" | "quotation" };
     }[];
 }
 
@@ -94,7 +94,11 @@ export function enquiryMessage(details: {
         ...(coverage ? [`Coverage: ${coverageLabels[coverage]}`] : []),
         ...(selectedPackage ? [`Package: ${selectedPackage.title}`] : []),
         ...(selectedPackage?.price
-            ? [`Starting price: ${selectedPackage.price}`]
+            ? [
+                  selectedPackage.price.mode === "starting"
+                      ? `Starting price: ${selectedPackage.price.label.replace(/^From /, "")}`
+                      : `Price: ${selectedPackage.price.label}`,
+              ]
             : []),
         ...(notes ? ["", "Additional requirements:", notes] : []),
         "",
