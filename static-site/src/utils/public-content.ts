@@ -100,11 +100,7 @@ export const quoteRequirements =
     "Final quotations are subject to confirmed event requirements.";
 export const packagesFor = (service: string) =>
     entriesFor("packages").filter((entry) => entry.service === service);
-export const eventLabel = {
-    "one-event": "One event · Akad Nikah or Reception",
-    "two-events": "Two events · Akad Nikah and Reception",
-    engagement: "Engagement",
-} as const;
+export { coverageLabels as eventLabel } from "./enquiry.ts";
 
 export const linksTo = (references: PublicReference[], item: PublicEntry) =>
     references.some((ref) => identifier(ref) === identifier(item));

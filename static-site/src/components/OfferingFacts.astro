@@ -8,7 +8,7 @@ import {
 } from "../utils/public-content";
 interface Props {
     item: PublicEntry;
-    subheading?: "h3" | "h4";
+    subheading?: "h3" | "h4" | "h5";
 }
 const { item, subheading: Heading = "h3" } = Astro.props;
 const service =

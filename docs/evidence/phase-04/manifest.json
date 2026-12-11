@@ -1,0 +1,148 @@
+{
+  "captures": [
+    {
+      "file": "package-comparison.jpg",
+      "route": "/packages",
+      "scope": "ordinary",
+      "viewport": {
+        "width": 1440,
+        "height": 920
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "package-detail.jpg",
+      "route": "/packages/wedding-photography-two-events-premium",
+      "scope": "ordinary",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "contact-form.jpg",
+      "route": "/contact",
+      "scope": "ordinary",
+      "viewport": {
+        "width": 1440,
+        "height": 920
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "preselected-package.jpg",
+      "route": "/contact?package=wedding-photography-two-events-premium",
+      "scope": "ordinary",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "ordinary-message-review.jpg",
+      "route": "/contact?package=wedding-photography-two-events-premium",
+      "scope": "ordinary",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "invalid-input.jpg",
+      "route": "/contact",
+      "scope": "ordinary",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "missing-recipient.jpg",
+      "route": "/contact",
+      "scope": "ordinary",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "invalid-package-context.jpg",
+      "route": "/contact?service=wedding-videography&package=engagement-photography",
+      "scope": "ordinary",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "fixture-message-review.jpg",
+      "route": "/contact?package=phase-02-fixture-packages",
+      "scope": "fixture",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "fixture-portfolio-filter.jpg",
+      "route": "/portfolio?category=fixture-category",
+      "scope": "fixture",
+      "viewport": {
+        "width": 1440,
+        "height": 920
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "fixture-gallery-lightbox.jpg",
+      "route": "/portfolio/phase-02-fixture-portfolio",
+      "scope": "fixture",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "fixture-faq-search.jpg",
+      "route": "/faq?q=accordion",
+      "scope": "fixture",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "file": "mobile-navigation.jpg",
+      "route": "/",
+      "scope": "ordinary",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "overflow": false
+    }
+  ],
+  "consoleErrorsAndWarnings": []
+}

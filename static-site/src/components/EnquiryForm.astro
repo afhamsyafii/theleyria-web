@@ -1,0 +1,219 @@
+---
+import {
+    entriesFor,
+    priceLabel,
+    quoteRequirements,
+} from "../utils/public-content";
+import {
+    coverageLabels,
+    enquiryLimits,
+    type EnquiryCatalogue,
+} from "../utils/enquiry";
+import { validateSettings } from "../content-model/settings";
+import { site } from "../utils/site";
+
+const services = entriesFor("services");
+const packages = entriesFor("packages");
+const catalogue: EnquiryCatalogue = {
+    services: services.map(({ slug, title, serviceType }) => ({
+        slug,
+        title,
+        wedding: serviceType?.startsWith("wedding-") ?? false,
+    })),
+    packages: packages.flatMap((item) =>
+        item.service && item.eventCoverage
+            ? [
+                  {
+                      slug: item.slug,
+                      title: item.title,
+                      service: item.service,
+                      coverage: item.eventCoverage,
+                      tier: item.tier,
+                      price:
+                          item.price?.mode === "starting"
+                              ? priceLabel(item.price)?.replace(/^From /, "")
+                              : undefined,
+                  },
+              ]
+            : [],
+    ),
+};
+const contact = __THELEYRIA_FIXTURE_BUILD__
+    ? validateSettings(
+          {
+              ...site,
+              contact: (
+                  await import("../../tests/fixtures/enquiry-contact.json")
+              ).default,
+          },
+          "tests/fixtures/enquiry-contact.json",
+      ).contact
+    : site.contact;
+const handoff =
+    contact?.whatsappHandoff && contact.whatsapp
+        ? {
+              recipient: contact.whatsapp,
+              notice: contact.whatsappHandoff.privacyNotice,
+          }
+        : undefined;
+---
+
+<div
+    data-enquiry
+    data-catalogue-json={JSON.stringify(catalogue)}
+    data-recipient={handoff?.recipient}
+>
+    <p
+        id="enquiry-status"
+        class="editorial-copy mb-6 border border-border bg-sand p-6"
+    >
+        {handoff
+            ? handoff.notice
+            : "WhatsApp enquiries are currently unavailable. You can prepare and review a message on this page."}
+    </p>
+    <noscript>
+        <p class="editorial-copy mb-6">
+            Turn on JavaScript to prepare an enquiry. You can browse all
+            services and packages without it.
+        </p>
+    </noscript>
+    <p
+        data-context-feedback
+        role="status"
+        class="editorial-copy mb-6"
+        hidden
+    ></p>
+    <form aria-describedby="enquiry-status" novalidate autocomplete="off">
+        <fieldset disabled class="grid min-w-0 gap-6 sm:grid-cols-2">
+            <legend class="sr-only">Prepare your enquiry</legend>
+            <label class="sm:col-span-2">
+                Your name
+                <input
+                    id="enquiry-name"
+                    class="editorial-input mt-2"
+                    type="text"
+                    required
+                    maxlength={enquiryLimits.name}
+                />
+            </label>
+            <label>
+                Event date (optional)
+                <input
+                    id="enquiry-date"
+                    class="editorial-input mt-2 min-w-0"
+                    type="date"
+                    aria-describedby="enquiry-date-tip"
+                />
+                <span id="enquiry-date-tip" class="mt-2 block text-sm">
+                    Leave blank if the date is unconfirmed.
+                </span>
+            </label>
+            <label>
+                Event location
+                <input
+                    id="enquiry-location"
+                    class="editorial-input mt-2"
+                    type="text"
+                    required
+                    maxlength={enquiryLimits.location}
+                />
+            </label>
+            <label class="sm:col-span-2">
+                Interested service
+                <select id="enquiry-service" class="editorial-input mt-2">
+                    <option value="">Unsure / general enquiry</option>
+                    {services.map(({ slug, title }) => (
+                        <option value={slug}>{title}</option>
+                    ))}
+                </select>
+            </label>
+            <label data-coverage-field hidden>
+                Event coverage
+                <select id="enquiry-coverage" class="editorial-input mt-2">
+                    <option value="">Undecided</option>
+                    <option value="one-event">
+                        {coverageLabels["one-event"]}
+                    </option>
+                    <option value="two-events">
+                        {coverageLabels["two-events"]}
+                    </option>
+                </select>
+            </label>
+            <label data-package-field hidden>
+                Preferred package
+                <select
+                    id="enquiry-package"
+                    class="editorial-input mt-2"
+                ></select>
+            </label>
+            <div aria-live="polite" class="sm:col-span-2">
+                <p data-selection-price class="font-medium" hidden></p>
+                <p data-quote-condition class="text-sm" hidden>
+                    {quoteRequirements}
+                </p>
+            </div>
+            <label class="sm:col-span-2">
+                Additional requirements (optional)
+                <textarea
+                    id="enquiry-notes"
+                    rows="4"
+                    maxlength={enquiryLimits.notes}
+                    class="editorial-input mt-2"
+                ></textarea>
+            </label>
+            <p class="editorial-copy text-sm sm:col-span-2">
+                The page holds your details in this browser while you prepare
+                the message. Availability requires direct confirmation from
+                TheLeyria.
+            </p>
+            <p
+                data-validation
+                role="alert"
+                class="font-medium sm:col-span-2"
+                hidden
+            ></p>
+            <button
+                class="editorial-button justify-self-start sm:col-span-2"
+                type="submit"
+            >
+                Review enquiry message
+            </button>
+        </fieldset>
+    </form>
+    <section
+        data-review
+        aria-labelledby="enquiry-review-title"
+        class="mt-10 border border-border bg-sand p-5 sm:p-8"
+        hidden
+    >
+        <h2 id="enquiry-review-title" tabindex="-1" class="editorial-heading">
+            Review your message
+        </h2>
+        <p
+            data-message
+            class="editorial-copy mt-6 whitespace-pre-wrap wrap-anywhere"
+        ></p>
+        {handoff && (
+            <>
+                <p class="editorial-copy mt-6">
+                    To send the message, press Send in WhatsApp.
+                </p>
+                <button
+                    data-continue
+                    class="editorial-button mt-6"
+                    type="button"
+                >
+                    Continue to WhatsApp
+                </button>
+            </>
+        )}
+        <button data-edit class="editorial-button mt-6" type="button">
+            Edit enquiry
+        </button>
+    </section>
+</div>
+
+<script>
+    import { setupEnquiry } from "../scripts/enquiry";
+    setupEnquiry();
+</script>

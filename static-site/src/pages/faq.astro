@@ -19,22 +19,24 @@ const categories = categoriesFor("faq", content.faqs);
     />
     <Section>
         <div data-catalogue>
-            <form action="/faq" method="get" class="mb-10">
-                <label for="faq-search" class="eyebrow">
-                    Find an answer
-                </label>
-                <input
-                    id="faq-search"
-                    name="q"
-                    type="search"
-                    maxlength="200"
-                    class="editorial-input mt-4 mb-6"
-                    placeholder="Search questions, answers or categories"
-                />
-                <button class="editorial-button" type="submit">
-                    Search questions
-                </button>
-            </form>
+            {content.faqs.length > 0 && (
+                <form action="/faq" method="get" class="mb-10">
+                    <label for="faq-search" class="eyebrow">
+                        Find an answer
+                    </label>
+                    <input
+                        id="faq-search"
+                        name="q"
+                        type="search"
+                        maxlength="200"
+                        class="editorial-input mt-4 mb-6"
+                        placeholder="Search questions, answers or categories"
+                    />
+                    <button class="editorial-button" type="submit">
+                        Search questions
+                    </button>
+                </form>
+            )}
             <nav aria-label="FAQ categories" class="mb-10 flex flex-wrap gap-3">
                 <a
                     class="gallery-filter"
@@ -54,6 +56,17 @@ const categories = categoriesFor("faq", content.faqs);
                     </a>
                 ))}
             </nav>
+            <div class="mb-6 flex flex-wrap items-center gap-4">
+                <p data-result-count role="status" class="text-sm" hidden></p>
+                <button
+                    data-clear-search
+                    type="button"
+                    class="gallery-filter"
+                    hidden
+                >
+                    Clear filters and search
+                </button>
+            </div>
             {content.faqs.length ? (
                 <>
                     {content.faqs.map((item) => (
