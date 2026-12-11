@@ -199,7 +199,7 @@ test("release routes and files exclude fixtures and return a branded 404", async
                 "utf8",
             );
             expect(source).not.toMatch(
-                /phase-02-fixture|Synthetic material|Synthetic policy|owner-reconfirmation-required|wedding-photography-one-event-basic/iu,
+                /phase-02-fixture|Synthetic material|Synthetic policy|owner-reconfirmation-required|proposedAmount|commercial-draft-only/iu,
             );
         }
     }

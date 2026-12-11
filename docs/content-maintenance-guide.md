@@ -26,3 +26,7 @@ Review the [owner approval worksheet](phase-03a-catalogue-review.md) before movi
 2. Run `npm run content:validate` and `npm test` from `static-site/`. Then run `npm run build` and `npm run preview`, and inspect changed pages at mobile and desktop widths. Review related links, price labels, meta descriptions and the available route/asset diff.
 3. In the GitHub PR, name the approved entries and file changes, record the effective revision or price approval, and use a preview screenshot without private artifacts. Check hosted Astro status and verify draft and fixture paths are absent from ordinary output. The owner independently reviews before merge. Publishing infrastructure is a separate approved phase.
 4. To remove a photo, delete all references, its manifest row and derivative together. Review the revised build before an authorised redeploy and cache purge. [Withdrawal process](phase-03a-media-strategy.md#withdrawal)
+
+## Phase 03B commercial content
+
+The current ordinary catalogue contains the four approved services and fourteen packages. Each package reuses its confirmed service relationship, tier and coverage combination. To amend a price, record owner approval for the amount, currency and display mode in the content PR before updating the existing record. To promote a description, use the reviewed wording only after the owner signs off. [Commercial copy review](content-templates/phase-03b-description-drafts.md)

@@ -1,0 +1,497 @@
+[
+  {
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "home-desktop.jpg",
+    "images": 8,
+    "overflow": false
+  },
+  {
+    "route": "/about",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "about-desktop.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/experience",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "experience-desktop.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/portfolio",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "portfolio-desktop.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/stories",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "stories-desktop.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/services",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "services-desktop.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/packages",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "packages-desktop.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/journal",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "journal-desktop.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/faq",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "faq-desktop.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/contact",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "contact-desktop.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/services/wedding-photography",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "service-wedding-photography-desktop.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/packages/wedding-photography-one-event-basic",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "package-wedding-photography-one-event-basic-desktop.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/packages/wedding-videography-two-events-exclusive",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "package-wedding-videography-two-events-exclusive-desktop.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/packages/engagement-videography",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "file": "package-engagement-videography-desktop.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/phase-03b-missing",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 404,
+    "file": "404-desktop.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "home-tablet.jpg",
+    "images": 8,
+    "overflow": false
+  },
+  {
+    "route": "/about",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "about-tablet.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/experience",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "experience-tablet.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/portfolio",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "portfolio-tablet.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/stories",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "stories-tablet.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/services",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "services-tablet.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/packages",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "packages-tablet.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/journal",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "journal-tablet.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/faq",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "faq-tablet.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/contact",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "contact-tablet.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/services/wedding-photography",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "service-wedding-photography-tablet.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/packages/wedding-photography-one-event-basic",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "package-wedding-photography-one-event-basic-tablet.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/packages/wedding-videography-two-events-exclusive",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "package-wedding-videography-two-events-exclusive-tablet.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/packages/engagement-videography",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "file": "package-engagement-videography-tablet.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/phase-03b-missing",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 404,
+    "file": "404-tablet.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "home-mobile.jpg",
+    "images": 8,
+    "overflow": false
+  },
+  {
+    "route": "/about",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "about-mobile.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/experience",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "experience-mobile.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/portfolio",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "portfolio-mobile.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/stories",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "stories-mobile.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/services",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "services-mobile.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/packages",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "packages-mobile.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/journal",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "journal-mobile.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/faq",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "faq-mobile.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/contact",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "contact-mobile.jpg",
+    "images": 3,
+    "overflow": false
+  },
+  {
+    "route": "/services/wedding-photography",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "service-wedding-photography-mobile.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/packages/wedding-photography-one-event-basic",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "package-wedding-photography-one-event-basic-mobile.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/packages/wedding-videography-two-events-exclusive",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "package-wedding-videography-two-events-exclusive-mobile.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/packages/engagement-videography",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "file": "package-engagement-videography-mobile.jpg",
+    "images": 2,
+    "overflow": false
+  },
+  {
+    "route": "/phase-03b-missing",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 404,
+    "file": "404-mobile.jpg",
+    "images": 2,
+    "overflow": false
+  }
+]

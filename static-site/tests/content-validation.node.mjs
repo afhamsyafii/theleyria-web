@@ -50,6 +50,16 @@ test("valid fixture covers all five domains and has a required service/package r
 
 const catalogueCases = [
     [
+        "duplicate service and event coverage tier combination",
+        (data) =>
+            data.entries.push({
+                ...pkg(data),
+                id: "separate-package-id",
+                slug: "separate-package-slug",
+            }),
+        /eventCoverage: duplicate identifier/,
+    ],
+    [
         "duplicate route",
         (d) => d.entries.push({ ...d.entries[0], id: "distinct-id" }),
         /entries\.7\.slug: duplicate/,

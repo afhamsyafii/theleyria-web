@@ -55,3 +55,7 @@ Paths are relative to `static-site/src/pages/`. Each row refers to the legacy co
 | `/terms-and-conditions` | `[policy].astro`, gated | Shared legal composition using fixture | Fixture page and ordinary 404 verified. Await approved terms revision. |
 | `/cookie-policy` | `[policy].astro`, gated | Shared legal composition using fixture | Fixture page and ordinary 404 verified. Await approved policy and confirmed integrations. |
 | Unknown route | `404.astro`, built | Branded design replaces framework default | True HTTP 404 checked against local production preview. Verify Cloudflare routing in Phase 06. |
+
+## Phase 03B ordinary output
+
+The ordinary build now generates 28 public routes and the branded 404, for 29 HTML files. Four approved service detail routes live under `/services/{slug}` and 14 approved package detail routes under `/packages/{slug}`. Their respective listings are populated and link to the details. All other existing list and fixed paths remain. Portfolio, stories, journal details and the three legal routes remain gated by approved content. The isolated fixture build still generates their synthetic examples. [Approved catalogue](phase-03b-catalogue-verification.md) · [Build inventory](evidence/phase-03b/build-inventory.json)

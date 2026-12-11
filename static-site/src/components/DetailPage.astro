@@ -20,6 +20,8 @@ import {
     labels,
     linksTo,
     priceLabel,
+    packagesFor,
+    quoteRequirements,
     relatedTo,
     type PublicEntry,
 } from "../utils/public-content";
@@ -36,6 +38,7 @@ const index = siblings.findIndex((candidate) => candidate.slug === item.slug);
 const previous = siblings[index - 1];
 const next = siblings[index + 1];
 const related = relatedTo(item);
+const servicePackages = kind === "services" ? packagesFor(item.slug) : [];
 const faqs = content.faqs.filter((faq) => linksTo(faq.related, item));
 const testimonials = content.testimonials.filter((quote) =>
     linksTo(quote.related, item),
@@ -112,6 +115,9 @@ const enquiryQuery = new URLSearchParams({
                     <em>The feeling.</em>
                 </h2>
                 <OfferingFacts {item} />
+                {kind === "packages" && (
+                    <p class="editorial-copy mt-6">{quoteRequirements}</p>
+                )}
                 <a
                     class="editorial-button mt-10"
                     href={`/contact?${enquiryQuery}`}
@@ -214,6 +220,16 @@ const enquiryQuery = new URLSearchParams({
                 </a>
             )}
         </nav>
+    )}
+    {servicePackages.length > 0 && (
+        <Section>
+            <h2 class="editorial-heading mb-10">Packages for {item.title}</h2>
+            <div class="gallery-grid">
+                {servicePackages.map((packageItem) => (
+                    <ContentCard item={packageItem} />
+                ))}
+            </div>
+        </Section>
     )}
     {related.length > 0 && (
         <Section>

@@ -36,3 +36,12 @@
 | Editorial and media | Ordered categories and entries, strict relationships, approved raster manifest and safe Journal Markdown | Owner-approved public projects, articles, media rights and bulk derivatives |
 | Legal and commercial contact | Validated effective revisions and optional approved business settings | Final legal text, verified WhatsApp recipient and Phase 04 workflow |
 | URL compatibility | Alias validation against built public paths | Approved mappings, redirect emission and behaviour checks |
+
+## Phase 03B batch
+
+| Feature | Verified in this batch | Outstanding |
+| --- | --- | --- |
+| Commercial storefront | Four service and 14 package pages, grouped comparisons, matched public MYR starting prices and coverage | Owner approval of longer descriptions and verified tier differences |
+| Portfolio and stories | Existing publication gates and empty states | First rights-cleared owner batch and genuine event metadata |
+| FAQ, journal, reviews and legal | Existing schemas and unavailable states | Approved wording, export and consent |
+| Enquiry flow | Package and service details link to contact with the selected slug | Recipient verification, approved wording and Phase 04 handoff |

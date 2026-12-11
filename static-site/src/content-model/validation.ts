@@ -93,6 +93,7 @@ export function validateCatalogue(
     const aliases = new Set<string>();
     const editorial = new Set<string>();
     const serviceTypes = new Set<string>();
+    const packageCombinations = new Set<string>();
     const featuredStories = new Set<string>();
 
     function checkApproval(value: CatalogueSource, location: string) {
@@ -233,6 +234,15 @@ export function validateCatalogue(
                 error(path + ".service", "a package needs an approved service");
             else {
                 const wedding = service.serviceType.startsWith("wedding-");
+                uniqueness(
+                    packageCombinations,
+                    JSON.stringify([
+                        service.serviceType,
+                        item.eventCoverage,
+                        item.tier,
+                    ]),
+                    path + ".eventCoverage",
+                );
                 if (
                     wedding &&
                     (!item.tier ||
