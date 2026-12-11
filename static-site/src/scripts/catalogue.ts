@@ -11,6 +11,12 @@ export function setupCatalogue() {
     const form = root.querySelector<HTMLFormElement>("form");
     const field = form?.querySelector<HTMLInputElement>("input[type=search]");
     const noResults = root.querySelector<HTMLElement>("[data-no-results]");
+    const results = root.querySelector<HTMLElement>("[data-result-count]");
+    const clear = root.querySelector<HTMLButtonElement>("[data-clear-search]");
+    const comparison = root.querySelector<HTMLElement>("[data-compare]");
+    const groups = Array.from(
+        comparison?.querySelectorAll<HTMLElement>("[data-compare-group]") ?? [],
+    );
     const key = field?.name ?? "q";
 
     function apply() {
@@ -40,6 +46,19 @@ export function setupCatalogue() {
             if (!item.hidden) visible++;
         }
         if (noResults) noResults.hidden = visible !== 0;
+        if (results) {
+            results.hidden = !items.length;
+            results.textContent =
+                visible === 1 ? "1 result" : `${visible} results`;
+        }
+        if (clear) clear.hidden = !category && !search;
+        for (const group of groups) {
+            group.hidden =
+                !!category &&
+                !group.dataset.compareGroup?.split(" ").includes(category);
+        }
+        if (comparison)
+            comparison.hidden = groups.every((group) => group.hidden);
     }
 
     form?.addEventListener("submit", (event) => {
@@ -50,6 +69,27 @@ export function setupCatalogue() {
         else url.searchParams.delete(key);
         history.pushState(null, "", url);
         apply();
+    });
+    for (const filter of filters) {
+        filter.addEventListener("click", (event) => {
+            if (
+                event.button ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+            )
+                return;
+            event.preventDefault();
+            if (filter.href !== location.href)
+                history.pushState(null, "", filter.href);
+            apply();
+        });
+    }
+    clear?.addEventListener("click", () => {
+        history.pushState(null, "", location.pathname);
+        apply();
+        (field ?? filters[0])?.focus();
     });
     window.addEventListener("popstate", apply);
     apply();

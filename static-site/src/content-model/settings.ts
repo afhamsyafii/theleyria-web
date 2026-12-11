@@ -2,7 +2,9 @@ import { z } from "zod";
 import { text } from "./schema.ts";
 import { isPublicHttps, publicPages } from "./validation.ts";
 
-const international = z.string().regex(/^\+[1-9]\d{7,14}$/);
+import { internationalRecipient } from "../utils/enquiry.ts";
+
+const international = z.string().regex(internationalRecipient);
 const navigation = z.strictObject({
     path: z.enum(publicPages),
     label: text,
@@ -35,6 +37,12 @@ const settings = z.strictObject({
             email: z.email().optional(),
             phone: international.optional(),
             whatsapp: international.optional(),
+            whatsappHandoff: z
+                .strictObject({
+                    approval: z.literal("public"),
+                    privacyNotice: text.max(500),
+                })
+                .optional(),
             social: z
                 .array(z.strictObject({ label: text, url: https }))
                 .default([]),
@@ -62,6 +70,11 @@ export function validateSettings(
         result.data.navigation.length
     ) {
         throw new Error(`${filename}: navigation: duplicate public path`);
+    }
+    if (result.data.contact?.whatsappHandoff && !result.data.contact.whatsapp) {
+        throw new Error(
+            `${filename}: contact.whatsappHandoff requires a verified recipient`,
+        );
     }
     return result.data;
 }

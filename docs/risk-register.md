@@ -35,3 +35,7 @@
 ## Phase 03B status
 
 The approved starting-price batch is integrated. Keep longer consultation copy and unverified tier benefits out of public build inputs pending owner review. No rights-cleared photography was supplied, so production photography readiness remains open. Verified recipient and privacy wording are required before enabling the customer handoff. Legacy dependency audits and the outstanding Astro advisories remain release risks. [Missing inputs and approval register](phase-03b-owner-review.md)
+
+## Phase 04 status
+
+WhatsApp handoff is gated on a verified business number and approved privacy notice. The ordinary build supports local review and the isolated fixture verifies encoded handoff with no network send. WhatsApp receives the message payload when the customer chooses to continue, so legal review and a separately authorized device check remain release gates. Photography rights, commercial copy, contact and business settings, verified historical URLs, and the existing Astro and Laravel audit findings remain open. [Owner review](phase-04-owner-review.md)

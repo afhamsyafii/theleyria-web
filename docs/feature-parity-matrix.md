@@ -45,3 +45,12 @@
 | Portfolio and stories | Existing publication gates and empty states | First rights-cleared owner batch and genuine event metadata |
 | FAQ, journal, reviews and legal | Existing schemas and unavailable states | Approved wording, export and consent |
 | Enquiry flow | Package and service details link to contact with the selected slug | Recipient verification, approved wording and Phase 04 handoff |
+
+## Phase 04 interactions
+
+| Feature | Static behaviour | Verification boundary |
+| --- | --- | --- |
+| Enquiries | Validated public-catalogue preselection, browser-only preparation and review | Live WhatsApp waits for the verified recipient and approved notice. The isolated handoff intercepts navigation. |
+| Availability | Direct enquiry with optional planned date and no inventory claim | Availability is confirmed by the studio. |
+| Gallery and film | Responsive derivatives, keyboard and touch dialog controls, and approved direct film links | Actual portfolio and stories are pending. Interaction coverage uses isolated fixtures. |
+| Search and listings | Linkable categories, local Journal and FAQ search, native answers and static listings | Verified legacy aliases remain pending. Current volumes do not justify pagination. |

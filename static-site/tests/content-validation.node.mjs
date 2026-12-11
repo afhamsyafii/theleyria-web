@@ -553,3 +553,61 @@ test("build preflight rejects an accidental passthrough export or unlisted appro
         /no approved media manifest entry/,
     );
 });
+
+test("WhatsApp handoff settings require explicit approval, privacy text and an international recipient", async () => {
+    const settings = JSON.parse(
+        await readFile(join(root, "src/data/site.json"), "utf8"),
+    );
+    const approval = { approval: "public", privacyNotice: "Fixture notice" };
+    assert.throws(
+        () =>
+            validateSettings({
+                ...settings,
+                contact: { approval: "public", whatsappHandoff: approval },
+            }),
+        /requires a verified recipient/,
+    );
+    assert.throws(
+        () =>
+            validateSettings({
+                ...settings,
+                contact: {
+                    approval: "public",
+                    whatsapp: "12025550123",
+                    whatsappHandoff: approval,
+                },
+            }),
+        /contact.whatsapp/,
+    );
+    assert.throws(
+        () =>
+            validateSettings({
+                ...settings,
+                contact: {
+                    approval: "public",
+                    whatsapp: "+12025550123",
+                    whatsappHandoff: { ...approval, approval: "pending" },
+                },
+            }),
+        /contact.whatsappHandoff.approval/,
+    );
+    assert.throws(
+        () =>
+            validateSettings({
+                ...settings,
+                contact: {
+                    approval: "public",
+                    whatsapp: "+12025550123",
+                    whatsappHandoff: { ...approval, privacyNotice: " " },
+                },
+            }),
+        /contact.whatsappHandoff.privacyNotice/,
+    );
+    assert.equal(
+        validateSettings({
+            ...settings,
+            contact: { approval: "public", whatsapp: "+12025550123" },
+        }).contact.whatsappHandoff,
+        undefined,
+    );
+});

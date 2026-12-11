@@ -1,0 +1,11 @@
+# Phase 04 commercial functionality
+
+The target is `afhamsyafii/theleyria-web`. PRs #1 through #5 are merged. The owner merged the reviewed PR #5 head `6acb9b58ff8e02af0b1fd1de6c25e72a5295b49f` into `main` at `d288daee23b4888c75ef2a0f79d454395381ec2e`, the starting commit for this phase.
+
+- The four-service, fourteen-package catalogue supplies contact preselection, available combinations and public starting prices. Service and package detail pages link directly into enquiry preparation. Package filters update the cards and matching comparison groups.
+- Contact accepts an optional date, a name and location, optional service and package context, and notes. It assigns wedding coverage from the package when appropriate and leaves the wedding controls out of engagement enquiries. An invalid or contradictory slug opens general enquiry preparation with an explanation.
+- Portfolio, Stories, Services, Packages, Journal and FAQ use linkable category state with history support. Journal searches title, excerpt and category using the existing `search` parameter. FAQ searches questions, answers and categories using `q`. Full static lists and native FAQ answers remain available without JavaScript. The ordinary content volume needs no pagination. Unspecified legacy aliases and former paginated URLs remain subject to owner verification.
+- The portfolio and story gallery renders approved responsive derivatives and exposes a native dialog when JavaScript is available. Story films stay direct provider links with referrer suppression. Fixtures exercise galleries, filming links and populated editorial lists.
+- The homepage keeps its layout and updates its enquiry wording for preparation and direct confirmation of availability. Contact replaces the disabled legacy-style fields with focused enquiry controls and a message review panel while keeping the established split layout and font and colour tokens.
+
+The build introduces no runtime backend, enquiry endpoint, credentials, storage or paid service. The ordinary catalogue, prices, prose and media are still governed by the prior approval records. See the [customer journey](phase-04-customer-journey.md) and [owner review](phase-04-owner-review.md).

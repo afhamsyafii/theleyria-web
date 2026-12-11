@@ -123,25 +123,40 @@ test("desktop, mobile and footer navigation resolve actual pages", async ({
     await expect(page).toHaveURL(/\/$/);
 });
 
-test("contact is clearly unavailable and does not accept or transmit data", async ({
+test("ordinary contact prepares an enquiry without sending or persisting customer data", async ({
     page,
 }) => {
     const requests: string[] = [];
     page.on("request", (request) => {
-        if (request.method() !== "GET") requests.push(request.url());
+        if (
+            request.method() !== "GET" ||
+            request.url().includes("wa.me") ||
+            request.url().includes("Synthetic+Customer")
+        )
+            requests.push(request.url());
     });
     await page.goto("/contact?package_id=42");
     await expect(
-        page.getByText("Online enquiries are currently unavailable.", {
-            exact: true,
-        }),
+        page.getByText(/WhatsApp enquiries are currently unavailable/),
     ).toBeVisible();
-    await expect(page.getByLabel("Full name")).toBeDisabled();
+    await page.getByLabel("Your name").fill("Synthetic Customer");
+    await page.getByLabel("Event location").fill("Synthetic venue");
+    await page.getByRole("button", { name: "Review enquiry message" }).click();
     await expect(
-        page.getByRole("button", { name: "Send your enquiry" }),
-    ).toBeDisabled();
-    await expect(page.locator("main form")).toHaveCount(0);
+        page.getByRole("heading", { name: "Review your message" }),
+    ).toBeFocused();
+    await expect(page.getByText(/Name: Synthetic Customer/)).toBeVisible();
+    await expect(
+        page.getByRole("button", { name: "Continue to WhatsApp" }),
+    ).toHaveCount(0);
     expect(requests).toEqual([]);
+    expect(
+        await page.evaluate(() => [
+            localStorage.length,
+            sessionStorage.length,
+            document.cookie,
+        ]),
+    ).toEqual([0, 0, ""]);
 });
 
 test("release routes and files exclude fixtures and return a branded 404", async ({
@@ -199,7 +214,7 @@ test("release routes and files exclude fixtures and return a branded 404", async
                 "utf8",
             );
             expect(source).not.toMatch(
-                /phase-02-fixture|Synthetic material|Synthetic policy|owner-reconfirmation-required|proposedAmount|commercial-draft-only/iu,
+                /phase-02-fixture|Synthetic material|Synthetic policy|owner-reconfirmation-required|proposedAmount|commercial-draft-only|12025550123/iu,
             );
         }
     }
@@ -288,9 +303,9 @@ test("fixture category and search state, FAQ disclosure, and comparison", async 
         }),
     ).toBeHidden();
     await page.getByLabel("Search the Journal").fill("does not exist");
-    await page.getByRole("button", { name: "Search" }).click();
+    await page.getByRole("button", { name: "Search", exact: true }).click();
     await expect(page).toHaveURL(/search=does\+not\+exist/);
-    await expect(page.getByRole("status")).toHaveText(
+    await expect(page.locator("[data-no-results]")).toHaveText(
         "No published entries match these selections.",
     );
     await page.goBack();

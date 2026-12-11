@@ -415,6 +415,15 @@
         color: var(--ink);
         border-radius: 0;
     }
+    .editorial-input[aria-invalid="true"] {
+        border-color: var(--ink);
+        outline: 1px solid var(--ink);
+    }
+    [data-enquiry] [hidden],
+    [data-gallery] button[hidden],
+    [data-catalogue] button[hidden] {
+        display: none;
+    }
     .editorial-input:disabled {
         opacity: 0.7;
     }

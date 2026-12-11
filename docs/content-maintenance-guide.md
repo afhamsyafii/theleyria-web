@@ -30,3 +30,7 @@ Review the [owner approval worksheet](phase-03a-catalogue-review.md) before movi
 ## Phase 03B commercial content
 
 The current ordinary catalogue contains the four approved services and fourteen packages. Each package reuses its confirmed service relationship, tier and coverage combination. To amend a price, record owner approval for the amount, currency and display mode in the content PR before updating the existing record. To promote a description, use the reviewed wording only after the owner signs off. [Commercial copy review](content-templates/phase-03b-description-drafts.md)
+
+## Phase 04 enquiry settings
+
+The validated public service and package catalogue supplies enquiry context. Keep private values outside public data. Only add the approved WhatsApp number and handoff notice after the owner verifies both. Follow the [activation steps](phase-04-whatsapp-integration.md) and use isolated fixtures to test the handoff without contacting WhatsApp.

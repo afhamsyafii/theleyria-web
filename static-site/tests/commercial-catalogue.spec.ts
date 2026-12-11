@@ -141,7 +141,7 @@ test("all generated commercial pages show approved facts and preserve enquiry ga
                     .getByRole("link", { name: service?.title, exact: true }),
             ).toHaveAttribute("href", service ? route(service) : "");
             await expect(
-                page.getByRole("link", { name: "Quotation information" }),
+                page.getByRole("link", { name: "Enquire about this package" }),
             ).toHaveAttribute("href", `/contact?package=${item.slug}`);
         } else {
             const associated = packages.filter(
