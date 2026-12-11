@@ -32,3 +32,5 @@ The first-load Chromium request count on home went from 11 to 10, and Services l
 For reproduction, serve each static artifact locally. Run Lighthouse 13.8.0 with Chromium headless using the default mobile preset or `--preset=desktop`, and select `performance,accessibility,best-practices,seo`. Audit the eight public and two isolated fixture routes recorded in the summaries. Use the isolated release configuration for indexable checks and do not expose it to crawlers.
 
 [Baseline Lighthouse](evidence/phase-05/lighthouse-before.json) · [Phase 05 Lighthouse](evidence/phase-05/lighthouse-after.json) · [Isolated indexing Lighthouse](evidence/phase-05/lighthouse-indexed.json) · [Browser request and contrast evidence](evidence/phase-05/browser-before-after.json) · [Per-file build inventory](evidence/phase-05/build-inventory.json)
+
+An isolated homepage repeat with concurrent local QA complete scored 100 Performance in both mobile and desktop for the ordinary and indexable configurations. The indexed repeat retained 100 SEO. [Homepage repeat measurements](evidence/phase-05/lighthouse-home-repeats.json)
