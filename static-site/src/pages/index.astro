@@ -1,57 +1,722 @@
 ---
-import { getEntry, render } from "astro:content";
-import Button from "../components/Button.astro";
-import Section from "../components/Section.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ResponsiveImage from "../components/ResponsiveImage.astro";
+import PublicPhoto from "../components/PublicPhoto.astro";
+import ContentCard from "../components/ContentCard.astro";
+import Testimonials from "../components/Testimonials.astro";
+import legacy from "../data/legacy-copy.json";
+import hero from "../assets/editorial/hero.webp";
+import investment from "../assets/editorial/investment.webp";
+import closing from "../assets/editorial/closing.webp";
+import {
+    content,
+    entriesFor,
+    entryHref,
+    priceLabel,
+} from "../utils/public-content";
 
-const entry = await getEntry("editorial", "foundation");
-if (!entry) throw new Error("Missing foundation content");
-const { Content } = await render(entry);
+const copy = legacy.home;
+const allStories = entriesFor("stories");
+const featured = allStories.find((item) => item.featured);
+const stories = allStories.filter((item) => item !== featured).slice(0, 3);
+const portfolios = entriesFor("portfolio").slice(0, 3);
+const packages = entriesFor("packages").slice(0, 3);
+const testimonials = content.testimonials.slice(0, 3);
 ---
 
-<BaseLayout {...entry.data}>
-    <div class="demo-hero">
-        <Section labelledBy="hero-title" class="demo-hero-inner">
-            <h1 id="hero-title" class="editorial-reveal">
-                {entry.data.title}
-            </h1>
-            <div class="hero-intro">
-                <Content />
+<BaseLayout
+    title="TheLeyria | Wedding Photography & Films"
+    description={copy.hero_p_4}
+    home
+>
+    <section class="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink">
+        <div class="absolute inset-0 -z-20">
+            <ResponsiveImage
+                src={hero}
+                widths={[640, 960, 1440, 1920]}
+                alt=""
+                class="h-full w-full object-cover object-center"
+                sizes="max(100vw, 150svh)"
+                priority
+            />
+        </div>
+        <div class="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/30 to-black/10"></div>
+        <div class="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-black/40 to-transparent"></div>
+
+        <div class="relative mx-auto w-full max-w-[1500px] px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
+            <div class="max-w-3xl">
+                <p class="fade-up text-[10px] font-[300] uppercase tracking-[0.3em] text-ivory-70 sm:tracking-[0.34em]">
+                    {copy.hero_p_1} {copy.hero_p_2} {copy.hero_p_3}
+                </p>
+                <h1 class="fade-up fade-up-1 mt-6 font-display text-[2.5rem] font-normal leading-[1.04] tracking-[-0.02em] text-ivory sm:mt-7 sm:text-6xl lg:text-[4.75rem]">
+                    {copy.hero_h1_1} <br />{" "}
+                    <span class="italic">{copy.hero_span_1}</span>{" "}
+                    {copy.hero_h1_2}
+                </h1>
+                <p class="fade-up fade-up-2 mt-7 max-w-xl text-sm font-[300] leading-7 text-ivory-70 sm:mt-8 sm:text-[0.975rem]">
+                    {copy.hero_p_4}
+                </p>
+                <div class="fade-up fade-up-3 mt-11 flex flex-col gap-3 sm:flex-row">
+                    <a
+                        href={copy.cta_1_path}
+                        class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9"
+                    >
+                        {copy.hero_a_1}
+                    </a>
+                    <a
+                        href={copy.cta_2_path}
+                        class="inline-flex h-12 items-center justify-center border border-ivory-50 bg-ivory-10 px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-500 ease-out hover:border-white hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9"
+                    >
+                        {copy.hero_a_2}
+                    </a>
+                </div>
             </div>
-        </Section>
-    </div>
-    <Section id="foundation" labelledBy="foundation-title">
-        <h2 id="foundation-title">Static site preview</h2>
-        <p class="editorial-copy">
-            This preview shows the shared design and navigation. The public
-            pages are still in development.
-        </p>
-        <Button href="#main-content">Back to top</Button>
-    </Section>
+
+            <div class="mt-14 hidden items-end justify-between border-t border-white/15 pt-6 lg:flex">
+                <p class="max-w-xs text-[10px] font-normal uppercase leading-relaxed tracking-[0.16em] text-ivory-50">
+                    {copy.hero_p_5}
+                </p>
+            </div>
+        </div>
+
+        <span
+            aria-hidden="true"
+            class="pointer-events-none absolute bottom-6 left-1/2 hidden h-14 w-px -translate-x-1/2 bg-linear-to-b from-white/0 via-white/40 to-white/0 lg:block"
+        ></span>
+    </section>
+
+    <section class="border-b border-gray-200 bg-ivory">
+        <div class="mx-auto grid max-w-[1500px] gap-8 px-5 py-14 sm:grid-cols-3 sm:px-8 lg:px-12">
+            <div class="text-center sm:text-left">
+                <p class="text-[0.6875rem] font-[400] uppercase tracking-[0.2em] text-gray-500">
+                    {copy.at_a_glance_p_1}
+                </p>
+                <p class="mt-3 font-display text-xl text-ink">
+                    {copy.at_a_glance_p_2}
+                </p>
+            </div>
+
+            <div class="text-center sm:text-left">
+                <p class="text-[0.6875rem] font-[400] uppercase tracking-[0.2em] text-gray-500">
+                    {copy.at_a_glance_p_3}
+                </p>
+                <p class="mt-3 font-display text-xl text-ink">
+                    {copy.at_a_glance_p_4} &amp; {copy.at_a_glance_p_5}
+                </p>
+            </div>
+
+            <div class="text-center sm:text-left">
+                <p class="text-[0.6875rem] font-[400] uppercase tracking-[0.2em] text-gray-500">
+                    {copy.at_a_glance_p_6}
+                </p>
+                <p class="mt-3 font-display text-xl text-ink">
+                    {copy.at_a_glance_p_7}
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-sand">
+        <div class="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+            <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+                <div class="relative">
+                    <div class="group relative aspect-[4/5] overflow-hidden bg-gray-200">
+                        <ResponsiveImage
+                            src={hero}
+                            widths={[640, 960, 1440, 1920]}
+                            alt="Sample wedding photograph"
+                            class="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+                            sizes="(min-width: 1500px) 1214px, (min-width: 1024px) calc((100vw - 176px) * 0.9604), (min-width: 640px) calc((100vw - 64px) * 1.875), calc((100vw - 40px) * 1.875)"
+                        />
+                    </div>
+                    <div class="group absolute -bottom-10 -right-4 hidden aspect-square w-44 overflow-hidden border-8 border-[#e9e1d5] bg-gray-200 lg:block xl:w-56">
+                        <ResponsiveImage
+                            src={hero}
+                            widths={[640, 960, 1440, 1920]}
+                            alt=""
+                            class="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]"
+                            sizes="(min-width: 1280px) 312px, 240px"
+                        />
+                    </div>
+                </div>
+                <div>
+                    <div class="" data-aos="fade-up" data-aos-duration="1000">
+                        <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-[#4d3e27] sm:text-[11px]">
+                            {copy.philosophy_p_1}
+                        </p>
+                        <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">
+                            {copy.philosophy_h2_1}
+                            <br />
+                            {copy.philosophy_h2_2}{" "}
+                            <span class="italic">{copy.philosophy_span_1}</span>
+                            {copy.philosophy_h2_3}
+                        </h2>
+                        <p class="mt-6 max-w-xl text-sm leading-7 text-gray-600 sm:mt-7 sm:text-[0.975rem]">
+                            {copy.philosophy_p_2}
+                        </p>
+                    </div>
+                    <dl class="mt-10 space-y-7 border-t border-[#cfc5b7] pt-8 sm:mt-12 sm:space-y-8 sm:pt-10">
+                        <div
+                            data-aos="fade-up"
+                            data-aos-duration="1000"
+                            class="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6"
+                        >
+                            <dt class="text-[10px] font-normal uppercase tracking-[0.24em] text-[#1f1f1f] sm:text-[0.68rem]">
+                                Candid
+                            </dt>
+                            <dd class="text-sm leading-7 text-gray-600">
+                                No shot lists performed for the camera. We stay
+                                at the edge of the room and photograph what
+                                actually happens.
+                            </dd>
+                        </div>
+                        <div
+                            data-aos="fade-up"
+                            data-aos-duration="1000"
+                            class="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6"
+                        >
+                            <dt class="text-[10px] font-normal uppercase tracking-[0.24em] text-[#1f1f1f] sm:text-[0.68rem]">
+                                Emotional
+                            </dt>
+                            <dd class="text-sm leading-7 text-gray-600">
+                                A mother's hand, a brother's laugh, the pause
+                                before the akad. These are the frames couples
+                                return to years later.
+                            </dd>
+                        </div>
+                        <div
+                            data-aos="fade-up"
+                            data-aos-duration="1000"
+                            class="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6"
+                        >
+                            <dt class="text-[10px] font-normal uppercase tracking-[0.24em] text-[#1f1f1f] sm:text-[0.68rem]">
+                                Intimate
+                            </dt>
+                            <dd class="text-sm leading-7 text-gray-600">
+                                Small rooms, natural light, one lens. We work
+                                quietly enough that you forget we're there.
+                            </dd>
+                        </div>
+                    </dl>
+                    <div
+                        data-aos="fade-up"
+                        data-aos-duration="1000"
+                        class="mt-10 sm:mt-12"
+                    >
+                        <a
+                            href="/about"
+                            class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9"
+                        >
+                            {copy.philosophy_a_1}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {featured && (
+        <section class="relative overflow-hidden bg-[#1f1f1f] text-white">
+            <div class="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+                <div
+                    data-aos="fade-up"
+                    data-aos-duration="900"
+                    data-aos-once="true"
+                    class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+                >
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.32em] text-white/50 sm:text-[0.65rem]">
+                            {copy.featured_story_label}
+                        </p>
+                        <p class="mt-4 font-display text-xl italic text-white/70 sm:mt-5">
+                            {featured.publicDetails?.couple}
+                        </p>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.24em] text-white/45 sm:text-[0.65rem]">
+                        {featured.publicDetails?.location}
+                    </p>
+                </div>
+
+                <div class="mt-10 grid items-end gap-8 sm:mt-12 lg:mt-16 lg:grid-cols-12 lg:gap-0">
+                    <div
+                        data-aos="fade-up"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                        class="lg:col-span-8"
+                    >
+                        <div class="group relative aspect-[4/5] overflow-hidden bg-[#292929] sm:aspect-[16/10]">
+                            <PublicPhoto
+                                image={featured.cover}
+                                class="absolute inset-0 h-full w-full object-cover"
+                            />
+                        </div>
+                    </div>
+                    <div
+                        data-aos="fade-up"
+                        data-aos-delay="120"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                        class="relative z-10 lg:col-span-4 lg:-ml-24 lg:pb-14 xl:-ml-32"
+                    >
+                        <div class="bg-[#1f1f1f] px-0 lg:px-10 lg:py-10">
+                            <h2 class="font-display text-[2.2rem] font-normal leading-[1.08] text-white sm:text-[2.9rem] lg:text-[3rem]">
+                                {featured.title}
+                            </h2>
+                            <p class="mt-6 max-w-md text-sm leading-[1.9] text-white/70 sm:mt-7 sm:text-[0.975rem]">
+                                {featured.excerpt}
+                            </p>
+
+                            <p class="mt-7 text-[9px] uppercase tracking-[0.24em] text-white/45 sm:mt-8 sm:text-[0.62rem]">
+                                {featured.category?.label}
+                            </p>
+
+                            <a
+                                href={entryHref(featured)}
+                                data-home-content="featured-story"
+                                class="group relative mt-8 inline-block text-[10px] uppercase tracking-[0.26em] text-white sm:mt-9 sm:text-[0.68rem]"
+                            >
+                                {copy.featured_story_cta}
+                                <span class="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-100 bg-white transition-transform duration-500 group-hover:scale-x-0"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {featured.gallery[0] && (
+                    <div
+                        data-aos="fade-up"
+                        data-aos-delay="80"
+                        class="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12"
+                    >
+                        <div class="lg:col-span-5 lg:col-start-2">
+                            <div class="relative aspect-[3/2] overflow-hidden bg-[#292929]">
+                                <PublicPhoto
+                                    image={featured.gallery[0]}
+                                    class="absolute inset-0 h-full w-full object-cover"
+                                />
+                            </div>
+                        </div>
+                        <p class="font-display text-xl italic leading-[1.6] text-white/70 lg:col-span-4">
+                            {copy.featured_story_quote}
+                        </p>
+                    </div>
+                )}
+            </div>
+        </section>
+    )}
+
+    <section class="bg-ivory">
+        <div class="mx-auto max-w-[1500px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+            <div
+                data-aos="fade-up"
+                data-aos-duration="900"
+                data-aos-once="true"
+                class="max-w-2xl"
+            >
+                <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]">
+                    {copy.selected_work_p_1}
+                </p>
+                <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] tracking-[-0.01em] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">
+                    {copy.selected_work_h2_1}{" "}
+                    <span class="italic">{copy.selected_work_span_1}</span>
+                </h2>
+                <p class="mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]">
+                    {portfolios.length
+                        ? copy.selected_work_p_2
+                        : "Selected collections will appear here after publication."}
+                </p>
+            </div>
+
+            {portfolios.length > 0 && (
+                <div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+                    {portfolios.map((item) => (
+                        <ContentCard {item} home />
+                    ))}
+                </div>
+            )}
+            <div
+                data-aos="fade-up"
+                data-aos-duration="900"
+                data-aos-delay="150"
+                data-aos-once="true"
+                class="mt-12 text-center sm:mt-16"
+            >
+                <a
+                    href="/portfolio"
+                    class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9"
+                >
+                    {copy.selected_work_a_1}
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-ivory">
+        <div class="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+            <div class="flex flex-col items-start gap-8 border-y border-border py-14 md:flex-row md:items-center md:justify-between md:gap-16">
+                <div class="max-w-xl">
+                    <p class="eyebrow">Enquiries</p>
+                    <h2 class="mt-4 font-display text-[1.7rem] leading-[1.2] text-ink sm:text-[2.1rem]">
+                        Planning your wedding?
+                    </h2>
+                    <p class="mt-4 text-[0.925rem] leading-relaxed text-muted-foreground">
+                        Online enquiries are currently unavailable. Visit the
+                        contact page for more information.
+                    </p>
+                </div>
+                <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:shrink-0">
+                    <a
+                        href="/contact"
+                        class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9"
+                    >
+                        Enquiry information
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-sand">
+        <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+            <div
+                class="max-w-full justify-content content-center justify-items-center"
+                data-aos="fade-up"
+                data-aos-duration="900"
+                data-aos-delay="150"
+                data-aos-once="true"
+            >
+                <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]">
+                    {copy.stories_label}
+                </p>
+                <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] tracking-[-0.01em] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">
+                    {copy.stories_heading}{" "}
+                    <span class="italic">{copy.stories_heading_emphasis}</span>
+                </h2>
+                <p class="mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]">
+                    {stories.length || featured
+                        ? copy.stories_intro
+                        : "Wedding stories will appear here once approved for publication."}
+                </p>
+            </div>
+
+            {stories.length > 0 && (
+                <div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+                    {stories.map((item) => (
+                        <ContentCard {item} home />
+                    ))}
+                </div>
+            )}
+            <div class="mt-16 text-center">
+                <a
+                    href={copy.cta_3_path}
+                    class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-transparent px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-[#4d3e27] transition-all duration-500 hover:border-[#4d3e27] hover:bg-[#4d3e27] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9"
+                >
+                    {copy.stories_cta}
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-background">
+        <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+            <div class="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+                <div
+                    data-aos="fade-up"
+                    data-aos-duration="1000"
+                    data-aos-once="true"
+                >
+                    <p class="eyebrow">{copy.investment_p_1}</p>
+                    <h2 class="mt-6 text-[2.1rem] leading-[1.12] sm:text-4xl lg:text-[3rem]">
+                        {copy.investment_h2_1}
+                        <br />
+                        <span class="italic">{copy.investment_span_1}</span>
+                        {copy.investment_h2_2}
+                    </h2>
+                    <p class="mt-7 max-w-md text-[0.975rem] leading-relaxed text-muted-foreground">
+                        {packages.length
+                            ? copy.investment_p_2
+                            : "Package details will appear here once approved for publication."}
+                    </p>
+                    <div class="mt-10">
+                        <a
+                            href={copy.cta_4_path}
+                            class="inline-flex h-12 items-center justify-center border border-[#4d3e27]/50 bg-ink px-8 text-[10px] font-normal uppercase tracking-[0.2em] text-ivory transition-all duration-500 hover:border-[#4d3e27] hover:bg-charcoal hover:text-white focus:outline-none focus:ring-2 focus:ring-[#4d3e27]/30 sm:px-9"
+                        >
+                            {copy.investment_a_1} {copy.investment_a_2}{" "}
+                            {copy.investment_a_3}
+                        </a>
+                    </div>
+                    <div class="media-zoom photo-skeleton mt-14 hidden aspect-[3/2] bg-muted lg:block">
+                        <ResponsiveImage
+                            src={investment}
+                            widths={[480, 768, 1250]}
+                            alt=""
+                            class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+                            sizes="(min-width: 1500px) 596px, (min-width: 1024px) calc((100vw - 176px) * 0.45), calc(100vw - 40px)"
+                        />
+                    </div>
+                </div>
+
+                {packages.length > 0 && (
+                    <div class="space-y-px border-t border-border">
+                        {packages.map((item) => (
+                            <a
+                                href={entryHref(item)}
+                                class="flex items-baseline justify-between gap-6 border-b border-border py-8 hover:bg-sand"
+                            >
+                                <div class="min-w-0">
+                                    <p class="font-display text-2xl">
+                                        {item.title}
+                                    </p>
+                                    <p class="mt-2 text-sm text-muted-foreground">
+                                        {item.excerpt}
+                                    </p>
+                                </div>
+                                <p class="max-w-[45%] text-[0.7rem] uppercase tracking-[0.2em]">
+                                    {priceLabel(item.price, item.quotation)}
+                                </p>
+                            </a>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-background" aria-labelledby="local-heading">
+        <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+            <div class="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+                <div
+                    data-aos="fade-up"
+                    data-aos-duration="1000"
+                    data-aos-once="true"
+                >
+                    <p class="eyebrow">{copy.coverage_p_1}</p>
+                    <h2
+                        id="local-heading"
+                        class="mt-6 text-[2.1rem] leading-[1.9] sm:text-4xl lg:text-[3rem]"
+                    >
+                        {copy.coverage_h2_1}
+                        <br />
+                        <span class="italic">{copy.coverage_span_1}</span>{" "}
+                        {copy.coverage_h2_2}
+                    </h2>
+                    <p class="mt-7 max-w-md text-[0.975rem] leading-[1.9] text-muted-foreground">
+                        {copy.coverage_p_2}
+                    </p>
+                    <p class="mt-5 max-w-md text-[0.975rem] leading-[1.9] text-muted-foreground">
+                        {copy.coverage_p_3}
+                    </p>
+                    <a
+                        href={copy.cta_5_path}
+                        class="link-underline mt-9 inline-block text-[0.68rem] tracking-[0.26em] uppercase text-ink"
+                    >
+                        {copy.coverage_a_1}
+                    </a>
+                </div>
+
+                <div class="grid gap-px sm:grid-cols-2">
+                    <div
+                        class="border-t border-border pt-8 sm:pr-8"
+                        data-aos="fade-up"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                    >
+                        <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
+                            {copy.coverage_p_4}
+                        </p>
+                        <h3 class="mt-4 font-display text-xl text-ink">
+                            {copy.coverage_h3_1}
+                        </h3>
+                        <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                            {copy.coverage_p_5}
+                        </p>
+                    </div>
+                    <div
+                        class="border-t border-border pt-8 sm:pr-8"
+                        data-aos="fade-up"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                    >
+                        <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
+                            {copy.coverage_p_6}
+                        </p>
+                        <h3 class="mt-4 font-display text-xl text-ink">
+                            {copy.coverage_h3_2} {copy.coverage_h3_3}{" "}
+                            {copy.coverage_h3_4}
+                        </h3>
+                        <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                            {copy.coverage_p_7}
+                        </p>
+                    </div>
+                    <div
+                        class="border-t border-border pt-8 sm:pr-8"
+                        data-aos="fade-up"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                    >
+                        <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
+                            {copy.coverage_p_8}
+                        </p>
+                        <h3 class="mt-4 font-display text-xl text-ink">
+                            {copy.coverage_h3_5} {copy.coverage_h3_6}{" "}
+                            {copy.coverage_h3_7}
+                        </h3>
+                        <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                            {copy.coverage_p_9}
+                        </p>
+                    </div>
+                    <div
+                        class="border-t border-border pt-8 sm:pr-8"
+                        data-aos="fade-up"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                    >
+                        <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
+                            {copy.coverage_p_10}
+                        </p>
+                        <h3 class="mt-4 font-display text-xl text-ink">
+                            {copy.coverage_h3_8} {copy.coverage_h3_9}{" "}
+                            {copy.coverage_h3_10}
+                        </h3>
+                        <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                            {copy.coverage_p_11}
+                        </p>
+                    </div>
+                    <div
+                        class="border-t border-border pt-8 sm:pr-8"
+                        data-aos="fade-up"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                    >
+                        <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
+                            {copy.coverage_p_12}
+                        </p>
+                        <h3 class="mt-4 font-display text-xl text-ink">
+                            {copy.coverage_h3_11}
+                        </h3>
+                        <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                            {copy.coverage_p_13}
+                        </p>
+                    </div>
+                    <div
+                        class="border-t border-border pt-8 sm:pr-8"
+                        data-aos="fade-up"
+                        data-aos-duration="1000"
+                        data-aos-once="true"
+                    >
+                        <p class="text-[0.62rem] tracking-[0.24em] uppercase text-muted-foreground">
+                            {copy.coverage_p_14}
+                        </p>
+                        <h3 class="mt-4 font-display text-xl text-ink">
+                            {copy.coverage_h3_12} {copy.coverage_h3_13}{" "}
+                            {copy.coverage_h3_14}
+                        </h3>
+                        <p class="mt-3 pb-8 text-sm leading-[1.8] text-muted-foreground">
+                            {copy.coverage_p_15}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-sand">
+        <div class="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+            <div
+                class="max-w-full justify-content content-center justify-items-center"
+                data-aos="fade-up"
+                data-aos-duration="900"
+                data-aos-delay="150"
+                data-aos-once="true"
+            >
+                <p class="text-[10px] font-normal uppercase tracking-[0.28em] text-gray-500 sm:text-[11px]">
+                    {copy.testimonials_label}
+                </p>
+                <h2 class="mt-5 font-display text-[2.1rem] font-normal leading-[1.12] tracking-[-0.01em] text-[#1f1f1f] sm:mt-6 sm:text-4xl lg:text-[3rem]">
+                    {copy.testimonials_heading}{" "}
+                    <span class="italic">
+                        {copy.testimonials_heading_emphasis}
+                    </span>
+                </h2>
+                <p class="mt-5 max-w-xl text-sm leading-7 text-gray-500 sm:mt-6 sm:text-[0.975rem]">
+                    {testimonials.length
+                        ? copy.testimonials_intro
+                        : "Client words will be shared here once approved."}
+                </p>
+            </div>
+            <Testimonials items={testimonials} />
+        </div>
+    </section>
+
+    <section class="relative isolate overflow-hidden bg-ink">
+        <div class="absolute inset-0">
+            <ResponsiveImage
+                src={closing}
+                widths={[640, 960, 1440, 1920]}
+                alt=""
+                class="h-full w-full object-cover opacity-30"
+                sizes="max(100vw, 150svh)"
+            />
+            <div class="absolute inset-0 bg-linear-to-b from-ink/70 via-ink/55 to-ink/80"></div>
+        </div>
+        <div class="relative mx-auto max-w-3xl px-5 py-28 text-center sm:px-8 sm:py-36">
+            <div data-aos="fade-up">
+                <p class="text-[0.65rem] tracking-[0.32em] uppercase text-ivory-50">
+                    {copy.closing_p_1}
+                </p>
+                <h2 class="mt-7 font-display text-[2rem] leading-[1.12] text-ivory sm:text-4xl md:text-[3.1rem]">
+                    {copy.closing_h2_1} <br />
+                    <span class="italic">{copy.closing_span_1}</span>
+                </h2>
+                <p class="mx-auto mt-8 max-w-xl text-[0.95rem] leading-relaxed text-ivory-70">
+                    See the contact page for current enquiry information.
+                </p>
+                <div class="mt-11 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                    <a
+                        href={copy.cta_6_path}
+                        class="inline-flex h-12 items-center justify-center bg-white px-8 text-[11px] font-normal uppercase tracking-[0.22em] text-black transition-all duration-500 ease-out hover:bg-[#e8dfd2] focus:outline-none focus:ring-2 focus:ring-white/50 sm:px-9"
+                    >
+                        {copy.closing_a_1}
+                    </a>
+                </div>
+                <p class="mt-10 text-[0.65rem] tracking-[0.22em] uppercase text-ivory/70">
+                    {copy.closing_p_3} {copy.closing_p_4} {copy.closing_p_5}
+                </p>
+            </div>
+        </div>
+    </section>
 </BaseLayout>
 
-<style>
-    .demo-hero {
-        background: var(--ink);
-        color: var(--ivory);
+<script>
+    if (
+        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        "IntersectionObserver" in window
+    ) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    const element = entry.target as HTMLElement;
+                    element.animate(
+                        [
+                            { opacity: 0, transform: "translateY(20px)" },
+                            { opacity: 1, transform: "none" },
+                        ],
+                        {
+                            duration:
+                                Number(element.dataset.aosDuration) || 900,
+                            delay: Number(element.dataset.aosDelay) || 0,
+                            easing: "cubic-bezier(.22,1,.36,1)",
+                            fill: "backwards",
+                        },
+                    );
+                    observer.unobserve(element);
+                }
+            },
+            { threshold: 0.12 },
+        );
+        document
+            .querySelectorAll("[data-aos]")
+            .forEach((element) => observer.observe(element));
     }
-    .demo-hero :global(.demo-hero-inner) {
-        padding-block: 10rem 5rem;
-    }
-    h1 {
-        font-size: clamp(2.5rem, 6vw, 4.75rem);
-        line-height: 1.04;
-        max-width: 18ch;
-    }
-    h2 {
-        font-size: clamp(2.1rem, 4vw, 3rem);
-    }
-    .hero-intro {
-        color: var(--beige);
-        margin-top: 2rem;
-        line-height: 1.9;
-    }
-    .editorial-copy {
-        margin-block: 1.5rem;
-    }
-</style>
+</script>

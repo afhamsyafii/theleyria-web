@@ -32,4 +32,5 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - name: Build the public site and isolated fixtures, then run Playwright
+        run: npm test

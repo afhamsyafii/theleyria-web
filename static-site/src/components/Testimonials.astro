@@ -1,0 +1,50 @@
+---
+import PublicPhoto from "./PublicPhoto.astro";
+import type { PublicTestimonial } from "../utils/public-content";
+
+interface Props {
+    items: PublicTestimonial[];
+}
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+    <div class="mt-16 space-y-20">
+        {items.map((item, index) => (
+            <figure
+                class:list={[
+                    "grid items-center gap-10",
+                    { "lg:grid-cols-[0.85fr_1.15fr]": item.cover },
+                ]}
+            >
+                {item.cover && (
+                    <div
+                        class:list={[
+                            "aspect-[3/2] overflow-hidden",
+                            { "lg:order-2": index % 2 === 1 },
+                        ]}
+                    >
+                        <PublicPhoto
+                            image={item.cover}
+                            class="h-full w-full object-cover"
+                        />
+                    </div>
+                )}
+                <div>
+                    <span
+                        aria-hidden="true"
+                        class="block font-display text-6xl leading-none text-beige"
+                    >
+                        “
+                    </span>
+                    <blockquote class="-mt-4 font-display text-[1.6rem] italic leading-[1.38] sm:text-[2rem]">
+                        {item.quote}
+                    </blockquote>
+                    <figcaption class="eyebrow mt-9 border-t border-border pt-6">
+                        {item.attribution}
+                    </figcaption>
+                </div>
+            </figure>
+        ))}
+    </div>
+)}

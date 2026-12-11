@@ -1,0 +1,782 @@
+[
+  {
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 8,
+    "overflow": false,
+    "file": "home-desktop.jpg",
+    "legacy": "../phase-00/home-desktop.jpg"
+  },
+  {
+    "route": "/about",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "about-desktop.jpg",
+    "legacy": "../phase-00/about-desktop.jpg"
+  },
+  {
+    "route": "/experience",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "experience-desktop.jpg",
+    "legacy": "../phase-00/experience-desktop.jpg"
+  },
+  {
+    "route": "/portfolio",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "portfolio-desktop.jpg",
+    "legacy": "../phase-00/portfolio-desktop.jpg"
+  },
+  {
+    "route": "/stories",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "stories-desktop.jpg",
+    "legacy": "../phase-00/stories-desktop.jpg"
+  },
+  {
+    "route": "/services",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "services-desktop.jpg",
+    "legacy": "../phase-00/services-desktop.jpg"
+  },
+  {
+    "route": "/packages",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "packages-desktop.jpg",
+    "legacy": "../phase-00/packages-desktop.jpg"
+  },
+  {
+    "route": "/journal",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "journal-desktop.jpg",
+    "legacy": "../phase-00/journal-desktop.jpg"
+  },
+  {
+    "route": "/faq",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "faq-desktop.jpg",
+    "legacy": "../phase-00/faq-desktop.jpg"
+  },
+  {
+    "route": "/contact",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "contact-desktop.jpg",
+    "legacy": "../phase-00/contact-desktop.jpg"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 12,
+    "overflow": false,
+    "file": "home-fixture-desktop.jpg",
+    "legacy": "../phase-00/home-desktop.jpg"
+  },
+  {
+    "route": "/portfolio/phase-02-fixture-portfolio",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "portfolio--qa-linked-collection-desktop.jpg",
+    "legacy": "../phase-00/portfolio--qa-linked-collection-desktop.jpg"
+  },
+  {
+    "route": "/stories/phase-02-fixture-stories",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 12,
+    "overflow": false,
+    "file": "stories--navigation-story-desktop.jpg",
+    "legacy": "../phase-00/stories--navigation-story-desktop.jpg"
+  },
+  {
+    "route": "/services/phase-02-fixture-services",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "services--navigation-service-desktop.jpg",
+    "legacy": "../phase-00/services--navigation-service-desktop.jpg"
+  },
+  {
+    "route": "/packages/phase-02-fixture-packages",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "packages--navigation-package-desktop.jpg",
+    "legacy": "../phase-00/packages--navigation-package-desktop.jpg"
+  },
+  {
+    "route": "/journal/phase-02-fixture-journal",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "journal--navigation-article-desktop.jpg",
+    "legacy": "../phase-00/journal--navigation-article-desktop.jpg"
+  },
+  {
+    "route": "/privacy-policy",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 2,
+    "overflow": false,
+    "file": "privacy-policy-desktop.jpg",
+    "legacy": "../phase-00/privacy-policy-desktop.jpg"
+  },
+  {
+    "route": "/terms-and-conditions",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 2,
+    "overflow": false,
+    "file": "terms-and-conditions-desktop.jpg",
+    "legacy": "../phase-00/terms-and-conditions-desktop.jpg"
+  },
+  {
+    "route": "/cookie-policy",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 2,
+    "overflow": false,
+    "file": "cookie-policy-desktop.jpg",
+    "legacy": "../phase-00/cookie-policy-desktop.jpg"
+  },
+  {
+    "route": "/phase-02-missing",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "status": 404,
+    "fixture": false,
+    "images": 2,
+    "overflow": false,
+    "file": "404-desktop.jpg",
+    "legacy": "../phase-00/404-desktop.jpg"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 8,
+    "overflow": false,
+    "file": "home-tablet.jpg",
+    "legacy": "../phase-00/home-tablet.jpg"
+  },
+  {
+    "route": "/about",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "about-tablet.jpg",
+    "legacy": "../phase-00/about-tablet.jpg"
+  },
+  {
+    "route": "/experience",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "experience-tablet.jpg",
+    "legacy": "../phase-00/experience-tablet.jpg"
+  },
+  {
+    "route": "/portfolio",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "portfolio-tablet.jpg",
+    "legacy": "../phase-00/portfolio-tablet.jpg"
+  },
+  {
+    "route": "/stories",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "stories-tablet.jpg",
+    "legacy": "../phase-00/stories-tablet.jpg"
+  },
+  {
+    "route": "/services",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "services-tablet.jpg",
+    "legacy": "../phase-00/services-tablet.jpg"
+  },
+  {
+    "route": "/packages",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "packages-tablet.jpg",
+    "legacy": "../phase-00/packages-tablet.jpg"
+  },
+  {
+    "route": "/journal",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "journal-tablet.jpg",
+    "legacy": "../phase-00/journal-tablet.jpg"
+  },
+  {
+    "route": "/faq",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "faq-tablet.jpg",
+    "legacy": "../phase-00/faq-tablet.jpg"
+  },
+  {
+    "route": "/contact",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "contact-tablet.jpg",
+    "legacy": "../phase-00/contact-tablet.jpg"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 12,
+    "overflow": false,
+    "file": "home-fixture-tablet.jpg",
+    "legacy": "../phase-00/home-tablet.jpg"
+  },
+  {
+    "route": "/portfolio/phase-02-fixture-portfolio",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "portfolio--qa-linked-collection-tablet.jpg",
+    "legacy": "../phase-00/portfolio--qa-linked-collection-tablet.jpg"
+  },
+  {
+    "route": "/stories/phase-02-fixture-stories",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 12,
+    "overflow": false,
+    "file": "stories--navigation-story-tablet.jpg",
+    "legacy": "../phase-00/stories--navigation-story-tablet.jpg"
+  },
+  {
+    "route": "/services/phase-02-fixture-services",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "services--navigation-service-tablet.jpg",
+    "legacy": "../phase-00/services--navigation-service-tablet.jpg"
+  },
+  {
+    "route": "/packages/phase-02-fixture-packages",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "packages--navigation-package-tablet.jpg",
+    "legacy": "../phase-00/packages--navigation-package-tablet.jpg"
+  },
+  {
+    "route": "/journal/phase-02-fixture-journal",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "journal--navigation-article-tablet.jpg",
+    "legacy": "../phase-00/journal--navigation-article-tablet.jpg"
+  },
+  {
+    "route": "/privacy-policy",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 2,
+    "overflow": false,
+    "file": "privacy-policy-tablet.jpg",
+    "legacy": "../phase-00/privacy-policy-tablet.jpg"
+  },
+  {
+    "route": "/terms-and-conditions",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 2,
+    "overflow": false,
+    "file": "terms-and-conditions-tablet.jpg",
+    "legacy": "../phase-00/terms-and-conditions-tablet.jpg"
+  },
+  {
+    "route": "/cookie-policy",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 2,
+    "overflow": false,
+    "file": "cookie-policy-tablet.jpg",
+    "legacy": "../phase-00/cookie-policy-tablet.jpg"
+  },
+  {
+    "route": "/phase-02-missing",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "status": 404,
+    "fixture": false,
+    "images": 2,
+    "overflow": false,
+    "file": "404-tablet.jpg",
+    "legacy": "../phase-00/404-tablet.jpg"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 8,
+    "overflow": false,
+    "file": "home-mobile.jpg",
+    "legacy": "../phase-00/home-mobile.jpg"
+  },
+  {
+    "route": "/about",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "about-mobile.jpg",
+    "legacy": "../phase-00/about-mobile.jpg"
+  },
+  {
+    "route": "/experience",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "experience-mobile.jpg",
+    "legacy": "../phase-00/experience-mobile.jpg"
+  },
+  {
+    "route": "/portfolio",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "portfolio-mobile.jpg",
+    "legacy": "../phase-00/portfolio-mobile.jpg"
+  },
+  {
+    "route": "/stories",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "stories-mobile.jpg",
+    "legacy": "../phase-00/stories-mobile.jpg"
+  },
+  {
+    "route": "/services",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "services-mobile.jpg",
+    "legacy": "../phase-00/services-mobile.jpg"
+  },
+  {
+    "route": "/packages",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "packages-mobile.jpg",
+    "legacy": "../phase-00/packages-mobile.jpg"
+  },
+  {
+    "route": "/journal",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "journal-mobile.jpg",
+    "legacy": "../phase-00/journal-mobile.jpg"
+  },
+  {
+    "route": "/faq",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "faq-mobile.jpg",
+    "legacy": "../phase-00/faq-mobile.jpg"
+  },
+  {
+    "route": "/contact",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": false,
+    "images": 3,
+    "overflow": false,
+    "file": "contact-mobile.jpg",
+    "legacy": "../phase-00/contact-mobile.jpg"
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 12,
+    "overflow": false,
+    "file": "home-fixture-mobile.jpg",
+    "legacy": "../phase-00/home-mobile.jpg"
+  },
+  {
+    "route": "/portfolio/phase-02-fixture-portfolio",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "portfolio--qa-linked-collection-mobile.jpg",
+    "legacy": "../phase-00/portfolio--qa-linked-collection-mobile.jpg"
+  },
+  {
+    "route": "/stories/phase-02-fixture-stories",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 12,
+    "overflow": false,
+    "file": "stories--navigation-story-mobile.jpg",
+    "legacy": "../phase-00/stories--navigation-story-mobile.jpg"
+  },
+  {
+    "route": "/services/phase-02-fixture-services",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "services--navigation-service-mobile.jpg",
+    "legacy": "../phase-00/services--navigation-service-mobile.jpg"
+  },
+  {
+    "route": "/packages/phase-02-fixture-packages",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "packages--navigation-package-mobile.jpg",
+    "legacy": "../phase-00/packages--navigation-package-mobile.jpg"
+  },
+  {
+    "route": "/journal/phase-02-fixture-journal",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 11,
+    "overflow": false,
+    "file": "journal--navigation-article-mobile.jpg",
+    "legacy": "../phase-00/journal--navigation-article-mobile.jpg"
+  },
+  {
+    "route": "/privacy-policy",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 2,
+    "overflow": false,
+    "file": "privacy-policy-mobile.jpg",
+    "legacy": "../phase-00/privacy-policy-mobile.jpg"
+  },
+  {
+    "route": "/terms-and-conditions",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 2,
+    "overflow": false,
+    "file": "terms-and-conditions-mobile.jpg",
+    "legacy": "../phase-00/terms-and-conditions-mobile.jpg"
+  },
+  {
+    "route": "/cookie-policy",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 200,
+    "fixture": true,
+    "images": 2,
+    "overflow": false,
+    "file": "cookie-policy-mobile.jpg",
+    "legacy": "../phase-00/cookie-policy-mobile.jpg"
+  },
+  {
+    "route": "/phase-02-missing",
+    "viewport": {
+      "width": 375,
+      "height": 850
+    },
+    "status": 404,
+    "fixture": false,
+    "images": 2,
+    "overflow": false,
+    "file": "404-mobile.jpg",
+    "legacy": "../phase-00/404-mobile.jpg"
+  }
+]

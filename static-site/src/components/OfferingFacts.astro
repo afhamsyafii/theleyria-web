@@ -1,0 +1,38 @@
+---
+import { priceLabel, type PublicEntry } from "../utils/public-content";
+interface Props {
+    item: PublicEntry;
+    subheading?: "h3" | "h4";
+}
+const { item, subheading: Heading = "h3" } = Astro.props;
+const labelledPrice = priceLabel(item.price, item.quotation);
+const details = [
+    ["Coverage", item.coverage],
+    ["Photographers", item.photographers],
+    ["Cinematographers", item.cinematographers],
+].filter(([, value]) => value !== undefined);
+---
+
+{labelledPrice && (
+    <p class="mt-6 text-sm uppercase tracking-wider">{labelledPrice}</p>
+)}
+{details.length > 0 && (
+    <dl class="mt-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-3 text-sm">
+        {details.map(([label, value]) => (
+            <>
+                <dt class="font-normal">{label}</dt>
+                <dd>{value}</dd>
+            </>
+        ))}
+    </dl>
+)}
+{item.groups.map((group) => (
+    <div class="mt-8">
+        <Heading class="eyebrow">{group.label}</Heading>
+        <ul class="editorial-copy mt-4 list-disc space-y-2 pl-5">
+            {group.items.map((label) => (
+                <li>{label}</li>
+            ))}
+        </ul>
+    </div>
+))}

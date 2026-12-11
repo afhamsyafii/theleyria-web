@@ -1,0 +1,127 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import copy from "../data/legacy-copy.json";
+import site from "../data/site.json";
+import { entriesFor } from "../utils/public-content";
+
+const text = copy.contact;
+const fields = [
+    ["Full name", "text"],
+    ["Email", "email"],
+    ["Phone / WhatsApp", "tel"],
+    ["Partner’s name", "text"],
+    ["Wedding / event date", "date"],
+    ["Venue / location", "text"],
+] as const;
+---
+
+<BaseLayout title={text.seo_title} description={text.seo_description}>
+    <PageHero
+        title={text.hero_title}
+        eyebrow={text.hero_eyebrow}
+        intro={text.hero_intro}
+    />
+    <Section class="editorial-split">
+        <div>
+            <p class="eyebrow">{text.section_1_p_1}</p>
+            <h2 class="editorial-heading mt-6">
+                {text.section_1_h2_1}
+                <br />
+                {text.section_1_h2_2} <em>{text.section_1_em_1}</em>
+            </h2>
+            <p class="editorial-copy mt-6">{text.section_1_p_2}</p>
+            <p class="editorial-copy mt-6">{text.section_1_p_3}</p>
+            <p class="editorial-copy mt-6">
+                {site.location} · {site.serviceAreas}
+            </p>
+            <details class="editorial-copy mt-8">
+                <summary class="cursor-pointer underline">
+                    How your enquiry information is used
+                </summary>
+                <p class="mt-4">
+                    Online enquiries are currently unavailable. This page does
+                    not collect or send your details.
+                </p>
+            </details>
+        </div>
+        <div>
+            <p
+                id="enquiry-status"
+                class="editorial-copy mb-6 border border-border bg-sand p-6"
+            >
+                Online enquiries are currently unavailable.
+            </p>
+            <fieldset
+                disabled
+                aria-describedby="enquiry-status"
+                class="grid min-w-0 gap-6 sm:grid-cols-2"
+            >
+                <legend class="sr-only">Enquiry form preview</legend>
+                {fields.map(([label, type]) => (
+                    <label>
+                        {label}
+                        <input class="editorial-input mt-2" {type} />
+                    </label>
+                ))}
+                <label>
+                    Event type
+                    <select class="editorial-input mt-2">
+                        <option>Please select</option>
+                        <option>Wedding</option>
+                        <option>Solemnisation / Nikah</option>
+                        <option>Reception</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+                <label>
+                    Interested service
+                    <select class="editorial-input mt-2">
+                        <option>Please select</option>
+                        <option>Wedding Photography</option>
+                        <option>Wedding Films</option>
+                        <option>Photography &amp; Film</option>
+                        <option>Please advise</option>
+                    </select>
+                </label>
+                {(["services", "packages"] as const).map((kind) => (
+                    <label class="sm:col-span-2">
+                        Selected {kind === "services" ? "service" : "package"}{" "}
+                        (optional)
+                        <select class="editorial-input mt-2">
+                            <option>Please advise / no selection</option>
+                            {entriesFor(kind).map((item) => (
+                                <option>{item.title}</option>
+                            ))}
+                        </select>
+                    </label>
+                ))}
+                <p class="text-sm sm:col-span-2">
+                    Selections indicate interest. Prices and availability
+                    require a written quotation.
+                </p>
+                {[
+                    "Preferred collection",
+                    "Estimated budget",
+                    "How did you find us?",
+                ].map((label) => (
+                    <label>
+                        {label} (optional)
+                        <input class="editorial-input mt-2" type="text" />
+                    </label>
+                ))}
+                <label class="sm:col-span-2">
+                    Tell us about your celebration
+                    <textarea rows="6" class="editorial-input mt-2"></textarea>
+                </label>
+                <button
+                    class="editorial-button cursor-not-allowed opacity-70 sm:col-span-2"
+                    type="button"
+                >
+                    Send your enquiry
+                </button>
+            </fieldset>
+        </div>
+    </Section>
+</BaseLayout>

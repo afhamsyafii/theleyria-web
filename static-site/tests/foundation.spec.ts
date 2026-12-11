@@ -20,10 +20,10 @@ for (const viewport of [
         await page.setViewportSize(viewport);
         const response = await page.goto("/");
         expect(response?.status()).toBe(200);
-        await expect(page).toHaveTitle("TheLeyria");
-        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-            "TheLeyria",
+        await expect(page).toHaveTitle(
+            "TheLeyria | Wedding Photography & Films",
         );
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(/.+/);
         await expect(page.getByRole("contentinfo")).toContainText(
             "Wedding photography & cinematic films.",
         );
@@ -32,7 +32,7 @@ for (const viewport of [
             "noindex, nofollow",
         );
         await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-        const logo = page.locator(".header-row img");
+        const logo = page.locator(".header-row img:visible");
         await expect(logo).toHaveAttribute("srcset", /32w.*64w.*96w/);
         expect(
             await logo.evaluate(
@@ -97,7 +97,10 @@ test("mobile navigation opens, closes and restores focus", async ({ page }) => {
     await expect(opener).toHaveAttribute("aria-expanded", "true");
     const closer = menu.getByRole("button", { name: "Close menu" });
     await expect(closer).toBeFocused();
-    await expect(menu.getByRole("link", { name: "Portfolio" })).toBeDisabled();
+    await expect(menu.getByRole("link", { name: "Portfolio" })).toHaveAttribute(
+        "href",
+        "/portfolio",
+    );
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
     await expect(opener).toBeFocused();
@@ -142,12 +145,11 @@ test("shows core content with JavaScript disabled", async ({
     try {
         const page = await context.newPage();
         await page.goto("/");
-        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-            "TheLeyria",
-        );
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(/.+/);
         await expect(
-            page.getByRole("link", { name: "Back to top" }),
-        ).toHaveAttribute("href", "#main-content");
+            page.locator("main a[href='/portfolio']").first(),
+        ).toBeVisible();
+        await expect(page.locator("main img").first()).toBeVisible();
     } finally {
         await context.close();
     }

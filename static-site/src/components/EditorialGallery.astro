@@ -1,0 +1,80 @@
+---
+import PublicPhoto from "./PublicPhoto.astro";
+import type { PublicImage } from "../utils/public-content";
+interface Props {
+    images: PublicImage[];
+    label?: string;
+    layout?:
+        | "single"
+        | "pair"
+        | "triple"
+        | "asymmetric"
+        | "gallery"
+        | "image-left"
+        | "image-right";
+}
+const {
+    images,
+    label = "Photography gallery",
+    layout = "gallery",
+} = Astro.props;
+---
+
+{images.length > 0 && (
+    <div
+        role="group"
+        aria-label={label}
+        class:list={["editorial-gallery grid gap-8", `composition-${layout}`]}
+    >
+        {images.map((image) => (
+            <figure
+                class:list={[
+                    "min-w-0",
+                    {
+                        "sm:col-span-2":
+                            layout === "gallery" && image.emphasis === "wide",
+                        "gallery-offset": image.emphasis === "pair",
+                    },
+                ]}
+            >
+                <div class="overflow-hidden bg-sand">
+                    <PublicPhoto
+                        {image}
+                        class={
+                            image.emphasis === "wide" || layout === "single"
+                                ? "aspect-[3/2] w-full object-cover"
+                                : "gallery-photo"
+                        }
+                    />
+                </div>
+                {image.caption && (
+                    <figcaption class="editorial-copy mt-4">
+                        {image.caption}
+                    </figcaption>
+                )}
+            </figure>
+        ))}
+    </div>
+)}
+
+<style>
+    @media (min-width: 40rem) {
+        .composition-gallery,
+        .composition-pair,
+        .composition-image-left,
+        .composition-image-right {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .composition-triple {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .composition-asymmetric {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            align-items: center;
+        }
+        .composition-asymmetric figure:nth-child(2),
+        .gallery-offset:nth-child(even) {
+            padding-top: 3rem;
+        }
+    }
+</style>

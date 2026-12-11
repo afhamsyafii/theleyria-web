@@ -7,6 +7,7 @@ interface Props {
     canonicalOrigin?: string;
     socialImage?: string;
     noindex?: boolean;
+    fullTitle?: boolean;
 }
 
 const {
@@ -15,8 +16,10 @@ const {
     canonicalOrigin,
     socialImage,
     noindex = true,
+    fullTitle: useFullTitle = false,
 } = Astro.props;
-const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
+const fullTitle =
+    useFullTitle || title === site.name ? title : `${title} | ${site.name}`;
 const canonical =
     canonicalOrigin && new URL(Astro.url.pathname, canonicalOrigin).href;
 const image =

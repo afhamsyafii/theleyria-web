@@ -26,3 +26,11 @@ Exclude raw records, database identifiers unless required for a reviewed legacy 
 2. Owner reviews source rights, consent, contact values and effective policy dates. Record approval and checked URLs separately from public payloads. Use approved empty states where export is unavailable.
 3. Map slugs and relations into schema-validated local JSON and Markdown. Reject invalid pricing, unsupported blocks, raw HTML, unapproved external URLs, duplicate slugs, broken references, path traversal and disallowed media types.
 4. Compare the generated route/sitemap and emitted assets to the approved manifest. Review HTML and JS/search indices for leaks, and inspect media visually. Require deploy/rebuild and affected CDN purge after withdrawal. Verify 404 for former public assets where appropriate, understanding previously downloaded copies cannot be revoked.
+
+## Phase 02 content boundary
+
+The ordinary build reads `static-site/src/data/public-content.json` and the trusted editorial collection under `static-site/src/content/editorial/`. The JSON catalogue is currently empty. Its strict schemas accept only the documented public fields, local raster asset keys, enumerated providers and public prices. Duplicate routes or missing referenced media fail the build. Related cards resolve only to entries in the public input. Only effective legal pages are emitted. Add approved JSON/Markdown and approved local derivatives during Phase 03.
+
+Static fallback prose is a reviewed extraction of legacy template configuration. The three legacy stock image IDs used for the hero, investment and closing compositions are sample imagery, separate from studio work. No unverified email, phone number, address, rates or social links were imported. The owner still needs to verify the public contact channels, legal releases, content/media rights and public metadata before release.
+
+`tests/fixtures/` has synthetic route data, a synthetic Markdown article and fictional policy revisions. The explicit fixture command uses a separate content source, cache and build directory. An ordinary output scan checks that fixture paths and synthetic content are absent. No production database or media storage was accessed.

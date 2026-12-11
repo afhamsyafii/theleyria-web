@@ -1,0 +1,61 @@
+---
+import PublicPhoto from "./PublicPhoto.astro";
+import {
+    entryHref,
+    priceLabel,
+    type PublicEntry,
+} from "../utils/public-content";
+
+interface Props {
+    item: PublicEntry;
+    home?: boolean;
+    featured?: boolean;
+}
+const { item, home = false, featured = false } = Astro.props;
+const cta = {
+    portfolio: "View collection",
+    stories: "Read the story",
+    services: "Explore service",
+    packages: "View collection",
+    journal: "Read article",
+}[item.collection];
+const price = priceLabel(item.price, item.quotation);
+---
+
+<article
+    class:list={["content-card min-w-0", { "journal-featured": featured }]}
+>
+    <a
+        href={entryHref(item)}
+        aria-label={`${cta} — ${item.title}`}
+        class:list={["group block", { "featured-card": featured }]}
+    >
+        {item.cover && (
+            <div
+                class:list={[
+                    "overflow-hidden bg-sand",
+                    home || featured ? "aspect-[3/2]" : "aspect-[4/5]",
+                ]}
+            >
+                <PublicPhoto
+                    image={item.cover}
+                    class="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                />
+            </div>
+        )}
+        <div class="pt-7">
+            {item.category && <p class="eyebrow">{item.category.label}</p>}
+            <h3 class="mt-4 font-display text-[1.65rem] leading-snug">
+                {item.title}
+            </h3>
+            <p class="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+                {item.excerpt}
+            </p>
+            {price && <p class="mt-4 text-sm">{price}</p>}
+            <span class="mt-6 inline-block text-[0.68rem] tracking-[0.24em] uppercase">
+                {cta}
+            </span>
+        </div>
+    </a>
+</article>

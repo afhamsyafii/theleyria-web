@@ -1,0 +1,250 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import Section from "./Section.astro";
+import PublicPhoto from "./PublicPhoto.astro";
+import EditorialGallery from "./EditorialGallery.astro";
+import EditorialBlocks from "./EditorialBlocks.astro";
+import OfferingFacts from "./OfferingFacts.astro";
+import ContentCard from "./ContentCard.astro";
+import FaqList from "./FaqList.astro";
+import Testimonials from "./Testimonials.astro";
+import ContactCTA from "./ContactCTA.astro";
+import {
+    content,
+    entriesFor,
+    entryHref,
+    formatDate,
+    filmHref,
+    labels,
+    linksTo,
+    priceLabel,
+    relatedTo,
+    type PublicEntry,
+} from "../utils/public-content";
+
+interface Props {
+    item: PublicEntry;
+}
+const { item } = Astro.props;
+const kind = item.collection;
+const offering = kind === "services" || kind === "packages";
+const label = labels[kind];
+const siblings = entriesFor(kind);
+const index = siblings.findIndex((candidate) => candidate.slug === item.slug);
+const previous = siblings[index - 1];
+const next = siblings[index + 1];
+const related = relatedTo(item);
+const faqs = content.faqs.filter((faq) => linksTo(faq.related, item));
+const testimonials = content.testimonials.filter((quote) =>
+    linksTo(quote.related, item),
+);
+const editorial = item.editorial
+    ? await getEntry("editorial", item.editorial)
+    : undefined;
+if (item.editorial && !editorial)
+    throw new Error(`Missing editorial entry: ${item.editorial}`);
+const Markdown = editorial ? (await render(editorial)).Content : undefined;
+const publicDetails = item.publicDetails;
+const details = publicDetails
+    ? [
+          publicDetails.couple,
+          publicDetails.venue,
+          publicDetails.location,
+          publicDetails.date && formatDate(publicDetails.date),
+      ].filter(Boolean)
+    : [];
+const film = item.film && filmHref(item.film);
+const enquiryQuery = new URLSearchParams({
+    [kind === "packages" ? "package" : "service"]: item.slug,
+});
+---
+
+<BaseLayout title={item.title} description={item.excerpt}>
+    <PageHero
+        title={item.title}
+        intro={item.excerpt}
+        eyebrow={item.category?.label}
+        sampleImage={false}
+    >
+        <nav
+            slot="breadcrumb"
+            class="mb-8 text-sm text-ivory/70"
+            aria-label="Breadcrumb"
+        >
+            <a class="underline" href={`/${kind}`}>
+                {label}
+            </a>{" "}
+            <span aria-hidden="true"> / </span>{" "}
+            <span aria-current="page">{item.title}</span>
+        </nav>
+        {details.length > 0 && (
+            <p class="mt-6 text-ivory/70">{details.join(" · ")}</p>
+        )}
+        {(item.author || item.published) && (
+            <p class="mt-6 text-sm text-ivory/70">
+                {item.author}
+                {item.author && item.published && " · "}
+                {item.published && (
+                    <time datetime={item.published}>
+                        {formatDate(item.published)}
+                    </time>
+                )}
+            </p>
+        )}
+    </PageHero>
+    {item.cover && (
+        <figure class="collection-cover bg-ink">
+            <PublicPhoto image={item.cover} sizes="100vw" priority />
+        </figure>
+    )}
+    {offering && (
+        <Section class="editorial-split">
+            <div>
+                <p class="eyebrow">A personal approach</p>
+                <h2 class="editorial-heading mt-6">
+                    The details.
+                    <br />
+                    <em>The feeling.</em>
+                </h2>
+                <OfferingFacts {item} />
+                <a
+                    class="editorial-button mt-10"
+                    href={`/contact?${enquiryQuery}`}
+                >
+                    {kind === "packages"
+                        ? "Quotation information"
+                        : "Enquire about this service"}
+                </a>
+            </div>
+            <div class="min-w-0">
+                <EditorialBlocks blocks={item.blocks} />
+            </div>
+        </Section>
+    )}
+    {!offering &&
+        (Markdown ||
+            item.blocks.length > 0 ||
+            item.gallery.length > 0 ||
+            film) && (
+            <Section>
+                {Markdown && (
+                    <div class="journal-rich editorial-copy mx-auto mb-12">
+                        <Markdown />
+                    </div>
+                )}
+                <EditorialBlocks blocks={item.blocks} />
+                {item.gallery.length > 0 && (
+                    <div
+                        class:list={{
+                            "mt-16": item.blocks.length > 0 || Markdown,
+                        }}
+                    >
+                        <EditorialGallery images={item.gallery} />
+                    </div>
+                )}
+                {film && (
+                    <div class="mt-16 border-t border-border pt-8">
+                        <h2 class="editorial-heading">Wedding film</h2>
+                        <a
+                            class="editorial-button mt-6"
+                            href={film}
+                            rel="noopener noreferrer"
+                        >
+                            Watch {item.film?.title} on{" "}
+                            {item.film?.provider === "vimeo"
+                                ? "Vimeo"
+                                : "YouTube"}
+                        </a>
+                    </div>
+                )}
+            </Section>
+        )}
+    {offering && item.gallery.length > 0 && (
+        <Section>
+            <EditorialGallery
+                images={item.gallery}
+                label="Supporting photography"
+            />
+        </Section>
+    )}
+    {kind === "packages" && item.additions.length > 0 && (
+        <Section>
+            <p class="eyebrow">Consider your day</p>
+            <h2 class="editorial-heading mt-6">Optional additions.</h2>
+            <p class="editorial-copy mt-6">
+                Discuss these additions with the studio. Each currency amount is
+                independent.
+            </p>
+            <div class="mt-12 grid gap-10 md:grid-cols-2">
+                {item.additions.map((addon) => (
+                    <article class="border-t border-border py-8">
+                        <h3 class="text-3xl">{addon.title}</h3>
+                        <p class="editorial-copy mt-4">{addon.description}</p>
+                        {addon.price && (
+                            <p class="mt-5">{priceLabel(addon.price)}</p>
+                        )}
+                    </article>
+                ))}
+            </div>
+        </Section>
+    )}
+    {(previous || next) && (
+        <nav
+            class="editorial-wrap flex flex-wrap justify-between gap-8 pb-16 pt-10"
+            aria-label={`Adjacent ${label.toLowerCase()} entries`}
+        >
+            {previous && (
+                <a class="link-underline" href={entryHref(previous)}>
+                    ← {previous.title}
+                </a>
+            )}
+            {next && (
+                <a class="link-underline" href={entryHref(next)}>
+                    {next.title} →
+                </a>
+            )}
+        </nav>
+    )}
+    {related.length > 0 && (
+        <Section>
+            <h2 class="editorial-heading mb-10">
+                {kind === "journal"
+                    ? "Continue exploring"
+                    : "Related work and offerings"}
+            </h2>
+            <div class="gallery-grid">
+                {related.map((target) => (
+                    <ContentCard item={target} />
+                ))}
+            </div>
+        </Section>
+    )}
+    {faqs.length > 0 && (
+        <Section>
+            <h2 class="editorial-heading mb-10">Related FAQs</h2>
+            <FaqList items={faqs} />
+        </Section>
+    )}
+    {testimonials.length > 0 && (
+        <Section>
+            <h2 class="editorial-heading">Kind words</h2>
+            <Testimonials items={testimonials} />
+        </Section>
+    )}
+    <ContactCTA />
+</BaseLayout>
+
+<style>
+    .journal-rich :global(p + p) {
+        margin-top: 1.5rem;
+    }
+    .journal-rich :global(ul) {
+        list-style: disc;
+        padding-left: 1.5rem;
+    }
+    .journal-rich :global(a) {
+        text-decoration: underline;
+    }
+</style>

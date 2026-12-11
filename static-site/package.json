@@ -15,7 +15,9 @@
         "lint": "eslint .",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "test": "npm run build && playwright test"
+        "build:fixtures": "node tests/fixture-astro.mjs build",
+        "preview:fixtures": "node tests/fixture-astro.mjs preview",
+        "test": "npm run build && npm run build:fixtures && playwright test"
     },
     "dependencies": {
         "@fontsource-variable/cormorant-garamond": "5.3.1",

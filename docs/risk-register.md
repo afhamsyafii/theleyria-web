@@ -11,3 +11,13 @@
 | URL/search regression | Legacy filters and paging use query state; former slugs and eligible routes are data-driven. | Obtain approved slug/alias map, test search and route compatibility, return real 404s, make canonical/sitemap consistent and noindex preview. |
 | Quota and external asset availability | Free limits verified from docs, account usage and final corpus are unknown. Existing external media depend on network and licence. | Budget asset variants/files and build usage, check licence and self-host approved derivatives and fonts. Keep large films as approved click-to-load links/embeds. |
 | Static bundle leaks or stale indexing | No static build exists yet. Public search bundles and metadata can unintentionally include hidden fields. | Schema allowlist with negative fixtures, scan generated HTML/JS and image metadata, validate robots and purge plan. |
+
+## Phase 02 status
+
+| Open gate | Current evidence |
+| --- | --- |
+| Content, rights and privacy | Ordinary detail and legal routes are gated. Three stock photographs use the same public Unsplash IDs already in Blade, served as local sample derivatives. Confirm source terms and all owner media rights before publication. |
+| Interactions | No enquiry transmission. Phase 04 must verify WhatsApp, scope, keyboard/touch lightbox, paging, interactive compare and video consent. |
+| Audit | The same four moderate dependency entries occur in Astro's SVG tooling. Build inputs use raster photos and trusted inline icons. Evaluate a supported upstream fix before release. |
+| Account controls | GitHub Billing & plans blocked Phase 01. See [Phase 02 test report](phase-02-test-report.md) for the current run. External deployment hooks remain owner-controlled and unverified. |
+| Production SEO and deployment | Preview safeguards retained. Cloudflare project, domain, redirects, cache and media withdrawal are still pending later owner approval. |

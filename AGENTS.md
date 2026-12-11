@@ -106,3 +106,8 @@
 
 - The static project lives in `static-site/`. Run its npm commands there and restrict generated output to `static-site/dist/`. Keep the Laravel root as the visual and behaviour reference until the approved migration phases retire it.
 - Use the [foundation workflow](docs/static-foundation.md) and [design token reference](docs/static-design-tokens.md) for development, verification and comparisons. Preview content must stay non-indexable until release approval.
+
+## Astro public reconstruction
+
+- The owner-approved static conversion contract governs work under `static-site/`. The Laravel-specific sections continue to protect the unchanged Laravel reference.
+- Keep synthetic records under `static-site/tests/fixtures/`. Use the explicit fixture build to exercise content-gated routes. The ordinary `static-site/dist/` must never contain fixtures.

@@ -1,0 +1,40 @@
+---
+import ResponsiveImage from "./ResponsiveImage.astro";
+import sample from "../assets/editorial/hero.webp";
+
+interface Props {
+    title: string;
+    eyebrow?: string;
+    intro?: string;
+    sampleImage?: boolean;
+}
+const { title, eyebrow, intro, sampleImage = true } = Astro.props;
+---
+
+<section class="page-hero relative isolate overflow-hidden bg-ink text-ivory">
+    {sampleImage && (
+        <div class="absolute inset-0 -z-10" aria-hidden="true">
+            <ResponsiveImage
+                src={sample}
+                alt=""
+                class="h-full w-full object-cover opacity-25"
+                widths={[640, 960, 1440, 1920]}
+                sizes="100vw"
+                priority
+            />
+            <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/60 to-ink/40"></div>
+        </div>
+    )}
+    <div class="editorial-wrap">
+        <slot name="breadcrumb" />
+        {eyebrow && <p class="eyebrow text-ivory/70">{eyebrow}</p>}
+        <h1 class="editorial-reveal">{title}</h1>
+        {intro && <p class="hero-intro">{intro}</p>}
+        <slot />
+        {sampleImage && (
+            <p class="mt-10 text-xs text-ivory/70">
+                Visual study · Sample imagery from the homepage
+            </p>
+        )}
+    </div>
+</section>

@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import FaqList from "../components/FaqList.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import legacy from "../data/legacy-copy.json";
+import { content } from "../utils/public-content";
+
+const copy = legacy.faq;
+const categories = new Map(
+    content.faqs.flatMap((item) =>
+        item.category
+            ? [[item.category.slug, item.category.label] as const]
+            : [],
+    ),
+);
+---
+
+<BaseLayout title={copy.seo_title} description={copy.seo_description}>
+    <PageHero
+        title={copy.hero_title}
+        eyebrow={copy.hero_eyebrow}
+        intro={copy.hero_intro}
+    />
+    <Section>
+        <div data-catalogue>
+            <form action="/faq" method="get" class="mb-10">
+                <label for="faq-search" class="eyebrow">
+                    Find an answer
+                </label>
+                <input
+                    id="faq-search"
+                    name="q"
+                    type="search"
+                    maxlength="200"
+                    class="editorial-input mt-4 mb-6"
+                    placeholder="Search questions, answers or categories"
+                />
+                <button class="editorial-button" type="submit">
+                    Search questions
+                </button>
+            </form>
+            <nav aria-label="FAQ categories" class="mb-10 flex flex-wrap gap-3">
+                <a
+                    class="gallery-filter"
+                    href="/faq"
+                    data-category=""
+                    aria-current="page"
+                >
+                    All questions
+                </a>
+                {[...categories].map(([slug, label]) => (
+                    <a
+                        class="gallery-filter"
+                        href={`/faq?category=${slug}`}
+                        data-category={slug}
+                    >
+                        {label}
+                    </a>
+                ))}
+            </nav>
+            {content.faqs.length ? (
+                <>
+                    {content.faqs.map((item) => (
+                        <div
+                            data-catalogue-item
+                            data-item-category={item.category?.slug}
+                            data-item-search={`${item.question} ${item.answer} ${item.category?.label ?? ""}`}
+                        >
+                            <FaqList items={[item]} />
+                        </div>
+                    ))}
+                    <p
+                        data-no-results
+                        role="status"
+                        class="editorial-copy mt-8"
+                        hidden
+                    >
+                        No matching questions.
+                    </p>
+                </>
+            ) : (
+                <div class="editorial-copy">
+                    <h2 class="editorial-heading">
+                        Answers are being prepared.
+                    </h2>
+                    <p class="mt-6">
+                        Published answers will appear here after review.
+                    </p>
+                </div>
+            )}
+        </div>
+    </Section>
+    <ContactCTA />
+</BaseLayout>
+<script>
+    import { setupCatalogue } from "../scripts/catalogue";
+    setupCatalogue();
+</script>

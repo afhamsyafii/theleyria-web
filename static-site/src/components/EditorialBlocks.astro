@@ -1,0 +1,137 @@
+---
+import EditorialGallery from "./EditorialGallery.astro";
+import {
+    content,
+    entryHref,
+    filmHref,
+    type PublicBlock,
+} from "../utils/public-content";
+interface Props {
+    blocks: PublicBlock[];
+}
+const { blocks } = Astro.props;
+---
+
+<div class="mx-auto grid max-w-5xl gap-14 sm:gap-20">
+    {blocks.map((block) => {
+        switch (block.type) {
+            case "text":
+                return (
+                    <div
+                        class:list={[
+                            "editorial-copy mx-auto w-full",
+                            { "text-center": block.align === "center" },
+                        ]}
+                    >
+                        {block.heading && (
+                            <h2 class="editorial-heading mb-6">
+                                {block.heading}
+                            </h2>
+                        )}
+                        {block.subheading && (
+                            <p class="eyebrow mb-6">{block.subheading}</p>
+                        )}
+                        <p class="whitespace-pre-line">{block.text}</p>
+                    </div>
+                );
+            case "quote":
+                return (
+                    <figure class="mx-auto max-w-2xl border-y border-border py-10 text-center">
+                        <blockquote class="text-3xl italic sm:text-4xl">
+                            {block.text}
+                        </blockquote>
+                        {block.credit && (
+                            <figcaption class="eyebrow mt-6">
+                                {block.credit}
+                            </figcaption>
+                        )}
+                    </figure>
+                );
+            case "images":
+                return (
+                    <div
+                        class:list={{
+                            "editorial-split items-center":
+                                block.text &&
+                                (block.layout === "image-left" ||
+                                    block.layout === "image-right"),
+                        }}
+                    >
+                        <div
+                            class:list={{
+                                "lg:order-2": block.layout === "image-right",
+                            }}
+                        >
+                            <EditorialGallery
+                                images={block.images}
+                                layout={block.layout}
+                            />
+                        </div>
+                        {block.text && (
+                            <p class="editorial-copy whitespace-pre-line">
+                                {block.text}
+                            </p>
+                        )}
+                    </div>
+                );
+            case "divider":
+                return (
+                    <hr
+                        class:list={[
+                            "mx-auto w-24 border-t border-border",
+                            { "my-12": block.spacing === "roomy" },
+                        ]}
+                    />
+                );
+            case "link": {
+                const target = content.entries.find(
+                    (item) =>
+                        item.collection === block.target.collection &&
+                        item.slug === block.target.slug,
+                );
+                return (
+                    target && (
+                        <p class="editorial-copy mx-auto w-full">
+                            <a href={entryHref(target)} class="link-underline">
+                                {block.label}
+                            </a>
+                        </p>
+                    )
+                );
+            }
+            case "film":
+                return (
+                    <p class="editorial-copy mx-auto w-full">
+                        <a
+                            class="editorial-button"
+                            href={filmHref(block.film)}
+                            rel="noopener noreferrer"
+                        >
+                            Watch {block.film.title} on{" "}
+                            {block.film.provider === "vimeo"
+                                ? "Vimeo"
+                                : "YouTube"}
+                        </a>
+                    </p>
+                );
+            case "list": {
+                const List = block.numbered ? "ol" : "ul";
+                return (
+                    <div class="editorial-copy mx-auto w-full">
+                        <h2 class="editorial-heading mb-6">{block.heading}</h2>
+                        <List
+                            class:list={[
+                                "space-y-2 pl-6",
+                                block.numbered ? "list-decimal" : "list-disc",
+                            ]}
+                        >
+                            {block.items.map((item) => (
+                                <li>{item}</li>
+                            ))}
+                        </List>
+                    </div>
+                );
+            }
+        }
+    })}
+</div>
