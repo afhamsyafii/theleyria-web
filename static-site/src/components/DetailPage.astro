@@ -61,7 +61,10 @@ const enquiryQuery = new URLSearchParams({
 });
 ---
 
-<BaseLayout title={item.title} description={item.excerpt}>
+<BaseLayout
+    title={item.seo?.title ?? item.title}
+    description={item.seo?.description ?? item.excerpt}
+>
     <PageHero
         title={item.title}
         intro={item.excerpt}
@@ -119,6 +122,11 @@ const enquiryQuery = new URLSearchParams({
                 </a>
             </div>
             <div class="min-w-0">
+                {item.description && (
+                    <p class="editorial-copy mb-8 whitespace-pre-line">
+                        {item.description}
+                    </p>
+                )}
                 <EditorialBlocks blocks={item.blocks} />
             </div>
         </Section>

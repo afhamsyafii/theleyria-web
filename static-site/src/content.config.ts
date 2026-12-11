@@ -1,6 +1,6 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
-import { z } from "astro/zod";
+import { z } from "zod";
 
 const editorial = defineCollection({
     loader: glob({
@@ -10,10 +10,7 @@ const editorial = defineCollection({
                 : "./src/content/editorial",
         pattern: "**/*.md",
     }),
-    schema: z.strictObject({
-        title: z.string().min(1),
-        description: z.string().min(1),
-    }),
+    schema: z.strictObject({}),
 });
 
 export const collections = { editorial };

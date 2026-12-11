@@ -1,15 +1,7 @@
-import site from "../data/site.json";
+import { site } from "./site.ts";
 
-export interface NavigationItem {
-    path: string;
-    label: string;
-    enabled?: boolean;
-    desktopSide?: string;
-    desktopLabel?: string;
-    mobileOrder?: number;
-    footerOrder?: number;
-    footerLabel?: string;
-}
+import type { NavigationItem } from "../content-model/settings.ts";
+export type { NavigationItem } from "../content-model/settings.ts";
 
 const navigation: readonly NavigationItem[] = site.navigation;
 

@@ -1,0 +1,69 @@
+import { z } from "zod";
+import { text } from "./schema.ts";
+import { isPublicHttps, publicPages } from "./validation.ts";
+
+const international = z.string().regex(/^\+[1-9]\d{7,14}$/);
+const navigation = z.strictObject({
+    path: z.enum(publicPages),
+    label: text,
+    enabled: z.boolean().optional(),
+    desktopSide: z.enum(["left", "right"]).optional(),
+    desktopLabel: text.optional(),
+    footerLabel: text.optional(),
+    mobileOrder: z.number().int().nonnegative().optional(),
+    footerOrder: z.number().int().nonnegative().optional(),
+});
+const https = z.string().refine(isPublicHttps);
+const settings = z.strictObject({
+    name: text,
+    tagline: text,
+    location: text,
+    serviceAreas: text,
+    canonicalOrigin: z
+        .string()
+        .refine(
+            (value) => isPublicHttps(value) && value === new URL(value).origin,
+        )
+        .nullable(),
+    defaultSeo: z.strictObject({
+        title: text.max(160),
+        description: text.max(320),
+    }),
+    contact: z
+        .strictObject({
+            approval: z.literal("public"),
+            email: z.email().optional(),
+            phone: international.optional(),
+            whatsapp: international.optional(),
+            social: z
+                .array(z.strictObject({ label: text, url: https }))
+                .default([]),
+        })
+        .optional(),
+    navigation: z.array(navigation),
+});
+
+export function validateSettings(
+    input: unknown,
+    filename = "src/data/site.json",
+) {
+    const result = settings.safeParse(input);
+    if (!result.success)
+        throw new Error(
+            result.error.issues
+                .map(
+                    (issue) =>
+                        `${filename}: ${issue.path.join(".") || "settings"}: ${issue.code}`,
+                )
+                .join("\n"),
+        );
+    if (
+        new Set(result.data.navigation.map((item) => item.path)).size !==
+        result.data.navigation.length
+    ) {
+        throw new Error(`${filename}: navigation: duplicate public path`);
+    }
+    return result.data;
+}
+
+export type NavigationItem = z.infer<typeof navigation>;

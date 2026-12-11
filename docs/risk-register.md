@@ -21,3 +21,13 @@
 | Audit | The same four moderate dependency entries occur in Astro's SVG tooling. Build inputs use raster photos and trusted inline icons. Evaluate a supported upstream fix before release. |
 | Account controls | GitHub Billing & plans blocked Phase 01. See [Phase 02 test report](phase-02-test-report.md) for the current run. External deployment hooks remain owner-controlled and unverified. |
 | Production SEO and deployment | Preview safeguards retained. Cloudflare project, domain, redirects, cache and media withdrawal are still pending later owner approval. |
+
+## Phase 03A status
+
+| Risk | Evidence and gate |
+| --- | --- |
+| Unconfirmed pricing | All 14 candidate values remain outside Astro inputs with pricing mode unset. Owner confirms each public display amount and copy. |
+| Publication boundaries | Separate approval enums and validation reject synthetic records, unknown/private fields, orphaned relationships, unsafe Markdown and unlisted media. Technical validation does not prove consent; an owner-reviewed PR controls promotion. |
+| Media revocation | The approved media manifest enforces current use and raster preparation. Verify affected build outputs and cache invalidation after a separately authorized deployment. |
+| SEO and routing | Canonical and alias values can be prepared in validated inputs. Indexing, redirects, canonical delivery and Cloudflare deployment remain gated. |
+| Dependency advisories | Known moderate Astro SVG build dependency chain remains reviewable; validated media only permits static raster assets. Laravel dependency auditing remains enabled and runs separately. |

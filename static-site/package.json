@@ -17,14 +17,19 @@
         "format:check": "prettier --check .",
         "build:fixtures": "node tests/fixture-astro.mjs build",
         "preview:fixtures": "node tests/fixture-astro.mjs preview",
-        "test": "npm run build && npm run build:fixtures && playwright test"
+        "test": "npm run test:content && npm run build && npm run build:fixtures && playwright test",
+        "content:validate": "node scripts/validate-content.mjs",
+        "test:content": "node --test tests/content-validation.node.mjs"
     },
     "dependencies": {
         "@fontsource-variable/cormorant-garamond": "5.3.1",
         "@fontsource-variable/jost": "5.3.1",
         "@tailwindcss/vite": "4.3.5",
         "astro": "7.5.0",
-        "tailwindcss": "4.3.5"
+        "satteri": "0.11.7",
+        "sharp": "0.35.6",
+        "tailwindcss": "4.3.5",
+        "zod": "4.6.7"
     },
     "devDependencies": {
         "@astrojs/check": "0.9.12",

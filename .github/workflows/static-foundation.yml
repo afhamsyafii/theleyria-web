@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - 'static-site/**'
+      - 'docs/content-templates/**'
       - '.github/workflows/static-foundation.yml'
   push:
     branches: [main]
     paths:
       - 'static-site/**'
+      - 'docs/content-templates/**'
       - '.github/workflows/static-foundation.yml'
 
 permissions:
@@ -28,6 +30,7 @@ jobs:
           cache: npm
           cache-dependency-path: static-site/package-lock.json
       - run: npm ci
+      - run: npm run content:validate
       - run: npm run check
       - run: npm run lint
       - run: npm run format:check

@@ -76,5 +76,9 @@
             "footerOrder": 7,
             "enabled": true
         }
-    ]
+    ],
+    "defaultSeo": {
+        "title": "TheLeyria | Wedding Photography & Films",
+        "description": "Wedding photography & cinematic films."
+    }
 }

@@ -5,6 +5,7 @@ import PublicPhoto from "../components/PublicPhoto.astro";
 import ContentCard from "../components/ContentCard.astro";
 import Testimonials from "../components/Testimonials.astro";
 import legacy from "../data/legacy-copy.json";
+import { site } from "../utils/site";
 import hero from "../assets/editorial/hero.webp";
 import investment from "../assets/editorial/investment.webp";
 import closing from "../assets/editorial/closing.webp";
@@ -19,16 +20,16 @@ const copy = legacy.home;
 const allStories = entriesFor("stories");
 const featured = allStories.find((item) => item.featured);
 const stories = allStories.filter((item) => item !== featured).slice(0, 3);
-const portfolios = entriesFor("portfolio").slice(0, 3);
-const packages = entriesFor("packages").slice(0, 3);
+const featuredFirst = (kind: "portfolio" | "packages") =>
+    entriesFor(kind)
+        .sort((a, b) => Number(b.featured) - Number(a.featured))
+        .slice(0, 3);
+const portfolios = featuredFirst("portfolio");
+const packages = featuredFirst("packages");
 const testimonials = content.testimonials.slice(0, 3);
 ---
 
-<BaseLayout
-    title="TheLeyria | Wedding Photography & Films"
-    description={copy.hero_p_4}
-    home
->
+<BaseLayout title={site.defaultSeo.title} description={copy.hero_p_4} home>
     <section class="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink">
         <div class="absolute inset-0 -z-20">
             <ResponsiveImage

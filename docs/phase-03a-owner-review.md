@@ -1,0 +1,7 @@
+# Phase 03A owner review
+
+The catalogue format, shared validation, local migration dry run and media preparation are ready for review. Ordinary output still has no approved commercial packages, client portfolio projects, stories, testimonials, FAQs, Journal entries or legal revisions. Business fallback copy and the existing sample photographs remain the public shell. The fourteen proposed package amounts stay in the owner worksheet, with unset pricing modes. [Candidate manifest](content-templates/candidate-catalogue.json) · [Owner worksheet](phase-03a-catalogue-review.md)
+
+Review the [content architecture](phase-03a-content-architecture.md), validate a representative approved bundle with the [migration workflow](phase-03a-migration-framework.md), and confirm what can be released. The [maintenance guide](content-maintenance-guide.md) covers price edits, services, gallery assets, approved publication, preview and PR review. [Test evidence](phase-03a-test-report.md)
+
+**Recommendation — GO for Phase 03B preparation after explicit owner approval and receipt of the first allowlisted content/media batch.** Content can arrive incrementally. Obtain confirmed service copy, each package's price display mode and details, public contact channels, consented photo derivatives, publishing permissions, legal revisions and any approved aliases before promoting the relevant records. Phase 03B, WhatsApp activation, production SEO and deployment have their own approval gates.

@@ -1,14 +1,53 @@
 {
+    "version": 1,
+    "categories": [
+        {
+            "domain": "portfolio",
+            "slug": "fixture-category",
+            "label": "Fixture category"
+        },
+        {
+            "domain": "stories",
+            "slug": "fixture-category",
+            "label": "Fixture category"
+        },
+        {
+            "domain": "services",
+            "slug": "fixture-category",
+            "label": "Fixture category"
+        },
+        {
+            "domain": "packages",
+            "slug": "fixture-category",
+            "label": "Fixture category"
+        },
+        {
+            "domain": "journal",
+            "slug": "fixture-category",
+            "label": "Fixture category"
+        },
+        {
+            "domain": "faq",
+            "slug": "fixture-category",
+            "label": "Fixture category"
+        }
+    ],
+    "media": [
+        {
+            "asset": "logo-dark.png",
+            "approval": "fixture",
+            "usageRightsApproved": true
+        }
+    ],
+    "aliases": [],
+    "externalLinks": [],
     "entries": [
         {
             "collection": "portfolio",
             "slug": "phase-02-fixture-portfolio",
             "title": "Phase 02 Fixture Portfolio",
             "excerpt": "Synthetic material for isolated template testing.",
-            "category": {
-                "slug": "fixture-category",
-                "label": "Fixture category"
-            },
+            "category": "fixture-category",
             "featured": true,
             "cover": {
                 "asset": "logo-dark.png",
@@ -68,17 +107,17 @@
                     "type": "quote",
                     "text": "Synthetic quote for template verification."
                 }
-            ]
+            ],
+            "id": "phase-02-fixture-portfolio",
+            "approval": "fixture",
+            "order": 0
         },
         {
             "collection": "stories",
             "slug": "phase-02-fixture-stories",
             "title": "Phase 02 Fixture Stories",
             "excerpt": "Synthetic material for isolated template testing.",
-            "category": {
-                "slug": "fixture-category",
-                "label": "Fixture category"
-            },
+            "category": "fixture-category",
             "featured": true,
             "cover": {
                 "asset": "logo-dark.png",
@@ -143,17 +182,17 @@
                 "provider": "vimeo",
                 "id": "123456789",
                 "title": "Synthetic film link"
-            }
+            },
+            "id": "phase-02-fixture-stories",
+            "approval": "fixture",
+            "order": 1
         },
         {
             "collection": "services",
             "slug": "phase-02-fixture-services",
             "title": "Phase 02 Fixture Services",
             "excerpt": "Synthetic material for isolated template testing.",
-            "category": {
-                "slug": "fixture-category",
-                "label": "Fixture category"
-            },
+            "category": "fixture-category",
             "featured": true,
             "cover": {
                 "asset": "logo-dark.png",
@@ -213,17 +252,18 @@
                     "type": "quote",
                     "text": "Synthetic quote for template verification."
                 }
-            ]
+            ],
+            "id": "phase-02-fixture-services",
+            "approval": "fixture",
+            "order": 2,
+            "serviceType": "wedding-photography"
         },
         {
             "collection": "packages",
             "slug": "phase-02-fixture-packages",
             "title": "Phase 02 Fixture Packages",
             "excerpt": "Synthetic material for isolated template testing.",
-            "category": {
-                "slug": "fixture-category",
-                "label": "Fixture category"
-            },
+            "category": "fixture-category",
             "featured": true,
             "cover": {
                 "asset": "logo-dark.png",
@@ -307,17 +347,20 @@
                         "mode": "exact"
                     }
                 }
-            ]
+            ],
+            "id": "phase-02-fixture-packages",
+            "approval": "fixture",
+            "order": 3,
+            "service": "phase-02-fixture-services",
+            "tier": "basic",
+            "eventCoverage": "one-event"
         },
         {
             "collection": "journal",
             "slug": "phase-02-fixture-journal",
             "title": "Phase 02 Fixture Journal",
             "excerpt": "Synthetic material for isolated template testing.",
-            "category": {
-                "slug": "fixture-category",
-                "label": "Fixture category"
-            },
+            "category": "fixture-category",
             "featured": true,
             "cover": {
                 "asset": "logo-dark.png",
@@ -379,7 +422,10 @@
                 }
             ],
             "editorial": "phase-02-fixture-article",
-            "published": "2025-01-20"
+            "published": "2025-01-20",
+            "id": "phase-02-fixture-journal",
+            "approval": "fixture",
+            "order": 4
         },
         {
             "collection": "journal",
@@ -404,14 +450,24 @@
                         "slug": "phase-02-fixture-stories"
                     }
                 }
-            ]
+            ],
+            "id": "phase-02-fixture-adjacent-article",
+            "approval": "fixture",
+            "order": 5,
+            "published": "2025-01-20"
         },
         {
             "collection": "packages",
             "slug": "phase-02-fixture-comparison",
             "title": "Phase 02 Fixture Comparison",
             "excerpt": "Synthetic second package.",
-            "quotation": true
+            "quotation": true,
+            "id": "phase-02-fixture-comparison",
+            "approval": "fixture",
+            "order": 6,
+            "service": "phase-02-fixture-services",
+            "tier": "premium",
+            "eventCoverage": "one-event"
         }
     ],
     "testimonials": [
@@ -427,23 +483,25 @@
                     "collection": "stories",
                     "slug": "phase-02-fixture-stories"
                 }
-            ]
+            ],
+            "id": "phase-02-fixture-testimonial-1",
+            "approval": "fixture",
+            "publicationConsent": true
         }
     ],
     "faqs": [
         {
             "question": "How does the fixture accordion work?",
             "answer": "This answer exists only in the isolated test build.",
-            "category": {
-                "slug": "fixture-category",
-                "label": "Fixture category"
-            },
+            "category": "fixture-category",
             "related": [
                 {
                     "collection": "packages",
                     "slug": "phase-02-fixture-packages"
                 }
-            ]
+            ],
+            "id": "phase-02-fixture-faq-1",
+            "approval": "fixture"
         }
     ],
     "policies": [
@@ -458,7 +516,8 @@
                     "heading": "Synthetic policy section",
                     "text": "Fixture wording. It is not a studio policy."
                 }
-            ]
+            ],
+            "approval": "fixture"
         },
         {
             "slug": "terms-and-conditions",
@@ -471,7 +530,8 @@
                     "heading": "Synthetic policy section",
                     "text": "Fixture wording. It is not a studio policy."
                 }
-            ]
+            ],
+            "approval": "fixture"
         },
         {
             "slug": "cookie-policy",
@@ -484,7 +544,8 @@
                     "heading": "Synthetic policy section",
                     "text": "Fixture wording. It is not a studio policy."
                 }
-            ]
+            ],
+            "approval": "fixture"
         }
     ]
 }

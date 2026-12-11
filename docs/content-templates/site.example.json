@@ -1,0 +1,96 @@
+{
+  "name": "TheLeyria",
+  "tagline": "Wedding photography & cinematic films.",
+  "location": "Kluang, Johor",
+  "serviceAreas": "Malaysia & Singapore",
+  "canonicalOrigin": null,
+  "navigation": [
+    {
+      "path": "/",
+      "label": "Homepage",
+      "desktopSide": "left",
+      "enabled": true
+    },
+    {
+      "path": "/about",
+      "label": "About",
+      "desktopSide": "left",
+      "footerOrder": 1,
+      "enabled": true
+    },
+    {
+      "path": "/services",
+      "label": "Services",
+      "desktopSide": "left",
+      "footerOrder": 4,
+      "enabled": true
+    },
+    {
+      "path": "/stories",
+      "label": "Stories",
+      "desktopLabel": "Story",
+      "footerLabel": "Wedding Stories",
+      "desktopSide": "right",
+      "footerOrder": 3,
+      "enabled": true
+    },
+    {
+      "path": "/portfolio",
+      "label": "Portfolio",
+      "desktopSide": "right",
+      "footerOrder": 2,
+      "enabled": true
+    },
+    {
+      "path": "/contact",
+      "label": "Contact",
+      "desktopSide": "right",
+      "footerOrder": 9,
+      "enabled": true
+    },
+    {
+      "path": "/packages",
+      "label": "Packages",
+      "mobileOrder": 1,
+      "footerOrder": 5,
+      "enabled": true
+    },
+    {
+      "path": "/experience",
+      "label": "Experience",
+      "mobileOrder": 2,
+      "footerOrder": 6,
+      "enabled": true
+    },
+    {
+      "path": "/faq",
+      "label": "FAQ",
+      "mobileOrder": 3,
+      "footerOrder": 8,
+      "enabled": true
+    },
+    {
+      "path": "/journal",
+      "label": "Journal",
+      "mobileOrder": 4,
+      "footerOrder": 7,
+      "enabled": true
+    }
+  ],
+  "defaultSeo": {
+    "title": "TheLeyria | Wedding Photography & Films",
+    "description": "Wedding photography & cinematic films."
+  },
+  "contact": {
+    "approval": "example-not-approved",
+    "email": "hello@example.com",
+    "phone": "+60123456789",
+    "whatsapp": "+60123456789",
+    "social": [
+      {
+        "label": "Example profile",
+        "url": "https://example.com/example"
+      }
+    ]
+  }
+}

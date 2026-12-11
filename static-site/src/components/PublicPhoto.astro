@@ -10,7 +10,7 @@ interface Props {
 }
 
 const assets = import.meta.glob<ImageMetadata>(
-    "../assets/**/*.{avif,webp,jpg,jpeg,png}",
+    "../assets/approved/**/*.{avif,webp,jpg,jpeg,png}",
     { eager: true, import: "default" },
 );
 const {
@@ -19,7 +19,11 @@ const {
     priority,
     class: className,
 } = Astro.props;
-const src = image && assets[`../assets/${image.asset}`];
+const fixtureLogo =
+    __THELEYRIA_FIXTURE_BUILD__ && image?.asset === "logo-dark.png"
+        ? (await import("../assets/logo-dark.png")).default
+        : undefined;
+const src = image && (assets[`../assets/${image.asset}`] ?? fixtureLogo);
 if (image && !src) throw new Error(`Unknown approved asset: ${image.asset}`);
 const widths = src && [
     ...new Set(
