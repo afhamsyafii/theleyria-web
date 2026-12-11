@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import legacy from "../data/legacy-copy.json";
+
+const copy = legacy.experience;
+const steps = Array.from({ length: 8 }, (_, index) => ({
+    heading: copy[`fixed_item_${index + 1}_title` as keyof typeof copy],
+    description:
+        copy[`fixed_item_${index + 1}_description` as keyof typeof copy],
+}));
+---
+
+<BaseLayout title={copy.seo_title} description={copy.seo_description}>
+    <PageHero
+        title={copy.hero_title}
+        intro={copy.hero_intro}
+        eyebrow={copy.hero_eyebrow}
+    />
+    <section class="editorial-wrap section-space">
+        <p class="editorial-copy mb-12">{copy.section_1_p_1}</p>
+        <ol>
+            {steps.map(({ heading, description }, index) => (
+                <li class="editorial-split border-t border-border py-9">
+                    <h2 class="text-3xl">
+                        <span class="eyebrow mr-6">
+                            {String(index + 1).padStart(2, "0")}
+                        </span>
+                        {heading}
+                    </h2>
+                    <p class="editorial-copy">{description}</p>
+                </li>
+            ))}
+        </ol>
+    </section>
+    <ContactCTA />
+</BaseLayout>

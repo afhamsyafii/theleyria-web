@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import Button from "../components/Button.astro";
+---
+
+<BaseLayout
+    title="Page not found"
+    description="This TheLeyria page is unavailable."
+>
+    <PageHero
+        eyebrow="404"
+        title="Page not found"
+        intro="This page may have moved or is not available."
+        sampleImage={false}
+    />
+    <Section>
+        <Button href="/">Back to homepage</Button>
+    </Section>
+</BaseLayout>

@@ -8,6 +8,7 @@ export default [
         ignores: [
             ".astro/**",
             "dist/**",
+            ".fixture-dist/**",
             "playwright-report/**",
             "test-results/**",
         ],
@@ -23,7 +24,11 @@ export default [
         languageOptions: { parserOptions: { parser: tseslint.parser } },
     },
     {
-        files: ["src/scripts/**/*.ts", "tests/**/*.ts"],
+        files: [
+            "src/scripts/**/*.ts",
+            "tests/**/*.ts",
+            "tests/capture-baseline.mjs",
+        ],
         languageOptions: { globals: globals.browser },
     },
 ];

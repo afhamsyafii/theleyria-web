@@ -1,0 +1,40 @@
+---
+import ResponsiveImage from "./ResponsiveImage.astro";
+import type { PublicImage } from "../utils/public-content";
+
+interface Props {
+    image?: PublicImage;
+    sizes?: string;
+    priority?: boolean;
+    class?: string;
+}
+
+const assets = import.meta.glob<ImageMetadata>(
+    "../assets/**/*.{avif,webp,jpg,jpeg,png}",
+    { eager: true, import: "default" },
+);
+const {
+    image,
+    sizes = "(min-width: 1024px) 45vw, 100vw",
+    priority,
+    class: className,
+} = Astro.props;
+const src = image && assets[`../assets/${image.asset}`];
+if (image && !src) throw new Error(`Unknown approved asset: ${image.asset}`);
+const widths = src && [
+    ...new Set(
+        [320, 640, 960, 1440, 1920].map((width) => Math.min(width, src.width)),
+    ),
+];
+---
+
+{src && image && widths && (
+    <ResponsiveImage
+        {src}
+        alt={image.alt}
+        widths={[widths[0], ...widths.slice(1)]}
+        {sizes}
+        {priority}
+        class={className}
+    />
+)}

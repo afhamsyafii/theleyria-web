@@ -29,3 +29,29 @@ Blade names below are under `resources/views/`. The shared public layouts supply
 | GET `/sitemap.xml` | PublicPortfolioController::sitemap → frontend.portfolio.sitemap | Core and eligible entity URLs, search indexing settings | XML, no UI; only indexable entries | Build from route/content manifest and validate agreement with canonical URLs. Medium |
 
 Static assets include `/robots.txt` and the tracked logo paths. The tracked `/favicon.ico` is empty, so select a verified approved replacement during implementation. Missing routes return Laravel's framework 404 without an application Blade override. Capture its status and visual reference, then provide the requested branded `404.html` with a true HTTP 404. Auth, staff/private previews, admin exports, GitHub tooling and signed storage are outside public parity. The 124 admin registrations include the dashboard, account/user operations, content and media management, enquiries, calendar, capacity, communications and internal settings.
+
+## Phase 02 static implementation
+
+Paths are relative to `static-site/src/pages/`. Each row refers to the legacy controller and Blade entry in the inventory above. **Built** denotes the ordinary `dist/` output. **Gated** denotes a template verified in the isolated fixture build but omitted from the ordinary output. Full-page Chromium comparisons pair each route with Phase 00 at desktop, tablet and mobile. Their differences are documented in the [visual comparison](phase-02-visual-comparison.md).
+
+| Public URL | Astro template and generated status | Approved content and visual parity | Interaction, test and dependency |
+| --- | --- | --- | --- |
+| `/` | `index.astro`, built | Ported legacy copy/layout and stock source; featured and approved cards gated | Links and menu tested, keyboard/identity/no-JS and nine sizes. Approved catalogue/consent required for populated sections. |
+| `/about` | `about.astro`, built | Legacy editorial split, values, crew section and testimonial placement; crew image unavailable | Core and navigation tested at nine widths. Approved crew/reviews required. |
+| `/experience` | `experience.astro`, built | Legacy introductory copy, eight numbered rows and shared CTA | Core, images and navigation at nine widths. Review published copy in Phase 03. |
+| `/portfolio` | `portfolio/index.astro`, built | Empty collection state and legacy grid/filter treatment | Responsive and fixture category/card verified. Public project export and full paging remain. |
+| `/portfolio/{slug}` | `portfolio/[slug].astro`, gated | Cover, metadata, gallery/captions, adjacent and related content use fixture | Responsive generated URL and images tested. Approved projects and derivatives, lightbox in Phase 04. |
+| `/stories` | `stories/index.astro`, built | Legacy gallery and empty editorial composition | Responsive and fixture card checked. Approved stories and paging remain. |
+| `/stories/{slug}` | `stories/[slug].astro`, gated | Legacy cover, blocks, privacy-reviewed public fields, adjacent/related sections | Responsive fixture detail checked. Public film link supported, embedded player and lightbox deferred. Approved media needed. |
+| `/services` | `services/index.astro`, built | Separate legacy service cards and empty state | Nine widths and fixture card link tested. Approved service catalogue required. |
+| `/services/{slug}` | `services/[slug].astro`, gated | Editorial split with facts, gallery and related FAQ layout | Fixture detail tested across three widths. Approved services and enquiry preselection required. |
+| `/packages` | `packages/index.astro`, built | Separate package cards, comparison section and empty state | Nine widths plus fixture static comparison. Approved prices and comparison selection remain. |
+| `/packages/{slug}` | `packages/[slug].astro`, gated | Fixture facts, MYR/SGD display, inclusions, add-ons, FAQs and enquiry link | Three widths, pricing labels and images checked. Approved package terms/content required. |
+| `/journal` | `journal/index.astro`, built | Featured/latest and category/search UI, legacy empty wording | Nine widths and fixture query/filter tested. Approved article export and pagination remain. |
+| `/journal/{slug}` | `journal/[slug].astro`, gated | Fixture cover, Markdown and editorial blocks, public attribution slots and adjacent articles | Three widths and Markdown verified. Approved articles, relations and images required. |
+| `/faq` | `faq.astro`, built | Search and native accordions with a verified empty state | Nine widths and fixture keyboard disclosure/search tested. Approved answers and pagination required. |
+| `/contact` | `contact.astro`, built | Legacy split and inert enquiry fields. Public service region retained | Nine widths, disabled controls and zero submissions verified. Verified recipient and Phase 04 handoff required. |
+| `/privacy-policy` | `[policy].astro`, gated | Legacy title, effective date, revision and text layout using fixture | Fixture page and ordinary 404 verified. Await approved privacy revision. |
+| `/terms-and-conditions` | `[policy].astro`, gated | Shared legal composition using fixture | Fixture page and ordinary 404 verified. Await approved terms revision. |
+| `/cookie-policy` | `[policy].astro`, gated | Shared legal composition using fixture | Fixture page and ordinary 404 verified. Await approved policy and confirmed integrations. |
+| Unknown route | `404.astro`, built | Branded design replaces framework default | True HTTP 404 checked against local production preview. Verify Cloudflare routing in Phase 06. |

@@ -1,15 +1,30 @@
 ---
 import logo from "../assets/logo-dark.png";
+import lightLogo from "../assets/logo-light.png";
 import site from "../data/site.json";
 import ResponsiveImage from "./ResponsiveImage.astro";
+interface Props {
+    home?: boolean;
+}
+const { home = false } = Astro.props;
 ---
 
 <a href="/" class="brand-link" aria-label={site.name}>
     <ResponsiveImage
+        class="brand-dark"
         src={logo}
         alt=""
         widths={[32, 64, 96]}
         sizes="32px"
         priority
     />
+    {home && (
+        <ResponsiveImage
+            src={lightLogo}
+            alt=""
+            widths={[32, 64, 96]}
+            sizes="32px"
+            class="brand-light"
+        />
+    )}
 </a>

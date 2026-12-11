@@ -1,0 +1,14 @@
+---
+import DetailPage from "../../components/DetailPage.astro";
+import { staticPathsFor, type PublicEntry } from "../../utils/public-content";
+
+export function getStaticPaths() {
+    return staticPathsFor("services");
+}
+interface Props {
+    item: PublicEntry;
+}
+const { item } = Astro.props;
+---
+
+<DetailPage {item} />

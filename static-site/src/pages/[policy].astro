@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import {
+    eligiblePolicies,
+    formatDate,
+    type PublicPolicy,
+} from "../utils/public-content";
+
+export function getStaticPaths() {
+    return eligiblePolicies().map((policy) => ({
+        params: { policy: policy.slug },
+        props: { policy },
+    }));
+}
+interface Props {
+    policy: PublicPolicy;
+}
+const { policy } = Astro.props;
+---
+
+<BaseLayout title={policy.title} description={policy.description}>
+    <PageHero
+        title={policy.title}
+        intro={`Effective ${formatDate(policy.effective)} · Revision ${policy.revision}`}
+        sampleImage={false}
+    >
+        <nav
+            slot="breadcrumb"
+            aria-label="Breadcrumb"
+            class="mb-8 text-ivory/70"
+        >
+            <a class="underline" href="/">
+                Homepage
+            </a>{" "}
+            <span aria-hidden="true"> / </span>{" "}
+            <span aria-current="page">{policy.title}</span>
+        </nav>
+    </PageHero>
+    <Section>
+        <div class="grid max-w-3xl gap-12">
+            {policy.sections.map((section) => (
+                <section>
+                    <h2 class="editorial-heading mb-6">{section.heading}</h2>
+                    <p class="editorial-copy whitespace-pre-line">
+                        {section.text}
+                    </p>
+                </section>
+            ))}
+        </div>
+    </Section>
+</BaseLayout>

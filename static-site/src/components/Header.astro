@@ -2,12 +2,16 @@
 import BrandLink from "./BrandLink.astro";
 import DesktopNavigation from "./DesktopNavigation.astro";
 import MobileNavigation from "./MobileNavigation.astro";
+interface Props {
+    home?: boolean;
+}
+const { home = false } = Astro.props;
 ---
 
-<header class="site-header" data-site-header>
+<header class="site-header" data-site-header data-home={home ? "" : undefined}>
     <nav class="header-row" aria-label="Global">
         <DesktopNavigation side="left" />
-        <BrandLink />
+        <BrandLink {home} />
         <DesktopNavigation side="right" />
         <button
             class="menu-button"

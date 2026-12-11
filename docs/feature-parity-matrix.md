@@ -15,3 +15,15 @@
 | Remove | Booking and calendar, enquiry CRM, email workflows, staff and audit logs | Keep these separate from the static application. No data export or runtime equivalent. |
 | Remove | Admin CMS, private preview/media, Laravel PHP, queues, SQL, and session infrastructure | Repository files and PR review replace public content editing. Generate from eligible inputs without runtime credentials. |
 | Requires owner approval | Actual catalogue/prices, contact and WhatsApp, social accounts, tracking, legal copy, media/consent, domain and release | Obtain positive approval; provide documented empty or unavailable state while information is pending. |
+
+## Phase 02 implementation
+
+| Feature | Implemented | Outstanding |
+| --- | --- | --- |
+| Homepage and fixed routes | Legacy header and homepage section order, local fonts and sample photos, homepage/interior footers, fixed public copy, branded 404 | Loaded-reference review with equivalent approved imagery and publication content. |
+| Publications and details | Listings, cards, comparison layout, separate build-time slug routes, structured public details and related content | Approved owner export including media, content aliases and publication ordering. |
+| Gallery and video | Responsive cropped images, captions, layout variants, optional explicit provider link | Full keyboard/touch lightbox and click-to-load embed behaviour. |
+| Search and queries | Local category/FAQ/journal search with direct URL state, native FAQ disclosure | Legacy paging and selected package comparison, category mapping confirmed against export. |
+| Legal and SEO | Effective legal templates, non-indexable metadata, no canonical origin | Approved revisions, canonical and sitemap, static redirect and Cloudflare configuration. |
+| Contact | Legacy layout and labelled disabled inputs, no submissions or live recipient | Verified WhatsApp recipient and handoff, persistence-free selection and interaction. |
+| Admin and database | Omitted from Astro build | Legacy reference remains available during conversion. |

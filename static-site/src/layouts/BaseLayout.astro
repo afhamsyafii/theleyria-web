@@ -9,23 +9,26 @@ import site from "../data/site.json";
 interface Props {
     title: string;
     description: string;
+    home?: boolean;
 }
+const { home = false, ...metadata } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
     <head>
         <PageMetadata
-            {...Astro.props}
+            {...metadata}
+            fullTitle={home}
             canonicalOrigin={site.canonicalOrigin ?? undefined}
         />
     </head>
     <body>
         <SkipLink />
-        <Header />
+        <Header {home} />
         <main id="main-content" tabindex="-1">
             <slot />
         </main>
-        <Footer />
+        <Footer {home} />
     </body>
 </html>

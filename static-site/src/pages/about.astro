@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import legacy from "../data/legacy-copy.json";
+import Section from "../components/Section.astro";
+import Testimonials from "../components/Testimonials.astro";
+import { content } from "../utils/public-content";
+const copy = legacy.about;
+const steps = Array.from({ length: 3 }, (_, index) => ({
+    heading: copy[`fixed_item_${index + 1}_title` as keyof typeof copy],
+    description:
+        copy[`fixed_item_${index + 1}_description` as keyof typeof copy],
+}));
+---
+
+<BaseLayout title={copy.seo_title} description={copy.seo_description}>
+    <PageHero
+        title={copy.hero_title}
+        intro={copy.hero_intro}
+        eyebrow={copy.hero_eyebrow}
+    />
+    <section class="editorial-wrap section-space editorial-split">
+        <div>
+            <p class="eyebrow">{copy.section_1_p_1}</p>
+            <h2 class="editorial-heading mt-6">
+                {copy.section_1_h2_1}
+                <br />
+                <em>{copy.section_1_em_1}</em>
+            </h2>
+        </div>
+        <div class="editorial-copy">
+            <p>{copy.section_1_p_2}</p>
+            <p class="mt-6">{copy.section_1_p_3}</p>
+        </div>
+    </section>
+    <section class="bg-sand">
+        <div class="editorial-wrap section-space">
+            <p class="eyebrow">{copy.section_2_p_1}</p>
+            <div class="mt-10 grid gap-12 md:grid-cols-3">
+                {steps.map(({ heading, description }) => (
+                    <div class="border-t border-border pt-6">
+                        <h2 class="text-3xl">{heading}</h2>
+                        <p class="editorial-copy mt-5">{description}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+    <section class="editorial-wrap section-space">
+        <p class="eyebrow">{copy.section_3_p_1}</p>
+        <h2 class="editorial-heading mt-6">
+            {copy.section_3_h2_1} <em>{copy.section_3_em_1}</em>
+        </h2>
+        <p class="editorial-copy mt-6">{copy.section_3_p_2}</p>
+    </section>
+    <Section>
+        <p class="eyebrow">Kind words</p>
+        <h2 class="editorial-heading mt-6">
+            What couples <em>say</em>
+        </h2>
+        {content.testimonials.length ? (
+            <Testimonials items={content.testimonials} />
+        ) : (
+            <p class="editorial-copy mt-6">
+                Client words will be shared here once approved.
+            </p>
+        )}
+    </Section>
+    <ContactCTA />
+</BaseLayout>

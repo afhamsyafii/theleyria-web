@@ -22,3 +22,9 @@ The captures use Chromium, reduced motion and matching Phase 00 viewport sizes. 
 | 375×850 | [Contact mobile](evidence/phase-00/contact-mobile.jpg) | [Foundation mobile](evidence/phase-01/foundation-mobile.jpg) and [open menu](evidence/phase-01/foundation-mobile-menu.jpg) |
 
 Content, hero photography and overall page height differ because the preview exercises the shared shell. Future page captures should compare identical content with loaded approved images, fonts and standard motion. The preview uses a native mobile dialog and leaves unconverted destinations inactive. The old login item and unapproved legal links are absent.
+
+## Phase 02 application
+
+The reconstructed homepage and interiors reuse the palette and container tokens. The homepage adds the legacy dark-at-top header and light mark, paired with the ivory scrolled state. The homepage footer restores the legacy Explore/Studio columns, while interiors retain their editorial navigation grid. The transparent header receives a dark tint for legibility over the loaded sample photograph.
+
+The legacy Hero, photography crops, editorial galleries, square CTA and rhythm are reused. The original local font family is now visible on source pages where Phase 00 used fallbacks. Homepage scroll reveals use the existing bezier and a native observer/animation pair. Reduced motion bypasses them, and the page remains fully readable without scripts. See [Phase 02 visual comparison](phase-02-visual-comparison.md).

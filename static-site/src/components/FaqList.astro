@@ -1,0 +1,19 @@
+---
+import type { PublicFaq } from "../utils/public-content";
+interface Props {
+    items: PublicFaq[];
+}
+const { items } = Astro.props;
+---
+
+<div class="faq-list">
+    {items.map((item) => (
+        <details class="border-t border-border py-6">
+            <summary class="cursor-pointer font-display text-2xl">
+                {item.question}
+            </summary>
+            {item.category && <p class="eyebrow mt-4">{item.category.label}</p>}
+            <p class="editorial-copy mt-4 whitespace-pre-line">{item.answer}</p>
+        </details>
+    ))}
+</div>
