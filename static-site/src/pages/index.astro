@@ -1,0 +1,57 @@
+---
+import { getEntry, render } from "astro:content";
+import Button from "../components/Button.astro";
+import Section from "../components/Section.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const entry = await getEntry("editorial", "foundation");
+if (!entry) throw new Error("Missing foundation content");
+const { Content } = await render(entry);
+---
+
+<BaseLayout {...entry.data}>
+    <div class="demo-hero">
+        <Section labelledBy="hero-title" class="demo-hero-inner">
+            <h1 id="hero-title" class="editorial-reveal">
+                {entry.data.title}
+            </h1>
+            <div class="hero-intro">
+                <Content />
+            </div>
+        </Section>
+    </div>
+    <Section id="foundation" labelledBy="foundation-title">
+        <h2 id="foundation-title">Static site preview</h2>
+        <p class="editorial-copy">
+            This preview shows the shared design and navigation. The public
+            pages are still in development.
+        </p>
+        <Button href="#main-content">Back to top</Button>
+    </Section>
+</BaseLayout>
+
+<style>
+    .demo-hero {
+        background: var(--ink);
+        color: var(--ivory);
+    }
+    .demo-hero :global(.demo-hero-inner) {
+        padding-block: 10rem 5rem;
+    }
+    h1 {
+        font-size: clamp(2.5rem, 6vw, 4.75rem);
+        line-height: 1.04;
+        max-width: 18ch;
+    }
+    h2 {
+        font-size: clamp(2.1rem, 4vw, 3rem);
+    }
+    .hero-intro {
+        color: var(--beige);
+        margin-top: 2rem;
+        line-height: 1.9;
+    }
+    .editorial-copy {
+        margin-block: 1.5rem;
+    }
+</style>

@@ -1,0 +1,34 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+    src: ImageMetadata;
+    alt: string;
+    widths: [number, ...number[]];
+    sizes: string;
+    priority?: boolean;
+    class?: string;
+}
+
+const {
+    src,
+    alt,
+    widths,
+    sizes,
+    priority = false,
+    class: className,
+} = Astro.props;
+---
+
+<Image
+    {src}
+    {alt}
+    width={Math.max(...widths)}
+    {widths}
+    {sizes}
+    format="webp"
+    loading={priority ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={priority ? "high" : undefined}
+    class={className}
+/>

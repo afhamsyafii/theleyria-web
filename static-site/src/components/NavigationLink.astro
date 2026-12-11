@@ -1,0 +1,25 @@
+---
+import type { NavigationItem } from "../utils/navigation";
+
+interface Props {
+    item: NavigationItem;
+    label?: string;
+    class?: string;
+}
+
+const { item, label = item.label, class: className } = Astro.props;
+---
+
+{item.enabled ? (
+    <a
+        href={item.path}
+        aria-current={Astro.url.pathname === item.path ? "page" : undefined}
+        class={className}
+    >
+        {label}
+    </a>
+) : (
+    <span role="link" aria-disabled="true" class={className}>
+        {label}
+    </span>
+)}

@@ -101,3 +101,8 @@
 - Follow the owner-approved phase scope in [the static roadmap](docs/implementation-roadmap.md). Use a dedicated branch, document evidence and limitations, create a draft PR, and await explicit approval before continuing. Production infrastructure and paid services require separate owner approval.
 - Preserve the existing public design and URL behaviour against [the Phase 00 baseline](docs/design-baseline.md). The Laravel application is the current reference.
 - Build from the [public content allowlist](docs/content-migration-plan.md). Keep private database records, credentials, originals and fixtures out of the static site and its build inputs.
+
+## Astro development
+
+- The static project lives in `static-site/`. Run its npm commands there and restrict generated output to `static-site/dist/`. Keep the Laravel root as the visual and behaviour reference until the approved migration phases retire it.
+- Use the [foundation workflow](docs/static-foundation.md) and [design token reference](docs/static-design-tokens.md) for development, verification and comparisons. Preview content must stay non-indexable until release approval.
