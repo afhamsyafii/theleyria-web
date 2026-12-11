@@ -1,0 +1,566 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "domain": "portfolio",
+      "slug": "fixture-category",
+      "label": "Fixture category"
+    },
+    {
+      "domain": "stories",
+      "slug": "fixture-category",
+      "label": "Fixture category"
+    },
+    {
+      "domain": "services",
+      "slug": "fixture-category",
+      "label": "Fixture category"
+    },
+    {
+      "domain": "packages",
+      "slug": "fixture-category",
+      "label": "Fixture category"
+    },
+    {
+      "domain": "journal",
+      "slug": "fixture-category",
+      "label": "Fixture category"
+    },
+    {
+      "domain": "faq",
+      "slug": "fixture-category",
+      "label": "Fixture category"
+    }
+  ],
+  "media": [
+    {
+      "asset": "logo-dark.png",
+      "approval": "fixture",
+      "usageRightsApproved": true
+    }
+  ],
+  "aliases": [
+    {
+      "from": "/old-example-story",
+      "to": "/stories/phase-02-fixture-stories",
+      "approval": "fixture"
+    }
+  ],
+  "externalLinks": [
+    {
+      "url": "https://example.com/example",
+      "approval": "fixture"
+    }
+  ],
+  "entries": [
+    {
+      "collection": "portfolio",
+      "slug": "phase-02-fixture-portfolio",
+      "title": "Phase 02 Fixture Portfolio",
+      "excerpt": "Synthetic material for isolated template testing.",
+      "category": "fixture-category",
+      "featured": true,
+      "cover": {
+        "asset": "logo-dark.png",
+        "alt": "TheLeyria monogram used as a synthetic test image"
+      },
+      "gallery": [
+        {
+          "asset": "logo-dark.png",
+          "alt": "TheLeyria monogram used as a synthetic test image"
+        },
+        {
+          "asset": "logo-dark.png",
+          "alt": "TheLeyria monogram used as a synthetic test image",
+          "caption": "Synthetic gallery caption",
+          "emphasis": "wide"
+        }
+      ],
+      "related": [
+        {
+          "collection": "stories",
+          "slug": "phase-02-fixture-stories"
+        },
+        {
+          "collection": "services",
+          "slug": "phase-02-fixture-services"
+        },
+        {
+          "collection": "packages",
+          "slug": "phase-02-fixture-packages"
+        },
+        {
+          "collection": "journal",
+          "slug": "phase-02-fixture-journal"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Synthetic editorial section",
+          "text": "Fixture content for verifying text compositions."
+        },
+        {
+          "type": "images",
+          "layout": "pair",
+          "images": [
+            {
+              "asset": "logo-dark.png",
+              "alt": "TheLeyria monogram used as a synthetic test image"
+            },
+            {
+              "asset": "logo-dark.png",
+              "alt": "TheLeyria monogram used as a synthetic test image"
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "Synthetic quote for template verification."
+        }
+      ],
+      "id": "phase-02-fixture-portfolio",
+      "approval": "fixture",
+      "order": 0
+    },
+    {
+      "collection": "stories",
+      "slug": "phase-02-fixture-stories",
+      "title": "Phase 02 Fixture Stories",
+      "excerpt": "Synthetic material for isolated template testing.",
+      "category": "fixture-category",
+      "featured": true,
+      "cover": {
+        "asset": "logo-dark.png",
+        "alt": "TheLeyria monogram used as a synthetic test image"
+      },
+      "gallery": [
+        {
+          "asset": "logo-dark.png",
+          "alt": "TheLeyria monogram used as a synthetic test image"
+        },
+        {
+          "asset": "logo-dark.png",
+          "alt": "TheLeyria monogram used as a synthetic test image",
+          "caption": "Synthetic gallery caption",
+          "emphasis": "wide"
+        }
+      ],
+      "related": [
+        {
+          "collection": "portfolio",
+          "slug": "phase-02-fixture-portfolio"
+        },
+        {
+          "collection": "services",
+          "slug": "phase-02-fixture-services"
+        },
+        {
+          "collection": "packages",
+          "slug": "phase-02-fixture-packages"
+        },
+        {
+          "collection": "journal",
+          "slug": "phase-02-fixture-journal"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Synthetic editorial section",
+          "text": "Fixture content for verifying text compositions."
+        },
+        {
+          "type": "images",
+          "layout": "pair",
+          "images": [
+            {
+              "asset": "logo-dark.png",
+              "alt": "TheLeyria monogram used as a synthetic test image"
+            },
+            {
+              "asset": "logo-dark.png",
+              "alt": "TheLeyria monogram used as a synthetic test image"
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "Synthetic quote for template verification."
+        }
+      ],
+      "film": {
+        "provider": "vimeo",
+        "id": "123456789",
+        "title": "Synthetic film link"
+      },
+      "id": "phase-02-fixture-stories",
+      "approval": "fixture",
+      "order": 1
+    },
+    {
+      "collection": "services",
+      "slug": "phase-02-fixture-services",
+      "title": "Phase 02 Fixture Services",
+      "excerpt": "Synthetic material for isolated template testing.",
+      "category": "fixture-category",
+      "featured": true,
+      "cover": {
+        "asset": "logo-dark.png",
+        "alt": "TheLeyria monogram used as a synthetic test image"
+      },
+      "gallery": [
+        {
+          "asset": "logo-dark.png",
+          "alt": "TheLeyria monogram used as a synthetic test image"
+        },
+        {
+          "asset": "logo-dark.png",
+          "alt": "TheLeyria monogram used as a synthetic test image",
+          "caption": "Synthetic gallery caption",
+          "emphasis": "wide"
+        }
+      ],
+      "related": [
+        {
+          "collection": "portfolio",
+          "slug": "phase-02-fixture-portfolio"
+        },
+        {
+          "collection": "stories",
+          "slug": "phase-02-fixture-stories"
+        },
+        {
+          "collection": "packages",
+          "slug": "phase-02-fixture-packages"
+        },
+        {
+          "collection": "journal",
+          "slug": "phase-02-fixture-journal"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Synthetic editorial section",
+          "text": "Fixture content for verifying text compositions."
+        },
+        {
+          "type": "images",
+          "layout": "pair",
+          "images": [
+            {
+              "asset": "logo-dark.png",
+              "alt": "TheLeyria monogram used as a synthetic test image"
+            },
+            {
+              "asset": "logo-dark.png",
+              "alt": "TheLeyria monogram used as a synthetic test image"
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "Synthetic quote for template verification."
+        }
+      ],
+      "id": "phase-02-fixture-services",
+      "approval": "fixture",
+      "order": 2,
+      "serviceType": "wedding-photography"
+    },
+    {
+      "collection": "packages",
+      "slug": "phase-02-fixture-packages",
+      "title": "Phase 02 Fixture Packages",
+      "excerpt": "Synthetic material for isolated template testing.",
+      "category": "fixture-category",
+      "featured": true,
+      "cover": {
+        "asset": "logo-dark.png",
+        "alt": "TheLeyria monogram used as a synthetic test image"
+      },
+      "gallery": [
+        {
+          "asset": "logo-dark.png",
+          "alt": "TheLeyria monogram used as a synthetic test image"
+        },
+        {
+          "asset": "logo-dark.png",
+          "alt": "TheLeyria monogram used as a synthetic test image",
+          "caption": "Synthetic gallery caption",
+          "emphasis": "wide"
+        }
+      ],
+      "related": [
+        {
+          "collection": "portfolio",
+          "slug": "phase-02-fixture-portfolio"
+        },
+        {
+          "collection": "stories",
+          "slug": "phase-02-fixture-stories"
+        },
+        {
+          "collection": "services",
+          "slug": "phase-02-fixture-services"
+        },
+        {
+          "collection": "journal",
+          "slug": "phase-02-fixture-journal"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Synthetic editorial section",
+          "text": "Fixture content for verifying text compositions."
+        },
+        {
+          "type": "images",
+          "layout": "pair",
+          "images": [
+            {
+              "asset": "logo-dark.png",
+              "alt": "TheLeyria monogram used as a synthetic test image"
+            },
+            {
+              "asset": "logo-dark.png",
+              "alt": "TheLeyria monogram used as a synthetic test image"
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "Synthetic quote for template verification."
+        }
+      ],
+      "price": {
+        "currency": "MYR",
+        "amount": "1200.00",
+        "mode": "starting"
+      },
+      "coverage": "Synthetic coverage",
+      "photographers": 1,
+      "groups": [
+        {
+          "label": "Inclusions",
+          "items": [
+            "Synthetic inclusion"
+          ]
+        }
+      ],
+      "additions": [
+        {
+          "title": "Synthetic addition",
+          "description": "Fixture only",
+          "price": {
+            "currency": "SGD",
+            "amount": "50.00",
+            "mode": "exact"
+          }
+        }
+      ],
+      "id": "phase-02-fixture-packages",
+      "approval": "fixture",
+      "order": 3,
+      "service": "phase-02-fixture-services",
+      "tier": "basic",
+      "eventCoverage": "one-event"
+    },
+    {
+      "collection": "journal",
+      "slug": "phase-02-fixture-journal",
+      "title": "Phase 02 Fixture Journal",
+      "excerpt": "Synthetic material for isolated template testing.",
+      "category": "fixture-category",
+      "featured": true,
+      "cover": {
+        "asset": "logo-dark.png",
+        "alt": "TheLeyria monogram used as a synthetic test image"
+      },
+      "gallery": [
+        {
+          "asset": "logo-dark.png",
+          "alt": "TheLeyria monogram used as a synthetic test image"
+        },
+        {
+          "asset": "logo-dark.png",
+          "alt": "TheLeyria monogram used as a synthetic test image",
+          "caption": "Synthetic gallery caption",
+          "emphasis": "wide"
+        }
+      ],
+      "related": [
+        {
+          "collection": "portfolio",
+          "slug": "phase-02-fixture-portfolio"
+        },
+        {
+          "collection": "stories",
+          "slug": "phase-02-fixture-stories"
+        },
+        {
+          "collection": "services",
+          "slug": "phase-02-fixture-services"
+        },
+        {
+          "collection": "packages",
+          "slug": "phase-02-fixture-packages"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Synthetic editorial section",
+          "text": "Fixture content for verifying text compositions."
+        },
+        {
+          "type": "images",
+          "layout": "pair",
+          "images": [
+            {
+              "asset": "logo-dark.png",
+              "alt": "TheLeyria monogram used as a synthetic test image"
+            },
+            {
+              "asset": "logo-dark.png",
+              "alt": "TheLeyria monogram used as a synthetic test image"
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "Synthetic quote for template verification."
+        }
+      ],
+      "editorial": "phase-02-fixture-article",
+      "published": "2025-01-20",
+      "id": "phase-02-fixture-journal",
+      "approval": "fixture",
+      "order": 4
+    },
+    {
+      "collection": "journal",
+      "slug": "phase-02-fixture-adjacent-article",
+      "title": "Phase 02 Fixture Adjacent Article",
+      "excerpt": "Synthetic adjacent article.",
+      "blocks": [
+        {
+          "type": "list",
+          "heading": "Synthetic list",
+          "items": [
+            "Test list item"
+          ],
+          "numbered": true
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "link",
+          "label": "Return to the fixture story",
+          "target": {
+            "collection": "stories",
+            "slug": "phase-02-fixture-stories"
+          }
+        }
+      ],
+      "id": "phase-02-fixture-adjacent-article",
+      "approval": "fixture",
+      "order": 5,
+      "published": "2025-01-20"
+    },
+    {
+      "collection": "packages",
+      "slug": "phase-02-fixture-comparison",
+      "title": "Phase 02 Fixture Comparison",
+      "excerpt": "Synthetic second package.",
+      "quotation": true,
+      "id": "phase-02-fixture-comparison",
+      "approval": "fixture",
+      "order": 6,
+      "service": "phase-02-fixture-services",
+      "tier": "premium",
+      "eventCoverage": "one-event"
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Synthetic testimonial for isolated testing.",
+      "attribution": "Synthetic attribution",
+      "cover": {
+        "asset": "logo-dark.png",
+        "alt": "TheLeyria monogram used as a synthetic test image"
+      },
+      "related": [
+        {
+          "collection": "stories",
+          "slug": "phase-02-fixture-stories"
+        }
+      ],
+      "id": "phase-02-fixture-testimonial-1",
+      "approval": "fixture",
+      "publicationConsent": true
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How does the fixture accordion work?",
+      "answer": "This answer exists only in the isolated test build.",
+      "category": "fixture-category",
+      "related": [
+        {
+          "collection": "packages",
+          "slug": "phase-02-fixture-packages"
+        }
+      ],
+      "id": "phase-02-fixture-faq-1",
+      "approval": "fixture"
+    }
+  ],
+  "policies": [
+    {
+      "slug": "privacy-policy",
+      "title": "Phase 02 Fixture Privacy Policy",
+      "description": "Synthetic legal template verification.",
+      "effective": "2025-01-20",
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Synthetic policy section",
+          "text": "Fixture wording. It is not a studio policy."
+        }
+      ],
+      "approval": "fixture"
+    },
+    {
+      "slug": "terms-and-conditions",
+      "title": "Phase 02 Fixture Terms And Conditions",
+      "description": "Synthetic legal template verification.",
+      "effective": "2025-01-20",
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Synthetic policy section",
+          "text": "Fixture wording. It is not a studio policy."
+        }
+      ],
+      "approval": "fixture"
+    },
+    {
+      "slug": "cookie-policy",
+      "title": "Phase 02 Fixture Cookie Policy",
+      "description": "Synthetic legal template verification.",
+      "effective": "2025-01-20",
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Synthetic policy section",
+          "text": "Fixture wording. It is not a studio policy."
+        }
+      ],
+      "approval": "fixture"
+    }
+  ]
+}

@@ -34,3 +34,7 @@ The ordinary build reads `static-site/src/data/public-content.json` and the trus
 Static fallback prose is a reviewed extraction of legacy template configuration. The three legacy stock image IDs used for the hero, investment and closing compositions are sample imagery, separate from studio work. No unverified email, phone number, address, rates or social links were imported. The owner still needs to verify the public contact channels, legal releases, content/media rights and public metadata before release.
 
 `tests/fixtures/` has synthetic route data, a synthetic Markdown article and fictional policy revisions. The explicit fixture command uses a separate content source, cache and build directory. An ordinary output scan checks that fixture paths and synthetic content are absent. No production database or media storage was accessed.
+
+## Phase 03A approved import contract
+
+The versioned catalogue validates records, required and optional relationships, dates, explicit publication approval and approved raster references. Phase 02's literal category objects become references to one definition per domain. The actual Phase 02 ordinary catalogue was empty, so no real entries were converted. Only the synthetic examples were mapped to the new shape. [Architecture](phase-03a-content-architecture.md) · [Migration framework](phase-03a-migration-framework.md) · [Owner guide](content-maintenance-guide.md)

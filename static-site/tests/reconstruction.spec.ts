@@ -148,8 +148,20 @@ test("release routes and files exclude fixtures and return a branded 404", async
     page,
     request,
 }) => {
+    const ordinary = JSON.parse(
+        await readFile("src/data/public-content.json", "utf8"),
+    ) as {
+        policies: { slug: string }[];
+    };
+    for (const slug of policies) {
+        const response = await request.get(`/${slug}`);
+        expect(response.status(), slug).toBe(
+            ordinary.policies.some((policy) => policy.slug === slug)
+                ? 200
+                : 404,
+        );
+    }
     for (const path of [
-        ...policies.map((slug) => `/${slug}`),
         ...detailKinds.map((kind) => `/${kind}/phase-02-fixture-${kind}`),
         "/admin",
         "/login",
@@ -187,7 +199,7 @@ test("release routes and files exclude fixtures and return a branded 404", async
                 "utf8",
             );
             expect(source).not.toMatch(
-                /phase-02-fixture|Synthetic material|Synthetic policy/iu,
+                /phase-02-fixture|Synthetic material|Synthetic policy|owner-reconfirmation-required|wedding-photography-one-event-basic/iu,
             );
         }
     }

@@ -5,16 +5,10 @@ import Section from "../components/Section.astro";
 import FaqList from "../components/FaqList.astro";
 import ContactCTA from "../components/ContactCTA.astro";
 import legacy from "../data/legacy-copy.json";
-import { content } from "../utils/public-content";
+import { categoriesFor, content } from "../utils/public-content";
 
 const copy = legacy.faq;
-const categories = new Map(
-    content.faqs.flatMap((item) =>
-        item.category
-            ? [[item.category.slug, item.category.label] as const]
-            : [],
-    ),
-);
+const categories = categoriesFor("faq", content.faqs);
 ---
 
 <BaseLayout title={copy.seo_title} description={copy.seo_description}>
@@ -50,7 +44,7 @@ const categories = new Map(
                 >
                     All questions
                 </a>
-                {[...categories].map(([slug, label]) => (
+                {categories.map(({ slug, label }) => (
                     <a
                         class="gallery-filter"
                         href={`/faq?category=${slug}`}

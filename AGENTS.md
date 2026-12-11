@@ -111,3 +111,7 @@
 
 - The owner-approved static conversion contract governs work under `static-site/`. The Laravel-specific sections continue to protect the unchanged Laravel reference.
 - Keep synthetic records under `static-site/tests/fixtures/`. Use the explicit fixture build to exercise content-gated routes. The ordinary `static-site/dist/` must never contain fixtures.
+
+## Astro content inputs
+
+- Keep the ordinary catalogue, approved Markdown and approved derivatives in the paths documented by the [content maintenance guide](docs/content-maintenance-guide.md). Owner worksheets and candidates stay outside those inputs. Use `npm run content:validate` before previewing or building a content PR.

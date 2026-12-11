@@ -1,18 +1,42 @@
 ---
-import { priceLabel, type PublicEntry } from "../utils/public-content";
+import {
+    entriesFor,
+    entryHref,
+    priceLabel,
+    type PublicEntry,
+} from "../utils/public-content";
 interface Props {
     item: PublicEntry;
     subheading?: "h3" | "h4";
 }
 const { item, subheading: Heading = "h3" } = Astro.props;
+const service =
+    item.service &&
+    entriesFor("services").find((entry) => entry.slug === item.service);
+const eventLabel = item.eventCoverage
+    ? {
+          "one-event": "One event · Akad Nikah or Reception",
+          "two-events": "Two events · Akad Nikah and Reception",
+          engagement: "Engagement",
+      }[item.eventCoverage]
+    : undefined;
 const labelledPrice = priceLabel(item.price, item.quotation);
 const details = [
+    ["Tier", item.tier && item.tier[0].toUpperCase() + item.tier.slice(1)],
+    ["Event", eventLabel],
     ["Coverage", item.coverage],
     ["Photographers", item.photographers],
     ["Cinematographers", item.cinematographers],
 ].filter(([, value]) => value !== undefined);
 ---
 
+{service && (
+    <p class="editorial-copy mt-6">
+        <a class="link-underline" href={entryHref(service)}>
+            {service.title}
+        </a>
+    </p>
+)}
 {labelledPrice && (
     <p class="mt-6 text-sm uppercase tracking-wider">{labelledPrice}</p>
 )}

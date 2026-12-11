@@ -7,6 +7,7 @@ import ContactCTA from "./ContactCTA.astro";
 import OfferingFacts from "./OfferingFacts.astro";
 import legacy from "../data/legacy-copy.json";
 import {
+    categoriesFor,
     entriesFor,
     entryHref,
     type Collection,
@@ -18,13 +19,7 @@ interface Props {
 const { kind } = Astro.props;
 const copy = legacy[kind];
 const items = entriesFor(kind);
-const categories = new Map(
-    items.flatMap((item) =>
-        item.category
-            ? [[item.category.slug, item.category.label] as const]
-            : [],
-    ),
-);
+const categories = categoriesFor(kind, items);
 const featured =
     kind === "journal" ? items.find((item) => item.featured) : undefined;
 const empty = {
@@ -107,7 +102,7 @@ const all = {
                 >
                     {all}
                 </a>
-                {[...categories].map(([slug, title]) => (
+                {categories.map(({ slug, label: title }) => (
                     <a
                         class="gallery-filter"
                         href={`/${kind}?category=${slug}`}

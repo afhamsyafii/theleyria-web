@@ -27,3 +27,12 @@
 | Legal and SEO | Effective legal templates, non-indexable metadata, no canonical origin | Approved revisions, canonical and sitemap, static redirect and Cloudflare configuration. |
 | Contact | Legacy layout and labelled disabled inputs, no submissions or live recipient | Verified WhatsApp recipient and handoff, persistence-free selection and interaction. |
 | Admin and database | Omitted from Astro build | Legacy reference remains available during conversion. |
+
+## Phase 03A content support
+
+| Feature | Implemented in Phase 03A | Outstanding |
+| --- | --- | --- |
+| Catalogue | Approved-only structured services, associated packages, event/tier labels and display pricing | Approval of four service categories, 14 candidate offerings, pricing modes and copy |
+| Editorial and media | Ordered categories and entries, strict relationships, approved raster manifest and safe Journal Markdown | Owner-approved public projects, articles, media rights and bulk derivatives |
+| Legal and commercial contact | Validated effective revisions and optional approved business settings | Final legal text, verified WhatsApp recipient and Phase 04 workflow |
+| URL compatibility | Alias validation against built public paths | Approved mappings, redirect emission and behaviour checks |

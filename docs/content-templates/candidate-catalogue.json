@@ -1,0 +1,231 @@
+{
+  "status": "owner-reconfirmation-required",
+  "publishable": false,
+  "coverage": {
+    "one-event": "Akad Nikah or Reception",
+    "two-events": "Akad Nikah and Reception",
+    "engagement": "Engagement"
+  },
+  "services": [
+    {
+      "id": "wedding-photography",
+      "slug": "wedding-photography",
+      "serviceType": "wedding-photography",
+      "title": "Wedding Photography",
+      "order": 10,
+      "publicationApproval": "pending",
+      "description": null
+    },
+    {
+      "id": "wedding-videography",
+      "slug": "wedding-videography",
+      "serviceType": "wedding-videography",
+      "title": "Wedding Videography",
+      "order": 20,
+      "publicationApproval": "pending",
+      "description": null
+    },
+    {
+      "id": "engagement-photography",
+      "slug": "engagement-photography",
+      "serviceType": "engagement-photography",
+      "title": "Engagement Photography",
+      "order": 30,
+      "publicationApproval": "pending",
+      "description": null
+    },
+    {
+      "id": "engagement-videography",
+      "slug": "engagement-videography",
+      "serviceType": "engagement-videography",
+      "title": "Engagement Videography",
+      "order": 40,
+      "publicationApproval": "pending",
+      "description": null
+    }
+  ],
+  "packages": [
+    {
+      "id": "package-wedding-photography-one-event-basic",
+      "slug": "wedding-photography-one-event-basic",
+      "title": "Wedding Photography · One Event · Basic",
+      "service": "wedding-photography",
+      "tier": "basic",
+      "eventCoverage": "one-event",
+      "order": 10,
+      "proposedAmount": "1100.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-wedding-photography-one-event-premium",
+      "slug": "wedding-photography-one-event-premium",
+      "title": "Wedding Photography · One Event · Premium",
+      "service": "wedding-photography",
+      "tier": "premium",
+      "eventCoverage": "one-event",
+      "order": 20,
+      "proposedAmount": "1300.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-wedding-photography-one-event-exclusive",
+      "slug": "wedding-photography-one-event-exclusive",
+      "title": "Wedding Photography · One Event · Exclusive",
+      "service": "wedding-photography",
+      "tier": "exclusive",
+      "eventCoverage": "one-event",
+      "order": 30,
+      "proposedAmount": "2000.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-wedding-photography-two-events-basic",
+      "slug": "wedding-photography-two-events-basic",
+      "title": "Wedding Photography · Two Events · Basic",
+      "service": "wedding-photography",
+      "tier": "basic",
+      "eventCoverage": "two-events",
+      "order": 40,
+      "proposedAmount": "1500.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-wedding-photography-two-events-premium",
+      "slug": "wedding-photography-two-events-premium",
+      "title": "Wedding Photography · Two Events · Premium",
+      "service": "wedding-photography",
+      "tier": "premium",
+      "eventCoverage": "two-events",
+      "order": 50,
+      "proposedAmount": "1700.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-wedding-photography-two-events-exclusive",
+      "slug": "wedding-photography-two-events-exclusive",
+      "title": "Wedding Photography · Two Events · Exclusive",
+      "service": "wedding-photography",
+      "tier": "exclusive",
+      "eventCoverage": "two-events",
+      "order": 60,
+      "proposedAmount": "2500.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-wedding-videography-one-event-basic",
+      "slug": "wedding-videography-one-event-basic",
+      "title": "Wedding Videography · One Event · Basic",
+      "service": "wedding-videography",
+      "tier": "basic",
+      "eventCoverage": "one-event",
+      "order": 70,
+      "proposedAmount": "1400.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-wedding-videography-one-event-premium",
+      "slug": "wedding-videography-one-event-premium",
+      "title": "Wedding Videography · One Event · Premium",
+      "service": "wedding-videography",
+      "tier": "premium",
+      "eventCoverage": "one-event",
+      "order": 80,
+      "proposedAmount": "1600.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-wedding-videography-one-event-exclusive",
+      "slug": "wedding-videography-one-event-exclusive",
+      "title": "Wedding Videography · One Event · Exclusive",
+      "service": "wedding-videography",
+      "tier": "exclusive",
+      "eventCoverage": "one-event",
+      "order": 90,
+      "proposedAmount": "2300.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-wedding-videography-two-events-basic",
+      "slug": "wedding-videography-two-events-basic",
+      "title": "Wedding Videography · Two Events · Basic",
+      "service": "wedding-videography",
+      "tier": "basic",
+      "eventCoverage": "two-events",
+      "order": 100,
+      "proposedAmount": "2000.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-wedding-videography-two-events-premium",
+      "slug": "wedding-videography-two-events-premium",
+      "title": "Wedding Videography · Two Events · Premium",
+      "service": "wedding-videography",
+      "tier": "premium",
+      "eventCoverage": "two-events",
+      "order": 110,
+      "proposedAmount": "2200.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-wedding-videography-two-events-exclusive",
+      "slug": "wedding-videography-two-events-exclusive",
+      "title": "Wedding Videography · Two Events · Exclusive",
+      "service": "wedding-videography",
+      "tier": "exclusive",
+      "eventCoverage": "two-events",
+      "order": 120,
+      "proposedAmount": "2700.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-engagement-photography",
+      "slug": "engagement-photography",
+      "title": "Engagement Photography",
+      "service": "engagement-photography",
+      "tier": null,
+      "eventCoverage": "engagement",
+      "order": 130,
+      "proposedAmount": "800.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    },
+    {
+      "id": "package-engagement-videography",
+      "slug": "engagement-videography",
+      "title": "Engagement Videography",
+      "service": "engagement-videography",
+      "tier": null,
+      "eventCoverage": "engagement",
+      "order": 140,
+      "proposedAmount": "1200.00",
+      "currency": "MYR",
+      "priceMode": null,
+      "publicationApproval": "pending"
+    }
+  ]
+}

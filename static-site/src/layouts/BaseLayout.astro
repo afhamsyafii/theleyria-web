@@ -4,24 +4,24 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import PageMetadata from "../components/PageMetadata.astro";
 import SkipLink from "../components/SkipLink.astro";
-import site from "../data/site.json";
+import { site } from "../utils/site";
 
 interface Props {
     title: string;
-    description: string;
+    description?: string;
     home?: boolean;
 }
-const { home = false, ...metadata } = Astro.props;
+const {
+    home = false,
+    description = site.defaultSeo.description,
+    title,
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
     <head>
-        <PageMetadata
-            {...metadata}
-            fullTitle={home}
-            canonicalOrigin={site.canonicalOrigin ?? undefined}
-        />
+        <PageMetadata {description} {title} fullTitle={home} />
     </head>
     <body>
         <SkipLink />
