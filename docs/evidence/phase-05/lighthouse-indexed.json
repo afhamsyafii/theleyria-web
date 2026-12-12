@@ -1,0 +1,80 @@
+[
+  {
+    "label": "home",
+    "form": "mobile",
+    "performance": 81,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcp": 1063.556,
+    "cls": 0,
+    "tbt": 779.2220000000002,
+    "failedA11y": [],
+    "failedSeo": []
+  },
+  {
+    "label": "home",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcp": 290.6128,
+    "cls": 0.003272922951020763,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": []
+  },
+  {
+    "label": "service",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcp": 904.5052000000001,
+    "cls": 0.04484105731978036,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": []
+  },
+  {
+    "label": "service",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcp": 242.97930000000002,
+    "cls": 0.03672907880882222,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": []
+  },
+  {
+    "label": "contact",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcp": 1354.5922,
+    "cls": 0.01815298642818701,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": []
+  },
+  {
+    "label": "contact",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcp": 363.4518,
+    "cls": 0.0004851896017051361,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": []
+  }
+]

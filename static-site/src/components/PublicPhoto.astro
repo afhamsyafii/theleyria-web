@@ -1,5 +1,6 @@
 ---
 import ResponsiveImage from "./ResponsiveImage.astro";
+import { approvedPhoto } from "../utils/public-photo";
 import type { PublicImage } from "../utils/public-content";
 
 interface Props {
@@ -9,10 +10,6 @@ interface Props {
     class?: string;
 }
 
-const assets = import.meta.glob<ImageMetadata>(
-    "../assets/approved/**/*.{avif,webp,jpg,jpeg,png}",
-    { eager: true, import: "default" },
-);
 const {
     image,
     sizes = "(min-width: 1024px) 45vw, 100vw",
@@ -23,7 +20,7 @@ const fixtureLogo =
     __THELEYRIA_FIXTURE_BUILD__ && image?.asset === "logo-dark.png"
         ? (await import("../assets/logo-dark.png")).default
         : undefined;
-const src = image && (assets[`../assets/${image.asset}`] ?? fixtureLogo);
+const src = image && (approvedPhoto(image.asset) ?? fixtureLogo);
 if (image && !src) throw new Error(`Unknown approved asset: ${image.asset}`);
 const widths = src && [
     ...new Set(

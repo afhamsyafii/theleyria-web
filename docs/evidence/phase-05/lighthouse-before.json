@@ -1,0 +1,326 @@
+[
+  {
+    "label": "home",
+    "form": "mobile",
+    "performance": 99,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1959.959625,
+    "cls": 0.03064283568251175,
+    "tbt": 0,
+    "failedA11y": [
+      "color-contrast"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "home",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 287.7515,
+    "cls": 0,
+    "tbt": 0,
+    "failedA11y": [
+      "color-contrast"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "about",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1204.3856,
+    "cls": 0,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "about",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 302.3683,
+    "cls": 0.0001179949877379549,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "services",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1202.1204,
+    "cls": 0.02645070068745686,
+    "tbt": 0,
+    "failedA11y": [
+      "label-content-name-mismatch"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "services",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 323.3287,
+    "cls": 0.004776823951234755,
+    "tbt": 0,
+    "failedA11y": [
+      "label-content-name-mismatch"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "service",
+    "form": "mobile",
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 2107.21755,
+    "cls": 0.02671686582105408,
+    "tbt": 0,
+    "failedA11y": [
+      "label-content-name-mismatch"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "service",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 283.2648,
+    "cls": 0.03189523640363483,
+    "tbt": 0,
+    "failedA11y": [
+      "label-content-name-mismatch"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "packages",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1352.345,
+    "cls": 0,
+    "tbt": 0,
+    "failedA11y": [
+      "label-content-name-mismatch"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "packages",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 364.59479999999996,
+    "cls": 0.0028769767921731832,
+    "tbt": 0,
+    "failedA11y": [
+      "label-content-name-mismatch"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "package",
+    "form": "mobile",
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 2104.6161,
+    "cls": 0.03255560888387879,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "package",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 282.0196,
+    "cls": 0.00036969506500808964,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "portfolio",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1203.8634,
+    "cls": 0,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "portfolio",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 324.6704,
+    "cls": 0.00006641471051455822,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "contact",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1354.7686,
+    "cls": 0.01815298642818701,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "contact",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 365.3818,
+    "cls": 0.0002461813828369571,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "gallery",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1278.1722,
+    "cls": 0.0002411985201094069,
+    "tbt": 0,
+    "failedA11y": [
+      "label-content-name-mismatch"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "gallery",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 322.9077,
+    "cls": 0.0001338164507490189,
+    "tbt": 0,
+    "failedA11y": [
+      "label-content-name-mismatch"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "article",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1278.9334,
+    "cls": 0.0002131780669264182,
+    "tbt": 0,
+    "failedA11y": [
+      "label-content-name-mismatch"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "article",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 325.0332,
+    "cls": 0.0001178281884078084,
+    "tbt": 0,
+    "failedA11y": [
+      "label-content-name-mismatch"
+    ],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  }
+]

@@ -181,7 +181,6 @@ export function projectInputs(root: string, mode: CatalogueSource): Inputs {
 export async function validateContentFiles(inputs: Inputs) {
     const passthrough = new Set([
         "favicon.png",
-        "robots.txt",
         "licenses/jost-OFL.txt",
         "licenses/cormorant-garamond-OFL.txt",
     ]);
@@ -195,7 +194,7 @@ export async function validateContentFiles(inputs: Inputs) {
         publicFiles.some((file) => !passthrough.has(file))
     ) {
         throw new Error(
-            "public: only the reviewed favicon, robots and font licence files may be copied directly",
+            "public: only the reviewed favicon and font licence files may be copied directly",
         );
     }
     const filename = basename(inputs.catalogue);

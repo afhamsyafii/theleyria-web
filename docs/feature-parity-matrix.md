@@ -54,3 +54,7 @@
 | Availability | Direct enquiry with optional planned date and no inventory claim | Availability is confirmed by the studio. |
 | Gallery and film | Responsive derivatives, keyboard and touch dialog controls, and approved direct film links | Actual portfolio and stories are pending. Interaction coverage uses isolated fixtures. |
 | Search and listings | Linkable categories, local Journal and FAQ search, native answers and static listings | Verified legacy aliases remain pending. Current volumes do not justify pagination. |
+
+## Phase 05 hardening
+
+SEO and indexing outputs are generated from current eligible public paths. The ordinary build retains preview safeguards. The isolated candidate verifies sitemap and canonical agreement. The contact flow preserves local preparation and adds deliberate copy. Source-level CSP, local header checks and focus contrast remediation are documented in the [Phase 05 verification report](phase-05-test-report.md).

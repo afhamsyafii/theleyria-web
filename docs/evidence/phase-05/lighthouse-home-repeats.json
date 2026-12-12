@@ -1,0 +1,62 @@
+{
+  "ordinary": [
+    {
+      "label": "home",
+      "form": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 66,
+      "lcp": 1053.5525,
+      "cls": 0.03094212709038001,
+      "tbt": 0,
+      "failedA11y": [],
+      "failedSeo": [
+        "is-crawlable"
+      ]
+    },
+    {
+      "label": "home",
+      "form": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 66,
+      "lcp": 281.8342,
+      "cls": 0.003272922951020763,
+      "tbt": 0,
+      "failedA11y": [],
+      "failedSeo": [
+        "is-crawlable"
+      ]
+    }
+  ],
+  "indexed": [
+    {
+      "label": "home",
+      "form": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 1054.7752,
+      "cls": 0.03094212709038001,
+      "tbt": 0,
+      "failedA11y": [],
+      "failedSeo": []
+    },
+    {
+      "label": "home",
+      "form": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp": 284.7471,
+      "cls": 0.003272922951020763,
+      "tbt": 0,
+      "failedA11y": [],
+      "failedSeo": []
+    }
+  ]
+}

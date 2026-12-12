@@ -55,7 +55,7 @@ test("reduced-motion gallery retains aspect, caption, focuses the dialog and res
         has: page.getByText("Synthetic gallery caption", { exact: true }),
     });
     const opener = gallery.getByRole("button", {
-        name: "Enlarge image 1",
+        name: "Enlarge photo 1",
         exact: true,
     });
     await opener.focus();
@@ -104,7 +104,7 @@ test("story film stays external and gallery controls work by touch", async ({
             }),
         ).toHaveAttribute("href", "https://vimeo.com/123456789");
         await page
-            .getByRole("button", { name: "Enlarge image 1", exact: true })
+            .getByRole("button", { name: "Enlarge photo 1", exact: true })
             .first()
             .tap();
         const dialog = page.getByRole("dialog", { name: "Photo viewer" });

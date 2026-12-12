@@ -1,0 +1,578 @@
+{
+  "baseline": {
+    "internalLinks": {
+      "broken": [],
+      "checkedDocumentCount": 29
+    },
+    "requests": {
+      "/about": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "font": 3,
+        "other": 1
+      },
+      "/contact": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "script": 1,
+        "font": 3,
+        "other": 1
+      },
+      "/": {
+        "other": 2,
+        "document": 1,
+        "stylesheet": 1,
+        "image": 4,
+        "font": 3
+      },
+      "/packages": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "script": 2,
+        "font": 3,
+        "other": 1
+      },
+      "/packages/wedding-photography-two-events-premium": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 1,
+        "font": 3,
+        "other": 1
+      },
+      "/portfolio": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "script": 2,
+        "font": 3,
+        "other": 1
+      },
+      "/services": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "script": 2,
+        "font": 3,
+        "other": 1
+      },
+      "/services/wedding-photography": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 1,
+        "font": 3,
+        "other": 1
+      },
+      "fixture:/portfolio/phase-02-fixture-portfolio": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "font": 3,
+        "other": 1
+      },
+      "fixture:/journal/phase-02-fixture-journal": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "font": 3,
+        "other": 1
+      },
+      "fixture:/faq": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "script": 2,
+        "font": 3,
+        "other": 1
+      }
+    },
+    "axe": {
+      "/about": [],
+      "/contact": [],
+      "/": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                ".bg-sand:nth-child(6) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6a7282, background color: #f1ece4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".bg-sand:nth-child(6) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6a7282, background color: #f1ece4, font size: 11.7pt (15.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".bg-sand:nth-child(9) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .tracking-\\[0\\.28em\\].sm\\:text-\\[11px\\].text-gray-500"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6a7282, background color: #f1ece4, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".bg-sand:nth-child(9) > .py-24.sm\\:py-32.max-w-\\[1500px\\] > .max-w-full.justify-content.content-center > .sm\\:text-\\[0\\.975rem\\].max-w-xl.sm\\:mt-6"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #6a7282, background color: #f1ece4, font size: 11.7pt (15.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "/packages": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "div[data-item-category=\"wedding-photography\"][data-catalogue-item=\"\"]:nth-child(1) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"wedding-photography\"][data-catalogue-item=\"\"]:nth-child(2) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"wedding-photography\"][data-catalogue-item=\"\"]:nth-child(3) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"wedding-photography\"][data-catalogue-item=\"\"]:nth-child(4) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"wedding-photography\"][data-catalogue-item=\"\"]:nth-child(5) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"wedding-photography\"][data-catalogue-item=\"\"]:nth-child(6) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"wedding-videography\"][data-catalogue-item=\"\"]:nth-child(7) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"wedding-videography\"][data-catalogue-item=\"\"]:nth-child(8) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"wedding-videography\"][data-catalogue-item=\"\"]:nth-child(9) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"wedding-videography\"][data-catalogue-item=\"\"]:nth-child(10) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"wedding-videography\"][data-catalogue-item=\"\"]:nth-child(11) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"wedding-videography\"][data-catalogue-item=\"\"]:nth-child(12) > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"engagement-photography\"] > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"engagement-videography\"] > .content-card.min-w-0 > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "/packages/wedding-photography-two-events-premium": [],
+      "/portfolio": [],
+      "/services": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "a[href$=\"wedding-photography\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "a[href$=\"wedding-videography\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"engagement-photography\"] > article > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "div[data-item-category=\"engagement-videography\"] > article > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "/services/wedding-photography": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "article:nth-child(1) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(2) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(3) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(4) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(5) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(6) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "fixture:/portfolio/phase-02-fixture-portfolio": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                ".composition-pair > figure:nth-child(1) > button[data-gallery-open=\"0\"][aria-label=\"Enlarge image 1\"][aria-haspopup=\"dialog\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                ".composition-pair > figure:nth-child(2) > button[data-gallery-open=\"1\"][aria-label=\"Enlarge image 2\"][aria-haspopup=\"dialog\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                ".composition-gallery > figure:nth-child(1) > button[data-gallery-open=\"0\"][aria-label=\"Enlarge image 1\"][aria-haspopup=\"dialog\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                ".sm\\:col-span-2 > button[data-gallery-open=\"1\"][aria-label=\"Enlarge image 2\"][aria-haspopup=\"dialog\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(1) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(2) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(3) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(4) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "fixture:/journal/phase-02-fixture-journal": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                ".composition-pair > figure:nth-child(1) > button[data-gallery-open=\"0\"][aria-label=\"Enlarge image 1\"][aria-haspopup=\"dialog\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                ".composition-pair > figure:nth-child(2) > button[data-gallery-open=\"1\"][aria-label=\"Enlarge image 2\"][aria-haspopup=\"dialog\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                ".composition-gallery > figure:nth-child(1) > button[data-gallery-open=\"0\"][aria-label=\"Enlarge image 1\"][aria-haspopup=\"dialog\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                ".sm\\:col-span-2 > button[data-gallery-open=\"1\"][aria-label=\"Enlarge image 2\"][aria-haspopup=\"dialog\"]"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(1) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(2) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(3) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "article:nth-child(4) > .group.block"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "fixture:/faq": []
+    },
+    "contrast": [
+      {
+        "name": "ink on ivory",
+        "foreground": "oklch(17.5% .006 60)",
+        "background": "oklch(98.2% .006 85)",
+        "ratio": 18.02
+      },
+      {
+        "name": "charcoal on sand",
+        "foreground": "oklch(25.5% .008 60)",
+        "background": "oklch(94.5% .012 80)",
+        "ratio": 13.42
+      },
+      {
+        "name": "focus on ivory",
+        "foreground": "oklch(0.68 0.062 72)",
+        "background": "oklch(98.2% .006 85)",
+        "ratio": 2.76
+      },
+      {
+        "name": "focus on sand",
+        "foreground": "oklch(0.68 0.062 72)",
+        "background": "oklch(94.5% .012 80)",
+        "ratio": 2.47
+      },
+      {
+        "name": "input border on ivory",
+        "foreground": "oklch(0.885 0.022 75)",
+        "background": "oklch(98.2% .006 85)",
+        "ratio": 1.35
+      }
+    ]
+  },
+  "phase05": {
+    "internalLinks": {
+      "broken": [],
+      "checkedDocumentCount": 29
+    },
+    "requests": {
+      "/about": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "font": 3,
+        "other": 1
+      },
+      "/contact": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "script": 1,
+        "font": 3,
+        "other": 1
+      },
+      "/": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 4,
+        "font": 3,
+        "other": 1
+      },
+      "/packages": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "script": 2,
+        "font": 3,
+        "other": 1
+      },
+      "/packages/wedding-photography-two-events-premium": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 1,
+        "font": 3,
+        "other": 1
+      },
+      "/portfolio": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "script": 2,
+        "font": 3,
+        "other": 1
+      },
+      "/services": {
+        "other": 2,
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "script": 2,
+        "font": 3
+      },
+      "/services/wedding-photography": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 1,
+        "font": 3,
+        "other": 1
+      },
+      "fixture:/portfolio/phase-02-fixture-portfolio": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "font": 3,
+        "other": 1
+      },
+      "fixture:/journal/phase-02-fixture-journal": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "font": 3,
+        "other": 1
+      },
+      "fixture:/faq": {
+        "document": 1,
+        "stylesheet": 1,
+        "image": 2,
+        "script": 2,
+        "font": 3,
+        "other": 1
+      }
+    },
+    "axe": {
+      "/about": [],
+      "/contact": [],
+      "/": [],
+      "/packages": [],
+      "/packages/wedding-photography-two-events-premium": [],
+      "/portfolio": [],
+      "/services": [],
+      "/services/wedding-photography": [],
+      "fixture:/portfolio/phase-02-fixture-portfolio": [],
+      "fixture:/journal/phase-02-fixture-journal": [],
+      "fixture:/faq": []
+    },
+    "contrast": [
+      {
+        "name": "ink on ivory",
+        "foreground": "oklch(17.5% .006 60)",
+        "background": "oklch(98.2% .006 85)",
+        "ratio": 18.02
+      },
+      {
+        "name": "charcoal on sand",
+        "foreground": "oklch(25.5% .008 60)",
+        "background": "oklch(94.5% .012 80)",
+        "ratio": 13.42
+      },
+      {
+        "name": "focus on ivory",
+        "foreground": "oklch(0.175 0.006 60)",
+        "background": "oklch(98.2% .006 85)",
+        "ratio": 18.02
+      },
+      {
+        "name": "focus on sand",
+        "foreground": "oklch(0.175 0.006 60)",
+        "background": "oklch(94.5% .012 80)",
+        "ratio": 16.12
+      },
+      {
+        "name": "input border on ivory",
+        "foreground": "oklch(0.53 0.016 75)",
+        "background": "oklch(98.2% .006 85)",
+        "ratio": 5.02
+      }
+    ]
+  }
+}

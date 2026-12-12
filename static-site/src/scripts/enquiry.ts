@@ -90,7 +90,7 @@ export function setupEnquiry() {
         if (options.some((item) => item.slug === wanted))
             preferred.value = wanted;
         const amount = selectedPackage()?.price;
-        price.textContent = amount ? `From ${amount}` : "";
+        price.textContent = amount?.label ?? "";
         price.hidden = !amount;
         quote.hidden = !amount;
     }
@@ -216,10 +216,37 @@ export function setupEnquiry() {
         heading.focus();
     });
 
+    const copyStatus = root.querySelector<HTMLElement>("[data-copy-status]")!;
+    function clearCopyStatus() {
+        copyStatus.textContent = "";
+        copyStatus.hidden = true;
+    }
+
+    root.querySelector("[data-copy]")?.addEventListener("click", async () => {
+        const reviewed = message.textContent ?? "";
+        if (review.hidden || !reviewed) return;
+        try {
+            await navigator.clipboard.writeText(reviewed);
+            if (review.hidden || message.textContent !== reviewed) return;
+            copyStatus.textContent = "Message copied.";
+        } catch {
+            if (review.hidden || message.textContent !== reviewed) return;
+            const range = document.createRange();
+            range.selectNodeContents(message);
+            const selection = window.getSelection();
+            selection?.removeAllRanges();
+            selection?.addRange(range);
+            copyStatus.textContent =
+                "Use your device’s Copy command to copy the selected message.";
+        }
+        copyStatus.hidden = false;
+    });
+
     root.querySelector("[data-edit]")?.addEventListener("click", () => {
         review.hidden = true;
         form.hidden = false;
         message.textContent = "";
+        clearCopyStatus();
         submit.focus();
     });
 
@@ -238,6 +265,7 @@ export function setupEnquiry() {
 
     window.addEventListener("pagehide", () => {
         form.reset();
+        clearCopyStatus();
         validation.hidden = true;
         validation.textContent = "";
         review.hidden = true;

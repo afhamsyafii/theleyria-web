@@ -295,7 +295,7 @@ test("fixture category and search state, FAQ disclosure, and comparison", async 
 }) => {
     await page.goto(`${fixtureURL}/journal?category=fixture-category`);
     await expect(
-        page.getByRole("link", { name: "Fixture category" }),
+        page.getByRole("link", { name: "Fixture category", exact: true }),
     ).toHaveAttribute("aria-current", "page");
     await expect(
         page.getByRole("heading", {

@@ -260,7 +260,7 @@ test("without JavaScript personal controls are inert and approved content stays 
         await page.goto(`${fixtureURL}/portfolio/phase-02-fixture-portfolio`);
         await expect(page.locator("main figure img").first()).toBeVisible();
         await expect(
-            page.getByRole("button", { name: /Enlarge image/ }),
+            page.getByRole("button", { name: /Enlarge photo/ }),
         ).toHaveCount(0);
     } finally {
         await context.close();

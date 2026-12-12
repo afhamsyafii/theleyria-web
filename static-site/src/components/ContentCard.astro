@@ -27,7 +27,6 @@ const price = priceLabel(item.price, item.quotation);
 >
     <a
         href={entryHref(item)}
-        aria-label={`${cta} — ${item.title}`}
         class:list={["group block", { "featured-card": featured }]}
     >
         {item.cover && (
