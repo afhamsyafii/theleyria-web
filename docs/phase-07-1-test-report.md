@@ -26,3 +26,9 @@ All file paths and bytes equal the Phase 07 reference, including 29 HTML, 29 oth
 ## Hosted CI and evidence
 
 The draft PR verification comment records the exact PR head and tested checkout, hosted workflow run and attempt, both job conclusions, and whether its manifest was downloaded and compared. The Actions PR run carries verification evidence. The authenticated main release check deliberately rejects PR evidence. A main run on the merged commit is an owner gate. [Repository workflow](https://github.com/afhamsyafii/theleyria-web/actions/workflows/static-foundation.yml)
+
+## Supplementary independent hosted inspection
+
+The owner supplied separate inspection evidence for artifact `16612928990` from GitHub Actions run `48965993706`, attempt 2. The owner verified ZIP SHA-256 `074b567c26fdefc81ccd48c2e3b924c5229f0791e42a10be8291a3236979d3f0` and the schema-1 preview manifest for clean source `acaaccf2323d32e5281e9d5bb699fbff805331c8`. The manifest recorded Node 24.22.3, npm 11.19.1, Astro 7.5.0 and Wrangler 4.173.1. Its 60 unique paths included 29 HTML documents and 17 responsive raster assets, totaling 1,665,231 bytes with a maximum of 446,658 bytes. Its site digest matched `18ec30476756779898a680ecee92fdb833168bee18956fe10d2dda7b5253ce10`.
+
+The environment's earlier direct download returned HTTP 403. The independent inspection above was supplied by the owner. This remains PR evidence and is ineligible for release. [Hosted attempt](https://github.com/afhamsyafii/theleyria-web/actions/runs/48965993706/attempts/2)

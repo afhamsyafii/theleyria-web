@@ -78,4 +78,26 @@ jobs:
           cache-dependency-path: static-site/package-lock.json
       - run: npm install --global npm@11.19.1
       - run: npm ci
-      - run: npm audit
+      - name: Capture npm audit evidence
+        run: |
+          evidence="$RUNNER_TEMP/theleyria-audit"
+          mkdir -p "$evidence"
+          status=0
+          npm audit --json > "$evidence/npm-audit.json" 2> "$evidence/npm-audit.stderr.txt" || status=$?
+          printf '%s\n' "$status" > "$evidence/npm-audit.exit.txt"
+          npm ls --all --json astro svgo css-select css-what > "$evidence/npm-dependencies.json"
+          THELEYRIA_AUDIT_NPM="$(npm --version)" node scripts/capture-release-audit.mjs "$evidence" "$status"
+      - name: Upload npm audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: theleyria-npm-audit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/theleyria-audit/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Enforce original npm audit exit
+        if: always()
+        run: |
+          evidence="$RUNNER_TEMP/theleyria-audit"
+          cat "$evidence/npm-audit.json" "$evidence/npm-audit.stderr.txt"
+          exit "$(cat "$evidence/npm-audit.exit.txt")"

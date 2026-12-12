@@ -87,7 +87,10 @@ async function checkArtifact(canonicalOrigin) {
     const current = await createManifest(ordinary, root, files, mode);
     requireManifestMatch(current, provenance, "the local build manifest");
     const expected = process.env.THELEYRIA_EXPECTED_MANIFEST;
-    if (expected && command !== "verify-release" && command !== "deploy") {
+    if (
+        expected &&
+        !["verify-release", "prepare-release", "deploy"].includes(command)
+    ) {
         requireManifestMatch(
             current,
             JSON.parse(await readFile(expected, "utf8")),
@@ -124,21 +127,35 @@ try {
                 "preview",
                 "dry-run",
                 "verify-release",
+                "prepare-release",
                 "deploy",
             ].includes(command)
         )
             throw new Error("Unknown Cloudflare operation.");
         const manifest = await checkArtifact(site.canonicalOrigin);
-        if (command === "verify-release" || command === "deploy") {
-            await verifyTrustedRelease({
+        if (["verify-release", "prepare-release", "deploy"].includes(command)) {
+            const result = await verifyTrustedRelease({
                 manifest,
                 runId: process.env.THELEYRIA_RELEASE_RUN_ID,
                 workersBranch: process.env.WORKERS_CI_BRANCH,
                 deploy: command === "deploy",
+                prepare: command === "prepare-release",
+                acceptancePath: process.env.THELEYRIA_RELEASE_ACCEPTANCE,
+                publicKeyPath: process.env.THELEYRIA_OWNER_PUBLIC_KEY,
             });
-            console.log(
-                `Verified GitHub Actions evidence for ${manifest.source.commit}: ${manifest.sha256}`,
-            );
+            if (command === "prepare-release")
+                console.log(JSON.stringify(result, null, 2));
+            else {
+                console.log(
+                    `Verified GitHub Actions evidence for ${manifest.source.commit}: ${manifest.sha256}`,
+                );
+                if (result.exception)
+                    console.log("Owner-signed audit exception verified.");
+                else if (!result.auditPassed)
+                    console.log(
+                        "Inspection only. Deployment requires a passing audit or valid owner acceptance.",
+                    );
+            }
         }
         const args = {
             preview: ["dev", "--local", "--ip", "127.0.0.1", "--port", "8787"],
