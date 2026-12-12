@@ -1,0 +1,21 @@
+{
+  "refs": [
+    "refs/heads/docs/phase-00-audit",
+    "refs/heads/docs/phase-07-independent-qa",
+    "refs/heads/feature/phase-01-static-foundation",
+    "refs/heads/feature/phase-02-static-public-site",
+    "refs/heads/feature/phase-03a-public-content",
+    "refs/heads/feature/phase-03b-approved-catalogue",
+    "refs/heads/feature/phase-04-commercial-enquiries",
+    "refs/heads/feature/phase-05-site-hardening",
+    "refs/heads/feature/phase-06-static-deploy-readiness",
+    "refs/heads/work",
+    "refs/remotes/origin/main"
+  ],
+  "textBlobs": 1314,
+  "binarySkipped": 193,
+  "oversizeSkipped": 0,
+  "filenameCandidates": [],
+  "matches": {},
+  "matchPathCounts": []
+}

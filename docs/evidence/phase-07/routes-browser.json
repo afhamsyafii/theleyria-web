@@ -1,0 +1,2483 @@
+{
+  "routes": {
+    "/": {
+      "status": 200,
+      "title": "TheLeyria | Wedding Photography & Films",
+      "lang": "en",
+      "description": "Candid, emotional wedding photography for couples in Kluang, Johor and\n                        across Malaysia. We watch more than we direct — and the gallery shows it.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "TheLeyria | Wedding Photography & Films",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "The moments between the moments you planned."
+        ],
+        [
+          "H2",
+          "The moments betweenare the whole story."
+        ],
+        [
+          "H2",
+          "Frames from recent seasons"
+        ],
+        [
+          "H2",
+          "Planning your wedding?"
+        ],
+        [
+          "H2",
+          "Whole days, told properly"
+        ],
+        [
+          "H2",
+          "Wedding and engagementcollections."
+        ],
+        [
+          "H2",
+          "Wedding photography inKluang, Johor — and beyond."
+        ],
+        [
+          "H3",
+          "Kluang"
+        ],
+        [
+          "H3",
+          "Johor Bahru & Iskandar"
+        ],
+        [
+          "H3",
+          "Batu Pahat & Muar"
+        ],
+        [
+          "H3",
+          "Segamat & Mersing"
+        ],
+        [
+          "H3",
+          "Melaka"
+        ],
+        [
+          "H3",
+          "Kuala Lumpur & Singapore"
+        ],
+        [
+          "H2",
+          "What couples say"
+        ],
+        [
+          "H2",
+          "Your date is only one detail. Your memories are forever."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          1440,
+          true
+        ],
+        [
+          "Sample wedding photograph",
+          1213,
+          true
+        ],
+        [
+          "",
+          312,
+          true
+        ],
+        [
+          "",
+          568,
+          true
+        ],
+        [
+          "",
+          1440,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content",
+        "local-heading"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/packages/wedding-photography-one-event-basic",
+        "/packages/wedding-photography-one-event-premium",
+        "/packages/wedding-photography-one-event-exclusive"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/about": {
+      "status": 200,
+      "title": "About TheLeyria",
+      "lang": "en",
+      "description": "Wedding photography and cinematic films rooted in Kluang, Johor.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "About TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Quiet presence. Lasting memories."
+        ],
+        [
+          "H2",
+          "Your story,beautifully remembered."
+        ],
+        [
+          "H2",
+          "Presence"
+        ],
+        [
+          "H2",
+          "Attention"
+        ],
+        [
+          "H2",
+          "Intention"
+        ],
+        [
+          "H2",
+          "Meet the studio."
+        ],
+        [
+          "H2",
+          "What couples say"
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          1440,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/contact": {
+      "status": 200,
+      "title": "Contact & Wedding Enquiry | TheLeyria",
+      "lang": "en",
+      "description": "Share your celebration with TheLeyria. Enquire about wedding photography and films in Malaysia and Singapore.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Contact & Wedding Enquiry | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Tell us your story."
+        ],
+        [
+          "H2",
+          "Let’s make roomfor your memories."
+        ],
+        [
+          "H2",
+          "Review your message"
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          1440,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content",
+        "enquiry-status",
+        "enquiry-name",
+        "enquiry-date",
+        "enquiry-date-tip",
+        "enquiry-location",
+        "enquiry-service",
+        "enquiry-coverage",
+        "enquiry-package",
+        "enquiry-notes",
+        "enquiry-review-title"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/experience": {
+      "status": 200,
+      "title": "The Experience | TheLeyria",
+      "lang": "en",
+      "description": "A conversation, a celebration, and memories to return to.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "The Experience | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "An unhurried journey."
+        ],
+        [
+          "H2",
+          "01Discover"
+        ],
+        [
+          "H2",
+          "02Enquire"
+        ],
+        [
+          "H2",
+          "03Connect"
+        ],
+        [
+          "H2",
+          "04Confirm"
+        ],
+        [
+          "H2",
+          "05Prepare"
+        ],
+        [
+          "H2",
+          "06Celebrate"
+        ],
+        [
+          "H2",
+          "07Curate"
+        ],
+        [
+          "H2",
+          "08Remember"
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          1440,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/faq": {
+      "status": 200,
+      "title": "Frequently Asked Questions | TheLeyria",
+      "lang": "en",
+      "description": "Planning, collections and booking questions for TheLeyria.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Frequently Asked Questions | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Before we begin."
+        ],
+        [
+          "H2",
+          "Answers are being prepared."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          1440,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/journal": {
+      "status": 200,
+      "title": "Journal | TheLeyria",
+      "lang": "en",
+      "description": "Wedding inspiration, photography perspectives and considered planning from TheLeyria.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Journal | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Notes on the meaningful."
+        ],
+        [
+          "H2",
+          "A little space. For inspiration."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          1440,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages": {
+      "status": 200,
+      "title": "Wedding Packages | TheLeyria",
+      "lang": "en",
+      "description": "A personal quotation for a celebration that is uniquely yours.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Packages | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Considered around you."
+        ],
+        [
+          "H2",
+          "All collections"
+        ],
+        [
+          "H3",
+          "Wedding Photography · One Event · Basic"
+        ],
+        [
+          "H3",
+          "Wedding Photography · One Event · Premium"
+        ],
+        [
+          "H3",
+          "Wedding Photography · One Event · Exclusive"
+        ],
+        [
+          "H3",
+          "Wedding Photography · Two Events · Basic"
+        ],
+        [
+          "H3",
+          "Wedding Photography · Two Events · Premium"
+        ],
+        [
+          "H3",
+          "Wedding Photography · Two Events · Exclusive"
+        ],
+        [
+          "H3",
+          "Wedding Videography · One Event · Basic"
+        ],
+        [
+          "H3",
+          "Wedding Videography · One Event · Premium"
+        ],
+        [
+          "H3",
+          "Wedding Videography · One Event · Exclusive"
+        ],
+        [
+          "H3",
+          "Wedding Videography · Two Events · Basic"
+        ],
+        [
+          "H3",
+          "Wedding Videography · Two Events · Premium"
+        ],
+        [
+          "H3",
+          "Wedding Videography · Two Events · Exclusive"
+        ],
+        [
+          "H3",
+          "Engagement Photography"
+        ],
+        [
+          "H3",
+          "Engagement Videography"
+        ],
+        [
+          "H2",
+          "Room for what matters."
+        ],
+        [
+          "H3",
+          "Wedding Photography · One event · Akad Nikah or Reception"
+        ],
+        [
+          "H4",
+          "Wedding Photography · One Event · Basic"
+        ],
+        [
+          "H4",
+          "Wedding Photography · One Event · Premium"
+        ],
+        [
+          "H4",
+          "Wedding Photography · One Event · Exclusive"
+        ],
+        [
+          "H3",
+          "Wedding Photography · Two events · Akad Nikah and Reception"
+        ],
+        [
+          "H4",
+          "Wedding Photography · Two Events · Basic"
+        ],
+        [
+          "H4",
+          "Wedding Photography · Two Events · Premium"
+        ],
+        [
+          "H4",
+          "Wedding Photography · Two Events · Exclusive"
+        ],
+        [
+          "H3",
+          "Wedding Videography · One event · Akad Nikah or Reception"
+        ],
+        [
+          "H4",
+          "Wedding Videography · One Event · Basic"
+        ],
+        [
+          "H4",
+          "Wedding Videography · One Event · Premium"
+        ],
+        [
+          "H4",
+          "Wedding Videography · One Event · Exclusive"
+        ],
+        [
+          "H3",
+          "Wedding Videography · Two events · Akad Nikah and Reception"
+        ],
+        [
+          "H4",
+          "Wedding Videography · Two Events · Basic"
+        ],
+        [
+          "H4",
+          "Wedding Videography · Two Events · Premium"
+        ],
+        [
+          "H4",
+          "Wedding Videography · Two Events · Exclusive"
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          1440,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content",
+        "comparison-title"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/packages?category=wedding-photography",
+        "/packages?category=wedding-videography",
+        "/packages?category=engagement-photography",
+        "/packages?category=engagement-videography",
+        "/packages/wedding-photography-one-event-basic",
+        "/packages/wedding-photography-one-event-premium",
+        "/packages/wedding-photography-one-event-exclusive",
+        "/packages/wedding-photography-two-events-basic",
+        "/packages/wedding-photography-two-events-premium",
+        "/packages/wedding-photography-two-events-exclusive",
+        "/packages/wedding-videography-one-event-basic",
+        "/packages/wedding-videography-one-event-premium",
+        "/packages/wedding-videography-one-event-exclusive",
+        "/packages/wedding-videography-two-events-basic",
+        "/packages/wedding-videography-two-events-premium",
+        "/packages/wedding-videography-two-events-exclusive",
+        "/packages/engagement-photography",
+        "/packages/engagement-videography",
+        "/services/wedding-photography",
+        "/services/wedding-videography",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/engagement-photography": {
+      "status": 200,
+      "title": "Engagement Photography Package | TheLeyria",
+      "lang": "en",
+      "description": "Engagement Photography package. Photography for engagement celebrations.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Engagement Photography Package | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Engagement Photography"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/engagement-photography",
+        "/contact?package=engagement-photography",
+        "/packages/wedding-videography-two-events-exclusive",
+        "/packages/engagement-videography",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/engagement-videography": {
+      "status": 200,
+      "title": "Engagement Videography Package | TheLeyria",
+      "lang": "en",
+      "description": "Engagement Videography package. Videography for engagement celebrations.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Engagement Videography Package | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Engagement Videography"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/engagement-videography",
+        "/contact?package=engagement-videography",
+        "/packages/engagement-photography",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-photography-one-event-basic": {
+      "status": 200,
+      "title": "Wedding Photography · One Event · Basic | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Photography · One Event · Basic. Wedding Photography for Akad Nikah or Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Photography · One Event · Basic | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Photography · One Event · Basic"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-photography",
+        "/contact?package=wedding-photography-one-event-basic",
+        "/packages/wedding-photography-one-event-premium",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-photography-one-event-exclusive": {
+      "status": 200,
+      "title": "Wedding Photography · One Event · Exclusive | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Photography · One Event · Exclusive. Wedding Photography for Akad Nikah or Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Photography · One Event · Exclusive | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Photography · One Event · Exclusive"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-photography",
+        "/contact?package=wedding-photography-one-event-exclusive",
+        "/packages/wedding-photography-one-event-premium",
+        "/packages/wedding-photography-two-events-basic",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-photography-one-event-premium": {
+      "status": 200,
+      "title": "Wedding Photography · One Event · Premium | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Photography · One Event · Premium. Wedding Photography for Akad Nikah or Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Photography · One Event · Premium | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Photography · One Event · Premium"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-photography",
+        "/contact?package=wedding-photography-one-event-premium",
+        "/packages/wedding-photography-one-event-basic",
+        "/packages/wedding-photography-one-event-exclusive",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-photography-two-events-basic": {
+      "status": 200,
+      "title": "Wedding Photography · Two Events · Basic | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Photography · Two Events · Basic. Wedding Photography for Akad Nikah and Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Photography · Two Events · Basic | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Photography · Two Events · Basic"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-photography",
+        "/contact?package=wedding-photography-two-events-basic",
+        "/packages/wedding-photography-one-event-exclusive",
+        "/packages/wedding-photography-two-events-premium",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-photography-two-events-exclusive": {
+      "status": 200,
+      "title": "Wedding Photography · Two Events · Exclusive | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Photography · Two Events · Exclusive. Wedding Photography for Akad Nikah and Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Photography · Two Events · Exclusive | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Photography · Two Events · Exclusive"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-photography",
+        "/contact?package=wedding-photography-two-events-exclusive",
+        "/packages/wedding-photography-two-events-premium",
+        "/packages/wedding-videography-one-event-basic",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-photography-two-events-premium": {
+      "status": 200,
+      "title": "Wedding Photography · Two Events · Premium | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Photography · Two Events · Premium. Wedding Photography for Akad Nikah and Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Photography · Two Events · Premium | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Photography · Two Events · Premium"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-photography",
+        "/contact?package=wedding-photography-two-events-premium",
+        "/packages/wedding-photography-two-events-basic",
+        "/packages/wedding-photography-two-events-exclusive",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-videography-one-event-basic": {
+      "status": 200,
+      "title": "Wedding Videography · One Event · Basic | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Videography · One Event · Basic. Wedding Videography for Akad Nikah or Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Videography · One Event · Basic | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Videography · One Event · Basic"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-videography",
+        "/contact?package=wedding-videography-one-event-basic",
+        "/packages/wedding-photography-two-events-exclusive",
+        "/packages/wedding-videography-one-event-premium",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-videography-one-event-exclusive": {
+      "status": 200,
+      "title": "Wedding Videography · One Event · Exclusive | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Videography · One Event · Exclusive. Wedding Videography for Akad Nikah or Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Videography · One Event · Exclusive | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Videography · One Event · Exclusive"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-videography",
+        "/contact?package=wedding-videography-one-event-exclusive",
+        "/packages/wedding-videography-one-event-premium",
+        "/packages/wedding-videography-two-events-basic",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-videography-one-event-premium": {
+      "status": 200,
+      "title": "Wedding Videography · One Event · Premium | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Videography · One Event · Premium. Wedding Videography for Akad Nikah or Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Videography · One Event · Premium | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Videography · One Event · Premium"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-videography",
+        "/contact?package=wedding-videography-one-event-premium",
+        "/packages/wedding-videography-one-event-basic",
+        "/packages/wedding-videography-one-event-exclusive",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-videography-two-events-basic": {
+      "status": 200,
+      "title": "Wedding Videography · Two Events · Basic | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Videography · Two Events · Basic. Wedding Videography for Akad Nikah and Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Videography · Two Events · Basic | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Videography · Two Events · Basic"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-videography",
+        "/contact?package=wedding-videography-two-events-basic",
+        "/packages/wedding-videography-one-event-exclusive",
+        "/packages/wedding-videography-two-events-premium",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-videography-two-events-exclusive": {
+      "status": 200,
+      "title": "Wedding Videography · Two Events · Exclusive | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Videography · Two Events · Exclusive. Wedding Videography for Akad Nikah and Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Videography · Two Events · Exclusive | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Videography · Two Events · Exclusive"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-videography",
+        "/contact?package=wedding-videography-two-events-exclusive",
+        "/packages/wedding-videography-two-events-premium",
+        "/packages/engagement-photography",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/packages/wedding-videography-two-events-premium": {
+      "status": 200,
+      "title": "Wedding Videography · Two Events · Premium | TheLeyria",
+      "lang": "en",
+      "description": "Wedding Videography · Two Events · Premium. Wedding Videography for Akad Nikah and Reception.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Videography · Two Events · Premium | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Videography · Two Events · Premium"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services/wedding-videography",
+        "/contact?package=wedding-videography-two-events-premium",
+        "/packages/wedding-videography-two-events-basic",
+        "/packages/wedding-videography-two-events-exclusive",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/portfolio": {
+      "status": 200,
+      "title": "Portfolio | TheLeyria",
+      "lang": "en",
+      "description": "Explore TheLeyria’s photographic direction and wedding collections.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Portfolio | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "The art of remembering."
+        ],
+        [
+          "H2",
+          "Stories in the making."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          1440,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/services": {
+      "status": 200,
+      "title": "Services | TheLeyria",
+      "lang": "en",
+      "description": "Explore our wedding photography and cinematic storytelling.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Services | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "For every feeling."
+        ],
+        [
+          "H2",
+          "All services"
+        ],
+        [
+          "H3",
+          "Wedding Photography"
+        ],
+        [
+          "H3",
+          "Wedding Videography"
+        ],
+        [
+          "H3",
+          "Engagement Photography"
+        ],
+        [
+          "H3",
+          "Engagement Videography"
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          1440,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/services?category=wedding-photography",
+        "/services?category=wedding-videography",
+        "/services?category=engagement-photography",
+        "/services?category=engagement-videography",
+        "/services/wedding-photography",
+        "/services/wedding-videography",
+        "/services/engagement-photography",
+        "/services/engagement-videography",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/services/engagement-photography": {
+      "status": 200,
+      "title": "Engagement Photography | TheLeyria",
+      "lang": "en",
+      "description": "Photography for engagement celebrations.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Engagement Photography | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Engagement Photography"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "Packages for Engagement Photography"
+        ],
+        [
+          "H3",
+          "Engagement Photography"
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/contact?service=engagement-photography",
+        "/services/wedding-videography",
+        "/services/engagement-videography",
+        "/packages/engagement-photography",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/services/engagement-videography": {
+      "status": 200,
+      "title": "Engagement Videography | TheLeyria",
+      "lang": "en",
+      "description": "Videography for engagement celebrations.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Engagement Videography | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Engagement Videography"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "Packages for Engagement Videography"
+        ],
+        [
+          "H3",
+          "Engagement Videography"
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/contact?service=engagement-videography",
+        "/services/engagement-photography",
+        "/packages/engagement-videography",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/services/wedding-photography": {
+      "status": 200,
+      "title": "Wedding Photography | TheLeyria",
+      "lang": "en",
+      "description": "Wedding photography for one event or two events.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Photography | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Photography"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "Packages for Wedding Photography"
+        ],
+        [
+          "H3",
+          "Wedding Photography · One Event · Basic"
+        ],
+        [
+          "H3",
+          "Wedding Photography · One Event · Premium"
+        ],
+        [
+          "H3",
+          "Wedding Photography · One Event · Exclusive"
+        ],
+        [
+          "H3",
+          "Wedding Photography · Two Events · Basic"
+        ],
+        [
+          "H3",
+          "Wedding Photography · Two Events · Premium"
+        ],
+        [
+          "H3",
+          "Wedding Photography · Two Events · Exclusive"
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/contact?service=wedding-photography",
+        "/services/wedding-videography",
+        "/packages/wedding-photography-one-event-basic",
+        "/packages/wedding-photography-one-event-premium",
+        "/packages/wedding-photography-one-event-exclusive",
+        "/packages/wedding-photography-two-events-basic",
+        "/packages/wedding-photography-two-events-premium",
+        "/packages/wedding-photography-two-events-exclusive",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/services/wedding-videography": {
+      "status": 200,
+      "title": "Wedding Videography | TheLeyria",
+      "lang": "en",
+      "description": "Wedding videography for one event or two events.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Videography | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Wedding Videography"
+        ],
+        [
+          "H2",
+          "The details.The feeling."
+        ],
+        [
+          "H2",
+          "Packages for Wedding Videography"
+        ],
+        [
+          "H3",
+          "Wedding Videography · One Event · Basic"
+        ],
+        [
+          "H3",
+          "Wedding Videography · One Event · Premium"
+        ],
+        [
+          "H3",
+          "Wedding Videography · One Event · Exclusive"
+        ],
+        [
+          "H3",
+          "Wedding Videography · Two Events · Basic"
+        ],
+        [
+          "H3",
+          "Wedding Videography · Two Events · Premium"
+        ],
+        [
+          "H3",
+          "Wedding Videography · Two Events · Exclusive"
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/contact?service=wedding-videography",
+        "/services/wedding-photography",
+        "/services/engagement-photography",
+        "/packages/wedding-videography-one-event-basic",
+        "/packages/wedding-videography-one-event-premium",
+        "/packages/wedding-videography-one-event-exclusive",
+        "/packages/wedding-videography-two-events-basic",
+        "/packages/wedding-videography-two-events-premium",
+        "/packages/wedding-videography-two-events-exclusive",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/stories": {
+      "status": 200,
+      "title": "Wedding Stories | TheLeyria",
+      "lang": "en",
+      "description": "A space for the people, places and moments behind each celebration.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Wedding Stories | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Stories worth holding."
+        ],
+        [
+          "H2",
+          "Every celebration. Its own rhythm."
+        ],
+        [
+          "H2",
+          "A day that is entirely yours."
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          1440,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [],
+      "offOrigin": []
+    },
+    "/qa-404": {
+      "status": 404,
+      "title": "Page not found | TheLeyria",
+      "lang": "en",
+      "description": "This TheLeyria page is unavailable.",
+      "robots": "noindex, nofollow",
+      "ogTitle": "Page not found | TheLeyria",
+      "canonical": false,
+      "headings": [
+        [
+          "H1",
+          "Page not found"
+        ]
+      ],
+      "chrome": [
+        1,
+        1,
+        1
+      ],
+      "images": [
+        [
+          "",
+          32,
+          true
+        ],
+        [
+          "",
+          32,
+          true
+        ]
+      ],
+      "ids": [
+        "mobile-menu",
+        "main-content"
+      ],
+      "links": [
+        "#main-content",
+        "/",
+        "/about",
+        "/services",
+        "/stories",
+        "/portfolio",
+        "/contact",
+        "/packages",
+        "/experience",
+        "/faq",
+        "/journal"
+      ],
+      "headers": {
+        "type": "text/html; charset=utf-8",
+        "cache": "public, max-age=0, must-revalidate",
+        "csp": "frame-ancestors 'none'"
+      },
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "offOrigin": []
+    }
+  },
+  "broken": [],
+  "viewportVisits": 252,
+  "views": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "overflow": [],
+  "prices": [
+    {
+      "service": "wedding-photography",
+      "serviceName": "Wedding Photography",
+      "package": "wedding-photography-one-event-basic",
+      "startingMYR": 1100,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "wedding-photography",
+      "serviceName": "Wedding Photography",
+      "package": "wedding-photography-one-event-premium",
+      "startingMYR": 1300,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "wedding-photography",
+      "serviceName": "Wedding Photography",
+      "package": "wedding-photography-one-event-exclusive",
+      "startingMYR": 2000,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "wedding-photography",
+      "serviceName": "Wedding Photography",
+      "package": "wedding-photography-two-events-basic",
+      "startingMYR": 1500,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "wedding-photography",
+      "serviceName": "Wedding Photography",
+      "package": "wedding-photography-two-events-premium",
+      "startingMYR": 1700,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "wedding-photography",
+      "serviceName": "Wedding Photography",
+      "package": "wedding-photography-two-events-exclusive",
+      "startingMYR": 2500,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "wedding-videography",
+      "serviceName": "Wedding Videography",
+      "package": "wedding-videography-one-event-basic",
+      "startingMYR": 1400,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "wedding-videography",
+      "serviceName": "Wedding Videography",
+      "package": "wedding-videography-one-event-premium",
+      "startingMYR": 1600,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "wedding-videography",
+      "serviceName": "Wedding Videography",
+      "package": "wedding-videography-one-event-exclusive",
+      "startingMYR": 2300,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "wedding-videography",
+      "serviceName": "Wedding Videography",
+      "package": "wedding-videography-two-events-basic",
+      "startingMYR": 2000,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "wedding-videography",
+      "serviceName": "Wedding Videography",
+      "package": "wedding-videography-two-events-premium",
+      "startingMYR": 2200,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "wedding-videography",
+      "serviceName": "Wedding Videography",
+      "package": "wedding-videography-two-events-exclusive",
+      "startingMYR": 2700,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "engagement-photography",
+      "serviceName": "Engagement Photography",
+      "package": "engagement-photography",
+      "startingMYR": 800,
+      "detailAndEnquiry": true
+    },
+    {
+      "service": "engagement-videography",
+      "serviceName": "Engagement Videography",
+      "package": "engagement-videography",
+      "startingMYR": 1200,
+      "detailAndEnquiry": true
+    }
+  ],
+  "journey": {
+    "review": true,
+    "edit": true,
+    "clipboard": true,
+    "backRestoredBlank": true,
+    "storage": {
+      "local": 0,
+      "session": 0,
+      "cookie": 0
+    }
+  }
+}

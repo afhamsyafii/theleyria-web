@@ -1,0 +1,1154 @@
+[
+  {
+    "label": "home",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 771.4597000000001,
+    "cls": 0.03094212709038001,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 10,
+        "transferSize": 265156
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 4,
+        "transferSize": 103454
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9072
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 7272
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 10,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "home",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 215.96519999999998,
+    "cls": 0.003272922951020763,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 11,
+        "transferSize": 246159
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 5,
+        "transferSize": 84464
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9065
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 7272
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 11,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "services",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1212.7837999999997,
+    "cls": 0.02732301041890887,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 10,
+        "transferSize": 186064
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 2,
+        "transferSize": 25991
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9065
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 3841
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 2,
+        "transferSize": 1809
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 10,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "services",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 356.173,
+    "cls": 0.005721085106681434,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 10,
+        "transferSize": 199810
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 2,
+        "transferSize": 39730
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9072
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 3841
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 2,
+        "transferSize": 1809
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 10,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "service",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 777.7442000000001,
+    "cls": 0.04484105731978036,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 7,
+        "transferSize": 160053
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9072
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 4088
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 1,
+        "transferSize": 1535
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 7,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "service",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 209.00619999999998,
+    "cls": 0.03672907880882222,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 7,
+        "transferSize": 159443
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9065
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 4088
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 1,
+        "transferSize": 932
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 7,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "packages",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1289.3887,
+    "cls": 0,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 10,
+        "transferSize": 187018
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 2,
+        "transferSize": 25991
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9072
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 4788
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 2,
+        "transferSize": 1809
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 10,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "packages",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 344.96349999999995,
+    "cls": 0.00535269948729818,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 10,
+        "transferSize": 200750
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 2,
+        "transferSize": 39730
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9065
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 4788
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 2,
+        "transferSize": 1809
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 10,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "package",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 763.4892,
+    "cls": 0.0421072542127281,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 7,
+        "transferSize": 159910
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9065
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 3952
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 1,
+        "transferSize": 1535
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 7,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "package",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 211.6203,
+    "cls": 0.001361339056516433,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 7,
+        "transferSize": 159307
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9065
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 3952
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 1,
+        "transferSize": 932
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 7,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "portfolio",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1465.0931249999999,
+    "cls": 0,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 10,
+        "transferSize": 185716
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 2,
+        "transferSize": 25991
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9072
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 3486
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 2,
+        "transferSize": 1809
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 10,
+    "tbt": 16,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "portfolio",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 356.2082,
+    "cls": 0.0003740578878362362,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 10,
+        "transferSize": 199448
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 2,
+        "transferSize": 39730
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9065
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 3486
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 2,
+        "transferSize": 1809
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 10,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "contact",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1223.1661,
+    "cls": 0.01815298642818701,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 9,
+        "transferSize": 188139
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 2,
+        "transferSize": 25991
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9072
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 4826
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 1,
+        "transferSize": 2892
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 10,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "contact",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 352.3977,
+    "cls": 0.0004851896017051361,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 9,
+        "transferSize": 201871
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 2,
+        "transferSize": 39730
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9065
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 4826
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 1,
+        "transferSize": 2892
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 10,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "gallery",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1079.2629,
+    "cls": 0.0002411985201094069,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 8,
+        "transferSize": 176298
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 2,
+        "transferSize": 16583
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9072
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 5285
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 8,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "gallery",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 294.2211,
+    "cls": 0.0007795483278581667,
+    "totals": [
+      {
+        "resourceType": "total",
+        "label": "Total",
+        "requestCount": 9,
+        "transferSize": 198342
+      },
+      {
+        "resourceType": "font",
+        "label": "Font",
+        "requestCount": 3,
+        "transferSize": 104718
+      },
+      {
+        "resourceType": "other",
+        "label": "Other",
+        "requestCount": 1,
+        "transferSize": 40640
+      },
+      {
+        "resourceType": "image",
+        "label": "Image",
+        "requestCount": 3,
+        "transferSize": 38634
+      },
+      {
+        "resourceType": "stylesheet",
+        "label": "Stylesheet",
+        "requestCount": 1,
+        "transferSize": 9065
+      },
+      {
+        "resourceType": "document",
+        "label": "Document",
+        "requestCount": 1,
+        "transferSize": 5285
+      },
+      {
+        "resourceType": "media",
+        "label": "Media",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "script",
+        "label": "Script",
+        "requestCount": 0,
+        "transferSize": 0
+      },
+      {
+        "resourceType": "third-party",
+        "label": "Third-party",
+        "requestCount": 0,
+        "transferSize": 0
+      }
+    ],
+    "requests": 9,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  }
+]

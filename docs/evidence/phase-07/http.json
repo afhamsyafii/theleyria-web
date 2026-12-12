@@ -1,0 +1,270 @@
+{
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"7f7f3dcf4452c9576dd150a12078069c\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/about/",
+      "status": 307,
+      "headers": {
+        "content-security-policy": "frame-ancestors 'none'",
+        "location": "/about",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/about.html",
+      "status": 307,
+      "headers": {
+        "content-security-policy": "frame-ancestors 'none'",
+        "location": "/about",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/about/index.html",
+      "status": 307,
+      "headers": {
+        "content-security-policy": "frame-ancestors 'none'",
+        "location": "/about",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/contact/?package=wedding-photography-two-events-premium",
+      "status": 307,
+      "headers": {
+        "content-security-policy": "frame-ancestors 'none'",
+        "location": "/contact?package=wedding-photography-two-events-premium",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "text/plain; charset=utf-8",
+        "etag": "\"04d8bdaf8bb871c9de504c50a9494a5b\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "robots": "User-agent: *\nDisallow: /\n"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 404,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"598fea5cec157a5f2136a69e87590a5f\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/admin",
+      "status": 404,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"598fea5cec157a5f2136a69e87590a5f\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/login",
+      "status": 404,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"598fea5cec157a5f2136a69e87590a5f\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/missing-release-path",
+      "status": 404,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"598fea5cec157a5f2136a69e87590a5f\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/_headers",
+      "status": 404,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"598fea5cec157a5f2136a69e87590a5f\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/_redirects",
+      "status": 404,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"598fea5cec157a5f2136a69e87590a5f\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/favicon.png",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "image/png",
+        "etag": "\"1533c021f82d2c9692942901be6220a7\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "path": "/_astro/hero.Dw03qYiI.css",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "text/css; charset=utf-8",
+        "etag": "\"50279b6e097dc61061631cfe9c56ae7d\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "etagStatus": 304
+    },
+    {
+      "path": "/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.BQow--HF.js",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "text/javascript; charset=utf-8",
+        "etag": "\"3582475599ef122eb6381f2a7dd0feb7\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "etagStatus": 304
+    },
+    {
+      "path": "/_astro/cormorant-garamond-latin-wght-italic.C-nL33vl.woff2",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "font/woff2",
+        "etag": "\"e899775d9160dbe9710723b4377b11e8\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "etagStatus": 304
+    },
+    {
+      "path": "/_astro/closing.D8sTODp1_1mJoxa.webp",
+      "status": 200,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-security-policy": "frame-ancestors 'none'",
+        "content-type": "image/webp",
+        "etag": "\"25f9bbe0cc03c8fbdbd4266a07ba1e54\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff"
+      },
+      "etagStatus": 304
+    }
+  ],
+  "fixtureAlias": {
+    "status": 301,
+    "location": "/packages/phase-02-fixture-packages?ref=independent",
+    "httpCSP": "frame-ancestors 'none'"
+  },
+  "release": {
+    "links": [
+      "https://release-candidate.example.com/",
+      "https://release-candidate.example.com/about",
+      "https://release-candidate.example.com/contact",
+      "https://release-candidate.example.com/experience",
+      "https://release-candidate.example.com/packages",
+      "https://release-candidate.example.com/packages/engagement-photography",
+      "https://release-candidate.example.com/packages/engagement-videography",
+      "https://release-candidate.example.com/packages/wedding-photography-one-event-basic",
+      "https://release-candidate.example.com/packages/wedding-photography-one-event-exclusive",
+      "https://release-candidate.example.com/packages/wedding-photography-one-event-premium",
+      "https://release-candidate.example.com/packages/wedding-photography-two-events-basic",
+      "https://release-candidate.example.com/packages/wedding-photography-two-events-exclusive",
+      "https://release-candidate.example.com/packages/wedding-photography-two-events-premium",
+      "https://release-candidate.example.com/packages/wedding-videography-one-event-basic",
+      "https://release-candidate.example.com/packages/wedding-videography-one-event-exclusive",
+      "https://release-candidate.example.com/packages/wedding-videography-one-event-premium",
+      "https://release-candidate.example.com/packages/wedding-videography-two-events-basic",
+      "https://release-candidate.example.com/packages/wedding-videography-two-events-exclusive",
+      "https://release-candidate.example.com/packages/wedding-videography-two-events-premium",
+      "https://release-candidate.example.com/services",
+      "https://release-candidate.example.com/services/engagement-photography",
+      "https://release-candidate.example.com/services/engagement-videography",
+      "https://release-candidate.example.com/services/wedding-photography",
+      "https://release-candidate.example.com/services/wedding-videography"
+    ],
+    "excluded": [
+      "404.html",
+      "stories/index.html",
+      "portfolio/index.html",
+      "journal/index.html",
+      "faq/index.html"
+    ],
+    "types": {
+      "Organization": 1,
+      "WebSite": 1,
+      "BreadcrumbList": 18,
+      "Service": 4
+    },
+    "invalidJSONLD": 0,
+    "matches": true
+  }
+}

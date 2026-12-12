@@ -1,0 +1,15 @@
+no-approval	1	nonzero
+missing-origin	1	nonzero
+inherited-mode	1	nonzero
+wrong-branch	1	nonzero
+fixture-indexing	1	nonzero
+build-production	0	0
+check-production	0	0
+dry-run-production	0	0
+wrong-artifact-mode	1	nonzero
+no-provenance	1	nonzero
+malformed-provenance	1	nonzero
+changed-source	1	nonzero
+missing-git-metadata	1	nonzero
+fixture-directory	1	nonzero
+modified-artifact	1	nonzero
