@@ -1,0 +1,482 @@
+{
+  "provenance": {
+    "mode": "preview",
+    "source": {
+      "commit": "cc7e2ef5f9462ecaf4943241aaaf09fd03f293a6",
+      "dirty": false
+    },
+    "sha256": "18ec30476756779898a680ecee92fdb833168bee18956fe10d2dda7b5253ce10"
+  },
+  "ordinary": [
+    {
+      "file": "_astro/catalogue.BJJ6q22T.js",
+      "bytes": 1793
+    },
+    {
+      "file": "_astro/closing.D8sTODp1_1mJoxa.webp",
+      "bytes": 63154
+    },
+    {
+      "file": "_astro/closing.D8sTODp1_26HeE6.webp",
+      "bytes": 446658
+    },
+    {
+      "file": "_astro/closing.D8sTODp1_FzrnR.webp",
+      "bytes": 136990
+    },
+    {
+      "file": "_astro/closing.D8sTODp1_M8Lyd.webp",
+      "bytes": 250762
+    },
+    {
+      "file": "_astro/cormorant-garamond-latin-wght-italic.C-nL33vl.woff2",
+      "bytes": 39260
+    },
+    {
+      "file": "_astro/cormorant-garamond-latin-wght-normal.CUoBjw-S.woff2",
+      "bytes": 37640
+    },
+    {
+      "file": "_astro/EnquiryForm.astro_astro_type_script_index_0_lang.BQow--HF.js",
+      "bytes": 5956
+    },
+    {
+      "file": "_astro/faq.astro_astro_type_script_index_0_lang.BcFs_UAM.js",
+      "bytes": 48
+    },
+    {
+      "file": "_astro/hero.BdyepCPY_kusKy.webp",
+      "bytes": 38384
+    },
+    {
+      "file": "_astro/hero.BdyepCPY_NmfQt.webp",
+      "bytes": 13368
+    },
+    {
+      "file": "_astro/hero.BdyepCPY_Z2azpDg.webp",
+      "bytes": 24042
+    },
+    {
+      "file": "_astro/hero.BdyepCPY_ZdhIiF.webp",
+      "bytes": 60768
+    },
+    {
+      "file": "_astro/hero.Dw03qYiI.css",
+      "bytes": 41859
+    },
+    {
+      "file": "_astro/investment.BvokKd-Q_xB5Ni.webp",
+      "bytes": 29476
+    },
+    {
+      "file": "_astro/investment.BvokKd-Q_Z425Yb.webp",
+      "bytes": 16714
+    },
+    {
+      "file": "_astro/investment.BvokKd-Q_ZhHW8n.webp",
+      "bytes": 58414
+    },
+    {
+      "file": "_astro/jost-latin-wght-normal.ObQm3Zd1.woff2",
+      "bytes": 26576
+    },
+    {
+      "file": "_astro/ListingPage.astro_astro_type_script_index_0_lang.BcFs_UAM.js",
+      "bytes": 48
+    },
+    {
+      "file": "_astro/logo-dark.DqqAZVlJ_Z1RaYSy.webp",
+      "bytes": 1812
+    },
+    {
+      "file": "_astro/logo-dark.DqqAZVlJ_Z1YMeP0.webp",
+      "bytes": 1122
+    },
+    {
+      "file": "_astro/logo-dark.DqqAZVlJ_Z27otLr.webp",
+      "bytes": 520
+    },
+    {
+      "file": "_astro/logo-light.ngLNS6lT_Z1FBtPw.webp",
+      "bytes": 1526
+    },
+    {
+      "file": "_astro/logo-light.ngLNS6lT_Z2qreUW.webp",
+      "bytes": 650
+    },
+    {
+      "file": "_astro/logo-light.ngLNS6lT_ZULIK6.webp",
+      "bytes": 2802
+    },
+    {
+      "file": "_headers",
+      "bytes": 300
+    },
+    {
+      "file": "_redirects",
+      "bytes": 30
+    },
+    {
+      "file": "404.html",
+      "bytes": 5815
+    },
+    {
+      "file": "about/index.html",
+      "bytes": 8790
+    },
+    {
+      "file": "contact/index.html",
+      "bytes": 16429
+    },
+    {
+      "file": "experience/index.html",
+      "bytes": 8857
+    },
+    {
+      "file": "faq/index.html",
+      "bytes": 7563
+    },
+    {
+      "file": "favicon.png",
+      "bytes": 40228
+    },
+    {
+      "file": "index.html",
+      "bytes": 26799
+    },
+    {
+      "file": "journal/index.html",
+      "bytes": 7713
+    },
+    {
+      "file": "licenses/cormorant-garamond-OFL.txt",
+      "bytes": 4504
+    },
+    {
+      "file": "licenses/jost-OFL.txt",
+      "bytes": 4497
+    },
+    {
+      "file": "packages/engagement-photography/index.html",
+      "bytes": 9486
+    },
+    {
+      "file": "packages/engagement-videography/index.html",
+      "bytes": 9326
+    },
+    {
+      "file": "packages/index.html",
+      "bytes": 27466
+    },
+    {
+      "file": "packages/wedding-photography-one-event-basic/index.html",
+      "bytes": 9545
+    },
+    {
+      "file": "packages/wedding-photography-one-event-exclusive/index.html",
+      "bytes": 9731
+    },
+    {
+      "file": "packages/wedding-photography-one-event-premium/index.html",
+      "bytes": 9717
+    },
+    {
+      "file": "packages/wedding-photography-two-events-basic/index.html",
+      "bytes": 9719
+    },
+    {
+      "file": "packages/wedding-photography-two-events-exclusive/index.html",
+      "bytes": 9743
+    },
+    {
+      "file": "packages/wedding-photography-two-events-premium/index.html",
+      "bytes": 9733
+    },
+    {
+      "file": "packages/wedding-videography-one-event-basic/index.html",
+      "bytes": 9707
+    },
+    {
+      "file": "packages/wedding-videography-one-event-exclusive/index.html",
+      "bytes": 9731
+    },
+    {
+      "file": "packages/wedding-videography-one-event-premium/index.html",
+      "bytes": 9717
+    },
+    {
+      "file": "packages/wedding-videography-two-events-basic/index.html",
+      "bytes": 9719
+    },
+    {
+      "file": "packages/wedding-videography-two-events-exclusive/index.html",
+      "bytes": 9711
+    },
+    {
+      "file": "packages/wedding-videography-two-events-premium/index.html",
+      "bytes": 9733
+    },
+    {
+      "file": "portfolio/index.html",
+      "bytes": 7752
+    },
+    {
+      "file": "robots.txt",
+      "bytes": 26
+    },
+    {
+      "file": "services/engagement-photography/index.html",
+      "bytes": 9678
+    },
+    {
+      "file": "services/engagement-videography/index.html",
+      "bytes": 9566
+    },
+    {
+      "file": "services/index.html",
+      "bytes": 10769
+    },
+    {
+      "file": "services/wedding-photography/index.html",
+      "bytes": 12448
+    },
+    {
+      "file": "services/wedding-videography/index.html",
+      "bytes": 12568
+    },
+    {
+      "file": "stories/index.html",
+      "bytes": 7773
+    }
+  ],
+  "fixtures": [
+    {
+      "file": "_astro/catalogue.BJJ6q22T.js",
+      "bytes": 1793
+    },
+    {
+      "file": "_astro/closing.D8sTODp1_1mJoxa.webp",
+      "bytes": 63154
+    },
+    {
+      "file": "_astro/closing.D8sTODp1_26HeE6.webp",
+      "bytes": 446658
+    },
+    {
+      "file": "_astro/closing.D8sTODp1_FzrnR.webp",
+      "bytes": 136990
+    },
+    {
+      "file": "_astro/closing.D8sTODp1_M8Lyd.webp",
+      "bytes": 250762
+    },
+    {
+      "file": "_astro/cormorant-garamond-latin-wght-italic.C-nL33vl.woff2",
+      "bytes": 39260
+    },
+    {
+      "file": "_astro/cormorant-garamond-latin-wght-normal.CUoBjw-S.woff2",
+      "bytes": 37640
+    },
+    {
+      "file": "_astro/EnquiryForm.astro_astro_type_script_index_0_lang.BQow--HF.js",
+      "bytes": 5956
+    },
+    {
+      "file": "_astro/faq.astro_astro_type_script_index_0_lang.BcFs_UAM.js",
+      "bytes": 48
+    },
+    {
+      "file": "_astro/hero.BdyepCPY_kusKy.webp",
+      "bytes": 38384
+    },
+    {
+      "file": "_astro/hero.BdyepCPY_NmfQt.webp",
+      "bytes": 13368
+    },
+    {
+      "file": "_astro/hero.BdyepCPY_Z2azpDg.webp",
+      "bytes": 24042
+    },
+    {
+      "file": "_astro/hero.BdyepCPY_ZdhIiF.webp",
+      "bytes": 60768
+    },
+    {
+      "file": "_astro/hero.Dw03qYiI.css",
+      "bytes": 41859
+    },
+    {
+      "file": "_astro/investment.BvokKd-Q_xB5Ni.webp",
+      "bytes": 29476
+    },
+    {
+      "file": "_astro/investment.BvokKd-Q_Z425Yb.webp",
+      "bytes": 16714
+    },
+    {
+      "file": "_astro/investment.BvokKd-Q_ZhHW8n.webp",
+      "bytes": 58414
+    },
+    {
+      "file": "_astro/jost-latin-wght-normal.ObQm3Zd1.woff2",
+      "bytes": 26576
+    },
+    {
+      "file": "_astro/ListingPage.astro_astro_type_script_index_0_lang.BcFs_UAM.js",
+      "bytes": 48
+    },
+    {
+      "file": "_astro/logo-dark.DqqAZVlJ_Mgia4.webp",
+      "bytes": 22240
+    },
+    {
+      "file": "_astro/logo-dark.DqqAZVlJ_Z1RaYSy.webp",
+      "bytes": 1812
+    },
+    {
+      "file": "_astro/logo-dark.DqqAZVlJ_Z1YMeP0.webp",
+      "bytes": 1122
+    },
+    {
+      "file": "_astro/logo-dark.DqqAZVlJ_Z27otLr.webp",
+      "bytes": 520
+    },
+    {
+      "file": "_astro/logo-dark.DqqAZVlJ_Z29Ixjp.webp",
+      "bytes": 8912
+    },
+    {
+      "file": "_astro/logo-dark.DqqAZVlJ_ZH54m2.webp",
+      "bytes": 14634
+    },
+    {
+      "file": "_astro/logo-light.ngLNS6lT_Z1FBtPw.webp",
+      "bytes": 1526
+    },
+    {
+      "file": "_astro/logo-light.ngLNS6lT_Z2qreUW.webp",
+      "bytes": 650
+    },
+    {
+      "file": "_astro/logo-light.ngLNS6lT_ZULIK6.webp",
+      "bytes": 2802
+    },
+    {
+      "file": "_headers",
+      "bytes": 300
+    },
+    {
+      "file": "_redirects",
+      "bytes": 73
+    },
+    {
+      "file": "404.html",
+      "bytes": 6077
+    },
+    {
+      "file": "about/index.html",
+      "bytes": 9861
+    },
+    {
+      "file": "contact/index.html",
+      "bytes": 12471
+    },
+    {
+      "file": "cookie-policy/index.html",
+      "bytes": 6449
+    },
+    {
+      "file": "experience/index.html",
+      "bytes": 9119
+    },
+    {
+      "file": "faq/index.html",
+      "bytes": 8737
+    },
+    {
+      "file": "favicon.png",
+      "bytes": 40228
+    },
+    {
+      "file": "index.html",
+      "bytes": 32076
+    },
+    {
+      "file": "journal/index.html",
+      "bytes": 10212
+    },
+    {
+      "file": "journal/phase-02-fixture-adjacent-article/index.html",
+      "bytes": 9099
+    },
+    {
+      "file": "journal/phase-02-fixture-journal/index.html",
+      "bytes": 20748
+    },
+    {
+      "file": "licenses/cormorant-garamond-OFL.txt",
+      "bytes": 4504
+    },
+    {
+      "file": "licenses/jost-OFL.txt",
+      "bytes": 4497
+    },
+    {
+      "file": "packages/index.html",
+      "bytes": 13580
+    },
+    {
+      "file": "packages/phase-02-fixture-comparison/index.html",
+      "bytes": 9689
+    },
+    {
+      "file": "packages/phase-02-fixture-packages/index.html",
+      "bytes": 22814
+    },
+    {
+      "file": "packages/phase-05-fixture-exact/index.html",
+      "bytes": 9736
+    },
+    {
+      "file": "packages/phase-05-fixture-unpriced/index.html",
+      "bytes": 9556
+    },
+    {
+      "file": "portfolio/index.html",
+      "bytes": 9200
+    },
+    {
+      "file": "portfolio/phase-02-fixture-portfolio/index.html",
+      "bytes": 20153
+    },
+    {
+      "file": "privacy-policy/index.html",
+      "bytes": 6453
+    },
+    {
+      "file": "robots.txt",
+      "bytes": 26
+    },
+    {
+      "file": "services/index.html",
+      "bytes": 9164
+    },
+    {
+      "file": "services/phase-02-fixture-services/index.html",
+      "bytes": 23296
+    },
+    {
+      "file": "stories/index.html",
+      "bytes": 9195
+    },
+    {
+      "file": "stories/phase-02-fixture-stories/index.html",
+      "bytes": 21476
+    },
+    {
+      "file": "terms-and-conditions/index.html",
+      "bytes": 6477
+    }
+  ]
+}
