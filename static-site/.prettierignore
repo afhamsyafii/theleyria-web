@@ -4,3 +4,6 @@ dist
 playwright-report
 test-results
 package-lock.json
+.wrangler/
+.wrangler-dry-run/
+.deployment-artifact.json

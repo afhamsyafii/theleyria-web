@@ -1,4 +1,0 @@
-<x-admin.layout title="Roles and permissions">
-<p class="mt-6">Read-only view of the fixed server Gate map. Active, password-ready staff only. Ordinary accounts receive none of these administrative capabilities. Editors prepare drafts; each CMS manager also enforces object/publication permissions and media-owner restrictions.</p>
-<div class="admin-table-wrap mt-8" role="region" aria-label="Scrollable staff table" tabindex="0"><table class="admin-table"><caption class="sr-only">Administrative permission matrix</caption><thead><tr><th scope="col">Capability</th>@foreach(App\Models\User::ADMIN_ROLES as $role)<th scope="col">{{ str($role)->headline() }}</th>@endforeach</tr></thead><tbody>@foreach($abilities as $ability=>$roles)<tr><th scope="row">{{ str($ability)->headline() }}</th>@foreach(App\Models\User::ADMIN_ROLES as $role)<td>{{ in_array($role,$roles,true)?'Allowed':'Denied' }}</td>@endforeach</tr>@endforeach</tbody></table></div>
-</x-admin.layout>

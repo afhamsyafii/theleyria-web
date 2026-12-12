@@ -29,11 +29,30 @@ jobs:
           node-version-file: static-site/.nvmrc
           cache: npm
           cache-dependency-path: static-site/package-lock.json
-      - run: npm ci
+      - run: npm exec --yes --package=npm@11.19.1 -- npm ci
       - run: npm run content:validate
       - run: npm run check
       - run: npm run lint
       - run: npm run format:check
-      - run: npx playwright install --with-deps chromium
+      - run: npx --no-install playwright install --with-deps chromium
       - name: Build the public site and isolated fixtures, then run Playwright
         run: npm test
+      - run: npm run build:deployment
+      - run: npm run deploy:check
+      - run: npm run cf:dry-run
+      - run: npm run test:cloudflare
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: static-site
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: static-site/.nvmrc
+          cache: npm
+          cache-dependency-path: static-site/package-lock.json
+      - run: npm exec --yes --package=npm@11.19.1 -- npm ci
+      - run: npm audit

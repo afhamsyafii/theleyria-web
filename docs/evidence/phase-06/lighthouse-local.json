@@ -1,0 +1,212 @@
+[
+  {
+    "label": "home",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 767.9313,
+    "cls": 0.03094212709038001,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "home",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 218.29250000000002,
+    "cls": 0.003272922951020763,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "services",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1147.5087,
+    "cls": 0.02732301041890887,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "services",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 353.7236,
+    "cls": 0.004921830171047844,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "packages",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1213.003,
+    "cls": 0,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "packages",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 355.9791,
+    "cls": 0.004719814292393293,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "package",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 760.1134999999999,
+    "cls": 0.0421072542127281,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "package",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 211.8909,
+    "cls": 0.001361339056516433,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "portfolio",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1216.4330999999997,
+    "cls": 0,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "portfolio",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 356.1607,
+    "cls": 0.0003740578878362362,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "contact",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1217.5987,
+    "cls": 0.01815298642818701,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "contact",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 360.5287,
+    "cls": 0.0003733363436303473,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "gallery",
+    "form": "mobile",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 1063.2771,
+    "cls": 0.0002411985201094069,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  },
+  {
+    "label": "gallery",
+    "form": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "lcp": 299.6775,
+    "cls": 0.0007795483278581667,
+    "tbt": 0,
+    "failedA11y": [],
+    "failedSeo": [
+      "is-crawlable"
+    ]
+  }
+]

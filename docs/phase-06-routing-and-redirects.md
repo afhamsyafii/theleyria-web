@@ -1,0 +1,7 @@
+# Phase 06 routing and redirects
+
+Cloudflare handles slashless canonical paths from Astro's static pages. A slash, direct HTML filename or directory index variant receives a 307 to the same slashless public path. The root remains `/`. Verified enquiry parameters survive slash removal. Unknown paths, legacy private routes and the preview sitemap return the branded 404 with HTTP 404. There is no SPA fallback.
+
+Approved aliases are written as exact site-local 301 rules after catalogue validation. Existing validation rejects duplicate or reserved sources, private paths, external targets and destinations outside the generated public routes. The generator enforces the provider's 2,000 static-rule and 1,000-character limits. The ordinary alias list contains no confirmed historical mappings. A synthetic legacy package path is used only in the fixture runtime.
+
+Conditional or negative query matching and source fragment matching are not implemented. Browser fragments never reach the server. Preserve verified historical query behavior only where provider rules or another explicitly approved design support it. Never replace unknown results with a generic homepage redirect. Reconfirm chain length, status, query handling and trailing slashes against the real edge when authorized. [Redirect syntax](https://developers.cloudflare.com/workers/static-assets/redirects/) · [HTML routing](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)

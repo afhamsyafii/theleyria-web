@@ -43,3 +43,7 @@ WhatsApp handoff is gated on a verified business number and approved privacy not
 ## Phase 05 status
 
 The ordinary preview is non-indexable and live WhatsApp is disabled. The isolated release build verifies canonical and sitemap eligibility. Source-level CSP and local supplemental headers passed policy checks. Actual domain and response behaviour remain a hosting gate. Existing moderate SVG advisories require release review. Approved contact information, privacy wording, legally effective revisions, real media and verified historical aliases remain pending. [Owner actions and gates](phase-05-owner-review.md)
+
+## Phase 06 status
+
+The static runtime and deployment controls were verified locally. Edge configuration, preview access, legal and commercial approvals and a verified recipient remain open. The retired Laravel audit finding stays in historical checks. The static dependency audit continues to surface unresolved SVG findings. [Owner gates](phase-06-owner-review.md)

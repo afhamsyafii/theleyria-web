@@ -5,3 +5,6 @@
 /test-results/
 .env*
 /.fixture-dist/
+/.wrangler/
+/.wrangler-dry-run/
+/.deployment-artifact.json

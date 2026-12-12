@@ -27,3 +27,7 @@ Budget RM0 recurring **hosting** within the documented Free constraints. Domain 
 ## Compatibility evidence
 
 The npm registry reported Astro 7.5.0 (Node at least 22.23.4, Vite `^8.4.1`), Tailwind Vite plugin 4.3.5 (peer range includes Vite 8), Wrangler 4.173.1 (Node at least 22.19.0) and Playwright 1.66.0 (Node at least 20). The audited Cloud environment uses Node 24.22.3. This is a metadata compatibility check. A locked install and production build are Phase 01 acceptance checks.
+
+## Phase 06 active layout
+
+`static-site/` is the only active application. The duplicated Laravel source is retained through the [preserved Git commit](phase-06-legacy-retirement.md). The [reviewed Wrangler configuration](phase-06-cloudflare-configuration.md) uses the existing Astro artifact with no Worker script. The Phase 06 deployment guide supersedes earlier proposed build settings.

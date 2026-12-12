@@ -207,7 +207,11 @@ test("release routes and files exclude fixtures and return a branded 404", async
         withFileTypes: true,
     });
     for (const file of files.filter((entry) => entry.isFile())) {
-        expect(file.name).toMatch(/\.(?:html|css|js|png|webp|woff2|txt)$/);
+        const isGeneratedControl =
+            file.parentPath === "dist" &&
+            ["_headers", "_redirects"].includes(file.name);
+        if (!isGeneratedControl)
+            expect(file.name).toMatch(/\.(?:html|css|js|png|webp|woff2|txt)$/);
         if (/\.(?:html|js)$/u.test(file.name)) {
             const source = await readFile(
                 join(file.parentPath, file.name),
