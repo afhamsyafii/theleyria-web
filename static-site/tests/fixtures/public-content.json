@@ -39,7 +39,13 @@
             "usageRightsApproved": true
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "from": "/phase-06-fixture-former-package",
+            "to": "/packages/phase-02-fixture-packages",
+            "approval": "fixture"
+        }
+    ],
     "externalLinks": [],
     "entries": [
         {

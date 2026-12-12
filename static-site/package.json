@@ -19,7 +19,13 @@
         "preview:fixtures": "node tests/fixture-astro.mjs preview",
         "test": "npm run test:content && npm run build && npm run build:fixtures && playwright test",
         "content:validate": "node scripts/validate-content.mjs",
-        "test:content": "node --test tests/content-validation.node.mjs"
+        "test:content": "node --test tests/*.node.mjs",
+        "build:deployment": "node scripts/cloudflare.mjs build",
+        "deploy:check": "node scripts/cloudflare.mjs check",
+        "cf:preview": "node scripts/cloudflare.mjs preview",
+        "cf:dry-run": "node scripts/cloudflare.mjs dry-run",
+        "cf:deploy": "node scripts/cloudflare.mjs deploy",
+        "test:cloudflare": "playwright test --config=playwright.cloudflare.config.ts"
     },
     "dependencies": {
         "@fontsource-variable/cormorant-garamond": "5.3.1",
@@ -42,6 +48,8 @@
         "prettier": "3.10.2",
         "prettier-plugin-astro": "1.1.2",
         "typescript": "5.9.3",
-        "typescript-eslint": "8.75.0"
-    }
+        "typescript-eslint": "8.75.0",
+        "wrangler": "4.173.1"
+    },
+    "packageManager": "npm@11.19.1"
 }

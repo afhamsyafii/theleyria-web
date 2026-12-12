@@ -1,0 +1,352 @@
+[
+  {
+    "environment": "ordinary",
+    "url": "/",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"2235cce154a3cb7b87168385b844b9c0\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/about",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"c446896659c145cf0c699b05a3f322f5\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/about/",
+    "status": 307,
+    "headers": {
+      "content-security-policy": "frame-ancestors 'none'",
+      "location": "/about",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/about.html?ref=qa",
+    "status": 307,
+    "headers": {
+      "content-security-policy": "frame-ancestors 'none'",
+      "location": "/about?ref=qa",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/about/index.html",
+    "status": 307,
+    "headers": {
+      "content-security-policy": "frame-ancestors 'none'",
+      "location": "/about",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/services",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"f071b4f6d7d42e98472e5ea7d023c55d\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/services/wedding-photography",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"f49229714196a518ed7c84e4db08156b\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/packages",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"618f1382cf3b08e5ed12645ad433a67a\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/packages/wedding-photography-two-events-premium",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"0ffe6fae974fbaac6bf3ba611745e99a\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/contact",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"6030afb6305e8d8c3da3d9f0d46a3965\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/contact/?package=wedding-photography-two-events-premium",
+    "status": 307,
+    "headers": {
+      "content-security-policy": "frame-ancestors 'none'",
+      "location": "/contact?package=wedding-photography-two-events-premium",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/robots.txt",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/plain; charset=utf-8",
+      "etag": "\"617710bbe32832dd245ac2d2f01151d0\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/sitemap.xml",
+    "status": 404,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"4a5c2312eb441e735ec0449ac3783b81\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/missing",
+    "status": 404,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"4a5c2312eb441e735ec0449ac3783b81\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/admin",
+    "status": 404,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"4a5c2312eb441e735ec0449ac3783b81\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/login",
+    "status": 404,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"4a5c2312eb441e735ec0449ac3783b81\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/_headers",
+    "status": 404,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"4a5c2312eb441e735ec0449ac3783b81\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/_redirects",
+    "status": 404,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/html; charset=utf-8",
+      "etag": "\"4a5c2312eb441e735ec0449ac3783b81\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/favicon.png",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "image/png",
+      "etag": "\"602e184be9b82af2fdffc1510ab8121f\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/_astro/hero.Dw03qYiI.css",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/css; charset=utf-8",
+      "etag": "\"094062e5544e0049d85c78413b08f222\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/_astro/hero.Dw03qYiI.css",
+    "conditional": true,
+    "status": 304
+  },
+  {
+    "environment": "ordinary",
+    "url": "/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.BQow--HF.js",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "text/javascript; charset=utf-8",
+      "etag": "\"bc69ff12ad0d33486e5ca376bc556d09\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.BQow--HF.js",
+    "conditional": true,
+    "status": 304
+  },
+  {
+    "environment": "ordinary",
+    "url": "/_astro/cormorant-garamond-latin-wght-italic.C-nL33vl.woff2",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "font/woff2",
+      "etag": "\"828b2df99182fd3558503ec23903d284\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/_astro/cormorant-garamond-latin-wght-italic.C-nL33vl.woff2",
+    "conditional": true,
+    "status": 304
+  },
+  {
+    "environment": "ordinary",
+    "url": "/_astro/closing.D8sTODp1_1mJoxa.webp",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=31536000, immutable",
+      "content-security-policy": "frame-ancestors 'none'",
+      "content-type": "image/webp",
+      "etag": "\"e3410dad96aa898917506bb22d3f0f33\"",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  },
+  {
+    "environment": "ordinary",
+    "url": "/_astro/closing.D8sTODp1_1mJoxa.webp",
+    "conditional": true,
+    "status": 304
+  },
+  {
+    "environment": "fixture",
+    "url": "/phase-06-fixture-former-package?ref=qa",
+    "status": 301,
+    "headers": {
+      "content-security-policy": "frame-ancestors 'none'",
+      "location": "/packages/phase-02-fixture-packages?ref=qa",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), clipboard-write=(self)",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-content-type-options": "nosniff"
+    }
+  }
+]

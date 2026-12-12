@@ -9,11 +9,17 @@ export default [
             ".astro/**",
             "dist/**",
             ".fixture-dist/**",
+            ".wrangler/**",
+            ".wrangler-dry-run/**",
             "playwright-report/**",
             "test-results/**",
         ],
     },
     { files: ["**/*.mjs"], ...js.configs.recommended },
+    {
+        files: ["scripts/cloudflare.mjs", "src/deployment/*.mjs"],
+        languageOptions: { globals: globals.node },
+    },
     ...tseslint.configs.recommended.map((config) => ({
         ...config,
         files: ["**/*.ts"],

@@ -67,3 +67,7 @@ The 29 ordinary HTML documents retain their paths. `/contact?service=<public-slu
 ## Phase 05 SEO eligibility
 
 Ordinary and fixture builds return non-indexable HTML and disallow-all robots.txt. The isolated indexing candidate produces 24 canonical URLs from the approved catalogue and eligible core pages, excluding empty destination listings, query variants and the branded 404. No former slugs have been verified for redirects. [Legacy URL migration register](phase-05-seo-architecture.md#legacy-url-migration-register)
+
+## Phase 06 local Cloudflare routing
+
+`drop-trailing-slash` serves the existing slashless content routes and normalizes HTML variants. Unknown, private and preview sitemap requests return the branded 404. Verified historical aliases can produce site-local redirects. The ordinary alias list is empty. [Routing and alias policy](phase-06-routing-and-redirects.md)

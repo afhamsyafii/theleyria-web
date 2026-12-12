@@ -58,3 +58,7 @@
 ## Phase 05 hardening
 
 SEO and indexing outputs are generated from current eligible public paths. The ordinary build retains preview safeguards. The isolated candidate verifies sitemap and canonical agreement. The contact flow preserves local preparation and adds deliberate copy. Source-level CSP, local header checks and focus contrast remediation are documented in the [Phase 05 verification report](phase-05-test-report.md).
+
+## Phase 06 local deployment preparation
+
+The active tree is Astro-only. Local Wrangler verifies the approved public routes, query-state continuity, branded 404, controls, fingerprinted assets and enquiry preparation. Historical Laravel and production feature evidence remain recoverable. [Runtime verification](phase-06-test-report.md)

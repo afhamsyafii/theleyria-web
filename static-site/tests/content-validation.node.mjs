@@ -656,6 +656,14 @@ test("production indexing requires owner approval, a verified origin and ordinar
         /Fixture builds cannot/,
     );
     assert.equal(indexingMode(undefined, false, approved), "preview");
+    assert.throws(
+        () => indexingMode("production", false, approved, "branch-preview"),
+        /restricted to Workers Builds main/,
+    );
+    assert.equal(
+        indexingMode("production", false, approved, "main"),
+        "production",
+    );
     assert.equal(indexingMode("production", false, approved), "production");
 });
 
