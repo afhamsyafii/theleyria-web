@@ -22,6 +22,7 @@
         "test:content": "node --test tests/*.node.mjs",
         "build:deployment": "node scripts/cloudflare.mjs build",
         "deploy:check": "node scripts/cloudflare.mjs check",
+        "release:verify": "node scripts/cloudflare.mjs verify-release",
         "cf:preview": "node scripts/cloudflare.mjs preview",
         "cf:dry-run": "node scripts/cloudflare.mjs dry-run",
         "cf:deploy": "node scripts/cloudflare.mjs deploy",
@@ -32,7 +33,9 @@
         "@fontsource-variable/jost": "5.3.1",
         "@tailwindcss/vite": "4.3.5",
         "astro": "7.5.0",
+        "parse5": "8.1.1",
         "satteri": "0.11.7",
+        "saxes": "6.0.0",
         "sharp": "0.35.6",
         "tailwindcss": "4.3.5",
         "zod": "4.6.7"

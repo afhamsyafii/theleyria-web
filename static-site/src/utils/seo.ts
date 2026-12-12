@@ -1,5 +1,5 @@
-import { publicPages } from "../content-model/validation.ts";
-import { content, entryHref, labels, type PublicEntry } from "./public-content";
+import { publicRoutes } from "../content-model/public-routes.ts";
+import { content, labels, type PublicEntry } from "./public-content";
 import { site } from "./site";
 
 export const seoMode = import.meta.env.DEV
@@ -8,27 +8,11 @@ export const seoMode = import.meta.env.DEV
 export const canonicalOrigin =
     seoMode === "production" ? site.canonicalOrigin : null;
 
-const optionalListings = new Map([
-    [
-        "/portfolio",
-        content.entries.some(({ collection }) => collection === "portfolio"),
-    ],
-    [
-        "/stories",
-        content.entries.some(({ collection }) => collection === "stories"),
-    ],
-    [
-        "/journal",
-        content.entries.some(({ collection }) => collection === "journal"),
-    ],
-    ["/faq", content.faqs.length > 0],
-]);
-
-export const indexablePaths = new Set([
-    ...publicPages.filter((path) => optionalListings.get(path) !== false),
-    ...content.entries.map(entryHref),
-    ...content.policies.map(({ slug }) => `/${slug}`),
-]);
+export const indexablePaths = new Set(
+    publicRoutes(content)
+        .filter(({ indexable }) => indexable)
+        .map(({ path }) => path),
+);
 
 export function canonicalFor(path: string) {
     const normalized = path.replace(/\/$/, "") || "/";

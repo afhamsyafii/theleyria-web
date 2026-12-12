@@ -45,6 +45,7 @@ const validation = {
                     inputs.mode,
                 ),
                 mode: indexing,
+                canonicalOrigin: siteSettings.canonicalOrigin,
             });
         },
         "astro:server:setup": async () => {

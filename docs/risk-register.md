@@ -47,3 +47,7 @@ The ordinary preview is non-indexable and live WhatsApp is disabled. The isolate
 ## Phase 06 status
 
 The static runtime and deployment controls were verified locally. Edge configuration, preview access, legal and commercial approvals and a verified recipient remain open. The retired Laravel audit finding stays in historical checks. The static dependency audit continues to surface unresolved SVG findings. [Owner gates](phase-06-owner-review.md)
+
+## Phase 07.1 status
+
+Exact inventory and canonical validation now reject the independently reproduced artifact and SEO faults. GitHub main remains unprotected on the currently private repository. Require owner-reviewed PRs and authenticated GitHub Actions evidence before any manual release. The audit remains red on the known SVG chain, Firefox/WebKit and physical devices await verification, and commercial consent, contact, privacy, policy and domain gates remain open. [Phase 07.1 finding closure](phase-07-1-findings-closure.md)

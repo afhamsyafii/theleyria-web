@@ -147,6 +147,9 @@ test("isolated release candidate emits eligible canonicals, sitemap, robots and 
                 "astro.config.mjs",
                 "astro-cli.env",
                 "package.json",
+                "package-lock.json",
+                ".nvmrc",
+                "wrangler.jsonc",
                 "tsconfig.json",
             ].map((name) =>
                 cp(resolve(name), join(sandbox, name), { recursive: true }),

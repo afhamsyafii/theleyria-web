@@ -5,12 +5,13 @@ import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import process from "node:process";
 import {
-    hashArtifact,
+    createManifest,
     provenanceFile,
     readDeploymentCatalogue,
-    sourceVersion,
+    requireManifestMatch,
     verifyOutput,
 } from "../src/deployment/artifact.mjs";
+import { verifyTrustedRelease } from "../src/deployment/release.mjs";
 import { validateSettings } from "../src/content-model/settings.ts";
 import { indexingMode } from "../src/utils/indexing.ts";
 
@@ -63,9 +64,10 @@ async function assertMode() {
         throw new Error(
             "Wrangler settings differ from the reviewed asset-only configuration.",
         );
+    return site;
 }
 
-async function checkArtifact() {
+async function checkArtifact(canonicalOrigin) {
     const catalogue = await readDeploymentCatalogue(
         join(root, "src/data/public-content.json"),
         "public",
@@ -73,20 +75,6 @@ async function checkArtifact() {
     const provenance = JSON.parse(
         await readFile(join(root, provenanceFile), "utf8"),
     );
-    const source = sourceVersion(root);
-    if (provenance.mode !== mode || provenance.source?.commit !== source.commit)
-        throw new Error(
-            "Artifact mode or source commit changed. Run npm run build:deployment again.",
-        );
-    if (
-        command === "deploy" &&
-        (!source.commit ||
-            source.dirty === true ||
-            provenance.source.dirty === true)
-    )
-        throw new Error(
-            "Remote deployment requires an artifact built from a clean, identifiable commit.",
-        );
     const { files, metrics } = await verifyOutput(
         ordinary,
         catalogue,
@@ -94,18 +82,32 @@ async function checkArtifact() {
         process.env.THELEYRIA_ASSET_HEADROOM_PERCENT === undefined
             ? undefined
             : Number(process.env.THELEYRIA_ASSET_HEADROOM_PERCENT),
+        canonicalOrigin,
     );
-    if ((await hashArtifact(ordinary, files)) !== provenance.sha256)
-        throw new Error(
-            "Artifact contents changed after the build. Rebuild the artifact before use.",
+    const current = await createManifest(ordinary, root, files, mode);
+    requireManifestMatch(current, provenance, "the local build manifest");
+    const expected = process.env.THELEYRIA_EXPECTED_MANIFEST;
+    if (expected && command !== "verify-release" && command !== "deploy") {
+        requireManifestMatch(
+            current,
+            JSON.parse(await readFile(expected, "utf8")),
+            "the independently supplied expected manifest",
         );
+    }
     for (const warning of metrics.warnings) console.warn(warning);
     if (command === "check")
-        console.log(JSON.stringify({ ...provenance, ...metrics }, null, 2));
+        console.log(
+            JSON.stringify(
+                { ...current, ...metrics, files: metrics.files },
+                null,
+                2,
+            ),
+        );
+    return current;
 }
 
 try {
-    await assertMode();
+    const site = await assertMode();
     if (command === "build") {
         await rm(join(root, provenanceFile), { force: true });
         await rm(ordinary, { recursive: true, force: true });
@@ -114,11 +116,30 @@ try {
             "./node_modules/astro/bin/astro.mjs",
             "build",
         ]);
-        if (!process.exitCode) await checkArtifact();
+        if (!process.exitCode) await checkArtifact(site.canonicalOrigin);
     } else {
-        if (!["check", "preview", "dry-run", "deploy"].includes(command))
+        if (
+            ![
+                "check",
+                "preview",
+                "dry-run",
+                "verify-release",
+                "deploy",
+            ].includes(command)
+        )
             throw new Error("Unknown Cloudflare operation.");
-        await checkArtifact();
+        const manifest = await checkArtifact(site.canonicalOrigin);
+        if (command === "verify-release" || command === "deploy") {
+            await verifyTrustedRelease({
+                manifest,
+                runId: process.env.THELEYRIA_RELEASE_RUN_ID,
+                workersBranch: process.env.WORKERS_CI_BRANCH,
+                deploy: command === "deploy",
+            });
+            console.log(
+                `Verified GitHub Actions evidence for ${manifest.source.commit}: ${manifest.sha256}`,
+            );
+        }
         const args = {
             preview: ["dev", "--local", "--ip", "127.0.0.1", "--port", "8787"],
             "dry-run": ["deploy", "--dry-run", "--outdir", ".wrangler-dry-run"],

@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "info": 0,
+    "low": 0,
+    "moderate": 4,
+    "high": 0,
+    "critical": 0,
+    "total": 4
+  },
+  "chain": {
+    "astro": {
+      "severity": "moderate",
+      "range": ">=5.16.0",
+      "via": [
+        "svgo"
+      ]
+    },
+    "css-select": {
+      "severity": "moderate",
+      "range": "2.1.0 - 6.0.0",
+      "via": [
+        "css-what"
+      ]
+    },
+    "css-what": {
+      "severity": "moderate",
+      "range": "2.0.0 - 8.0.0",
+      "via": [
+        {
+          "url": "https://github.com/advisories/GHSA-4x64-245j-54h4",
+          "range": ">=3.0.0 <8.1.0",
+          "title": "css-what accepts and re-emits raw CSS structural delimiters in selectors (scope-escape / CSS injection in consumers)"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-2xp8-p559-r942",
+          "range": ">=2.0.0 <8.1.0",
+          "title": "css-what: Deeply nested selectors overflow the parser call stack"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-9j36-46c5-8qff",
+          "range": ">=3.0.0 <8.1.0",
+          "title": "css-what: Serializing deeply nested selector ASTs exhausts the call stack"
+        }
+      ]
+    },
+    "svgo": {
+      "severity": "moderate",
+      "range": ">=2.0.0",
+      "via": [
+        "css-select",
+        "css-what"
+      ]
+    }
+  }
+}
