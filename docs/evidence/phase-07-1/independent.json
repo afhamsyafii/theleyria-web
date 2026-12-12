@@ -1,0 +1,346 @@
+{
+  "baseline": "18ec30476756779898a680ecee92fdb833168bee18956fe10d2dda7b5253ce10",
+  "comparisons": [
+    {
+      "allPathsAndBytesEqual": true,
+      "digest": "18ec30476756779898a680ecee92fdb833168bee18956fe10d2dda7b5253ce10",
+      "files": 60,
+      "publicFiles": 58,
+      "controlFiles": 2,
+      "html": 29,
+      "webpVariants": 17,
+      "totalBytes": 1665231,
+      "largest": {
+        "path": "_astro/closing.D8sTODp1_26HeE6.webp",
+        "bytes": 446658,
+        "sha256": "9242db9c2279e068c43493fcd05da6d5d504c4d58ea730a7ffb018d9f52709ee",
+        "category": "responsive-raster"
+      },
+      "remainingConservativeFiles": 19940,
+      "remainingBytesForLargest": 25767742,
+      "warnings": []
+    }
+  ],
+  "isolatedProduction": {
+    "exampleOrigin": "https://release-candidate.example.com",
+    "canonicalAndSitemapUrls": 24,
+    "excluded": [
+      "/portfolio",
+      "/stories",
+      "/journal",
+      "/faq",
+      "/404"
+    ],
+    "sha256": "ab1500ae8c9794a040b79fd876c8d76714eb49f93948a39a75414d892c953a2e",
+    "files": 61,
+    "source": {
+      "commit": null,
+      "dirty": null
+    }
+  },
+  "cases": [
+    {
+      "name": "fresh preview from isolated source",
+      "observed": "accepted",
+      "exit": 0
+    },
+    {
+      "name": "preview matches independently recorded inventory",
+      "observed": "accepted",
+      "exit": 0
+    },
+    {
+      "name": "fingerprint-shaped extra css with recomputed sidecar",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Artifact inventory or provenance does not match the independently supplied expected manifest. Rebuild from the reviewed inputs."
+    },
+    {
+      "name": "fingerprint-shaped extra js with recomputed sidecar",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Artifact inventory or provenance does not match the independently supplied expected manifest. Rebuild from the reviewed inputs."
+    },
+    {
+      "name": "fingerprint-shaped extra webp with recomputed sidecar",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Artifact inventory or provenance does not match the independently supplied expected manifest. Rebuild from the reviewed inputs."
+    },
+    {
+      "name": "missing required favicon",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Missing required output: favicon.png."
+    },
+    {
+      "name": "missing generated CSS with recomputed sidecar",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Artifact inventory or provenance does not match the independently supplied expected manifest. Rebuild from the reviewed inputs."
+    },
+    {
+      "name": "changed HTML without recomputation",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Artifact inventory or provenance does not match the local build manifest. Rebuild from the reviewed inputs."
+    },
+    {
+      "name": "same-size mutation with recomputed sidecar",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Artifact inventory or provenance does not match the independently supplied expected manifest. Rebuild from the reviewed inputs."
+    },
+    {
+      "name": "incorrect redirects with recomputed sidecar",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Generated Cloudflare controls do not match the reviewed policy and aliases."
+    },
+    {
+      "name": "changed headers",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Generated Cloudflare controls do not match the reviewed policy and aliases."
+    },
+    {
+      "name": "unapproved unapproved.ts",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Unexpected artifact path: unapproved.ts. Rebuild from approved static inputs."
+    },
+    {
+      "name": "unapproved index.php",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Unexpected artifact path: index.php. Rebuild from approved static inputs."
+    },
+    {
+      "name": "unapproved .env",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Unexpected artifact path: .env. Rebuild from approved static inputs."
+    },
+    {
+      "name": "unapproved phase-07-fixture.json",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Unexpected artifact path: phase-07-fixture.json. Rebuild from approved static inputs."
+    },
+    {
+      "name": "unapproved unapproved.webp",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Unexpected artifact path: unapproved.webp. Rebuild from approved static inputs."
+    },
+    {
+      "name": "test or draft marker 12025550123",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "A test or draft marker was found in index.html."
+    },
+    {
+      "name": "test or draft marker phase-07-fixture",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "A test or draft marker was found in index.html."
+    },
+    {
+      "name": "test or draft marker commercial-draft-only",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "A test or draft marker was found in index.html."
+    },
+    {
+      "name": "symbolic link",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Symbolic link in artifact: unexpected.webp"
+    },
+    {
+      "name": "25 MiB plus one byte",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "large.webp is 26214401 bytes. Reduce it to at most 25 MiB for Cloudflare Free."
+    },
+    {
+      "name": "over Free asset count",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Artifact has 20061 files. Cloudflare Free allows 20000 per version."
+    },
+    {
+      "name": "missing provenance",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "ENOENT: no such file or directory, open '/tmp/phase071/isolated-HiH71i/.deployment-artifact.json'"
+    },
+    {
+      "name": "malformed provenance",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    },
+    {
+      "name": "stale commit",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Artifact inventory or provenance does not match the local build manifest. Rebuild from the reviewed inputs."
+    },
+    {
+      "name": "wrong manifest mode",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Artifact inventory or provenance does not match the local build manifest. Rebuild from the reviewed inputs."
+    },
+    {
+      "name": "wrong configuration identity",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Artifact inventory or provenance does not match the local build manifest. Rebuild from the reviewed inputs."
+    },
+    {
+      "name": "source identifier supplied without Git no longer matches prior build",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Artifact inventory or provenance does not match the local build manifest. Rebuild from the reviewed inputs."
+    },
+    {
+      "name": "missing Git cannot provide authorised release evidence",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Release verification requires a clean local Git checkout."
+    },
+    {
+      "name": "incorrect CLI mode",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Specify preview or production as the expected build mode."
+    },
+    {
+      "name": "production variables on preview operation",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Production indexing requires a verified HTTPS canonical origin and owner approval"
+    },
+    {
+      "name": "fixture cannot enable indexing",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Fixture builds cannot enable indexing"
+    },
+    {
+      "name": "production missing origin and approval",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Production indexing requires a verified HTTPS canonical origin and owner approval"
+    },
+    {
+      "name": "production missing approval",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Production indexing requires a verified HTTPS canonical origin and owner approval"
+    },
+    {
+      "name": "production invalid origin",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "src/data/site.json: canonicalOrigin: custom"
+    },
+    {
+      "name": "production rejects unexpected Workers branch",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Production indexing is restricted to Workers Builds main."
+    },
+    {
+      "name": "approved production variables on a preview operation",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Expected preview deployment mode, received production. Check the indexing and fixture build settings."
+    },
+    {
+      "name": "isolated production build",
+      "observed": "accepted",
+      "exit": 0
+    },
+    {
+      "name": "isolated production check",
+      "observed": "accepted",
+      "exit": 0
+    },
+    {
+      "name": "isolated production Wrangler dry run",
+      "observed": "accepted",
+      "exit": 0,
+      "reason": "  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner."
+    },
+    {
+      "name": "missing non-home canonical",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Expected exactly one canonical https://release-candidate.example.com/services in services/index.html."
+    },
+    {
+      "name": "duplicate canonical",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Expected exactly one canonical https://release-candidate.example.com/services in services/index.html."
+    },
+    {
+      "name": "canonical wrong origin",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Expected exactly one canonical https://release-candidate.example.com/services in services/index.html."
+    },
+    {
+      "name": "canonical wrong path",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Expected exactly one canonical https://release-candidate.example.com/services in services/index.html."
+    },
+    {
+      "name": "canonical with slash, query and fragment",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Expected exactly one canonical https://release-candidate.example.com/services in services/index.html."
+    },
+    {
+      "name": "canonical crawler noindex conflict",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Unexpected robots override on indexable HTML in services/index.html."
+    },
+    {
+      "name": "missing eligible sitemap URL",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Invalid sitemap: missing URLs https://release-candidate.example.com/."
+    },
+    {
+      "name": "duplicate sitemap URL",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Invalid sitemap: duplicate URL https://release-candidate.example.com/."
+    },
+    {
+      "name": "malformed sitemap XML",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Invalid sitemap: 27:6: unexpected close tag.."
+    },
+    {
+      "name": "unapproved URL added to sitemap",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Invalid sitemap: unexpected URL https://release-candidate.example.com/admin."
+    },
+    {
+      "name": "indexable error page",
+      "observed": "rejected",
+      "exit": 1,
+      "reason": "Expected non-indexable HTML in 404.html."
+    }
+  ],
+  "ordinaryIntactAfterTests": true
+}

@@ -1,0 +1,91 @@
+{
+  "results": [
+    {
+      "name": "unmodified preview",
+      "expected": "accepted",
+      "observed": "accepted"
+    },
+    {
+      "name": "unapproved.ts",
+      "expected": "rejected",
+      "observed": "rejected",
+      "reason": "Unexpected artifact path: unapproved.ts. Rebuild from approved static inputs."
+    },
+    {
+      "name": "index.php",
+      "expected": "rejected",
+      "observed": "rejected",
+      "reason": "Unexpected artifact path: index.php. Rebuild from approved static inputs."
+    },
+    {
+      "name": ".env",
+      "expected": "rejected",
+      "observed": "rejected",
+      "reason": "Unexpected artifact path: .env. Rebuild from approved static inputs."
+    },
+    {
+      "name": "phase-07-fixture.json",
+      "expected": "rejected",
+      "observed": "rejected",
+      "reason": "Unexpected artifact path: phase-07-fixture.json. Rebuild from approved static inputs."
+    },
+    {
+      "name": "missing required page asset",
+      "expected": "rejected",
+      "observed": "rejected",
+      "reason": "Missing required output: favicon.png."
+    },
+    {
+      "name": "symbolic link",
+      "expected": "rejected",
+      "observed": "rejected",
+      "reason": "Symbolic link in artifact: favicon.png"
+    },
+    {
+      "name": "unapproved and conflicting redirect output",
+      "expected": "rejected",
+      "observed": "rejected",
+      "reason": "Generated Cloudflare controls do not match the reviewed policy and aliases."
+    },
+    {
+      "name": "duplicate approved alias validation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "reason": "isolated-synthetic: aliases.1.from: duplicate identifier or path"
+    },
+    {
+      "name": "25 MiB plus one byte",
+      "expected": "rejected",
+      "observed": "rejected",
+      "reason": "large.webp is 26214401 bytes. Reduce it to at most 25 MiB for Cloudflare Free."
+    },
+    {
+      "name": "20,001 files",
+      "expected": "rejected",
+      "observed": "rejected",
+      "reason": "Artifact has 20001 files. Cloudflare Free allows 20000 per version."
+    },
+    {
+      "name": "unexpected fingerprint-shaped path at output allowlist layer",
+      "expected": "rejected",
+      "observed": "accepted"
+    },
+    {
+      "name": "unmodified indexed candidate",
+      "expected": "accepted",
+      "observed": "accepted"
+    },
+    {
+      "name": "one canonical URL absent from sitemap at output validation layer",
+      "expected": "rejected",
+      "observed": "accepted"
+    },
+    {
+      "name": "missing non-home canonical at output validation layer",
+      "expected": "rejected",
+      "observed": "accepted"
+    }
+  ],
+  "dirtyDetected": true,
+  "ordinaryDigest": "18ec30476756779898a680ecee92fdb833168bee18956fe10d2dda7b5253ce10"
+}

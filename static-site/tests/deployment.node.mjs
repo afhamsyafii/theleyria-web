@@ -71,7 +71,7 @@ test("artifact allowlist rejects candidate JSON, Laravel sources and nested test
                 () =>
                     verifyOutput(
                         root,
-                        { entries: [], policies: [], aliases: [] },
+                        { entries: [], policies: [], faqs: [], aliases: [] },
                         "preview",
                     ),
                 /Unexpected artifact path/,
@@ -86,7 +86,7 @@ test("artifact allowlist rejects candidate JSON, Laravel sources and nested test
             () =>
                 verifyOutput(
                     root,
-                    { entries: [], policies: [], aliases: [] },
+                    { entries: [], policies: [], faqs: [], aliases: [] },
                     "preview",
                 ),
             /test or draft marker/,
@@ -99,7 +99,7 @@ test("artifact allowlist rejects candidate JSON, Laravel sources and nested test
             () =>
                 verifyOutput(
                     root,
-                    { entries: [], policies: [], aliases: [] },
+                    { entries: [], policies: [], faqs: [], aliases: [] },
                     "preview",
                 ),
             /Expected non-indexable HTML/,

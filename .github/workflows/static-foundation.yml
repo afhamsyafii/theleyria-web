@@ -2,16 +2,15 @@ name: Static foundation
 
 on:
   pull_request:
-    paths:
-      - 'static-site/**'
-      - 'docs/content-templates/**'
-      - '.github/workflows/static-foundation.yml'
   push:
     branches: [main]
-    paths:
-      - 'static-site/**'
-      - 'docs/content-templates/**'
-      - '.github/workflows/static-foundation.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Build mode for reviewed main
+        type: choice
+        options: [preview, production]
+        default: preview
 
 permissions:
   contents: read
@@ -24,12 +23,15 @@ jobs:
         working-directory: static-site
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: static-site/.nvmrc
           cache: npm
           cache-dependency-path: static-site/package-lock.json
-      - run: npm exec --yes --package=npm@11.19.1 -- npm ci
+      - run: npm install --global npm@11.19.1
+      - run: npm ci
       - run: npm run content:validate
       - run: npm run check
       - run: npm run lint
@@ -42,6 +44,24 @@ jobs:
       - run: npm run cf:dry-run
       - run: npm run test:cloudflare
 
+      - name: Verify requested production artifact on main
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'production'
+        env:
+          THELEYRIA_INDEXING: production
+          WORKERS_CI_BRANCH: ${{ github.ref_name }}
+        run: |
+          npm run build:deployment -- production
+          npm run deploy:check -- production
+          npm run cf:dry-run -- production
+      - name: Upload verified manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: theleyria-static-manifest-${{ github.run_attempt }}
+          path: static-site/.deployment-artifact.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
   dependency-audit:
     runs-on: ubuntu-latest
     defaults:
@@ -49,10 +69,35 @@ jobs:
         working-directory: static-site
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: static-site/.nvmrc
           cache: npm
           cache-dependency-path: static-site/package-lock.json
-      - run: npm exec --yes --package=npm@11.19.1 -- npm ci
-      - run: npm audit
+      - run: npm install --global npm@11.19.1
+      - run: npm ci
+      - name: Capture npm audit evidence
+        run: |
+          evidence="$RUNNER_TEMP/theleyria-audit"
+          mkdir -p "$evidence"
+          status=0
+          npm audit --json > "$evidence/npm-audit.json" 2> "$evidence/npm-audit.stderr.txt" || status=$?
+          printf '%s\n' "$status" > "$evidence/npm-audit.exit.txt"
+          npm ls --all --json astro svgo css-select css-what > "$evidence/npm-dependencies.json"
+          THELEYRIA_AUDIT_NPM="$(npm --version)" node scripts/capture-release-audit.mjs "$evidence" "$status"
+      - name: Upload npm audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: theleyria-npm-audit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/theleyria-audit/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Enforce original npm audit exit
+        if: always()
+        run: |
+          evidence="$RUNNER_TEMP/theleyria-audit"
+          cat "$evidence/npm-audit.json" "$evidence/npm-audit.stderr.txt"
+          exit "$(cat "$evidence/npm-audit.exit.txt")"

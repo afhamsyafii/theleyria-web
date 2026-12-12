@@ -1,0 +1,10 @@
+{
+  "commit": "57646e686cbd43d49a51364c13d5030a37401499",
+  "source": "Archived application and copied Phase 07 ordinary dist with the matching baseline provenance",
+  "results": {
+    "unchanged artifact": "accepted",
+    "post-build change": "rejected",
+    "stale source identifier": "rejected",
+    "production command with preview settings": "rejected"
+  }
+}

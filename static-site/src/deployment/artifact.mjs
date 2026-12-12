@@ -3,11 +3,10 @@ import { execFileSync } from "node:child_process";
 import { lstat, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import process from "node:process";
-import {
-    identifier,
-    publicPages,
-    validateCatalogue,
-} from "../content-model/validation.ts";
+import { isDeepStrictEqual } from "node:util";
+import { validateCatalogue } from "../content-model/validation.ts";
+import { publicRoutes } from "../content-model/public-routes.ts";
+import { verifyPageMetadata, verifySitemap } from "./seo.mjs";
 
 export const freeLimits = { files: 20_000, bytesPerFile: 25 * 1024 ** 2 };
 export const provenanceFile = ".deployment-artifact.json";
@@ -17,7 +16,8 @@ const exactPublicFiles = [
     "licenses/jost-OFL.txt",
     "licenses/cormorant-garamond-OFL.txt",
 ];
-const hashedAsset =
+export const releaseArtifact = "theleyria-static-manifest";
+const generatedAsset =
     /^_astro\/[-a-z\d_.]+\.[a-z\d_-]{8,}\.(?:css|js|woff2|webp|png|avif|jpe?g)$/i;
 const fixtureMarkers =
     /phase-\d+-fixture|Synthetic material|12025550123|commercial-draft-only|proposedAmount/i;
@@ -126,34 +126,128 @@ export function assetBudget(files, headroomPercent = 90) {
     };
 }
 
-export function sourceVersion(root) {
+const gitSha = /^[a-f\d]{40}$/;
+
+export function sourceVersion(root, env = process.env) {
     const git = (...args) =>
         execFileSync("git", args, {
             cwd: root,
             encoding: "utf8",
             stdio: ["ignore", "pipe", "ignore"],
         }).trim();
+    let commit;
+    let dirty;
     try {
-        const commit = git("rev-parse", "HEAD");
-        const dirty = git("status", "--porcelain", "--", ".") !== "";
-        return { commit, dirty };
+        commit = git("rev-parse", "HEAD");
+        dirty =
+            git(
+                "status",
+                "--porcelain",
+                "--untracked-files=all",
+                "--",
+                ":/",
+            ) !== "";
     } catch {
-        const commit = process.env.WORKERS_CI_COMMIT_SHA ?? "";
-        return {
-            commit: /^[a-f\d]{40}$/.test(commit) ? commit : null,
-            dirty: null,
-        };
+        // An environment hint is useful for offline checks without establishing a clean checkout.
+        const hint = env.WORKERS_CI_COMMIT_SHA ?? env.GITHUB_SHA ?? "";
+        return { commit: gitSha.test(hint) ? hint : null, dirty: null };
     }
+    if (!gitSha.test(commit)) throw new Error("Invalid Git source commit.");
+    for (const name of ["WORKERS_CI_COMMIT_SHA", "GITHUB_SHA"]) {
+        if (env[name] !== undefined && env[name] !== commit)
+            throw new Error(
+                `${name} differs from the local Git source commit.`,
+            );
+    }
+    return { commit, dirty };
 }
 
+async function hashFiles(directory, files) {
+    const records = [];
+    for (const { path, bytes } of files) {
+        const fileBytes = await readFile(join(directory, path));
+        if (fileBytes.byteLength !== bytes)
+            throw new Error(
+                `Artifact file size changed during verification: ${path}`,
+            );
+        records.push({ path, bytes, sha256: sha256(fileBytes) });
+    }
+    return records;
+}
+
+const aggregate = (records) =>
+    sha256(JSON.stringify(records.map(({ path, sha256 }) => [path, sha256])));
+
 export async function hashArtifact(directory, files) {
-    const hashes = [];
-    for (const file of files)
-        hashes.push([
-            file.path,
-            sha256(await readFile(join(directory, file.path))),
-        ]);
-    return sha256(JSON.stringify(hashes));
+    return aggregate(await hashFiles(directory, files));
+}
+
+function assetCategory(path) {
+    if (controls.includes(path)) return "deployment-control";
+    if (path.endsWith(".html")) return "html";
+    if (["robots.txt", "sitemap.xml"].includes(path)) return "seo";
+    if (path.startsWith("licenses/")) return "license";
+    if (path === "favicon.png") return "favicon";
+    if (path.endsWith(".css")) return "stylesheet";
+    if (path.endsWith(".js")) return "script";
+    if (path.endsWith(".woff2")) return "font";
+    return "responsive-raster";
+}
+
+const configurationFiles = [
+    "package.json",
+    "package-lock.json",
+    ".nvmrc",
+    "astro.config.mjs",
+    "astro-cli.env",
+    "wrangler.jsonc",
+    "src/data/site.json",
+    "src/data/public-content.json",
+];
+
+export async function createManifest(directory, root, files, mode) {
+    const packageVersion = async (name) =>
+        JSON.parse(
+            await readFile(
+                join(root, "node_modules", name, "package.json"),
+                "utf8",
+            ),
+        ).version;
+    const npm = execFileSync("npm", ["--version"], {
+        cwd: root,
+        encoding: "utf8",
+    }).trim();
+    const source = sourceVersion(root);
+    const [inventory, astro, wrangler, configuration] = await Promise.all([
+        hashFiles(directory, files),
+        packageVersion("astro"),
+        packageVersion("wrangler"),
+        Promise.all(
+            configurationFiles.map(async (path) => [
+                path,
+                sha256(await readFile(join(root, path))),
+            ]),
+        ),
+    ]);
+    return {
+        schemaVersion: 1,
+        mode,
+        source,
+        toolchain: { node: process.versions.node, npm, astro, wrangler },
+        configuration: Object.fromEntries(configuration),
+        sha256: aggregate(inventory),
+        files: inventory.map((file) => ({
+            ...file,
+            category: assetCategory(file.path),
+        })),
+    };
+}
+
+export function requireManifestMatch(actual, expected, label) {
+    if (!isDeepStrictEqual(actual, expected))
+        throw new Error(
+            `Artifact inventory or provenance does not match ${label}. Rebuild from the reviewed inputs.`,
+        );
 }
 
 export async function writeDeploymentControls({
@@ -161,6 +255,7 @@ export async function writeDeploymentControls({
     root,
     catalogue,
     mode,
+    canonicalOrigin,
 }) {
     await Promise.all([
         writeFile(join(directory, "_headers"), headersText),
@@ -170,13 +265,14 @@ export async function writeDeploymentControls({
         ),
     ]);
     if (mode === "fixture") return;
-    const files = await inventory(directory);
-    assetBudget(files);
-    const record = {
+    const { files } = await verifyOutput(
+        directory,
+        catalogue,
         mode,
-        source: sourceVersion(root),
-        sha256: await hashArtifact(directory, files),
-    };
+        undefined,
+        canonicalOrigin,
+    );
+    const record = await createManifest(directory, root, files, mode);
     const destination = join(root, provenanceFile);
     await rm(destination, { force: true });
     await writeFile(destination, JSON.stringify(record, null, 2) + "\n", {
@@ -189,26 +285,33 @@ export async function verifyOutput(
     catalogue,
     mode,
     headroomPercent,
+    canonicalOrigin,
 ) {
-    const paths = [
-        ...publicPages,
-        ...catalogue.entries.map((entry) => `/${identifier(entry)}`),
-        ...catalogue.policies.map(({ slug }) => `/${slug}`),
-    ];
+    if (mode === "production" && !canonicalOrigin)
+        throw new Error(
+            "An approved canonical origin is required for production verification.",
+        );
+    const routes = publicRoutes(catalogue);
+    const htmlPaths = new Map(
+        routes.map(({ path, indexable }) => [
+            path === "/" ? "index.html" : `${path.slice(1)}/index.html`,
+            mode === "production" && indexable
+                ? new URL(path, canonicalOrigin).href
+                : undefined,
+        ]),
+    );
     const expected = new Set([
         ...exactPublicFiles,
         ...controls,
         "404.html",
         "robots.txt",
         ...(mode === "production" ? ["sitemap.xml"] : []),
-        ...paths.map((path) =>
-            path === "/" ? "index.html" : `${path.slice(1)}/index.html`,
-        ),
+        ...htmlPaths.keys(),
     ]);
     const files = await inventory(directory);
     const metrics = assetBudget(files, headroomPercent);
     for (const { path } of files) {
-        if (!expected.delete(path) && !hashedAsset.test(path))
+        if (!expected.delete(path) && !generatedAsset.test(path))
             throw new Error(
                 `Unexpected artifact path: ${path}. Rebuild from approved static inputs.`,
             );
@@ -216,21 +319,8 @@ export async function verifyOutput(
         const text = await readFile(join(directory, path), "utf8");
         if (fixtureMarkers.test(text))
             throw new Error(`A test or draft marker was found in ${path}.`);
-        const noindex = /<meta name="robots" content="noindex, nofollow"/.test(
-            text,
-        );
-        if (
-            path.endsWith(".html") &&
-            (mode === "preview" || path === "404.html") &&
-            !noindex
-        )
-            throw new Error(`Expected non-indexable HTML in ${path}.`);
-        if (
-            mode === "preview" &&
-            path.endsWith(".html") &&
-            /<link rel="canonical"/.test(text)
-        )
-            throw new Error(`Unexpected canonical in preview HTML: ${path}`);
+        if (path.endsWith(".html"))
+            verifyPageMetadata(text, path, htmlPaths.get(path));
     }
     if (expected.size)
         throw new Error(
@@ -245,17 +335,20 @@ export async function verifyOutput(
             "Generated Cloudflare controls do not match the reviewed policy and aliases.",
         );
     const robots = await readFile(join(directory, "robots.txt"), "utf8");
-    if (mode === "preview" && robots !== "User-agent: *\nDisallow: /\n")
-        throw new Error("Preview robots.txt must disallow crawling.");
-    if (
-        mode === "production" &&
-        (!robots.includes("Allow: /\nSitemap: https://") ||
-            !(await readFile(join(directory, "index.html"), "utf8")).includes(
-                '<link rel="canonical"',
-            ))
-    )
-        throw new Error(
-            "Indexable build is missing its release canonical or sitemap declaration.",
+    if (mode === "production") {
+        if (
+            robots !==
+            `User-agent: *\nAllow: /\nSitemap: ${new URL("/sitemap.xml", canonicalOrigin).href}\n`
+        )
+            throw new Error(
+                "Production robots.txt must declare the approved sitemap.",
+            );
+        verifySitemap(
+            await readFile(join(directory, "sitemap.xml"), "utf8"),
+            new Set([...htmlPaths.values()].filter(Boolean)),
         );
+    } else if (robots !== "User-agent: *\nDisallow: /\n") {
+        throw new Error("Preview robots.txt must disallow crawling.");
+    }
     return { files, metrics };
 }
