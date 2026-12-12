@@ -1,0 +1,63 @@
+{
+  "samples": [
+    {
+      "url": "/",
+      "fixture": false,
+      "results": []
+    },
+    {
+      "url": "/about",
+      "fixture": false,
+      "results": []
+    },
+    {
+      "url": "/packages",
+      "fixture": false,
+      "results": []
+    },
+    {
+      "url": "/services",
+      "fixture": false,
+      "results": []
+    },
+    {
+      "url": "/services/wedding-photography",
+      "fixture": false,
+      "results": []
+    },
+    {
+      "url": "/contact",
+      "fixture": false,
+      "results": []
+    },
+    {
+      "url": "/portfolio",
+      "fixture": false,
+      "results": []
+    },
+    {
+      "url": "/portfolio/phase-02-fixture-portfolio",
+      "fixture": true,
+      "results": []
+    },
+    {
+      "url": "/journal/phase-02-fixture-journal",
+      "fixture": true,
+      "results": []
+    },
+    {
+      "url": "/faq",
+      "fixture": true,
+      "results": []
+    }
+  ],
+  "contrast": {
+    "focusIvory": 18.02,
+    "focusSand": 16.12,
+    "inputIvory": 5.02
+  },
+  "reflow": {
+    "viewport": 320,
+    "content": 320
+  }
+}

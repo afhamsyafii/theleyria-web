@@ -1,0 +1,21 @@
+{
+  "mode": "preview",
+  "source": {
+    "commit": "0c21c85379e94ac8c950736ff068e1c0842ff28a",
+    "dirty": false
+  },
+  "sha256": "18ec30476756779898a680ecee92fdb833168bee18956fe10d2dda7b5253ce10",
+  "files": 60,
+  "publicFiles": 58,
+  "controlFiles": 2,
+  "html": 29,
+  "webpVariants": 17,
+  "totalBytes": 1665231,
+  "largest": {
+    "path": "_astro/closing.D8sTODp1_26HeE6.webp",
+    "bytes": 446658
+  },
+  "remainingConservativeFiles": 19940,
+  "remainingBytesForLargest": 25767742,
+  "warnings": []
+}
