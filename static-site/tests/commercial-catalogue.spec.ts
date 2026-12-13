@@ -130,10 +130,8 @@ test("all generated commercial pages show approved facts and preserve enquiry ga
                     }),
             ).toBeVisible();
             await expect(
-                page
-                    .locator("main dd")
-                    .filter({ hasText: coverage[item.eventCoverage] }),
-            ).toHaveCount(1);
+                page.locator('main dt:text-is("Event") + dd'),
+            ).toContainText(coverage[item.eventCoverage]);
             await expect(page.getByText(quote, { exact: true })).toBeVisible();
             await expect(
                 page
