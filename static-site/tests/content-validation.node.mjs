@@ -460,11 +460,14 @@ async function stagedInputs() {
     })
         .png()
         .toFile(join(assets, image));
+    const publishedCatalogue = JSON.parse(
+        await readFile(projectInputs(root, "public").catalogue, "utf8"),
+    );
     const data = {
         version: 1,
         categories: [],
         aliases: [],
-        externalLinks: [],
+        externalLinks: publishedCatalogue.externalLinks,
         faqs: [],
         testimonials: [],
         policies: [],
@@ -698,4 +701,37 @@ test("enquiry messages distinguish all public pricing modes without leaking a hi
         enquiryMessage({ ...draft, package: packageInfo }),
         /price:/i,
     );
+});
+
+test("approved contact settings separate display and international telephone numbers", async () => {
+    const source = JSON.parse(
+        await readFile(
+            new URL("../src/data/site.json", import.meta.url),
+            "utf8",
+        ),
+    );
+    const { contact, canonicalOrigin } = validateSettings(source);
+    assert.equal(contact.approval, "public");
+    assert.equal(contact.email, "theleyria@gmail.com");
+    assert.equal(contact.phone, "+60134179637");
+    assert.equal(contact.phoneDisplay, "+60 13-417 9637");
+    assert.equal(contact.whatsapp, "+60134179637");
+    assert.equal(contact.whatsappHandoff, undefined);
+    assert.equal(canonicalOrigin, null);
+
+    for (const changes of [
+        { phone: "+60 13-417 9637" },
+        { phoneDisplay: "+60 13-417 9638" },
+        { phone: undefined },
+        { phoneDisplay: "+60 13-417 9637 extension 8" },
+    ]) {
+        assert.throws(
+            () =>
+                validateSettings({
+                    ...source,
+                    contact: { ...source.contact, ...changes },
+                }),
+            /contact\.phone/,
+        );
+    }
 });

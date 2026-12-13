@@ -57,7 +57,18 @@ export function structuredData(
     const home = canonicalFor("/")!;
     if (path === "/") {
         return [
-            { "@type": "Organization", name: site.name, url: home },
+            {
+                "@type": "Organization",
+                name: site.name,
+                url: home,
+                description: site.defaultSeo.description,
+                areaServed: site.serviceAreas,
+                email: site.contact?.email,
+                telephone: site.contact?.phone,
+                sameAs: site.contact?.social.length
+                    ? site.contact.social.map(({ url }) => url)
+                    : undefined,
+            },
             {
                 "@type": "WebSite",
                 name: site.name,
