@@ -15,7 +15,10 @@ const steps = Array.from({ length: 3 }, (_, index) => ({
 }));
 ---
 
-<BaseLayout title={copy.seo_title} description={site.defaultSeo.description}>
+<BaseLayout
+    title={copy.seo_title}
+    description={site.studioDescription?.[0] ?? copy.seo_description}
+>
     <PageHero
         title={copy.hero_title}
         intro={copy.hero_intro}
