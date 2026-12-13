@@ -238,3 +238,145 @@ test("representative new detail pages fit all nine widths", async ({
         }
     }
 });
+
+const brochurePackages = [
+    ["wedding-photography-one-event-basic", "1100.00", 4, 10],
+    ["wedding-photography-one-event-premium", "1300.00", 6, 50],
+    ["wedding-photography-one-event-exclusive", "2000.00", 7, 10],
+    ["wedding-photography-two-events-basic", "1500.00", 8, 10],
+    ["wedding-photography-two-events-premium", "1700.00", 9, 50],
+    ["wedding-photography-two-events-exclusive", "2500.00", 10, null, true],
+    ["engagement-photography", "800.00", 4, null],
+    ["wedding-videography-one-event-basic", "1400.00", 4, "2–3", false],
+    ["wedding-videography-one-event-premium", "1600.00", 6, "3–5", true],
+    ["wedding-videography-one-event-exclusive", "2300.00", 7, "5–7", true],
+    ["wedding-videography-two-events-basic", "2000.00", 8, "3–5", false],
+    ["wedding-videography-two-events-premium", "2200.00", 9, "4–6", true],
+    ["wedding-videography-two-events-exclusive", "2700.00", 10, "5–7", true],
+    ["engagement-videography", "1200.00", 4, "2–3", false],
+] as const;
+
+test("all fourteen packages match the supplied brochure facts", () => {
+    expect(packages).toHaveLength(brochurePackages.length);
+    for (const [
+        slug,
+        amount,
+        hours,
+        teaserOrDuration,
+        extra,
+    ] of brochurePackages) {
+        const item = packages.find((entry) => entry.slug === slug);
+        expect(item, slug).toBeDefined();
+        const photo = typeof teaserOrDuration !== "string";
+        const occasion = slug.startsWith("engagement")
+            ? "engagement"
+            : "wedding";
+        const deliverables = photo
+            ? [
+                  "Edited photographs delivered through Google Photos",
+                  ...(teaserOrDuration === null
+                      ? []
+                      : [
+                            `${teaserOrDuration} teaser photographs within one week`,
+                        ]),
+                  ...(extra
+                      ? [
+                            "One 10 × 10-inch, 40-page photobook album",
+                            "One 16 × 24-inch frame",
+                            "Complimentary USB pendrive",
+                        ]
+                      : []),
+              ]
+            : [
+                  `${teaserOrDuration}-minute highlight film`,
+                  ...(extra ? ["Complimentary one-minute teaser video"] : []),
+                  "Video delivered through Google Drive",
+              ];
+        expect(item?.price).toEqual({
+            currency: "MYR",
+            amount,
+            mode: "starting",
+        });
+        expect(item?.coverage).toBe(`${hours} hours of ${occasion} coverage`);
+        expect(item?.staffLevel).toBe("senior");
+        expect(item?.photographers).toBe(photo ? 1 : undefined);
+        expect(item?.cinematographers).toBe(photo ? undefined : 1);
+        expect(item?.groups).toEqual([
+            {
+                label: "Inclusions",
+                items: ["Complimentary outdoor or portrait session"],
+            },
+            { label: "Deliverables", items: deliverables },
+        ]);
+    }
+    for (const service of services) {
+        const minimum = Math.min(
+            ...packages
+                .filter(({ service: slug }) => slug === service.slug)
+                .map(({ price }) => Number(price?.amount)),
+        );
+        expect(service.price).toEqual({
+            currency: "MYR",
+            amount: minimum.toFixed(2),
+            mode: "starting",
+        });
+        expect(service.description).toBeTruthy();
+        expect(service.seo?.description).toBeTruthy();
+    }
+});
+
+test("comparison and detail pages show the brochure differences without adding entitlements", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/packages");
+    await page.getByRole("link", { name: "Compare wedding packages" }).click();
+    await expect(page).toHaveURL(/#package-comparison$/);
+    const comparison = page.getByRole("region", {
+        name: "Room for what matters.",
+    });
+    const card = (slug: string) => {
+        const item = packages.find((entry) => entry.slug === slug)!;
+        return comparison.getByRole("article").filter({
+            has: page.getByRole("heading", { name: item.title, exact: true }),
+        });
+    };
+    const onePremium = card("wedding-photography-one-event-premium");
+    await expect(onePremium).toContainText(
+        "50 teaser photographs within one week",
+    );
+    const oneExclusive = card("wedding-photography-one-event-exclusive");
+    await expect(oneExclusive).toContainText(
+        "10 teaser photographs within one week",
+    );
+    await expect(oneExclusive).toContainText("7 hours of wedding coverage");
+    await expect(oneExclusive).toContainText("1 senior photographer");
+    const twoExclusive = card("wedding-photography-two-events-exclusive");
+    await expect(twoExclusive).toContainText(
+        "10 × 10-inch, 40-page photobook album",
+    );
+    await expect(twoExclusive).toContainText("16 × 24-inch frame");
+    await expect(twoExclusive).toContainText("USB pendrive");
+    await expect(twoExclusive).not.toContainText(/teaser/i);
+    const oneVideo = card("wedding-videography-one-event-exclusive");
+    await expect(oneVideo).toContainText("7 hours of wedding coverage");
+    await expect(oneVideo).toContainText("1 senior videographer");
+    await expect(oneVideo).toContainText("5–7-minute highlight film");
+    await expect(oneVideo).toContainText(
+        "Complimentary one-minute teaser video",
+    );
+    await oneVideo.getByRole("link").first().click();
+    await expect(
+        page.getByText("7 hours of wedding coverage", { exact: true }),
+    ).toHaveCount(1);
+    await expect(
+        page.getByText("1 senior videographer", { exact: true }),
+    ).toHaveCount(1);
+    await page
+        .getByRole("link", { name: "Enquire about this package" })
+        .click();
+    await expect(page).toHaveURL(
+        /\/contact\?package=wedding-videography-one-event-exclusive$/,
+    );
+    await expect(page.getByRole("link", { name: /WhatsApp/i })).toHaveCount(0);
+});

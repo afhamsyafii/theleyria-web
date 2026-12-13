@@ -90,6 +90,13 @@ const all = {
     />
     <Section>
         <div data-catalogue>
+            {comparisons.length > 0 && (
+                <p class="editorial-copy mb-6">
+                    <a class="link-underline" href="#package-comparison">
+                        Compare wedding packages
+                    </a>
+                </p>
+            )}
             {kind === "journal" && items.length > 0 && (
                 <form action="/journal" method="get" class="mb-10">
                     <label for="journal-search" class="eyebrow">
@@ -201,12 +208,18 @@ const all = {
             {comparisons.length > 0 && (
                 <section
                     data-compare
-                    class="mt-20"
+                    id="package-comparison"
+                    class="mt-20 scroll-mt-24"
                     aria-labelledby="comparison-title"
                 >
-                    <h2 id="comparison-title" class="editorial-heading mb-12">
+                    <h2 id="comparison-title" class="editorial-heading">
                         Room for what matters.
                     </h2>
+                    <p class="editorial-copy mt-4 mb-12">
+                        Compare coverage and listed deliverables within each
+                        wedding event option. Ask us about any detail that isn’t
+                        listed.
+                    </p>
                     {comparisons.map(({ title, coverage, entries }) => (
                         <div
                             data-compare-group={entries

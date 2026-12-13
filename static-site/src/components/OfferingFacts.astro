@@ -15,12 +15,16 @@ const service =
     item.service &&
     entriesFor("services").find((entry) => entry.slug === item.service);
 const labelledPrice = priceLabel(item.price, item.quotation);
+const staffCount = (count: number | undefined, role: string) =>
+    count === undefined || !item.staffLevel
+        ? count
+        : `${count} ${item.staffLevel} ${role}${count === 1 ? "" : "s"}`;
 const details = [
     ["Tier", item.tier && item.tier[0].toUpperCase() + item.tier.slice(1)],
     ["Event", item.eventCoverage && eventLabel[item.eventCoverage]],
     ["Coverage", item.coverage],
-    ["Photographers", item.photographers],
-    ["Cinematographers", item.cinematographers],
+    ["Photographers", staffCount(item.photographers, "photographer")],
+    ["Videographers", staffCount(item.cinematographers, "videographer")],
 ].filter(([, value]) => value !== undefined);
 ---
 

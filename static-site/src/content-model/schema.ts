@@ -141,6 +141,7 @@ const entry = z.strictObject({
     coverage: text.optional(),
     photographers: z.number().int().nonnegative().optional(),
     cinematographers: z.number().int().nonnegative().optional(),
+    staffLevel: z.literal("senior").optional(),
     groups: z
         .array(
             z.strictObject({
