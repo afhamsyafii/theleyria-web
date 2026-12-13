@@ -4,6 +4,7 @@ import PageHero from "../components/PageHero.astro";
 import Section from "../components/Section.astro";
 import copy from "../data/legacy-copy.json";
 import { site } from "../utils/site";
+import ContactLinks from "../components/ContactLinks.astro";
 import EnquiryForm from "../components/EnquiryForm.astro";
 
 const text = copy.contact;
@@ -26,8 +27,14 @@ const text = copy.contact;
             <p class="editorial-copy mt-6">{text.section_1_p_2}</p>
             <p class="editorial-copy mt-6">{text.section_1_p_3}</p>
             <p class="editorial-copy mt-6">
-                {site.location} · {site.serviceAreas}
+                {site.location}
+                <br />
+                Serving {site.serviceAreas}
             </p>
+            {site.contact?.enquiriesDaily && (
+                <p class="editorial-copy mt-3">Available for enquiries daily</p>
+            )}
+            <ContactLinks class="editorial-copy mt-6" />
         </div>
         <EnquiryForm />
     </Section>

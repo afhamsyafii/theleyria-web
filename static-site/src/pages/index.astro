@@ -29,7 +29,11 @@ const packages = featuredFirst("packages");
 const testimonials = content.testimonials.slice(0, 3);
 ---
 
-<BaseLayout title={site.defaultSeo.title} description={copy.hero_p_4} home>
+<BaseLayout
+    title={site.defaultSeo.title}
+    description={site.defaultSeo.description}
+    home
+>
     <section class="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink">
         <div class="absolute inset-0 -z-20">
             <ResponsiveImage
@@ -55,7 +59,7 @@ const testimonials = content.testimonials.slice(0, 3);
                     {copy.hero_h1_2}
                 </h1>
                 <p class="fade-up fade-up-2 mt-7 max-w-xl text-sm font-[300] leading-7 text-ivory-70 sm:mt-8 sm:text-[0.975rem]">
-                    {copy.hero_p_4}
+                    {site.studioDescription?.[0] ?? copy.hero_p_4}
                 </p>
                 <div class="fade-up fade-up-3 mt-11 flex flex-col gap-3 sm:flex-row">
                     <a

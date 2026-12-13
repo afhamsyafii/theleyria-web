@@ -1,0 +1,35 @@
+---
+import { site } from "../utils/site";
+
+interface Props {
+    class?: string;
+}
+const { class: classes } = Astro.props;
+const contact = site.contact;
+---
+
+{contact && (contact.email || contact.phone || contact.social.length > 0) && (
+    <ul aria-label="Studio contact links" class:list={[classes, "space-y-2"]}>
+        {contact.email && (
+            <li>
+                <a class="link-underline" href={`mailto:${contact.email}`}>
+                    {contact.email}
+                </a>
+            </li>
+        )}
+        {contact.phone && (
+            <li>
+                <a class="link-underline" href={`tel:${contact.phone}`}>
+                    {contact.phoneDisplay ?? contact.phone}
+                </a>
+            </li>
+        )}
+        {contact.social.map(({ label, url }) => (
+            <li>
+                <a class="link-underline" href={url} rel="noopener noreferrer">
+                    {label}
+                </a>
+            </li>
+        ))}
+    </ul>
+)}

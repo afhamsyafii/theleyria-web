@@ -52,7 +52,16 @@
     ],
     "media": [],
     "aliases": [],
-    "externalLinks": [],
+    "externalLinks": [
+        {
+            "url": "https://www.instagram.com/theleyria/",
+            "approval": "public"
+        },
+        {
+            "url": "https://www.facebook.com/theleyria/",
+            "approval": "public"
+        }
+    ],
     "entries": [
         {
             "id": "wedding-photography",

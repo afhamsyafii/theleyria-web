@@ -2,6 +2,7 @@
 import { site } from "../utils/site";
 import { footerNavigation } from "../utils/navigation";
 import { eligiblePolicies } from "../utils/public-content";
+import ContactLinks from "./ContactLinks.astro";
 import NavigationLink from "./NavigationLink.astro";
 
 interface Props {
@@ -34,7 +35,7 @@ const policies = eligiblePolicies();
                         The <em>Leyria</em>
                     </p>
                     <p class="mt-5 max-w-sm text-sm leading-relaxed text-ivory/70">
-                        Your story, beautifully remembered. {site.tagline}
+                        {site.tagline}
                     </p>
                 </div>
                 <nav aria-label="Footer">
@@ -52,9 +53,8 @@ const policies = eligiblePolicies();
                 </nav>
                 <div>
                     <p class="eyebrow text-ivory/70">Studio</p>
-                    <p class="mt-6 text-sm text-ivory/70">
-                        {site.location}, Malaysia
-                    </p>
+                    <p class="mt-6 text-sm text-ivory/70">{site.location}</p>
+                    <ContactLinks class="mt-4 text-sm text-ivory/70" />
                 </div>
             </div>
             {policies.length > 0 && (
@@ -73,7 +73,7 @@ const policies = eligiblePolicies();
                 <p>
                     © {new Date().getUTCFullYear()} {site.name}
                 </p>
-                <p>Serving {site.location} · Malaysia</p>
+                <p>Serving {site.serviceAreas}</p>
             </div>
         </div>
     </footer>
@@ -88,8 +88,11 @@ const policies = eligiblePolicies();
                     <p class="footer-description">
                         {site.tagline}
                         <br />
-                        {site.location} · {site.serviceAreas}
+                        {site.location}
+                        <br />
+                        Serving {site.serviceAreas}
                     </p>
+                    <ContactLinks class="footer-description" />
                 </div>
                 <nav aria-label="Footer" class="footer-navigation">
                     {footerNavigation.map((item) => (

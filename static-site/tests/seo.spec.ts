@@ -222,8 +222,21 @@ test("isolated release candidate emits eligible canonicals, sitemap, robots and 
             const types = tags.graph.map(
                 (item: { "@type": string }) => item["@type"],
             );
-            if (path === "/")
+            if (path === "/") {
                 expect(types).toEqual(["Organization", "WebSite"]);
+                expect(tags.graph[0]).toMatchObject({
+                    name: "TheLeyria",
+                    email: "theleyria@gmail.com",
+                    telephone: "+60134179637",
+                    areaServed: "Malaysia and Singapore",
+                    sameAs: [
+                        "https://www.instagram.com/theleyria/",
+                        "https://www.facebook.com/theleyria/",
+                    ],
+                });
+                expect(tags.graph[0]).not.toHaveProperty("address");
+                expect(tags.graph[0]).not.toHaveProperty("openingHours");
+            }
             if (path.startsWith("/services/"))
                 expect(types).toEqual(["BreadcrumbList", "Service"]);
             if (path.startsWith("/packages/"))

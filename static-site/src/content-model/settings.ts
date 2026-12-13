@@ -21,6 +21,7 @@ const settings = z.strictObject({
     tagline: text,
     location: text,
     serviceAreas: text,
+    studioDescription: z.tuple([text, text]).optional(),
     canonicalOrigin: z
         .string()
         .refine(
@@ -37,6 +38,11 @@ const settings = z.strictObject({
             approval: z.literal("public"),
             email: z.email().optional(),
             phone: international.optional(),
+            phoneDisplay: z
+                .string()
+                .regex(/^\+\d+(?:[ -]\d+)*$/)
+                .optional(),
+            enquiriesDaily: z.boolean().optional(),
             whatsapp: international.optional(),
             whatsappHandoff: z
                 .strictObject({
@@ -71,6 +77,15 @@ export function validateSettings(
         result.data.navigation.length
     ) {
         throw new Error(`${filename}: navigation: duplicate public path`);
+    }
+    const contact = result.data.contact;
+    if (
+        contact?.phoneDisplay &&
+        contact.phoneDisplay.replace(/[ -]/g, "") !== contact.phone
+    ) {
+        throw new Error(
+            `${filename}: contact.phoneDisplay must match contact.phone`,
+        );
     }
     if (result.data.contact?.whatsappHandoff && !result.data.contact.whatsapp) {
         throw new Error(

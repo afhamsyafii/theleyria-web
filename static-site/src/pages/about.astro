@@ -6,6 +6,7 @@ import legacy from "../data/legacy-copy.json";
 import Section from "../components/Section.astro";
 import Testimonials from "../components/Testimonials.astro";
 import { content } from "../utils/public-content";
+import { site } from "../utils/site";
 const copy = legacy.about;
 const steps = Array.from({ length: 3 }, (_, index) => ({
     heading: copy[`fixed_item_${index + 1}_title` as keyof typeof copy],
@@ -14,7 +15,10 @@ const steps = Array.from({ length: 3 }, (_, index) => ({
 }));
 ---
 
-<BaseLayout title={copy.seo_title} description={copy.seo_description}>
+<BaseLayout
+    title={copy.seo_title}
+    description={site.studioDescription?.[0] ?? copy.seo_description}
+>
     <PageHero
         title={copy.hero_title}
         intro={copy.hero_intro}
@@ -30,8 +34,10 @@ const steps = Array.from({ length: 3 }, (_, index) => ({
             </h2>
         </div>
         <div class="editorial-copy">
-            <p>{copy.section_1_p_2}</p>
-            <p class="mt-6">{copy.section_1_p_3}</p>
+            <p>{site.studioDescription?.[0] ?? copy.section_1_p_2}</p>
+            <p class="mt-6">
+                {site.studioDescription?.[1] ?? copy.section_1_p_3}
+            </p>
         </div>
     </section>
     <section class="bg-sand">

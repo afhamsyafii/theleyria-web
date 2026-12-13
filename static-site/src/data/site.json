@@ -1,8 +1,8 @@
 {
     "name": "TheLeyria",
-    "tagline": "Wedding photography & cinematic films.",
-    "location": "Kluang, Johor",
-    "serviceAreas": "Malaysia & Singapore",
+    "tagline": "Timeless moments. Honest emotions. Beautifully remembered.",
+    "location": "Kluang, Johor, Malaysia",
+    "serviceAreas": "Malaysia and Singapore",
     "canonicalOrigin": null,
     "navigation": [
         {
@@ -79,6 +79,28 @@
     ],
     "defaultSeo": {
         "title": "TheLeyria | Wedding Photography & Films",
-        "description": "Wedding photography & cinematic films."
+        "description": "Wedding photography and cinematic filmmaking by TheLeyria in Kluang, Johor, Malaysia, serving Malaysia and Singapore."
+    },
+    "studioDescription": [
+        "Based in Kluang, Johor, TheLeyria is a wedding photography and cinematic filmmaking studio capturing meaningful celebrations across Malaysia and Singapore.",
+        "Combining documentary storytelling with an editorial sensibility, we preserve the genuine emotions, quiet details and unforgettable moments that make every love story unique."
+    ],
+    "contact": {
+        "approval": "public",
+        "email": "theleyria@gmail.com",
+        "phone": "+60134179637",
+        "phoneDisplay": "+60 13-417 9637",
+        "whatsapp": "+60134179637",
+        "enquiriesDaily": true,
+        "social": [
+            {
+                "label": "Instagram",
+                "url": "https://www.instagram.com/theleyria/"
+            },
+            {
+                "label": "Facebook",
+                "url": "https://www.facebook.com/theleyria/"
+            }
+        ]
     }
 }
