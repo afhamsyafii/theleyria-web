@@ -72,7 +72,17 @@
             "collection": "services",
             "approval": "public",
             "category": "wedding-photography",
-            "excerpt": "Wedding photography for one event or two events."
+            "excerpt": "Real moments, beautifully preserved.",
+            "description": "Capture the emotion, elegance and intimacy of your wedding through a thoughtful documentary and editorial approach. From the solemnity of Akad Nikah to the joy of your reception, we preserve the meaningful moments that tell your story.",
+            "seo": {
+                "title": "Wedding Photography",
+                "description": "Documentary and editorial wedding photography for Akad Nikah and receptions across Malaysia and Singapore."
+            },
+            "price": {
+                "currency": "MYR",
+                "amount": "1100.00",
+                "mode": "starting"
+            }
         },
         {
             "id": "wedding-videography",
@@ -83,7 +93,17 @@
             "collection": "services",
             "approval": "public",
             "category": "wedding-videography",
-            "excerpt": "Wedding videography for one event or two events."
+            "excerpt": "Your love story, brought to life.",
+            "description": "Relive the atmosphere, emotion and movement of your wedding through cinematic filmmaking. Our wedding highlight films bring together meaningful moments and natural interactions into a personal visual story.",
+            "seo": {
+                "title": "Wedding Videography",
+                "description": "Cinematic wedding videography and personal highlight films for celebrations across Malaysia and Singapore."
+            },
+            "price": {
+                "currency": "MYR",
+                "amount": "1400.00",
+                "mode": "starting"
+            }
         },
         {
             "id": "engagement-photography",
@@ -94,7 +114,17 @@
             "collection": "services",
             "approval": "public",
             "category": "engagement-photography",
-            "excerpt": "Photography for engagement celebrations."
+            "excerpt": "The beginning of something beautiful.",
+            "description": "Celebrate the beginning of your next chapter with intimate engagement photography. Preserve the meaningful traditions, family connections and genuine happiness shared throughout your celebration.",
+            "seo": {
+                "title": "Engagement Photography",
+                "description": "Engagement photography that preserves family connections, meaningful traditions and candid moments across Malaysia and Singapore."
+            },
+            "price": {
+                "currency": "MYR",
+                "amount": "800.00",
+                "mode": "starting"
+            }
         },
         {
             "id": "engagement-videography",
@@ -105,7 +135,17 @@
             "collection": "services",
             "approval": "public",
             "category": "engagement-videography",
-            "excerpt": "Videography for engagement celebrations."
+            "excerpt": "A beautiful beginning, in motion.",
+            "description": "Remember your engagement through a cinematic highlight film that captures the warmth, excitement and intimate moments of your celebration.",
+            "seo": {
+                "title": "Engagement Videography",
+                "description": "Cinematic engagement highlight films for celebrations across Malaysia and Singapore."
+            },
+            "price": {
+                "currency": "MYR",
+                "amount": "1200.00",
+                "mode": "starting"
+            }
         },
         {
             "id": "package-wedding-photography-one-event-basic",
@@ -123,7 +163,24 @@
                 "currency": "MYR",
                 "amount": "1100.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "4 hours of wedding coverage",
+            "photographers": 1,
+            "staffLevel": "senior",
+            "description": "Choose the part of the celebration you’d most like photographed, from the intimacy of Akad Nikah to the atmosphere of your reception.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "Edited photographs delivered through Google Photos",
+                        "10 teaser photographs within one week"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-wedding-photography-one-event-premium",
@@ -141,7 +198,24 @@
                 "currency": "MYR",
                 "amount": "1300.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "6 hours of wedding coverage",
+            "photographers": 1,
+            "staffLevel": "senior",
+            "description": "Choose the part of the celebration you’d most like photographed, from the intimacy of Akad Nikah to the atmosphere of your reception.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "Edited photographs delivered through Google Photos",
+                        "50 teaser photographs within one week"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-wedding-photography-one-event-exclusive",
@@ -159,7 +233,24 @@
                 "currency": "MYR",
                 "amount": "2000.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "7 hours of wedding coverage",
+            "photographers": 1,
+            "staffLevel": "senior",
+            "description": "Choose the part of the celebration you’d most like photographed, from the intimacy of Akad Nikah to the atmosphere of your reception.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "Edited photographs delivered through Google Photos",
+                        "50 teaser photographs within one week"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-wedding-photography-two-events-basic",
@@ -177,7 +268,24 @@
                 "currency": "MYR",
                 "amount": "1500.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "8 hours of wedding coverage",
+            "photographers": 1,
+            "staffLevel": "senior",
+            "description": "Tell the story of your wedding through the quiet moments of Akad Nikah and the celebrations at your reception.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "Edited photographs delivered through Google Photos",
+                        "10 teaser photographs within one week"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-wedding-photography-two-events-premium",
@@ -195,7 +303,24 @@
                 "currency": "MYR",
                 "amount": "1700.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "9 hours of wedding coverage",
+            "photographers": 1,
+            "staffLevel": "senior",
+            "description": "Tell the story of your wedding through the quiet moments of Akad Nikah and the celebrations at your reception.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "Edited photographs delivered through Google Photos",
+                        "50 teaser photographs within one week"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-wedding-photography-two-events-exclusive",
@@ -213,7 +338,27 @@
                 "currency": "MYR",
                 "amount": "2500.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "10 hours of wedding coverage",
+            "photographers": 1,
+            "staffLevel": "senior",
+            "description": "Tell the story of your wedding through the quiet moments of Akad Nikah and the celebrations at your reception.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "Edited photographs delivered through Google Photos",
+                        "50 teaser photographs within one week",
+                        "One 10 × 10-inch, 40-page photobook album",
+                        "One 16 × 24-inch frame",
+                        "Complimentary USB pendrive"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-wedding-videography-one-event-basic",
@@ -231,7 +376,24 @@
                 "currency": "MYR",
                 "amount": "1400.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "4 hours of wedding coverage",
+            "cinematographers": 1,
+            "staffLevel": "senior",
+            "description": "Choose the part of the celebration you’d most like filmed, with time for the people and moments that give it its character.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "2–3-minute highlight film",
+                        "Video delivered through Google Drive"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-wedding-videography-one-event-premium",
@@ -249,7 +411,25 @@
                 "currency": "MYR",
                 "amount": "1600.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "6 hours of wedding coverage",
+            "cinematographers": 1,
+            "staffLevel": "senior",
+            "description": "Choose the part of the celebration you’d most like filmed, with time for the people and moments that give it its character.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "3–5-minute highlight film",
+                        "Complimentary one-minute teaser video",
+                        "Video delivered through Google Drive"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-wedding-videography-one-event-exclusive",
@@ -267,7 +447,25 @@
                 "currency": "MYR",
                 "amount": "2300.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "7 hours of wedding coverage",
+            "cinematographers": 1,
+            "staffLevel": "senior",
+            "description": "Choose the part of the celebration you’d most like filmed, with time for the people and moments that give it its character.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "5–7-minute highlight film",
+                        "Complimentary one-minute teaser video",
+                        "Video delivered through Google Drive"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-wedding-videography-two-events-basic",
@@ -285,7 +483,24 @@
                 "currency": "MYR",
                 "amount": "2000.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "8 hours of wedding coverage",
+            "cinematographers": 1,
+            "staffLevel": "senior",
+            "description": "Capture the change in pace and atmosphere from Akad Nikah through to your reception in a cinematic wedding story.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "3–5-minute highlight film",
+                        "Video delivered through Google Drive"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-wedding-videography-two-events-premium",
@@ -303,7 +518,25 @@
                 "currency": "MYR",
                 "amount": "2200.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "9 hours of wedding coverage",
+            "cinematographers": 1,
+            "staffLevel": "senior",
+            "description": "Capture the change in pace and atmosphere from Akad Nikah through to your reception in a cinematic wedding story.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "4–6-minute highlight film",
+                        "Complimentary one-minute teaser video",
+                        "Video delivered through Google Drive"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-wedding-videography-two-events-exclusive",
@@ -321,7 +554,25 @@
                 "currency": "MYR",
                 "amount": "2700.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "10 hours of wedding coverage",
+            "cinematographers": 1,
+            "staffLevel": "senior",
+            "description": "Capture the change in pace and atmosphere from Akad Nikah through to your reception in a cinematic wedding story.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "5–7-minute highlight film",
+                        "Complimentary one-minute teaser video",
+                        "Video delivered through Google Drive"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-engagement-photography",
@@ -338,7 +589,23 @@
                 "currency": "MYR",
                 "amount": "800.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "4 hours of engagement coverage",
+            "photographers": 1,
+            "staffLevel": "senior",
+            "description": "Intimate photography for the traditions and family moments that mark the start of your next chapter.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "Edited photographs delivered through Google Photos"
+                    ]
+                }
+            ]
         },
         {
             "id": "package-engagement-videography",
@@ -355,7 +622,24 @@
                 "currency": "MYR",
                 "amount": "1200.00",
                 "mode": "starting"
-            }
+            },
+            "coverage": "4 hours of engagement coverage",
+            "cinematographers": 1,
+            "staffLevel": "senior",
+            "description": "A cinematic record of the people, traditions and quiet moments that make your engagement personal.",
+            "groups": [
+                {
+                    "label": "Inclusions",
+                    "items": ["Complimentary outdoor or portrait session"]
+                },
+                {
+                    "label": "Deliverables",
+                    "items": [
+                        "2–3-minute highlight film",
+                        "Video delivered through Google Drive"
+                    ]
+                }
+            ]
         }
     ],
     "faqs": [],

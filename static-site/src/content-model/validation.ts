@@ -216,6 +216,16 @@ export function validateCatalogue(
         }
         if (item.price && item.quotation)
             error(path + ".price", "quotation cannot contain a display amount");
+        if (
+            item.staffLevel &&
+            (item.collection !== "packages" ||
+                !(item.photographers || item.cinematographers))
+        ) {
+            error(
+                path + ".staffLevel",
+                "staff level requires package staffing",
+            );
+        }
         if (item.serviceType)
             uniqueness(serviceTypes, item.serviceType, path + ".serviceType");
         if (item.collection === "services" && !item.serviceType)
