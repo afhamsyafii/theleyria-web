@@ -25,7 +25,7 @@ for (const viewport of [
         );
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(/.+/);
         await expect(page.getByRole("contentinfo")).toContainText(
-            "Wedding photography & cinematic films.",
+            "Timeless moments. Honest emotions. Beautifully remembered.",
         );
         await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
             "content",
