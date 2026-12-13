@@ -240,10 +240,10 @@ test("representative new detail pages fit all nine widths", async ({
 const brochurePackages = [
     ["wedding-photography-one-event-basic", "1100.00", 4, 10],
     ["wedding-photography-one-event-premium", "1300.00", 6, 50],
-    ["wedding-photography-one-event-exclusive", "2000.00", 7, 10],
+    ["wedding-photography-one-event-exclusive", "2000.00", 7, 50],
     ["wedding-photography-two-events-basic", "1500.00", 8, 10],
     ["wedding-photography-two-events-premium", "1700.00", 9, 50],
-    ["wedding-photography-two-events-exclusive", "2500.00", 10, null, true],
+    ["wedding-photography-two-events-exclusive", "2500.00", 10, 50, true],
     ["engagement-photography", "800.00", 4, null],
     ["wedding-videography-one-event-basic", "1400.00", 4, "2–3", false],
     ["wedding-videography-one-event-premium", "1600.00", 6, "3–5", true],
@@ -254,7 +254,7 @@ const brochurePackages = [
     ["engagement-videography", "1200.00", 4, "2–3", false],
 ] as const;
 
-test("all fourteen packages match the supplied brochure facts", () => {
+test("all fourteen packages match the brochure and owner-approved amendments", () => {
     expect(packages).toHaveLength(brochurePackages.length);
     for (const [
         slug,
@@ -323,7 +323,7 @@ test("all fourteen packages match the supplied brochure facts", () => {
     }
 });
 
-test("comparison and detail pages show the brochure differences without adding entitlements", async ({
+test("comparison and detail pages agree on the approved Exclusive deliverables", async ({
     page,
 }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -345,7 +345,7 @@ test("comparison and detail pages show the brochure differences without adding e
     );
     const oneExclusive = card("wedding-photography-one-event-exclusive");
     await expect(oneExclusive).toContainText(
-        "10 teaser photographs within one week",
+        "50 teaser photographs within one week",
     );
     await expect(oneExclusive).toContainText("7 hours of wedding coverage");
     await expect(oneExclusive).toContainText("1 senior photographer");
@@ -355,7 +355,9 @@ test("comparison and detail pages show the brochure differences without adding e
     );
     await expect(twoExclusive).toContainText("16 × 24-inch frame");
     await expect(twoExclusive).toContainText("USB pendrive");
-    await expect(twoExclusive).not.toContainText(/teaser/i);
+    await expect(twoExclusive).toContainText(
+        "50 teaser photographs within one week",
+    );
     const oneVideo = card("wedding-videography-one-event-exclusive");
     await expect(oneVideo).toContainText("7 hours of wedding coverage");
     await expect(oneVideo).toContainText("1 senior videographer");
@@ -377,4 +379,37 @@ test("comparison and detail pages show the brochure differences without adding e
         /\/contact\?package=wedding-videography-one-event-exclusive$/,
     );
     await expect(page.getByRole("link", { name: /WhatsApp/i })).toHaveCount(0);
+    for (const [slug, extras] of [
+        ["wedding-photography-one-event-exclusive", []],
+        [
+            "wedding-photography-two-events-exclusive",
+            [
+                "One 10 × 10-inch, 40-page photobook album",
+                "One 16 × 24-inch frame",
+                "Complimentary USB pendrive",
+            ],
+        ],
+    ] as const) {
+        const expected = [
+            "Edited photographs delivered through Google Photos",
+            "50 teaser photographs within one week",
+            ...extras,
+        ];
+        await page.goto("/packages#package-comparison");
+        const comparisonDeliverables = card(slug)
+            .getByRole("heading", { name: "Deliverables", exact: true })
+            .locator("..")
+            .getByRole("listitem");
+        await expect(comparisonDeliverables).toHaveText(expected);
+        await card(slug).locator(`a[href="/packages/${slug}"]`).click();
+        const detailDeliverables = page
+            .getByRole("main")
+            .getByRole("heading", { name: "Deliverables", exact: true })
+            .locator("..")
+            .getByRole("listitem");
+        await expect(detailDeliverables).toHaveText(expected);
+        await expect(
+            page.getByRole("link", { name: "Enquire about this package" }),
+        ).toHaveAttribute("href", `/contact?package=${slug}`);
+    }
 });
